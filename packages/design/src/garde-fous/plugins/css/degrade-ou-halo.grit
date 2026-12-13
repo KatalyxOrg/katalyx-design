@@ -1,0 +1,21 @@
+// degrade-ou-halo (Floor) : ni dégradé, ni halo (ombre floue sans décalage), ni néon, ni orbe
+// floue. Seule exception, nommée par l'ADR 0001 : le halo et le grain du footer de katalyx.fr, son
+// Temps fort (`src/components/layout/site-footer.*`).
+language css
+
+or {
+  CssDeclaration() as $d where {
+    or {
+      $d <: r"(?is).*(?:linear|radial|conic)-gradient\(.*",
+      $d <: r"(?is)\s*(?:box-shadow|text-shadow)\s*:\s*(?:[^;]*,\s*)?(?:inset\s+)?0(?:px)?\s+0(?:px)?\s+(?:[4-9]|[1-9][0-9]+)px.*",
+      $d <: r"(?is)\s*filter\s*:.*drop-shadow\(\s*0(?:px)?\s+0(?:px)?\s+(?:[4-9]|[1-9][0-9]+)px.*",
+      $d <: r"(?is)\s*(?:backdrop-)?filter\s*:.*blur\(\s*(?:[2-9][0-9]|[1-9][0-9]{2,})px.*"
+    }
+  },
+  CssAtRule() as $d where {
+    $d <: r"(?is)\s*@apply\b.*(?:^|[\s:!])(?:bg-(?:gradient|linear|radial|conic)\b|(?:from|via)-|shadow-\[0_0_|blur-(?:xl|2xl|3xl)\b).*"
+  }
+} where {
+  not $filename <: r".*/components/layout/site-footer\.[a-z]+$",
+  register_diagnostic(span=$d, message="degrade-ou-halo : ni dégradé, ni halo, ni néon ; un fond est un rôle plein (bg-fond, bg-aplat), voir doc/socle/regles.md", severity="error")
+}

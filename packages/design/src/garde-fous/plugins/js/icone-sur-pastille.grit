@@ -1,0 +1,9 @@
+// icone-sur-pastille (Floor) : aucune icône posée sur une pastille orange clair, ronde ou carrée :
+// un conteneur au fond d'orange translucide ou pâle (`bg-accent/10`, `bg-orange-100`) qui ne
+// contient qu'une icône.
+language js
+
+JsxElement() as $e where {
+  $e <: r"(?s)<\s*[a-zA-Z][A-Za-z0-9_.]*\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*(?:^|[\s`'\x22:])bg-(?:(?:accent|orange)(?:-[a-z0-9]+)?/[0-9]{1,2}|orange-(?:50|100|200))(?:[\s`'\x22]|$)(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*>\s*<[A-Z][A-Za-z0-9_.]*\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*/>\s*</\s*[a-zA-Z][A-Za-z0-9_.]*\s*>",
+  register_diagnostic(span=$e, message="icone-sur-pastille : pas d'icône posée sur une pastille orange clair ; l'icône se pose seule, à côté de son libellé", severity="error")
+}
