@@ -1,0 +1,247 @@
+{
+  "fond": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "Le papier de la page.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond de page, à l’écran comme à l’impression",
+        "eviter": "un encadré pastel : la hiérarchie passe par l’aplat",
+        "contraste": []
+      }
+    }
+  },
+  "aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "L’aplat d’encre, qui porte la hiérarchie (Signature).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "couverture, bandeaux, en-têtes de table, numéros de section",
+        "eviter": "un fond gris ou dégradé à la place de l’encre",
+        "contraste": []
+      }
+    }
+  },
+  "sur-aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "Le texte posé sur l’aplat.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’aplat",
+        "eviter": "le texte sur le fond : texte",
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte courant, à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, titres",
+        "eviter": "le texte sur l’aplat : sur-aplat",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte-secondaire": {
+    "$type": "color",
+    "$value": "{couleur.neutre.600}",
+    "$description": "Le texte secondaire.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "légendes, aides, métadonnées",
+        "eviter": "le texte courant ; #888280 ne tient pas l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "trait": {
+    "$type": "color",
+    "$value": "{couleur.neutre.300}",
+    "$description": "Le filet qui sépare.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "filets de table, bords de Carte et de champ",
+        "eviter": "un filet gauche coloré, un encadré",
+        "contraste": []
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{couleur.orange.aplat}",
+    "$description": "L’orange du chiffre décisif et des puces.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "chiffre décisif en aplat, puces carrées, billet du prix",
+        "eviter": "un texte orange sur le papier, un aplat de diapositive",
+        "contraste": []
+      }
+    }
+  },
+  "sur-accent": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte posé sur l’orange, toujours à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’orange",
+        "eviter": "le texte blanc sur l’orange (3,7:1)",
+        "contraste": [
+          {
+            "sur": "accent",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "accent-texte": {
+    "$type": "color",
+    "$value": "{couleur.orange.texte-clair}",
+    "$description": "Le texte orange.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "lien, mot mis en avant en orange",
+        "eviter": "l’orange des aplats en texte",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "erreur": {
+    "$type": "color",
+    "$value": "{couleur.erreur.clair}",
+    "$description": "L’erreur.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’erreur",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "succes": {
+    "$type": "color",
+    "$value": "{couleur.succes.clair}",
+    "$description": "Le succès.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message de succès",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "attention": {
+    "$type": "color",
+    "$value": "{couleur.attention.clair}",
+    "$description": "L’attention.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’attention",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "$type": "color",
+    "$value": "{couleur.info.clair}",
+    "$description": "L’information.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’information",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "police-titre": {
+    "$type": "fontFamily",
+    "$value": "{police.titre}",
+    "$description": "La police des titres.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres",
+        "eviter": "le texte courant"
+      }
+    }
+  },
+  "police-texte": {
+    "$type": "fontFamily",
+    "$value": "{police.texte}",
+    "$description": "La police du texte.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, interface",
+        "eviter": "le code"
+      }
+    }
+  },
+  "police-code": {
+    "$type": "fontFamily",
+    "$value": "{police.code}",
+    "$description": "La police du code.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "code, identifiants",
+        "eviter": "les chiffres décoratifs"
+      }
+    }
+  },
+  "rayon": {
+    "$type": "dimension",
+    "$value": "{dimension.rayon-aucun}",
+    "$description": "Aucun rayon dans Éditorial (ADR 0004).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "tout",
+        "eviter": "un coin arrondi"
+      }
+    }
+  }
+}

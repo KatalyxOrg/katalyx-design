@@ -1,0 +1,31 @@
+// Le garde-fou du code mort, repris de Kather : il ne bloque que sur les fichiers et les
+// dépendances inutilisés. Les exports trop larges ne sont pas suivis.
+{
+  "$schema": "https://unpkg.com/knip@6.45.1/schema.json",
+  "rules": {
+    "files": "error",
+    "dependencies": "error",
+    "devDependencies": "error",
+    "optionalPeerDependencies": "error",
+    "unlisted": "warn",
+    "unresolved": "warn",
+    "binaries": "warn",
+    "catalog": "off",
+    "exports": "off",
+    "nsExports": "off",
+    "types": "off",
+    "nsTypes": "off",
+    "enumMembers": "off",
+    "namespaceMembers": "off",
+    "duplicates": "off"
+  },
+  // Des outils du système, pas des paquets.
+  "ignoreBinaries": ["uv"],
+  "workspaces": {
+    ".": {
+      // Les commandes de l’usine (`pnpm verifier`, `pnpm release`), lancées par le package.json.
+      "entry": ["scripts/*.ts"]
+    },
+    "packages/design": {}
+  }
+}

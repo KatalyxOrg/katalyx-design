@@ -1,0 +1,216 @@
+{
+  "genere": "Généré par `pnpm polices` (chaine/polices/polices.py) : ne pas modifier à la main.",
+  "fontTools": "4.66.1",
+  "brotli": "1.1.0",
+  "recette": "533e6a109e5d1a90350082b13b6ccc6ebdd854547e5bceb2dd878c764dc70f8f",
+  "sources": {
+    "OFL-bricolage-grotesque.txt": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba",
+    "OFL-jetbrains-mono.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "OFL-schibsted-grotesk.txt": "3b4f3063b6ac7c1e403e2c4a5e8ef3a58190ff83ed7b15af66511858699139ce",
+    "bricolage-grotesque.ttf": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682",
+    "jetbrains-mono.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+    "schibsted-grotesk-italique.ttf": "b49fedb6f3a2ff9b43e13351888641505dc8e5f300941e597eecbc3f52ba357b",
+    "schibsted-grotesk.ttf": "6ceeadf6be8e1fd7687011c7fa38ed0edd1abe967a0b73d97caec183552e823d"
+  },
+  "sorties": [
+    {
+      "fichier": "bricolage-grotesque.woff2",
+      "famille": "Bricolage Grotesque",
+      "style": "normal",
+      "graisse": "200 800",
+      "variable": true,
+      "etirement": "75% 100%",
+      "sha256": "5471003ae62c9620542d5ff837a92d8021ca85236dcf2f21c58e61371f73c9d0"
+    },
+    {
+      "fichier": "bricolage-grotesque-400.ttf",
+      "famille": "Bricolage Grotesque",
+      "style": "normal",
+      "graisse": "400",
+      "variable": false,
+      "sha256": "8ac44fa10adda4201e2c91d59e1b3f138acea40698293716d58f5b8224ca518c"
+    },
+    {
+      "fichier": "bricolage-grotesque-500.ttf",
+      "famille": "Bricolage Grotesque",
+      "style": "normal",
+      "graisse": "500",
+      "variable": false,
+      "sha256": "5e2defd56ba2559a95d13e6f99bf614a7367e14f01629d1a91f31a4b877ecbe5"
+    },
+    {
+      "fichier": "bricolage-grotesque-600.ttf",
+      "famille": "Bricolage Grotesque",
+      "style": "normal",
+      "graisse": "600",
+      "variable": false,
+      "sha256": "bc312c7832e7ad542d27f6db60802cf1db0c383b2c03c754f9b054cc722e91fb"
+    },
+    {
+      "fichier": "bricolage-grotesque-700.ttf",
+      "famille": "Bricolage Grotesque",
+      "style": "normal",
+      "graisse": "700",
+      "variable": false,
+      "sha256": "0c39bd994fab62ac65635d123d90e0dc6447a8a4004d5f2188616dc50a9bd1d1"
+    },
+    {
+      "fichier": "bricolage-grotesque-800.ttf",
+      "famille": "Bricolage Grotesque",
+      "style": "normal",
+      "graisse": "800",
+      "variable": false,
+      "sha256": "053b91d6971f1e506292e7943ab624e72dc3ed2144bab579038ae05fd7a7caee"
+    },
+    {
+      "fichier": "schibsted-grotesk.woff2",
+      "famille": "Schibsted Grotesk",
+      "style": "normal",
+      "graisse": "400 900",
+      "variable": true,
+      "sha256": "8b77a34cdd59455aa3434e949597e99346204d40357905fd918df20ed1139ac1"
+    },
+    {
+      "fichier": "schibsted-grotesk-400.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "normal",
+      "graisse": "400",
+      "variable": false,
+      "sha256": "89b53ad6d1dec70c15d90af7ad5473a77348f22290f9b2c8ec5530d3f2bff159"
+    },
+    {
+      "fichier": "schibsted-grotesk-500.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "normal",
+      "graisse": "500",
+      "variable": false,
+      "sha256": "dd7bfe195e2b5d45959515050f12cbcdf3dd3518bc1529835912fc866f30c6ed"
+    },
+    {
+      "fichier": "schibsted-grotesk-600.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "normal",
+      "graisse": "600",
+      "variable": false,
+      "sha256": "9d6f223531cb45b9e6d034c75cc69d57432ff44a8bc2c46c2441751ae4449aa8"
+    },
+    {
+      "fichier": "schibsted-grotesk-700.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "normal",
+      "graisse": "700",
+      "variable": false,
+      "sha256": "235d6a050456e278454477ae7098a927bea282b72bb73a259aad5bda2a286559"
+    },
+    {
+      "fichier": "schibsted-grotesk-800.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "normal",
+      "graisse": "800",
+      "variable": false,
+      "sha256": "6fc3351382755b3c4849ba4644ac708ee9d7397170b92cdf46aff6c0c3f4167d"
+    },
+    {
+      "fichier": "schibsted-grotesk-italique.woff2",
+      "famille": "Schibsted Grotesk",
+      "style": "italic",
+      "graisse": "400 900",
+      "variable": true,
+      "sha256": "55ed443348f78d4842414e3615178b249e2f793d74b5374e1f389516c89ea161"
+    },
+    {
+      "fichier": "schibsted-grotesk-italique-400.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "italic",
+      "graisse": "400",
+      "variable": false,
+      "sha256": "4c1583fa9848def63b682daad2df7c450823a1703011c1b099879bf05cdec9ab"
+    },
+    {
+      "fichier": "schibsted-grotesk-italique-500.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "italic",
+      "graisse": "500",
+      "variable": false,
+      "sha256": "4d25ac63f2a85c5f8bbbb4f44563344385f265a24e66cafaf4c85854e6c79b55"
+    },
+    {
+      "fichier": "schibsted-grotesk-italique-600.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "italic",
+      "graisse": "600",
+      "variable": false,
+      "sha256": "24c859dc05455f269da2d66071212325dede27f030e626314691e7977f205f32"
+    },
+    {
+      "fichier": "schibsted-grotesk-italique-700.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "italic",
+      "graisse": "700",
+      "variable": false,
+      "sha256": "36792342f22af9a050cee6a308a638d5e0c357ffbea9d2024c3dc39ef682e117"
+    },
+    {
+      "fichier": "schibsted-grotesk-italique-800.ttf",
+      "famille": "Schibsted Grotesk",
+      "style": "italic",
+      "graisse": "800",
+      "variable": false,
+      "sha256": "7a987e9547544082b82cfc5990d4e651359b58703fd74d6fc3af1b3bbf1b2196"
+    },
+    {
+      "fichier": "jetbrains-mono.woff2",
+      "famille": "JetBrains Mono",
+      "style": "normal",
+      "graisse": "100 800",
+      "variable": true,
+      "sha256": "7b7f3419196f675a973d30cb70078749120caddea86c8547ebf54a8db2ca13af"
+    },
+    {
+      "fichier": "jetbrains-mono-400.ttf",
+      "famille": "JetBrains Mono",
+      "style": "normal",
+      "graisse": "400",
+      "variable": false,
+      "sha256": "654e6d833378b1147b379cac56182b5ac45e406a1b2250e09b800d1317bcc943"
+    },
+    {
+      "fichier": "jetbrains-mono-500.ttf",
+      "famille": "JetBrains Mono",
+      "style": "normal",
+      "graisse": "500",
+      "variable": false,
+      "sha256": "b1dd3ce21852c032533ceb31520f9f4ca8973a9c8f3bdab4b1763cbd18f7c833"
+    },
+    {
+      "fichier": "jetbrains-mono-600.ttf",
+      "famille": "JetBrains Mono",
+      "style": "normal",
+      "graisse": "600",
+      "variable": false,
+      "sha256": "d21e0425837e7168dc673e74727a0832b6efc91a75408e7aaf0754d2eff2909f"
+    },
+    {
+      "fichier": "jetbrains-mono-700.ttf",
+      "famille": "JetBrains Mono",
+      "style": "normal",
+      "graisse": "700",
+      "variable": false,
+      "sha256": "e507d51cf75ad59f27d53a377c905b7e14d48dfad29fd6a2476703a5b3f14600"
+    },
+    {
+      "fichier": "jetbrains-mono-800.ttf",
+      "famille": "JetBrains Mono",
+      "style": "normal",
+      "graisse": "800",
+      "variable": false,
+      "sha256": "3dcf6191835ac8402adfcfdb09a0d318321598bcdd506f5a2f8954d481b40796"
+    }
+  ],
+  "autres": {
+    "OFL-bricolage-grotesque.txt": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba",
+    "OFL-jetbrains-mono.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "OFL-schibsted-grotesk.txt": "3b4f3063b6ac7c1e403e2c4a5e8ef3a58190ff83ed7b15af66511858699139ce",
+    "couverture.json": "de55c84204ab7fd4bca523757e902bf467191ef7de164bae054628410c0dad9c"
+  }
+}

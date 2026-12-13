@@ -1,0 +1,30 @@
+{
+  "name": "katalyx-design-usine",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verifier": "node scripts/verifier.ts",
+    "design:tokens": "node chaine/design-tokens.ts",
+    "polices": "uv run --no-project --python 3.12 --with fonttools==4.66.1 --with brotli==1.1.0 python chaine/polices/polices.py",
+    "release": "node scripts/release.ts",
+    "format": "biome check --write .",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --testTimeout=15000 --hookTimeout=15000",
+    "knip": "knip --no-progress"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "@resvg/resvg-js": "2.6.2",
+    "@terrazzo/parser": "2.10.0",
+    "@types/node": "24.19.5",
+    "knip": "6.45.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

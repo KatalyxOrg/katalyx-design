@@ -1,0 +1,39 @@
+/* Généré par `pnpm design:tokens` depuis tokens/ (ADR 0009) : ne pas modifier à la main. À importer après produit.css. */
+
+@source "./dist/react";
+
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --color-fond: var(--k-fond);
+  --color-surface: var(--k-surface);
+  --color-surface-relevee: var(--k-surface-relevee);
+  --color-aplat: var(--k-aplat);
+  --color-sur-aplat: var(--k-sur-aplat);
+  --color-texte: var(--k-texte);
+  --color-texte-secondaire: var(--k-texte-secondaire);
+  --color-trait: var(--k-trait);
+  --color-accent: var(--k-accent);
+  --color-sur-accent: var(--k-sur-accent);
+  --color-accent-texte: var(--k-accent-texte);
+  --color-erreur: var(--k-erreur);
+  --color-succes: var(--k-succes);
+  --color-attention: var(--k-attention);
+  --color-info: var(--k-info);
+  --font-titre: var(--k-police-titre);
+  --font-texte: var(--k-police-texte);
+  --font-code: var(--k-police-code);
+  --radius-k: var(--k-rayon);
+}

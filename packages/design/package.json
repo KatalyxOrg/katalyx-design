@@ -1,0 +1,27 @@
+{
+  "name": "@katalyx/design",
+  "version": "0.0.0",
+  "description": "Le design system Katalyx : jetons, polices, logos et feuilles des Déclinaisons Éditorial et Produit.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KatalyxOrg/katalyx-design.git",
+    "directory": "packages/design"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./produit.css": "./produit.css",
+    "./tailwind.css": "./tailwind.css",
+    "./editorial.css": "./editorial.css",
+    "./polices/*": "./polices/*",
+    "./logos/*": "./logos/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
