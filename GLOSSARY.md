@@ -9,7 +9,7 @@ L'unique design system de la marque Katalyx, fait d'un Socle et de deux Déclina
 _Avoid_: charte (l'ancien document qu'il remplace), les design systems (au pluriel)
 
 **Socle**:
-Ce qui vaut pour tout Support Katalyx, quelle que soit la Déclinaison : identité, logo, jetons primitifs, rédaction, accessibilité, règles.
+Ce qui vaut pour tout Support Katalyx, quelle que soit la Déclinaison : identité, logo, jetons primitifs, icônes, rédaction, e-mails, accessibilité, règles. Il n'a aucun Composant, mais il a des Fondations.
 _Avoid_: base, noyau, core, fondation commune
 
 **Déclinaison**:
@@ -35,6 +35,10 @@ _Avoid_: moment signature, effet waouh
 **Aplat**:
 Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un bandeau, une barre latérale. C'est le « noir en aplats » des Signatures. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
 _Avoid_: bloc noir, fond noir, encadré
+
+**Registre**:
+Le choix entre vouvoyer et tutoyer le lecteur. Le vouvoiement vaut partout ; le tutoiement est réservé aux documents internes. Katalyx parle en « nous », jamais en « je ».
+_Avoid_: ton (qui désigne la manière, pas le pronom), tutoiement ou vouvoiement employés seuls pour la règle
 
 **Thème**:
 Le rendu clair ou sombre d'un Support Produit. Tout Support Produit a les deux ; Éditorial n'a que le clair. Le choix du thème est la préférence de la personne : Système (par défaut), Clair ou Sombre. Il ne vaut que pour l'écran : ce qui sort du Support (impression, PDF, e-mail) reste clair.

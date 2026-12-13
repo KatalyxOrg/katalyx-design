@@ -37,3 +37,9 @@ Décidé au ticket [Sources de vérité de l'identité](https://github.com/Katal
 En thème sombre, côté Produit, l'**aplat** prend l'encre la plus profonde de la rampe (`#161110`). Il est donc plus sombre que le fond, et non clair (aplat inversé) ou gris (aplat relevé). Son contraste avec le fond sombre n'est que de 1,15:1 : en sombre, la Signature se lit surtout par la structure (une barre latérale pleine, des blocs entiers, aucun filet) et moins par la couleur. On l'accepte. La Signature reste inchangée, et cette précision dit seulement ce qu'elle devient en sombre.
 
 Décidé au ticket [Direction visuelle Produit](https://github.com/KatalyxOrg/katalyx-design/issues/10), après comparaison des trois réponses sur prototype.
+
+## Précision : les polices dans les e-mails
+
+Les e-mails utilisent la pile de polices du système. Gmail et Outlook ignorent les polices web. C'est une exception nommée à la Signature « un seul couple typographique », qui ne vaut que pour les e-mails. Le logo, l'orange du bouton et la sobriété du gabarit y portent la reconnaissance.
+
+Décidé au ticket [Questions transverses du Socle : icônes, Rédaction, e-mails, accessibilité](https://github.com/KatalyxOrg/katalyx-design/issues/22) (ADR 0012).
