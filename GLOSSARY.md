@@ -59,7 +59,7 @@ Une composition récurrente de Composants dans une Déclinaison (une première p
 _Avoid_: template, gabarit (réservé au patron d'une Fiche), pattern
 
 **Forme**:
-Un type de document Éditorial (mémo d'analyse, programme de formation, proposition, présentation…), avec son format de page et son document d'exemple. Une Forme assemble des Modèles et des Composants.
+Un type de document Éditorial (mémo d'analyse, programme de formation, proposition, présentation…), avec son format de page et son document d'exemple. Une Forme assemble des Modèles et des Composants. Chaque Forme est un Support Éditorial : un élément présent dans deux Formes remplit la règle du deuxième Support.
 _Avoid_: template, type de document, gabarit
 
 **Fiche**:
