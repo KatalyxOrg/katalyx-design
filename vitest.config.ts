@@ -5,7 +5,12 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     projects: [
-      { test: { name: 'usine', include: ['chaine/**/*.test.ts', 'scripts/**/*.test.ts'] } },
+      {
+        test: {
+          name: 'usine',
+          include: ['chaine/**/*.test.ts', 'scripts/**/*.test.ts', 'coherence/**/*.test.ts'],
+        },
+      },
     ],
     passWithNoTests: true,
   },
