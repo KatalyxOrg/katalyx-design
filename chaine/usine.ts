@@ -6,6 +6,9 @@
 // Ce que l'usine produit, en chemins relatifs à la racine du dépôt :
 // - `packages/design/produit.css`, `tailwind.css`, `editorial.css` ;
 // - `packages/design/logos/*` (logos déclinés, dont le PNG des e-mails) ;
+// - `packages/design/src/email/valeurs.ts`, les valeurs du gabarit des e-mails et la version ;
+// - `packages/design/src/garde-fous/niveaux.json`, le niveau de chaque règle des trois `regles.md`,
+//   que `katalyx-design verifier` lit dans un Support, où la doc n'est pas ;
 // - `packages/design/LICENSE` et `TRADEMARKS.md`, copiés de la racine ;
 // - les Fiches de `docs/design-system/`, colonnes de valeurs réécrites entre leurs balises ;
 // - `skills/design-system/doc/`, copie de `docs/design-system/`.
@@ -22,15 +25,19 @@ import {
 } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { verifierContrastes, verifierSource, verifierValeursSombres } from './controles.ts'
+import { taillePng, valeursEmail } from './email.ts'
 import { BALISE, reecrireFiche } from './fondations.ts'
 import { lireSource } from './lire.ts'
 import { logosDeclines } from './logos.ts'
+import { niveauxDesRegles } from './niveaux.ts'
 import { editorialCss, type PoliceLivree, produitCss, tailwindCss } from './sorties.ts'
 
 export const PAQUET = 'packages/design'
 export const DOC = 'docs/design-system'
 export const COPIE_DE_LA_DOC = 'skills/design-system/doc'
 export const MANIFESTE_DES_POLICES = `${PAQUET}/polices/manifeste.json`
+export const VALEURS_EMAIL = `${PAQUET}/src/email/valeurs.ts`
+export const NIVEAUX = `${PAQUET}/src/garde-fous/niveaux.json`
 
 /**
  * Les dossiers dont l'usine possède tout le contenu : un fichier qu'elle ne produit plus y est
@@ -75,8 +82,21 @@ export async function produire(racine: string): Promise<Production> {
   fichiers.set(`${PAQUET}/produit.css`, produitCss(source, polices))
   fichiers.set(`${PAQUET}/tailwind.css`, tailwindCss(source))
   fichiers.set(`${PAQUET}/editorial.css`, editorialCss(source, polices))
-  for (const [chemin, contenu] of logosDeclines(join(racine, 'assets/logos')))
-    fichiers.set(`${PAQUET}/${chemin}`, contenu)
+  const logos = logosDeclines(join(racine, 'assets/logos'))
+  for (const [chemin, contenu] of logos) fichiers.set(`${PAQUET}/${chemin}`, contenu)
+  // Les valeurs de l'e-mail : seulement avec son logo (un dépôt d'essai sans logos n'en a pas).
+  const logoEmail = logos.get('logos/logo-email.png')
+  if (logoEmail instanceof Uint8Array) {
+    const paquet = join(racine, PAQUET, 'package.json')
+    const version = existsSync(paquet)
+      ? (JSON.parse(readFileSync(paquet, 'utf8')) as { version: string }).version
+      : '0.0.0'
+    const email = valeursEmail(source, version, taillePng(logoEmail))
+    fautes.push(...email.fautes)
+    fichiers.set(VALEURS_EMAIL, email.module)
+  }
+  const niveaux = niveauxDesRegles(racine)
+  if (niveaux !== undefined) fichiers.set(NIVEAUX, niveaux)
   for (const texte of ['LICENSE', 'TRADEMARKS.md'])
     if (existsSync(join(racine, texte)))
       fichiers.set(`${PAQUET}/${texte}`, readFileSync(join(racine, texte), 'utf8'))

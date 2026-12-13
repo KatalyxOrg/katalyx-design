@@ -16,6 +16,10 @@
     "./produit.css": "./produit.css",
     "./tailwind.css": "./tailwind.css",
     "./editorial.css": "./editorial.css",
+    "./email": {
+      "types": "./dist/email/index.d.ts",
+      "default": "./dist/email/index.js"
+    },
     "./polices/*": "./polices/*",
     "./logos/*": "./logos/*",
     "./package.json": "./package.json"
