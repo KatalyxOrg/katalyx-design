@@ -32,6 +32,10 @@ _Avoid_: marque de fabrique, ADN, élément signature
 Le seul passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le footer du site, la couverture d'un mémo, la dernière slide. Un par Support au plus, jamais dans Produit.
 _Avoid_: moment signature, effet waouh
 
+**Aplat**:
+Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un bandeau, une barre latérale. C'est le « noir en aplats » des Signatures. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
+_Avoid_: bloc noir, fond noir, encadré
+
 ## La doc du design system
 
 **Fondation**:
