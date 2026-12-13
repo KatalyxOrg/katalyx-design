@@ -43,9 +43,12 @@
   --k-texte: #161110;
   --k-texte-secondaire: #6b6463;
   --k-trait: #e3dedd;
+  --k-trait-flottant: #e3dedd;
   --k-accent: #e85431;
   --k-sur-accent: #161110;
   --k-accent-texte: #b53a1c;
+  --k-selection: #fcebe6;
+  --k-focus: #e85431;
   --k-erreur: #b1243b;
   --k-succes: #2f6b3a;
   --k-attention: #92600b;
@@ -54,6 +57,14 @@
   --k-police-texte: "Schibsted Grotesk";
   --k-police-code: "JetBrains Mono";
   --k-rayon: 4px;
+  --k-focus-epaisseur: 2px;
+  --k-focus-decalage: 2px;
+  --k-ombre-flottant: 0 2px 8px 0 rgba(22, 17, 16, 0.16);
+  --k-duree-rapide: 100ms;
+  --k-duree-moyenne: 180ms;
+  --k-duree-lente: 280ms;
+  --k-courbe-entree: cubic-bezier(0.2, 0, 0, 1);
+  --k-courbe-sortie: cubic-bezier(0.4, 0, 1, 1);
 }
 
 :root[data-theme="sombre"] {
@@ -64,11 +75,15 @@
   --k-texte: #f8f5f4;
   --k-texte-secondaire: #cbc6c5;
   --k-trait: #524b49;
+  --k-trait-flottant: #6b6463;
   --k-accent-texte: #fb906a;
+  --k-selection: #3a221b;
+  --k-focus: #fb906a;
   --k-erreur: #e7809b;
   --k-succes: #79c685;
   --k-attention: #f0b464;
   --k-info: #85aff4;
+  --k-ombre-flottant: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -80,11 +95,22 @@
     --k-texte: #f8f5f4;
     --k-texte-secondaire: #cbc6c5;
     --k-trait: #524b49;
+    --k-trait-flottant: #6b6463;
     --k-accent-texte: #fb906a;
+    --k-selection: #3a221b;
+    --k-focus: #fb906a;
     --k-erreur: #e7809b;
     --k-succes: #79c685;
     --k-attention: #f0b464;
     --k-info: #85aff4;
+    --k-ombre-flottant: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --k-duree-moyenne: 0s;
+    --k-duree-lente: 0s;
   }
 }
 
@@ -98,10 +124,14 @@
     --k-texte: #161110;
     --k-texte-secondaire: #6b6463;
     --k-trait: #e3dedd;
+    --k-trait-flottant: #e3dedd;
     --k-accent-texte: #b53a1c;
+    --k-selection: #fcebe6;
+    --k-focus: #e85431;
     --k-erreur: #b1243b;
     --k-succes: #2f6b3a;
     --k-attention: #92600b;
     --k-info: #1e4ea0;
+    --k-ombre-flottant: 0 2px 8px 0 rgba(22, 17, 16, 0.16);
   }
 }

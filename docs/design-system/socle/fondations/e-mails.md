@@ -1,6 +1,6 @@
 ---
 nom: E-mails
-statut: Brouillon
+statut: Spécifiée
 resume: Le gabarit unique des e-mails transactionnels, toujours en clair, sur les polices du système, et ses règles.
 ---
 
@@ -34,20 +34,22 @@ Les e-mails transactionnels (invitation, réinitialisation, notification) sont u
 | `dimension.email-colonne` | 600 px | la largeur de la colonne | ADR 0012 |
 | `dimension.rayon-aucun` | 0 px | le rayon du bouton | ADR 0012 |
 | `police.systeme` | `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif` | la pile des polices du système (EML-1) | ADR 0012 |
-| `dimension.taille-texte-6` | 16 px | le texte (EML-2) | proposition |
-| `dimension.taille-texte-8` | 24 px | le titre (EML-2) | proposition |
-| `dimension.taille-texte-4` | 13 px | le pied (EML-2) | proposition |
+| `dimension.taille-texte-6` | 16 px | le texte (EML-2) | #26 |
+| `dimension.taille-texte-8` | 24 px | le titre (EML-2) | #26 |
+| `dimension.taille-texte-4` | 13 px | le pied (EML-2) | #26 |
 <!-- jetons:fin -->
 
 - **Couleurs** : le papier `couleur.neutre.0` en fond, l'encre `couleur.neutre.950` en texte, `couleur.neutre.600` pour le pied, `couleur.orange.aplat` pour le seul bouton, avec l'encre dessus. Écrites en hex dans le HTML de l'e-mail, qui n'a pas de variables : c'est le gabarit du paquet qui les écrit, depuis la source des jetons.
 - **Logo** : `logos/logo-email.png`, le logo noir sur le papier (opaque, jamais transparent : un client qui inverse les couleurs le garderait lisible), 320 px de large, affiché à 160 px (au-dessus du minimum de 140 px). URL par défaut : `https://cdn.jsdelivr.net/npm/@katalyx/design@<version>/logos/logo-email.png`, que la fonction permet de remplacer.
 
-### À trancher
+### Tranché
 
-| Question | Proposée | Autre option | Provenance |
-|---|---|---|---|
-| **EML-1** La pile des polices du système | `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif` | `Arial, Helvetica, sans-serif`, plus prévisible d'un client à l'autre | ADR 0012 (« polices du système », sans pile) |
-| **EML-2** Les tailles du gabarit | texte 16 px, titre 24 px, pied 13 px (crans 6, 8 et 4 de l'échelle) | texte 15 px, hors échelle | aucun relevé |
+Les questions de la Fiche ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), par un conseil de trois arbitres.
+
+| Question | Décision |
+|---|---|
+| **EML-1** La pile des polices du système | `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif` |
+| **EML-2** Les tailles du gabarit | texte 16 px, titre 24 px, pied 13 px (crans 6, 8 et 4 de l'échelle) |
 
 ## Accessibilité
 

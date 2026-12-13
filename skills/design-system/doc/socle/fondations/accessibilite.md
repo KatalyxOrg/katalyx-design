@@ -1,6 +1,6 @@
 ---
 nom: Accessibilité
-statut: Brouillon
+statut: Spécifiée
 resume: WCAG 2.2 AA en Floor sur le web, Flutter et les PDF, le contraste vérifié sur les paires de jetons, le focus, les cibles et le passage au lecteur d'écran.
 ---
 
@@ -19,7 +19,7 @@ L'Accessibilité fixe l'engagement de Katalyx : **WCAG 2.2 AA, entièrement en F
 
 - **Règle** · Floor · test `contraste-des-paires` : chaque rôle de couleur déclare ses paires, calculées dans chaque permutation émise.
 - **Règle** · Floor · test `cible-trop-petite` : toute cible fait au moins 24 × 24 px.
-- **Règle** · Floor · relecture `anneau-de-focus` : un focus visible et instantané sur tout élément interactif, tracé par les jetons de focus.
+- **Règle** · Floor · relecture `anneau-de-focus` : un focus visible et instantané sur tout élément interactif, tracé par les jetons de focus ; aucune transition ne l'anime, pas même `duree.rapide`.
 - **Règle** · Floor · relecture `sens-par-la-couleur-seule` : aucun sens porté par la couleur seule.
 - **Règle** · Floor · katalyx-doc, test `alt-manquant` : une image a un `alt`, un schéma un nom accessible.
 - **Règle** · Floor · katalyx-doc, test `lang-manquante` : la langue est déclarée.
@@ -37,7 +37,7 @@ L'Accessibilité fixe l'engagement de Katalyx : **WCAG 2.2 AA, entièrement en F
 | `dimension.focus-decalage` | 2 px | l'écart entre le contrôle et l'anneau | PR:l.77 (`outline-offset: 2px`) |
 <!-- jetons:fin -->
 
-L'anneau de focus est **orange** (`couleur.orange.aplat`), parce que le focus est l'un des trois usages réservés de l'orange dans Produit (ADR 0005). Il tient 3:1 sur les fonds où il se pose :
+L'anneau de focus est **orange**, parce que le focus est l'un des trois usages réservés de l'orange dans Produit (ADR 0005). Produit le prend par son rôle `focus` : `couleur.orange.aplat` en clair, `couleur.orange.texte-sombre` en sombre. L'orange des aplats ne tient pas 3:1 sur la surface relevée sombre, où flottent le Menu, l'Infobulle et la Fenêtre, et le décalage n'y change rien : autour du contrôle, c'est la même surface. Le rôle `focus` déclare ses paires sur `fond`, `surface` et `surface-relevee`, que la chaîne vérifie dans les deux thèmes. Il tient 3:1 sur les fonds où il se pose :
 
 <!-- jetons:debut contraste-focus -->
 | Jeton | Sur | Seuil | Ratio | Tient | Emploi |
@@ -48,15 +48,20 @@ L'anneau de focus est **orange** (`couleur.orange.aplat`), parce que le focus es
 | `couleur.orange.aplat` | `couleur.neutre.950` | 3:1 | 5,12:1 | oui | sur l'aplat |
 | `couleur.orange.aplat` | `couleur.neutre.900` | 3:1 | 4,44:1 | oui | sur le fond sombre |
 | `couleur.orange.aplat` | `couleur.neutre.800` | 3:1 | 3,48:1 | oui | sur la surface sombre |
-| `couleur.orange.aplat` | `couleur.neutre.700` | 3:1 | 2,33:1 | non | sur la surface relevée sombre : le focus y prend son décalage, et se trace sur le fond autour |
+| `couleur.orange.aplat` | `couleur.neutre.700` | 3:1 | 2,33:1 | non | jamais : sur la surface relevée sombre, d'où le focus sombre en `texte-sombre` |
+| `couleur.orange.texte-sombre` | `couleur.neutre.900` | 3:1 | 7,19:1 | oui | le focus sombre sur le fond sombre |
+| `couleur.orange.texte-sombre` | `couleur.neutre.800` | 3:1 | 5,64:1 | oui | le focus sombre sur la surface sombre |
+| `couleur.orange.texte-sombre` | `couleur.neutre.700` | 3:1 | 3,77:1 | oui | le focus sombre sur la surface relevée sombre |
 <!-- jetons:fin -->
 
-### À trancher
+### Tranché
 
-| Question | Proposée | Autre option | Provenance |
-|---|---|---|---|
-| **ACC-1** Le focus orange ne tient pas 3:1 sur la surface relevée sombre. | garder l'orange : le décalage de 2 px pose l'anneau sur le fond qui entoure le contrôle | un rôle de focus propre au sombre, en `couleur.orange.texte-sombre` | calcul ci-dessus |
-| **ACC-2** Les jetons de focus | relevés dans le prototype Produit (2 px, décalé de 2 px) | 3 px, plus visible (WCAG 2.4.13, AAA) | PR:l.77 |
+Les questions de la Fiche ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), par un conseil de trois arbitres.
+
+| Question | Décision |
+|---|---|
+| **ACC-1** Le focus orange ne tient pas 3:1 sur la surface relevée sombre. | un rôle `focus` de Produit : `couleur.orange.aplat` en clair, `couleur.orange.texte-sombre` en sombre (3,77:1 sur `neutre.700`), paires à 3:1 sur `fond`, `surface` et `surface-relevee` |
+| **ACC-2** Les jetons de focus | 2 px d'épaisseur, décalés de 2 px (l'AA ; 2.4.13 est AAA) |
 
 ## Accessibilité
 
@@ -71,4 +76,4 @@ Cette Fiche est la rubrique « Accessibilité » du Socle. Les critères WCAG 2.
 
 ## Jetons
 
-`dimension.cible-minimale`, `dimension.focus-epaisseur` et `dimension.focus-decalage` vivent dans `tokens/socle.tokens.json` et ne sortent pas en variable : à l'arbitrage, Produit les choisit par des rôles de focus. Les paires de contraste des rôles sont dans la source (`fr.katalyx.design.contraste`), calculées par `pnpm design:tokens`.
+`dimension.cible-minimale`, `dimension.focus-epaisseur` et `dimension.focus-decalage` vivent dans `tokens/socle.tokens.json` et ne sortent pas en variable : Produit les choisit par ses rôles `focus` (la couleur, `--k-focus`, classe `outline-focus`), `focus-epaisseur` et `focus-decalage` (`--k-focus-epaisseur`, `--k-focus-decalage`). Les paires de contraste des rôles sont dans la source (`fr.katalyx.design.contraste`), calculées par `pnpm design:tokens`.
