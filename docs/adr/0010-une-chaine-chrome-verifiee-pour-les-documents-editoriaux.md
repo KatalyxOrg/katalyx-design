@@ -41,3 +41,14 @@ Décidé au ticket [Chaîne de production des documents Éditoriaux](https://git
 - **Le PDF n'est pas reproductible à l'octet** : Chrome y écrit l'heure du rendu, et on ne le post-traite pas. Les tests comparent le HTML, le nombre de pages et le résultat des vérifications, jamais les octets du PDF.
 - La pile de repli exige de connaître la couverture de glyphes des trois polices statiques : le script `polices` (ADR 0009) la publie avec ses sorties.
 - Les formations perdent leur `build.py`, et leurs programmes et diaporamas deviennent des Formes de `katalyx-doc` (ADR 0007). La Forme « présentation » n'attend plus rien.
+
+## Amendement : deux vérifications d'accessibilité
+
+La chaîne ajoute deux vérifications Floor dans la page, avant l'impression, ce qui porte leur nombre à dix :
+
+9. une image n'a pas d'`alt`, ou un schéma n'a pas de nom accessible ;
+10. le document n'a pas de `lang`.
+
+Le PDF reste balisé (`tagged: true`), et son ordre de lecture est celui du DOM.
+
+Décidé au ticket [Questions transverses du Socle : icônes, Rédaction, e-mails, accessibilité](https://github.com/KatalyxOrg/katalyx-design/issues/22) (ADR 0012).
