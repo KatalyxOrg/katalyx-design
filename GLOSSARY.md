@@ -75,3 +75,7 @@ _Avoid_: dérogation, ignore, exception
 **Support**:
 Un type de livrable ou une application qui porte l'identité Katalyx et applique le design system (un mémo d'analyse, katalyx.fr, parkour…).
 _Avoid_: consommateur, projet, média
+
+**Pilote**:
+Un Support qui éprouve une Déclinaison sur les préversions du design system, avant la v1 (ou, pour Flutter, avant le premier paquet Dart). Ses manques deviennent des corrections du design system, et non des contournements dans le Support.
+_Avoid_: bêta-testeur, early adopter, Support test
