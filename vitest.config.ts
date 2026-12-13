@@ -13,6 +13,17 @@ export default defineConfig({
       },
       // La commande `katalyx-doc` : chaque test lance Chrome (Playwright) et poppler.
       { test: { name: 'design', include: ['packages/design/src/**/*.test.ts'] } },
+      // Seam 3 : les Composants de `@katalyx/design/react`, rendus par Testing Library dans
+      // happy-dom (qui a `<dialog>`, que jsdom n'a pas), avec axe et le clavier.
+      {
+        root: 'packages/design',
+        test: {
+          name: 'react',
+          include: ['src/react/**/*.test.tsx'],
+          environment: 'happy-dom',
+          setupFiles: ['src/react/essai.tsx'],
+        },
+      },
     ],
     passWithNoTests: true,
   },
