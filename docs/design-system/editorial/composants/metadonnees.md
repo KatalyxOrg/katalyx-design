@@ -65,7 +65,7 @@ Chaque paire est groupée dans un `<div>` : c'est lui qui porte le filet.
 
 ```html
 <dl class="k-meta">
-  <div class="k-meta__entree"><dt>Rédigé par</dt><dd>Victor Denis, CTO</dd></div>
+  <div class="k-meta__entree"><dt>Rédigé par</dt><dd>L'équipe Katalyx</dd></div>
   <div class="k-meta__entree"><dt>Pour</dt><dd>Les associés de Katalyx</dd></div>
   <div class="k-meta__entree"><dt>Version</dt><dd>14 décembre 2026</dd></div>
   <div class="k-meta__entree"><dt>Nature</dt><dd>Mémo d'analyse</dd></div>
