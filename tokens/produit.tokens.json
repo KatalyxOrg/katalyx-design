@@ -1,0 +1,316 @@
+{
+  "fond": {
+    "$type": "color",
+    "$value": "{couleur.neutre.50}",
+    "$description": "Le fond de l’écran.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond de l’écran, derrière les surfaces",
+        "eviter": "une Carte ou un panneau posés sur l’écran : surface",
+        "contraste": []
+      }
+    }
+  },
+  "surface": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "La surface des panneaux, tables et Cartes.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "tables, Cartes, panneaux, champs",
+        "eviter": "le fond de l’écran : fond",
+        "contraste": []
+      }
+    }
+  },
+  "surface-relevee": {
+    "$type": "color",
+    "$value": "{couleur.neutre.100}",
+    "$description": "La surface relevée, qui remplace l’ombre en sombre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "zone secondaire d’une surface, en-tête de table, ce qui flotte en sombre",
+        "eviter": "une ombre en sombre",
+        "contraste": []
+      }
+    }
+  },
+  "aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "L’aplat d’encre, qui porte la hiérarchie (Signature).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "barre latérale, bandeaux",
+        "eviter": "un fond gris ou dégradé à la place de l’encre",
+        "contraste": []
+      }
+    }
+  },
+  "sur-aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.50}",
+    "$description": "Le texte posé sur l’aplat.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’aplat",
+        "eviter": "le texte sur le fond : texte",
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte courant, à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, titres",
+        "eviter": "le texte sur l’aplat : sur-aplat",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte-secondaire": {
+    "$type": "color",
+    "$value": "{couleur.neutre.600}",
+    "$description": "Le texte secondaire.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "légendes, aides, métadonnées",
+        "eviter": "le texte courant ; #888280 ne tient pas l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "trait": {
+    "$type": "color",
+    "$value": "{couleur.neutre.200}",
+    "$description": "Le filet qui sépare.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "filets de table, bords de Carte et de champ",
+        "eviter": "un filet gauche coloré, un encadré",
+        "contraste": []
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{couleur.orange.aplat}",
+    "$description": "L’orange de l’action principale, de la sélection et du focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bouton principal, sélection, anneau de focus",
+        "eviter": "un statut, un texte orange sur le papier",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 3
+          },
+          {
+            "sur": "surface",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "sur-accent": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte posé sur l’orange, toujours à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’orange",
+        "eviter": "le texte blanc sur l’orange (3,7:1)",
+        "contraste": [
+          {
+            "sur": "accent",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "accent-texte": {
+    "$type": "color",
+    "$value": "{couleur.orange.texte-clair}",
+    "$description": "Le texte orange.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "lien, mot mis en avant en orange",
+        "eviter": "l’orange des aplats en texte ; la surface relevée en sombre (3,8:1)",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "erreur": {
+    "$type": "color",
+    "$value": "{couleur.erreur.clair}",
+    "$description": "L’erreur.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’erreur",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "succes": {
+    "$type": "color",
+    "$value": "{couleur.succes.clair}",
+    "$description": "Le succès.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message de succès",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "attention": {
+    "$type": "color",
+    "$value": "{couleur.attention.clair}",
+    "$description": "L’attention.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’attention",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "$type": "color",
+    "$value": "{couleur.info.clair}",
+    "$description": "L’information.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’information",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "police-titre": {
+    "$type": "fontFamily",
+    "$value": "{police.titre}",
+    "$description": "La police des titres.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres",
+        "eviter": "le texte courant"
+      }
+    }
+  },
+  "police-texte": {
+    "$type": "fontFamily",
+    "$value": "{police.texte}",
+    "$description": "La police du texte.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, interface",
+        "eviter": "le code"
+      }
+    }
+  },
+  "police-code": {
+    "$type": "fontFamily",
+    "$value": "{police.code}",
+    "$description": "La police du code.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "code, identifiants",
+        "eviter": "les chiffres d’une table : police-texte tabulaire"
+      }
+    }
+  },
+  "rayon": {
+    "$type": "dimension",
+    "$value": "{dimension.rayon-petit}",
+    "$description": "Le rayon des contrôles, champs et conteneurs (ADR 0005).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "boutons, champs, Cartes",
+        "eviter": "les aplats, qui n’ont pas de rayon"
+      }
+    }
+  }
+}
