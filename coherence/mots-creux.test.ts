@@ -13,7 +13,11 @@ const fiche = (mots: string[]) =>
 const copie = (mots: string[]) =>
   `export const MOTS_INTERDITS = [\n  // Un commentaire.\n${mots.map((m) => `  ${m.includes("'") ? `"${m}"` : `'${m}'`},`).join('\n')}\n]\n`
 
-const [CHAINE] = COPIES_DES_MOTS_CREUX
+const [CHAINE, PLUGIN] = COPIES_DES_MOTS_CREUX
+
+/** Un plugin GritQL : une alternative, l'apostrophe en `['’]` et l'espace en `\s+`. */
+const plugin = (mots: string[]) =>
+  `language js\n\nJsxText() as $t where {\n  $t <: r"(?is).*\\b(?:${mots.map((m) => m.replaceAll("'", "['’]").replaceAll(' ', '\\s+')).join('|')})\\b.*",\n  register_diagnostic(span=$t, message="mots-creux : x", severity="error")\n}\n`
 
 describe('mots-creux : la liste fermée a une source, la Fiche Rédaction', () => {
   it('lit la liste dans la section de la Fiche, et rien d’autre', () => {
@@ -38,6 +42,16 @@ describe('mots-creux : la liste fermée a une source, la Fiche Rédaction', () =
     expect(verifierMotsCreux(doc)).toEqual([
       `${CHAINE} : « robuste » absent de la liste de ${FICHE_REDACTION}`,
       `${CHAINE} : « puissant » de ${FICHE_REDACTION} absent de la copie`,
+    ])
+  })
+
+  it('lit le plugin GritQL dans son alternative, apostrophe et espace ramenées', () => {
+    const doc = docDe(
+      { [FICHE_REDACTION]: fiche(['fluide', "n'hésitez pas"]) },
+      { [PLUGIN as string]: plugin(["n'hésitez pas", 'fluide', 'robuste']) },
+    )
+    expect(verifierMotsCreux(doc)).toEqual([
+      `${PLUGIN} : « robuste » absent de la liste de ${FICHE_REDACTION}`,
     ])
   })
 })
