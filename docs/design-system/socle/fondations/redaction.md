@@ -1,0 +1,101 @@
+---
+nom: Rédaction
+statut: Brouillon
+resume: Le ton, le Registre, la typographie française et la liste fermée des mots creux, communs à tous les Supports.
+---
+
+# Rédaction
+
+## Rôle
+
+La Rédaction fixe ce que le Socle impose à tout texte de Katalyx, document ou interface (ADR 0012) : le **ton**, le **Registre**, la **typographie française** et une **liste fermée de mots interdits**. Chaque Déclinaison y ajoute ses propres règles d'écriture :
+
+- **Produit** : des libellés à l'infinitif (« Enregistrer », « Ajouter un lead »), et des messages d'erreur qui disent ce qui s'est passé, puis quoi faire ;
+- **Éditorial** : un titre qui donne la conclusion, et des chiffres sourcés.
+
+Le ton tient en trois adjectifs, ceux de la personnalité du Socle (ADR 0001) : **concret, net, proche**. Concret : des faits, des noms, des chiffres, que le client seul peut dire. Net : une idée par phrase, sans détour. Proche : on parle au lecteur, sans jargon et sans flatterie.
+
+La liste des mots interdits est une **source** : la vérification 12 de `katalyx-doc` et le plugin GritQL `mots-creux` en sont des copies, qu'un test compare à ce tableau. Elle est en Brouillon : à valider avec la Fiche.
+
+## Règles
+
+- **Règle** · Floor · lint, katalyx-doc `typographie-francaise` : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables.
+- **Règle** · Floor · katalyx-doc `point-median` : aucun point médian, ni écriture inclusive abrégée, ni séparateur.
+- **Règle** · Floor · lint, katalyx-doc `mots-creux` : aucun mot de la liste fermée ci-dessous.
+- **Règle** · Reflex · relecture `registre` : on vouvoie ; le tutoiement est réservé aux documents internes (atelier, préparation) ; Katalyx écrit « nous », jamais « je ».
+- **Règle** · Reflex · lint `exclamation` : pas de point d'exclamation dans un texte d'interface.
+- **Règle** · Floor · relecture `rien-d-invente` : un fait manquant s'écrit `[À compléter]`, jamais une valeur plausible.
+- **Règle** · Reflex · relecture : un titre passe le test de l'échange ; s'il pourrait être signé par un concurrent, il est réécrit avec ce que le client seul peut dire.
+
+## Échelle ou valeurs
+
+### Typographie française
+
+| Signe | Règle | Exemple |
+|---|---|---|
+| `;` `:` `!` `?` | précédés d'une espace insécable (U+00A0) | « Délai : 3 semaines » |
+| « » | guillemets français, avec une espace insécable à l'intérieur | « le registre » |
+| `"` `“` `”` | refusés en français : les guillemets droits et anglais ne vivent que dans le code et l'anglais | — |
+| `·` (U+00B7) | refusé : ni « client·e·s », ni « A · B · C » | écrire « clientes et clients » |
+| espace fine insécable (U+202F) | permise, mais seule Bricolage Grotesque la dessine : préférer U+00A0 dans le texte en Schibsted | — |
+| nombres | espace insécable entre les milliers et avant l'unité ou le symbole | « 12 500 € », « 40 % » |
+
+Le texte dans `code`, `pre` et dans un élément dont la `lang` n'est pas le français est hors de ces règles et de la liste ci-dessous (ADR 0010, amendement).
+
+### Mots creux et registre IA
+
+Une expression est cherchée en minuscules, en mot entier, l'apostrophe droite. La colonne « Source » dit d'où vient la graine : Kather (`redaction/ton.md`), l'ancien skill `katalyx-doc` (`references/ecriture.md`), le rapport hallmark (calque d'un mot anglais) ou une proposition de cette Fiche.
+
+| Expression | Famille | Source |
+|---|---|---|
+| `découvrez` | promesse | Kather |
+| `découvre` | promesse | Kather |
+| `en toute simplicité` | promesse | Kather |
+| `fluide` | promesse | Kather |
+| `puissant` | promesse | Kather |
+| `puissante` | promesse | Kather |
+| `puissants` | promesse | Kather (pluriel) |
+| `puissantes` | promesse | Kather (pluriel) |
+| `sans couture` | promesse | hallmark (seamless) |
+| `de nouvelle génération` | promesse | hallmark |
+| `révolutionner` | promesse | hallmark |
+| `révolutionnaire` | promesse | hallmark |
+| `booster` | promesse | hallmark (supercharge) |
+| `propulser` | promesse | hallmark (empower) |
+| `libérer le potentiel` | promesse | hallmark (unlock) |
+| `n'hésitez pas` | remplissage | ancien skill |
+| `il convient de` | remplissage | ancien skill |
+| `dans un contexte de` | remplissage | ancien skill |
+| `dans le paysage actuel` | registre IA | proposée |
+| `il est important de noter` | registre IA | proposée |
+| `il est essentiel de noter` | registre IA | proposée |
+| `plongeons` | registre IA | proposée |
+| `à l'ère du numérique` | registre IA | proposée |
+| `en constante évolution` | registre IA | proposée |
+| `en conclusion` | registre IA | proposée |
+
+### À trancher
+
+| Question | Proposée | Autre option | Provenance |
+|---|---|---|---|
+| **RED-1** La liste fermée | les 25 expressions ci-dessus | en retirer ou en ajouter, ligne par ligne | note de recherche hallmark ; Kather ; ancien skill |
+| **RED-2** Les cadences du registre IA (« Pas une fonctionnalité. Une plateforme. ») ne se détectent pas par un mot. | relecture seulement (`mots-creux`, jugé à l'œil) | une règle à part, `cadence-creuse`, jugée à la relecture | hallmark 19 |
+
+## Accessibilité
+
+- Un document et une page déclarent leur langue, et un passage dans une autre langue la sienne : le lecteur d'écran change de voix (WCAG 3.1.1, 3.1.2, `lang-manquante`).
+- Un libellé dit ce que fait le contrôle (WCAG 2.4.6) ; une erreur dit ce qui s'est passé, puis quoi faire (WCAG 3.3.1, 3.3.3).
+- Le point médian est refusé aussi parce que les lecteurs d'écran le lisent mal.
+
+## À faire / À éviter
+
+- **À faire** · Reflex · relecture `registre` : écrire « Nous vous proposons » dans une proposition.
+- **À éviter** · Floor · lint, katalyx-doc `mots-creux` : ouvrir par « Dans le paysage actuel » ou promettre une solution « puissante ».
+- **À faire** · Floor · lint, katalyx-doc `typographie-francaise` : écrire « Délai : 3 semaines », avec une espace insécable.
+- **À éviter** · Floor · katalyx-doc `point-median` : écrire « les client·e·s ».
+- **À faire** · Reflex · relecture : titrer « Le coût de l'outil baisse de 40 % en un an » plutôt que « Analyse des coûts ».
+- **À éviter** · Reflex · lint `exclamation` : écrire « C'est enregistré ! ».
+
+## Jetons
+
+La Rédaction n'a pas de jeton. Sa liste fermée est copiée dans `packages/design/src/doc/mots-interdits.ts` (vérification 12 de `katalyx-doc`) et dans le plugin GritQL `mots-creux` ; un test de la doc refuse une copie qui diverge de ce tableau.

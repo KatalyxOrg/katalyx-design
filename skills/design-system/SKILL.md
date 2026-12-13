@@ -1,0 +1,181 @@
+---
+name: design-system
+description: Applique le design system Katalyx à toute tâche qui touche l'identité d'un Support (écran d'un SaaS, page de katalyx.fr, document, e-mail, texte d'interface, couleur, police, icône, logo) : quoi charger selon le Support, le Floor qui bloque, la commande design:check et le relecteur. À charger avant d'écrire ou de modifier un écran, un Composant, un document, un texte d'interface, un jeton, une icône ou une animation.
+version: 0.0.0
+---
+
+<!--
+Les trois sections Floor ci-dessous sont la copie exacte des sections « ## Floor » de
+doc/socle/regles.md, doc/editorial/regles.md et doc/produit/regles.md, leurs liens écrits depuis ce
+dossier : un test du dépôt katalyx-design (coherence/floor.ts) échoue si elles divergent. Ne jamais
+les éditer ici : éditer docs/design-system/<partie>/regles.md dans katalyx-design, puis recopier.
+La version ci-dessus est celle de @katalyx/design, que `pnpm release` aligne.
+-->
+
+# Design system Katalyx
+
+Le design system dit ce qui fait qu'un document, une page ou un écran se reconnaît comme Katalyx : un **Socle** commun et deux **Déclinaisons**, Éditorial (katalyx.fr, les documents) et Produit (les SaaS, les apps Flutter). Ce skill embarque sa doc dans [`doc/`](doc/README.md), à la version du paquet `@katalyx/design` du Support : il dit quoi y charger, ce qui bloque, et comment vérifier.
+
+## Avant d'écrire
+
+- **Ne jamais choisir une couleur, une police, une taille, un espacement, un rayon, une ombre ou une durée soi-même** : prendre un Composant du paquet, et à défaut un rôle de la Déclinaison (`--k-<rôle>`, ou sa classe Tailwind `bg-fond`, `text-texte-secondaire`, `rounded-k`).
+- **Savoir sa Déclinaison** : elle est écrite dans `katalyx-design.json`, à la racine du Support. Ne charger que le Socle et elle.
+- **Lire le statut** d'une Fiche : **Brouillon** veut dire que ses valeurs peuvent changer ; **Spécifiée**, que la Fiche est complète mais le code peut manquer ; seule **Prête** garantit un Composant utilisable tel quel.
+- **Un fait manquant** s'écrit `[À compléter]`, jamais une valeur plausible : rien n'est inventé.
+
+## Quoi charger
+
+Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce skill.
+
+| Support | Déclinaison | Charger d'abord |
+|---|---|---|
+| Un SaaS (écran, formulaire, liste) | Produit | [règles du Socle](doc/socle/regles.md), [règles de Produit](doc/produit/regles.md), puis `doc/produit/inventaire.md` et les Fiches des Composants employés dans `doc/produit/composants/` |
+| Une app Flutter | Produit | idem ; le paquet Dart n'existe pas encore, appliquer les Fiches à la main |
+| katalyx.fr | Éditorial | [règles du Socle](doc/socle/regles.md), [règles d'Éditorial](doc/editorial/regles.md), puis `doc/editorial/inventaire.md` et les Fiches employées dans `doc/editorial/composants/` |
+| Un document (mémo, proposition, programme, présentation) | Éditorial | le skill `katalyx-doc`, qui rend le document ; ce skill pour une règle ou une Fiche |
+| Un e-mail transactionnel | Socle | [E-mails](doc/socle/fondations/e-mails.md) |
+
+| Tâche | Charger |
+|---|---|
+| Couleur, orange, contraste | [Couleur](doc/socle/fondations/couleur.md) |
+| Police, taille, titre | [Typographie](doc/socle/fondations/typographie.md) |
+| Marge, écart, hauteur de contrôle | [Espacement](doc/socle/fondations/espacement.md) |
+| Arrondi | [Rayon](doc/socle/fondations/rayon.md) |
+| Ombre, superposition, voile | [Élévation](doc/socle/fondations/elevation.md) |
+| Animation, transition | [Mouvement](doc/socle/fondations/mouvement.md) |
+| Logo | [Logo](doc/socle/fondations/logo.md) |
+| Icône | [Icônes](doc/socle/fondations/icones.md) |
+| Texte d'interface ou de document | [Rédaction](doc/socle/fondations/redaction.md) |
+| Focus, clavier, lecteur d'écran, cible | [Accessibilité](doc/socle/fondations/accessibilite.md) |
+| Il manque un Composant ou une variante | [le README de la doc](doc/README.md#statuts), puis le gabarit de la Déclinaison |
+| Relecture avant PR | [relecteur.md](relecteur.md) |
+
+Pour une règle qui échoue, chercher son identifiant dans les trois `regles.md` : il est unique dans tout le design system.
+
+## La boucle de vérification
+
+1. **Vérifier** : `npm run design:check` (ou `pnpm design:check`). Le script, écrit par `katalyx-design init --declinaison <editorial|produit>`, lance `katalyx-design verifier` : le lint des règles Floor et Reflex à travers le Cliquet, le contrôle des Levées, et l'accord entre la version de ce skill et celle de `@katalyx/design`.
+2. **Corriger** ce qui échoue, à partir de l'identifiant de la règle et de sa Fiche.
+3. **Recommencer** jusqu'au vert. Une tâche qui touche l'identité ne se rend pas avec `design:check` rouge.
+4. **Faire relire** : une fois `design:check` vert, lancer le relecteur sans contexte avec [relecteur.md](relecteur.md). Traiter ses constats, ou dire pourquoi l'un d'eux est écarté.
+5. **Ouvrir la PR** avec la section « Avis du relecteur », et des captures des écrans touchés. Une PR qui touche une Signature le dit en tête de sa description.
+
+Deux hooks de Claude Code, écrits par `init`, tiennent la boucle en cours de route : après chaque `Edit` ou `Write`, le Floor du fichier touché est vérifié ; à la fin du tour, les fichiers modifiés de la branche le sont, et l'arrêt est refusé une première fois tant qu'ils échouent. Ils ne remplacent pas `design:check`. Quand le Cliquet baisse un compte de `katalyx-design.json`, la réécriture du fichier fait partie du diff : la garder.
+
+Pour un document Éditorial, la vérification est celle de la commande `katalyx-doc`, qui refuse de livrer un document dont une des douze vérifications échoue.
+
+## Quand une règle bloque
+
+**Un garde-fou qui échoue ne se contourne pas : s'arrêter et le signaler.**
+
+- **Une règle Floor** n'a jamais de Levée : pas de `biome-ignore`, pas de `// levée:`, pas de détour par un autre nom, pas d'entrée ajoutée à la main dans le Cliquet. S'arrêter, dire quelle règle bloque et pourquoi aucun Composant ni aucun rôle ne permet de faire la tâche, et laisser Victor trancher.
+- **Une règle Reflex** admet une Levée quand l'exception est réelle : `biome-ignore lint/plugin/<identifiant>: <raison>` pour une règle vérifiée par lint, `// levée: <identifiant> — <raison>` à côté du code pour une règle jugée à la relecture. Une raison d'au moins 24 caractères, propre à cet endroit, jamais recopiée d'une autre Levée.
+- **Aucun Composant ne convient** : coder le besoin dans le Support, avec des rôles et des Composants existants. Un Composant ne naît qu'au deuxième Support de la Déclinaison qui en a besoin : on le propose alors par une PR sur katalyx-design, avec une Fiche Brouillon.
+
+## Floor du Socle
+
+Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloque, s'arrêter et le signaler.
+
+### Accessibilité
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `contraste-des-paires` | Floor | test | Chaque rôle de couleur déclare ses paires de contraste, aplats compris, calculées en WCAG 2 dans chaque permutation émise : 4,5:1 pour un texte, 3:1 pour un élément non textuel. Une paire sous son seuil fait échouer `pnpm design:tokens`. Une paire non déclarée ne se pose pas (voir [Couleur](doc/socle/fondations/couleur.md#accessibilité)). | ADR 0012 ; hallmark 40 |
+| `cible-trop-petite` | Floor | test | Tout élément interactif fait au moins 24 × 24 px, par son dessin ou par une zone élargie. WCAG 2.5.8. | ADR 0012 ; [Accessibilité](doc/socle/fondations/accessibilite.md) |
+| `anneau-de-focus` | Floor | relecture | Tout élément interactif a un focus visible, instantané (jamais en fondu), tracé par les jetons de focus : jamais `outline: none` sans remplacement. WCAG 2.4.7, 2.4.11. | ADR 0012 ; hallmark 6, 15 |
+| `bouton-icone-sans-nom` | Floor | lint | Un bouton fait d'une seule icône porte un nom accessible, verbe et objet (« Fermer la fiche »). | ADR 0012, 0015 |
+| `icone-decorative` | Floor | relecture | Une icône est décorative (`aria-hidden`) : le nom accessible est porté par le contrôle qui la contient, jamais par l'icône. | ADR 0012 |
+| `sens-par-la-couleur-seule` | Floor | relecture | Aucun sens n'est porté par la couleur seule : une forme ou un texte le double (le Statut est un carré suivi d'un libellé). WCAG 1.4.1. | ADR 0005, 0012 |
+| `alt-manquant` | Floor | katalyx-doc, test | Une image porte un `alt` (vide si elle est décorative), un schéma un nom accessible. WCAG 1.1.1. | ADR 0010 (vérification 9), 0012 |
+| `lang-manquante` | Floor | katalyx-doc, test | Un document ou une page déclare sa langue (`lang="fr"`), et un passage dans une autre langue la sienne. WCAG 3.1.1, 3.1.2. | ADR 0010 (vérification 10), 0012 |
+| `mouvement-reduit-ignore` | Floor | relecture | Toute animation suit le réglage du mouvement réduit : transition instantanée, ou fondu d'opacité de durée `rapide` au plus. WCAG 2.3.3. | ADR 0012 ; hallmark 7 |
+| `defilement-automatique` | Floor | relecture | Rien ne défile, ne clignote ni ne change seul sans pause possible. WCAG 2.2.2. | ADR 0012 ; hallmark 18 |
+| `contenu-cache-sans-js` | Floor | relecture | Le contenu est visible sans JavaScript : un détail replié, un onglet ou une frise en direct s'impriment dépliés. | ADR 0016 ; hallmark 7, 62 |
+
+### Honnêteté
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `rien-d-invente` | Floor | relecture | Rien d'inventé dans un Support publié ou remis à un client : ni chiffre, ni témoignage, ni logo de client, ni nombre de cas, ni photo de personne générée par IA. Un fait manquant est un emplacement visible (`[À compléter]`), jamais une valeur inventée. | ADR 0001 ; hallmark 8, 46a |
+| `envoi-simule` | Floor | relecture | Aucun état de succès sans l'action qui le justifie : un formulaire n'affiche « Envoyé » qu'après la réponse du serveur. | hallmark 70 |
+
+### Signatures
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `logo-deforme` | Floor | relecture | Le logo se pose tel que livré par le paquet : ni incliné, ni déformé, ni recoloré, ni détouré, ni rendu transparent, ni posé dans une boîte, ni réduit au mot seul, ni recomposé. Voir [Logo](doc/socle/fondations/logo.md#règles). | ADR 0002 ; charte p. 9 |
+| `logo-trop-petit` | Floor | relecture | Le logotype fait au moins 140 px de large, le symbole 32 px. | ADR 0002 ; charte p. 8 |
+| `logo-sans-zone` | Floor | relecture | Le logo garde sa zone de protection (×1,618) libre de tout texte et de tout trait. | ADR 0002 ; charte p. 7 |
+| `orange-en-texte` | Floor | relecture | L'orange `#E85431` ne se pose jamais en texte sur un fond clair (3,6:1) : le texte orange prend `couleur.orange.texte-clair` (ou `texte-sombre` sur un fond sombre). | ADR 0002 |
+| `texte-sur-orange` | Floor | test | Le texte posé sur l'orange est l'encre `#161110` (5,1:1), jamais le blanc (3,7:1) : le rôle `sur-accent` le porte, et sa paire est calculée. | ADR 0005, 0013 |
+| `orange-en-statut` | Floor | lint | L'orange est réservé à l'action principale, à la sélection, au focus (Produit), au chiffre décisif et au repère (Éditorial) : il ne marque jamais un statut, une étape en cours ni un état. | ADR 0005, 0013, 0015, 0016 |
+| `temps-fort-unique` | Floor | relecture | Un Support Éditorial a un Temps fort au plus (footer du site, couverture d'un mémo ou dernière diapositive) ; Produit n'en a aucun. | ADR 0001, 0016 ; glossaire |
+| `noir-ou-blanc-purs` | Floor | test | La source des jetons ne contient ni `#000000` ni `#ffffff` : la rampe est teintée vers l'orange. Les fichiers du logo gardent leurs couleurs (voir [Logo](doc/socle/fondations/logo.md#rôle)). | ADR 0002 ; hallmark 7a |
+| `police-hors-design-system` | Floor | lint, katalyx-doc | Aucune police hors des trois du Socle (Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono), qui viennent du paquet : ni `next/font/google`, ni `@fontsource`, ni `font-family` en dur, ni police système (sauf dans un e-mail). | ADR 0002, 0006, 0010, 0015 ; hallmark 1 |
+| `couleur-en-dur` | Floor | lint | Aucune couleur hors des jetons de rôle : ni hex, ni `rgb()`, ni valeur arbitraire `bg-[#…]`, ni classe de couleur que le pont ne définit pas (la palette par défaut d'un framework, indigo-500 ou Material, les couleurs secondaires de l'ancienne charte). | ADR 0002, 0015 ; hallmark 48, 74 |
+
+### Tics
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `degrade-ou-halo` | Floor | lint | Ni dégradé (violet-bleu, violet-rose, cyan sur sombre, texte en dégradé), ni halo, ni néon, ni orbe floue, ni lueur colorée. Seule exception nommée, écrite dans la règle elle-même : le halo et le grain du footer de katalyx.fr, son Temps fort. | ADR 0001, 0015 ; hallmark 2a, 29 |
+| `imagerie-ia` | Floor | relecture | Aucune imagerie de l'IA : ni cerveau, ni robot, ni étincelle, ni circuit. L'IA se montre par ses résultats. | ADR 0001 |
+| `look-creme-serif-orange` | Floor | relecture | Pas le « look » papier crème, serif à fort contraste et accent terracotta : le papier reste quasi neutre et le couple typographique est sans serif. | ADR 0002, 0004 ; hallmark 65 |
+| `titre-colore` | Floor | relecture | Aucun mot d'un titre mis en valeur par la couleur, l'italique, la graisse ou un surlignage. | hallmark 3, 38iii |
+| `mono-decorative` | Floor | relecture | JetBrains Mono ne sert qu'au code et aux identifiants : jamais pour un libellé, un surtitre ou des chiffres (ceux-ci sont en Schibsted Grotesk tabulaire). | ADR 0002, 0005 ; hallmark 64 |
+| `capitales-espacees` | Floor | relecture | Aucun libellé en capitales espacées ni en petites capitales. Un surtitre reste permis (le Composant Éditorial Surtitre), en casse normale. | hallmark 54, 67 |
+| `kit-de-cartes` | Floor | relecture | Ni carte dans une carte, ni rangée de cartes égales faites d'une icône au-dessus d'un titre : la hiérarchie passe par l'Aplat, la table et la grille sans cadre. | ADR 0004, 0013 ; hallmark 3, 4 |
+| `emoji-comme-icone` | Floor | lint | Aucun émoji en guise d'icône : une icône vient de Lucide. | ADR 0012, 0015 ; hallmark 30a |
+| `icone-sur-pastille` | Floor | lint | Aucune icône posée sur une pastille orange clair (ronde ou carrée). | ADR 0013, 0015 ; hallmark F (« icône dans une pastille colorée ») |
+| `fleche-de-gabarit` | Floor | relecture | Pas de flèche collée à un libellé (« Voir → ») ni de chaîne de métadonnées en séparateurs (`A / B / C`, et le point médian, que `point-median` refuse) : un lien se nomme par ce qu'il ouvre. | hallmark 10, 63 |
+| `fondu-d-apparition` | Floor | relecture | Aucun bloc qui apparaît en fondu ou en glissant à son entrée dans l'écran : le contenu est là. | hallmark 12 ; [Mouvement](doc/socle/fondations/mouvement.md) |
+
+### Rédaction
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais. Hors code et hors texte dans une autre langue. Voir [Rédaction](doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
+| `point-median` | Floor | katalyx-doc | Aucun point médian (U+00B7) : ni écriture inclusive abrégée, ni séparateur de gabarit. Hors code et hors texte dans une autre langue. | ADR 0012 ; hallmark 63 |
+| `mots-creux` | Floor | lint, katalyx-doc | Aucun mot de la liste fermée des mots creux et du registre IA, tenue dans [Rédaction](doc/socle/fondations/redaction.md#mots-creux-et-registre-ia). Hors code et hors texte dans une autre langue. | ADR 0010, 0012, 0015 ; hallmark 19 |
+
+### E-mails
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `pixel-de-suivi` | Floor | test | Un e-mail transactionnel n'a aucun pixel de suivi ni lien traqué. | ADR 0012 |
+| `email-police-web` | Floor | test | Un e-mail n'emploie que les polices du système, jamais une police web : c'est l'exception nommée à la Signature typographique. | ADR 0001, 0012 |
+
+## Floor de la Déclinaison Éditorial
+
+### Élévation
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `ombre-editorial` | Floor | relecture | Aucune ombre dans Éditorial, ni portée ni intérieure : la hiérarchie passe par l'Aplat, le filet et le blanc. Voir [Élévation](doc/socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0004 |
+
+### Vérifications de `katalyx-doc`
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `police-non-chargee` | Floor | katalyx-doc | Toute police déclarée est chargée depuis le document lui-même ; aucune n'est remplacée en silence par Chrome. | ADR 0010 (vérification 1) |
+| `glyphe-absent` | Floor | katalyx-doc | Tout caractère du texte existe dans la pile Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono : aucun ne tombe dans une police système. | ADR 0010 (vérification 2) |
+| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. | ADR 0010 (vérification 3) |
+| `image-cassee` | Floor | katalyx-doc | Toute image du document se charge. | ADR 0010 (vérification 4) |
+| `document-non-autonome` | Floor | katalyx-doc | Le document ne fait aucune requête réseau : polices, images et scripts sont dans le fichier. | ADR 0006, 0010 (vérification 5) |
+| `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
+| `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
+| `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
+
+## Floor de la Déclinaison Produit
+
+### Élévation
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `ombre-hors-flottant` | Floor | relecture | Produit n'a qu'une ombre, `ombre.flottant`, réservée à ce qui flotte au-dessus de l'écran : Menu, Infobulle, Fenêtre, Panneau modal. Le Panneau non modal et la Carte n'ont qu'un bord. En sombre, aucune ombre : la surface relevée et le trait la remplacent. Voir [Élévation](doc/socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0013 |
+
+### Composants du paquet
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `classname-orange` | Floor | lint | Un `className` posé sur un Composant de `@katalyx/design/react` ne touche jamais à l'orange (`accent`, `orange`) : l'orange d'un Composant est décidé par ses props. | ADR 0008, 0015 |
