@@ -3,11 +3,13 @@
 // Déclinaison Éditorial » et « ## Floor de la Déclinaison Produit ». Les liens relatifs d'un
 // `regles.md` sont comparés une fois écrits depuis le skill, qui embarque la doc dans `doc/` : un
 // agent les suit depuis le dossier du skill. Copié des garde-fous de Kather (`floor.ts`), puis
-// étendu aux trois Floor. Le skill `katalyx-doc` (#29) s'ajoutera à COPIES avec ses deux Floor.
+// étendu aux trois Floor. Le skill `katalyx-doc` recopie le Floor du Socle et d'Éditorial (récit 31) :
+// il n'embarque pas la doc, et lie celle du skill `design-system`, installé à côté de lui au même tag.
 import { posix } from 'node:path'
 import { type Doc, estExterne, type Partie, rubriques } from './doc.ts'
 
 export const SKILL_DESIGN_SYSTEM = 'skills/design-system/SKILL.md'
+export const SKILL_KATALYX_DOC = 'skills/katalyx-doc/SKILL.md'
 
 /** Le titre, dans un skill, de la copie du Floor de chaque partie. */
 export const TITRES_DU_FLOOR: Record<Partie, string> = {
@@ -28,6 +30,11 @@ export const COPIES: Copie[] = [
     skill: SKILL_DESIGN_SYSTEM,
     parties: ['socle', 'editorial', 'produit'],
     lien: (cheminDoc) => `doc/${cheminDoc}`,
+  },
+  {
+    skill: SKILL_KATALYX_DOC,
+    parties: ['socle', 'editorial'],
+    lien: (cheminDoc) => `../design-system/doc/${cheminDoc}`,
   },
 ]
 

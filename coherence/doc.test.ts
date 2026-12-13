@@ -5,6 +5,7 @@ import { FICHES_A_VENIR, REGLES_LINT_A_VENIR } from './a-venir.ts'
 import { verifierComposantsEditoriaux } from './composants-editoriaux.ts'
 import { lireDoc } from './doc.ts'
 import { verifierFloorRecopie } from './floor.ts'
+import { verifierFormes } from './formes.ts'
 import { verifierFrontiere } from './frontiere.ts'
 import { verifierInventaires } from './inventaires.ts'
 import { verifierLiens } from './liens.ts'
@@ -42,16 +43,19 @@ describe('la doc du dépôt', () => {
     expect(doc.fichiers.has('editorial/inventaire.md'), 'editorial/inventaire.md').toBe(true)
     expect(verifierComposantsEditoriaux(doc)).toEqual([])
   })
+  it('Formes d’Éditorial : chacune dans le skill katalyx-doc, avec sa description et son exemple', () => {
+    expect(verifierFormes(doc)).toEqual([])
+  })
   it('valeurs de jetons entre balises seulement', () => {
     expect(verifierValeurs(doc)).toEqual([])
   })
   it('liens vrais, dans la doc comme dans la copie du skill', () => {
     expect(verifierLiens(doc)).toEqual([])
   })
-  it('skill design-system : en-tête à la version du paquet', () => {
+  it('skills design-system et katalyx-doc : en-tête et commande à la version du paquet', () => {
     expect(verifierSkill(doc)).toEqual([])
   })
-  it('skill design-system : Floor recopié à l’identique', () => {
+  it('skills design-system et katalyx-doc : Floor recopié à l’identique', () => {
     expect(verifierFloorRecopie(doc)).toEqual([])
   })
   it('mots creux : une liste dans la Fiche Rédaction, suivie par ses copies', () => {
