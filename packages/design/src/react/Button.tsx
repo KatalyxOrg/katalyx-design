@@ -46,10 +46,12 @@ export type ButtonProps = CommonProps &
   )
 
 const VARIANTES: Record<ButtonVariant, string> = {
-  primary: 'border-accent bg-accent text-sur-accent hover:brightness-94',
-  secondary: 'border-trait-controle bg-surface text-texte hover:bg-surface-relevee',
-  ghost: 'border-transparent bg-transparent text-texte hover:bg-surface-relevee',
-  danger: 'border-erreur bg-surface text-erreur hover:bg-fond',
+  primary: 'border-accent bg-accent text-sur-accent hover:brightness-94 active:brightness-90',
+  secondary:
+    'border-trait-controle bg-surface text-texte hover:bg-surface-relevee active:bg-surface-relevee',
+  ghost:
+    'border-transparent bg-transparent text-texte hover:bg-surface-relevee active:bg-surface-relevee',
+  danger: 'border-erreur bg-surface text-erreur hover:bg-fond active:bg-fond',
 }
 
 const TAILLES: Record<ButtonSize, { avecTexte: string; iconeSeule: string }> = {

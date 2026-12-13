@@ -117,7 +117,14 @@ function Ligne({ item }: { item: MenuItem }) {
   }
 }
 
-export function Menu({ trigger, items, align = 'start', open, defaultOpen, onOpenChange }: MenuProps) {
+export function Menu({
+  trigger,
+  items,
+  align = 'start',
+  open,
+  defaultOpen,
+  onOpenChange,
+}: MenuProps) {
   return (
     <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={(o) => onOpenChange?.(o)}>
       <Base.Trigger render={trigger} />
@@ -130,7 +137,10 @@ export function Menu({ trigger, items, align = 'start', open, defaultOpen, onOpe
             )}
           >
             {items.map((item, i) => (
-              <Ligne key={'label' in item ? `${item.type ?? 'action'}-${item.label}` : `sep-${i}`} item={item} />
+              <Ligne
+                key={'label' in item ? `${item.type ?? 'action'}-${item.label}` : `sep-${i}`}
+                item={item}
+              />
             ))}
           </Base.Popup>
         </Base.Positioner>

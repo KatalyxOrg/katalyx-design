@@ -6,12 +6,6 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from '.
 export { Checkbox, type CheckboxProps } from './Checkbox.tsx'
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog.tsx'
 export { Dialog, type DialogProps, type DialogSize } from './Dialog.tsx'
-export { Panel, type PanelProps } from './Panel.tsx'
-export { Select, type SelectOption, type SelectProps } from './Select.tsx'
-export { Status, type StatusProps, type StatusTone } from './Status.tsx'
-export { Tag, type TagProps } from './Tag.tsx'
-export { TextArea, type TextAreaProps } from './TextArea.tsx'
-export { TextField, type TextFieldProps, type TextFieldType } from './TextField.tsx'
 export {
   Menu,
   type MenuActionItem,
@@ -21,4 +15,10 @@ export {
   type MenuRadioGroupItem,
   type MenuSeparatorItem,
 } from './Menu.tsx'
+export { Panel, type PanelProps } from './Panel.tsx'
+export { Select, type SelectOption, type SelectProps } from './Select.tsx'
+export { Status, type StatusProps, type StatusTone } from './Status.tsx'
+export { Tag, type TagProps } from './Tag.tsx'
+export { TextArea, type TextAreaProps } from './TextArea.tsx'
+export { TextField, type TextFieldProps, type TextFieldType } from './TextField.tsx'
 export { Tooltip, type TooltipProps } from './Tooltip.tsx'
