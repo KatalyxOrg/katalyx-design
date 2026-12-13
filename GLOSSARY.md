@@ -43,7 +43,7 @@ Une famille de valeurs du design system (couleur, typographie, espacement, logo�
 _Avoid_: base, variables, style
 
 **Composant**:
-Un élément d'interface ou de document, avec sa Fiche, qui sert dans au moins deux Supports d'une même Déclinaison. Le Socle n'en a aucun : un élément présent dans les deux Déclinaisons a une Fiche dans chacune.
+Un élément d'interface ou de document, avec sa Fiche, qui sert dans au moins deux Supports d'une même Déclinaison. Le Socle n'en a aucun : un élément présent dans les deux Déclinaisons a une Fiche dans chacune. Sa Fiche naît au deuxième Support de sa Déclinaison ; son implémentation sur une plateforme (React, Flutter) naît au deuxième Support de cette plateforme.
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle**:
