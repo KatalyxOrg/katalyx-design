@@ -32,6 +32,40 @@ _Avoid_: marque de fabrique, ADN, élément signature
 Le seul passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le footer du site, la couverture d'un mémo, la dernière slide. Un par Support au plus, jamais dans Produit.
 _Avoid_: moment signature, effet waouh
 
+## La doc du design system
+
+**Fondation**:
+Une famille de valeurs du design system (couleur, typographie, espacement, logo…), décrite par une Fiche et portée par des jetons. Les Fondations primitives sont du Socle, les jetons de rôle sont de chaque Déclinaison.
+_Avoid_: base, variables, style
+
+**Composant**:
+Un élément d'interface ou de document, avec sa Fiche, qui sert dans au moins deux Supports d'une même Déclinaison. Le Socle n'en a aucun : un élément présent dans les deux Déclinaisons a une Fiche dans chacune.
+_Avoid_: widget, bloc, élément partagé
+
+**Modèle**:
+Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS).
+_Avoid_: template, gabarit (réservé au patron d'une Fiche), pattern
+
+**Fiche**:
+La page de doc d'une Fondation, d'un Composant ou d'un Modèle, écrite depuis un gabarit et portant un statut : Brouillon, Spécifiée, Prête ou Dépréciée.
+_Avoid_: page, spec, documentation du composant
+
+**Floor**:
+Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, tics du Socle, emploi d'un élément Déprécié.
+_Avoid_: règle critique, obligatoire
+
+**Reflex**:
+Le niveau des règles qui sont un bon défaut avec de vraies exceptions : elles bloquent, sauf Levée.
+_Avoid_: recommandation, convention
+
+**Finish**:
+Le niveau des règles de soin, jamais bloquantes.
+_Avoid_: bonus, nice-to-have
+
+**Levée**:
+L'exception écrite et justifiée à une règle Reflex, à côté de ce qu'elle excepte. Une règle Floor n'en admet jamais.
+_Avoid_: dérogation, ignore, exception
+
 ## Ce qui consomme le design system
 
 **Support**:
