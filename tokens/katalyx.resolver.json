@@ -1,0 +1,59 @@
+{
+  "name": "Katalyx",
+  "version": "2025.10",
+  "description": "La source unique des jetons du design system Katalyx (ADR 0009) : le Socle, puis la Déclinaison, puis le thème. La permutation (editorial, sombre) est exclue par la chaîne.",
+  "sets": {
+    "socle": {
+      "sources": [
+        {
+          "$ref": "./socle.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "declinaison": {
+      "description": "La Déclinaison : Éditorial ou Produit.",
+      "contexts": {
+        "editorial": [
+          {
+            "$ref": "./editorial.tokens.json"
+          }
+        ],
+        "produit": [
+          {
+            "$ref": "./produit.tokens.json"
+          }
+        ]
+      },
+      "default": "produit"
+    },
+    "theme": {
+      "description": "Le thème : le sombre ne vaut que pour Produit (ADR 0002).",
+      "contexts": {
+        "clair": [
+          {
+            "$ref": "./theme-clair.tokens.json"
+          }
+        ],
+        "sombre": [
+          {
+            "$ref": "./produit-sombre.tokens.json"
+          }
+        ]
+      },
+      "default": "clair"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/socle"
+    },
+    {
+      "$ref": "#/modifiers/declinaison"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    }
+  ]
+}

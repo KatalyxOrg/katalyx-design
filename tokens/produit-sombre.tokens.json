@@ -1,0 +1,47 @@
+{
+  "fond": {
+    "$value": "{couleur.neutre.900}"
+  },
+  "surface": {
+    "$value": "{couleur.neutre.800}"
+  },
+  "surface-relevee": {
+    "$value": "{couleur.neutre.700}"
+  },
+  "aplat": {
+    "$value": "{couleur.neutre.950}"
+  },
+  "sur-aplat": {
+    "$value": "{couleur.neutre.50}"
+  },
+  "texte": {
+    "$value": "{couleur.neutre.50}"
+  },
+  "texte-secondaire": {
+    "$value": "{couleur.neutre.300}"
+  },
+  "trait": {
+    "$value": "{couleur.neutre.700}"
+  },
+  "accent": {
+    "$value": "{couleur.orange.aplat}"
+  },
+  "sur-accent": {
+    "$value": "{couleur.neutre.950}"
+  },
+  "accent-texte": {
+    "$value": "{couleur.orange.texte-sombre}"
+  },
+  "erreur": {
+    "$value": "{couleur.erreur.sombre}"
+  },
+  "succes": {
+    "$value": "{couleur.succes.sombre}"
+  },
+  "attention": {
+    "$value": "{couleur.attention.sombre}"
+  },
+  "info": {
+    "$value": "{couleur.info.sombre}"
+  }
+}

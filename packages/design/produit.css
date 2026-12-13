@@ -1,0 +1,107 @@
+/* Généré par `pnpm design:tokens` depuis tokens/ (ADR 0009) : ne pas modifier à la main. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./polices/bricolage-grotesque.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-italique.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./polices/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --k-fond: #f8f5f4;
+  --k-surface: #fdfcfc;
+  --k-surface-relevee: #f0edec;
+  --k-aplat: #161110;
+  --k-sur-aplat: #f8f5f4;
+  --k-texte: #161110;
+  --k-texte-secondaire: #6b6463;
+  --k-trait: #e3dedd;
+  --k-accent: #e85431;
+  --k-sur-accent: #161110;
+  --k-accent-texte: #b53a1c;
+  --k-erreur: #b1243b;
+  --k-succes: #2f6b3a;
+  --k-attention: #92600b;
+  --k-info: #1e4ea0;
+  --k-police-titre: "Bricolage Grotesque";
+  --k-police-texte: "Schibsted Grotesk";
+  --k-police-code: "JetBrains Mono";
+  --k-rayon: 4px;
+}
+
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  --k-fond: #251f1d;
+  --k-surface: #38312f;
+  --k-surface-relevee: #524b49;
+  --k-texte: #f8f5f4;
+  --k-texte-secondaire: #cbc6c5;
+  --k-trait: #524b49;
+  --k-accent-texte: #fb906a;
+  --k-erreur: #e7809b;
+  --k-succes: #79c685;
+  --k-attention: #f0b464;
+  --k-info: #85aff4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    color-scheme: dark;
+    --k-fond: #251f1d;
+    --k-surface: #38312f;
+    --k-surface-relevee: #524b49;
+    --k-texte: #f8f5f4;
+    --k-texte-secondaire: #cbc6c5;
+    --k-trait: #524b49;
+    --k-accent-texte: #fb906a;
+    --k-erreur: #e7809b;
+    --k-succes: #79c685;
+    --k-attention: #f0b464;
+    --k-info: #85aff4;
+  }
+}
+
+@media print {
+  :root[data-theme],
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --k-fond: #f8f5f4;
+    --k-surface: #fdfcfc;
+    --k-surface-relevee: #f0edec;
+    --k-texte: #161110;
+    --k-texte-secondaire: #6b6463;
+    --k-trait: #e3dedd;
+    --k-accent-texte: #b53a1c;
+    --k-erreur: #b1243b;
+    --k-succes: #2f6b3a;
+    --k-attention: #92600b;
+    --k-info: #1e4ea0;
+  }
+}
