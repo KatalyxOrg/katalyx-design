@@ -219,17 +219,18 @@ describe('pnpm design:tokens : les sorties', () => {
     expect(css).not.toMatch(/\.text-lg|\.font-medium|\.animate-spin/)
     expect(css).toMatch(/\.leading-corps \{[^}]*line-height: var\(--k-interligne-corps\)/)
     expect(css).toMatch(/\.font-demi-grasse \{[^}]*font-weight: var\(--k-graisse-demi-grasse\)/)
-    expect(css).toMatch(/\.tracking-titre \{[^}]*letter-spacing: var\(--k-crenage-titre\)/)
+    // Le crénage sort sans unité, comme dans la source et dans Éditorial : le pont le multiplie par 1em.
+    expect(css).toMatch(/\.tracking-titre \{[^}]*letter-spacing: calc\(var\(--k-crenage-titre\) \* 1em\)/)
     expect(css).toMatch(/\.bg-voile \{\s*background-color: var\(--k-voile\)/)
     expect(css).toMatch(/\.border-trait-controle \{\s*border-color: var\(--k-trait-controle\)/)
     expect(css).toMatch(/\.bg-surface-flottante \{/)
     expect(css).toMatch(/\.animate-tourner \{[^}]*animation:/)
     expect(css).toMatch(/@keyframes tourner/)
 
-    // Les tailles de texte sortent en rem (WCAG 1.4.4), le crénage en em, l'espacement en px.
+    // Les tailles de texte sortent en rem (WCAG 1.4.4), le crénage sans unité, l'espacement en px.
     const produit = lire(racine, 'packages/design/produit.css')
     expect(produit).toContain('--k-taille-corps: 0.8125rem;')
-    expect(produit).toContain('--k-crenage-titre: -0.02em;')
+    expect(produit).toContain('--k-crenage-titre: -0.02;')
     expect(produit).toContain('--k-espace-4: 16px;')
     expect(produit).toContain('--k-interligne-corps: 1.45;')
     expect(produit).toContain('--k-graisse-demi-grasse: 600;')

@@ -80,6 +80,7 @@
   --k-hauteur-controle: 32px;
   --k-hauteur-ligne: 36px;
   --k-cible-minimale: 24px;
+  --k-epaisseur-indicateur: 3px;
   --k-taille-legende: 0.75rem;
   --k-taille-corps: 0.8125rem;
   --k-taille-chapo: 0.9375rem;
@@ -94,8 +95,8 @@
   --k-graisse-normale: 400;
   --k-graisse-demi-grasse: 600;
   --k-graisse-grasse: 700;
-  --k-crenage-titre: -0.02em;
-  --k-crenage-code: -0.01em;
+  --k-crenage-titre: -0.02;
+  --k-crenage-code: -0.01;
 }
 
 :root[data-theme="sombre"] {

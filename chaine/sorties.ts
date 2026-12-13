@@ -73,7 +73,7 @@ export function valeurCss(j: Jeton): string | undefined {
     case 'fontFamily':
       return familles(v as string[])
     case 'number':
-      return j.katalyx.unite === 'em' && v !== 0 ? `${v}em` : String(v)
+      return String(v)
     case 'string':
       return String(v)
     default:
@@ -239,7 +239,13 @@ export function tailwindCss(source: Source): string {
     .filter((j) => !estPrimitif(j.nom))
     .flatMap((j) => {
       const nom = nomTailwind(j)
-      return nom ? [`${nom}: var(--k-${j.nom});`] : []
+      if (!nom) return []
+      // Le crénage est un nombre sans unité, comme dans la source et dans Éditorial : `em` n'est
+      // posé qu'ici, au pont, pour que `tracking-titre` reste relatif à la taille du texte.
+      const valeur = nom.startsWith('--tracking-')
+        ? `calc(var(--k-${j.nom}) * 1em)`
+        : `var(--k-${j.nom})`
+      return [`${nom}: ${valeur};`]
     })
   return assembler([
     `/* ${ENTETE} À importer après produit.css. */`,
