@@ -31,6 +31,8 @@ export interface PoliceLivree {
 const familles = (f: string[]) => f.map((n) => (/\s/.test(n) ? `"${n}"` : n)).join(', ')
 
 const mesure = (m: Mesure) => (m.value === 0 ? '0' : `${m.value}${m.unit}`)
+/** Une durée nulle garde son unité : `0` seul n'est pas un temps CSS valide. */
+const duree = (m: Mesure) => (m.value === 0 ? '0s' : `${m.value}${m.unit}`)
 
 interface Ombre {
   color: { hex: string; alpha?: number }
@@ -51,10 +53,14 @@ export function valeurCss(j: Jeton): string | undefined {
     case 'color':
       return couleurCss(v as { hex: string; alpha?: number })
     case 'dimension':
-    case 'duration':
       return mesure(v as Mesure)
-    case 'shadow':
-      return (Array.isArray(v) ? v : [v]).map(ombreCss).join(', ')
+    case 'duration':
+      return duree(v as Mesure)
+    case 'shadow': {
+      // Une liste vide d'ombres est l'absence d'ombre : l'ombre du flottant en sombre (ELE-1).
+      const ombres = Array.isArray(v) ? v : [v]
+      return ombres.length === 0 ? 'none' : ombres.map(ombreCss).join(', ')
+    }
     case 'fontWeight':
       return String(v)
     case 'cubicBezier':
@@ -118,12 +124,20 @@ export function produitCss(source: Source, polices: PoliceLivree[]): string {
   const change = declarations(sombre, clair)
   const redefinis = new Set(change.map((l) => l.slice(0, l.indexOf(':'))))
   const retour = declarations(clair).filter((l) => redefinis.has(l.slice(0, l.indexOf(':'))))
+  // Le mouvement réduit (MOU-3) : les durées marquées `mouvement-reduit` tombent à 0, sans
+  // modificateur de plus dans le resolver (ADR 0009).
+  const reduites = [...clair.values()]
+    .filter((j) => !estPrimitif(j.nom) && j.type === 'duration' && j.katalyx['mouvement-reduit'])
+    .map((j) => `--k-${j.nom}: 0s;`)
   return assembler([
     `/* ${ENTETE} */`,
     ...fontFaces(polices, true, 'swap'),
     regle(':root', ['color-scheme: light;', ...declarations(clair)]),
     regle(':root[data-theme="sombre"]', ['color-scheme: dark;', ...change]),
     `@media (prefers-color-scheme: dark) {\n${regle(':root:not([data-theme="clair"])', ['color-scheme: dark;', ...change], '  ')}\n}`,
+    reduites.length === 0
+      ? ''
+      : `@media (prefers-reduced-motion: reduce) {\n${regle(':root', reduites, '  ')}\n}`,
     `@media print {\n${regle(':root[data-theme],\n  :root:not([data-theme])', ['color-scheme: light;', ...retour], '  ')}\n}`,
   ])
 }
@@ -145,7 +159,7 @@ export function editorialCss(source: Source, polices: PoliceLivree[]): string {
 /**
  * Les namespaces de Tailwind vidés : une classe de la palette par défaut (`bg-blue-500`) ne produit
  * plus rien. L'espacement, les points de rupture et les conteneurs restent ceux de Tailwind tant que
- * leurs jetons ne sont pas arbitrés (#26).
+ * Produit n'a pas de rôles d'espacement (#31).
  */
 const NAMESPACES_VIDES = [
   'color',
@@ -170,6 +184,8 @@ function nomTailwind(j: Jeton): string | undefined {
   if (j.type === 'fontFamily') return `--font-${j.nom.replace(/^police-/, '')}`
   if (j.type === 'dimension' && j.nom === 'rayon') return '--radius-k'
   if (j.type === 'dimension' && j.nom.startsWith('rayon-')) return `--radius-${j.nom.slice(6)}`
+  if (j.type === 'shadow') return `--shadow-${j.nom.replace(/^ombre-/, '')}`
+  if (j.type === 'cubicBezier') return `--ease-${j.nom.replace(/^courbe-/, '')}`
   return undefined
 }
 

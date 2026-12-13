@@ -1,6 +1,6 @@
 ---
 nom: Rayon
-statut: Brouillon
+statut: Spécifiée
 resume: L'échelle des rayons du Socle, où chaque Déclinaison choisit le sien.
 ---
 

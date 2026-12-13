@@ -84,6 +84,10 @@
           {
             "sur": "surface-relevee",
             "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
           }
         ]
       }
@@ -109,6 +113,10 @@
           {
             "sur": "surface-relevee",
             "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
           }
         ]
       }
@@ -122,6 +130,18 @@
       "fr.katalyx.design": {
         "usage": "filets de table, bords de Carte et de champ",
         "eviter": "un filet gauche coloré, un encadré",
+        "contraste": []
+      }
+    }
+  },
+  "trait-flottant": {
+    "$type": "color",
+    "$value": "{couleur.neutre.200}",
+    "$description": "Le bord de ce qui flotte : Menu, Infobulle, Fenêtre, Panneau modal (#26, DOS-6).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bord d’un Menu, d’une Infobulle, d’une Fenêtre ou d’un Panneau modal, d’épaisseur dimension.trait",
+        "eviter": "le bord d’une Carte ou d’un champ : trait ; en sombre, trait sur la surface relevée, invisible (1:1)",
         "contraste": []
       }
     }
@@ -141,6 +161,10 @@
           },
           {
             "sur": "surface",
+            "min": 3
+          },
+          {
+            "sur": "selection",
             "min": 3
           }
         ]
@@ -180,6 +204,47 @@
           {
             "sur": "surface",
             "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "selection": {
+    "$type": "color",
+    "$value": "{couleur.selection.clair}",
+    "$description": "Le fond de l’élément sélectionné : ligne ouverte, ligne active (#26, COU-1).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "ligne ouverte ou active d’une table, élément choisi d’une liste, avec le trait indicateur orange",
+        "eviter": "la surface relevée en sombre pour une ligne ouverte : ses libellés d’état et le trait orange y tombent sous l’AA",
+        "contraste": []
+      }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "$value": "{couleur.orange.aplat}",
+    "$description": "L’anneau de focus, orange dans les deux thèmes (#26, ACC-1).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "anneau de focus de tout élément interactif, instantané",
+        "eviter": "l’accent en sombre pour le focus : 2,33:1 sur la surface relevée",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 3
+          },
+          {
+            "sur": "surface",
+            "min": 3
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 3
           }
         ]
       }
@@ -200,6 +265,10 @@
           },
           {
             "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
             "min": 4.5
           }
         ]
@@ -222,6 +291,10 @@
           {
             "sur": "surface",
             "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
           }
         ]
       }
@@ -243,6 +316,10 @@
           {
             "sur": "surface",
             "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
           }
         ]
       }
@@ -263,6 +340,10 @@
           },
           {
             "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
             "min": 4.5
           }
         ]
@@ -310,6 +391,96 @@
       "fr.katalyx.design": {
         "usage": "boutons, champs, Cartes",
         "eviter": "les aplats, qui n’ont pas de rayon"
+      }
+    }
+  },
+  "focus-epaisseur": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-epaisseur}",
+    "$description": "L’épaisseur de l’anneau de focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "outline-width de l’anneau de focus",
+        "eviter": "une épaisseur en dur, ou le trait indicateur de 3 px"
+      }
+    }
+  },
+  "focus-decalage": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-decalage}",
+    "$description": "Le décalage de l’anneau de focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "outline-offset de l’anneau de focus",
+        "eviter": "un anneau collé au contrôle"
+      }
+    }
+  },
+  "ombre-flottant": {
+    "$type": "shadow",
+    "$value": "{ombre.flottant}",
+    "$description": "La seule ombre de Produit, en clair ; aucune en sombre (#26, ELE-1).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Menu, Infobulle, Fenêtre, Panneau modal, avec leur trait-flottant",
+        "eviter": "une Carte, un Panneau non modal, un bouton ; une ombre en sombre"
+      }
+    }
+  },
+  "duree-rapide": {
+    "$type": "duration",
+    "$value": "{duree.rapide}",
+    "$description": "La durée rapide d’une transition.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "survol, Infobulle",
+        "eviter": "le focus, toujours instantané ; une durée en dur"
+      }
+    }
+  },
+  "duree-moyenne": {
+    "$type": "duration",
+    "$value": "{duree.moyenne}",
+    "$description": "La durée moyenne d’une transition.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Menu, liste déroulante, Onglets",
+        "eviter": "le focus, toujours instantané ; une durée en dur",
+        "mouvement-reduit": true
+      }
+    }
+  },
+  "duree-lente": {
+    "$type": "duration",
+    "$value": "{duree.lente}",
+    "$description": "La durée lente d’une transition.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Fenêtre, Panneau",
+        "eviter": "le focus, toujours instantané ; une durée en dur",
+        "mouvement-reduit": true
+      }
+    }
+  },
+  "courbe-entree": {
+    "$type": "cubicBezier",
+    "$value": "{courbe.entree}",
+    "$description": "La courbe de ce qui arrive : elle décélère.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "ouverture d’un Menu, d’une Fenêtre, d’un Panneau",
+        "eviter": "un rebond, un dépassement"
+      }
+    }
+  },
+  "courbe-sortie": {
+    "$type": "cubicBezier",
+    "$value": "{courbe.sortie}",
+    "$description": "La courbe de ce qui part : elle accélère.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fermeture d’un Menu, d’une Fenêtre, d’un Panneau",
+        "eviter": "un rebond, un dépassement"
       }
     }
   }

@@ -1,6 +1,6 @@
 ---
 nom: Rédaction
-statut: Brouillon
+statut: Spécifiée
 resume: Le ton, le Registre, la typographie française et la liste fermée des mots creux, communs à tous les Supports.
 ---
 
@@ -15,13 +15,14 @@ La Rédaction fixe ce que le Socle impose à tout texte de Katalyx, document ou 
 
 Le ton tient en trois adjectifs, ceux de la personnalité du Socle (ADR 0001) : **concret, net, proche**. Concret : des faits, des noms, des chiffres, que le client seul peut dire. Net : une idée par phrase, sans détour. Proche : on parle au lecteur, sans jargon et sans flatterie.
 
-La liste des mots interdits est une **source** : la vérification 12 de `katalyx-doc` et le plugin GritQL `mots-creux` en sont des copies, qu'un test compare à ce tableau. Elle est en Brouillon : à valider avec la Fiche.
+La liste des mots interdits est une **source** : la vérification 12 de `katalyx-doc` et le plugin GritQL `mots-creux` en sont des copies, qu'un test compare à ce tableau. Elle a été arrêtée en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
 
 ## Règles
 
 - **Règle** · Floor · lint, katalyx-doc `typographie-francaise` : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables.
 - **Règle** · Floor · katalyx-doc `point-median` : aucun point médian, ni écriture inclusive abrégée, ni séparateur.
 - **Règle** · Floor · lint, katalyx-doc `mots-creux` : aucun mot de la liste fermée ci-dessous.
+- **Règle** · Reflex · relecture `cadence-creuse` : pas de cadence du registre IA (« Pas une fonctionnalité. Une plateforme. ») ; elle ne se détecte pas par un mot.
 - **Règle** · Reflex · relecture `registre` : on vouvoie ; le tutoiement est réservé aux documents internes (atelier, préparation) ; Katalyx écrit « nous », jamais « je ».
 - **Règle** · Reflex · lint `exclamation` : pas de point d'exclamation dans un texte d'interface.
 - **Règle** · Floor · relecture `rien-d-invente` : un fait manquant s'écrit `[À compléter]`, jamais une valeur plausible.
@@ -44,14 +45,13 @@ Le texte dans `code`, `pre` et dans un élément dont la `lang` n'est pas le fra
 
 ### Mots creux et registre IA
 
-Une expression est cherchée en minuscules, en mot entier, l'apostrophe droite. La colonne « Source » dit d'où vient la graine : Kather (`redaction/ton.md`), l'ancien skill `katalyx-doc` (`references/ecriture.md`), le rapport hallmark (calque d'un mot anglais) ou une proposition de cette Fiche.
+Vingt-quatre expressions, en liste fermée. Une expression est cherchée en minuscules, en mot entier, l'apostrophe droite. La colonne « Source » dit d'où vient la graine : Kather (`redaction/ton.md`), l'ancien skill `katalyx-doc` (`references/ecriture.md`), le rapport hallmark (calque d'un mot anglais) ou une proposition de cette Fiche.
 
 | Expression | Famille | Source |
 |---|---|---|
 | `découvrez` | promesse | Kather |
 | `découvre` | promesse | Kather |
 | `en toute simplicité` | promesse | Kather |
-| `fluide` | promesse | Kather |
 | `puissant` | promesse | Kather |
 | `puissante` | promesse | Kather |
 | `puissants` | promesse | Kather (pluriel) |
@@ -74,12 +74,19 @@ Une expression est cherchée en minuscules, en mot entier, l'apostrophe droite. 
 | `en constante évolution` | registre IA | proposée |
 | `en conclusion` | registre IA | proposée |
 
-### À trancher
+### Ce qui a été écarté
 
-| Question | Proposée | Autre option | Provenance |
-|---|---|---|---|
-| **RED-1** La liste fermée | les 25 expressions ci-dessus | en retirer ou en ajouter, ligne par ligne | note de recherche hallmark ; Kather ; ancien skill |
-| **RED-2** Les cadences du registre IA (« Pas une fonctionnalité. Une plateforme. ») ne se détectent pas par un mot. | relecture seulement (`mots-creux`, jugé à l'œil) | une règle à part, `cadence-creuse`, jugée à la relecture | hallmark 19 |
+- `fluide` : en Floor, sans Levée, il bloquerait un texte technique (un fluide frigorigène, hydraulique).
+- `incontournable` : proposé, non ajouté.
+
+### Tranché
+
+Les questions de la Fiche ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), par un conseil de trois arbitres.
+
+| Question | Décision |
+|---|---|
+| **RED-1** La liste fermée | les 24 expressions ci-dessus : celles de la proposition, moins `fluide` |
+| **RED-2** Les cadences du registre IA | une règle à part, `cadence-creuse` (Reflex, relecture), distincte de `mots-creux` (Floor, liste fermée testée) |
 
 ## Accessibilité
 

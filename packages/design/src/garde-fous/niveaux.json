@@ -28,6 +28,13 @@
     ],
     "partie": "socle"
   },
+  "cadence-creuse": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
   "capitales-espacees": {
     "niveau": "Floor",
     "verificateurs": [

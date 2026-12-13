@@ -29,6 +29,6 @@ or {
     }
   }
 } where {
-  $t <: r"(?is).*\b(?:découvrez|découvre|en\s+toute\s+simplicité|fluide|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|propulser|libérer\s+le\s+potentiel|n['’]hésitez\s+pas|il\s+convient\s+de|dans\s+un\s+contexte\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|il\s+est\s+essentiel\s+de\s+noter|plongeons|à\s+l['’]ère\s+du\s+numérique|en\s+constante\s+évolution|en\s+conclusion)\b.*",
+  $t <: r"(?is).*\b(?:découvrez|découvre|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|propulser|libérer\s+le\s+potentiel|n['’]hésitez\s+pas|il\s+convient\s+de|dans\s+un\s+contexte\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|il\s+est\s+essentiel\s+de\s+noter|plongeons|à\s+l['’]ère\s+du\s+numérique|en\s+constante\s+évolution|en\s+conclusion)\b.*",
   register_diagnostic(span=$t, message="mots-creux : mot de la liste fermée des mots creux et du registre IA ; dire le fait concret, voir doc/socle/fondations/redaction.md", severity="error")
 }
