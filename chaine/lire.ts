@@ -47,6 +47,11 @@ export interface Jeton {
     contraste?: Paire[]
     /** Une durée qui tombe à 0 en mouvement réduit (`prefers-reduced-motion: reduce`). */
     'mouvement-reduit'?: boolean
+    /**
+     * L'unité de sortie d'un rôle : `rem` pour une taille de texte en px (elle suit l'agrandissement
+     * du navigateur, WCAG 1.4.4), `em` pour un crénage, nombre sans unité dans la source.
+     */
+    unite?: 'rem' | 'em'
   }
   /** Le jeton dont il est l'alias (`couleur.neutre.950`), s'il en est un. */
   alias?: string
