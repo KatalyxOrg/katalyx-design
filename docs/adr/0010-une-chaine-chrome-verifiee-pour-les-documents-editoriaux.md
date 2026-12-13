@@ -52,3 +52,14 @@ La chaîne ajoute deux vérifications Floor dans la page, avant l'impression, ce
 Le PDF reste balisé (`tagged: true`), et son ordre de lecture est celui du DOM.
 
 Décidé au ticket [Questions transverses du Socle : icônes, Rédaction, e-mails, accessibilité](https://github.com/KatalyxOrg/katalyx-design/issues/22) (ADR 0012).
+
+## Amendement : deux vérifications de Rédaction
+
+La chaîne ajoute deux vérifications Floor sur le texte du DOM, avant l'impression, ce qui porte leur nombre à douze :
+
+11. la typographie française : espace insécable avant « ; : ! ? », guillemets « », pas de point médian ;
+12. un mot de la liste fermée des mots creux et du registre IA (ADR 0012).
+
+Le texte dans `<code>`, `<pre>` et dans un élément dont la `lang` n'est pas `fr` en est exclu : le Floor n'admet aucune Levée, et une citation ou du code ne doivent pas bloquer le rendu.
+
+Décidé au ticket [Garde-fous dans les Supports](https://github.com/KatalyxOrg/katalyx-design/issues/15) (ADR 0015).

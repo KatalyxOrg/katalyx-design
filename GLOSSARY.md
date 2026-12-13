@@ -82,6 +82,18 @@ _Avoid_: bonus, nice-to-have
 L'exception écrite et justifiée à une règle Reflex, à côté de ce qu'elle excepte. Une règle Floor n'en admet jamais.
 _Avoid_: dérogation, ignore, exception
 
+**Garde-fou**:
+Une vérification automatique, livrée par le design system, qui juge le travail fait dans un Support avant qu'il soit livré. Ce qu'aucun garde-fou ne détecte reste à la relecture.
+_Avoid_: linter (qui n'en est qu'un), contrôle qualité, check
+
+**Cliquet**:
+Le compte des infractions déjà présentes dans un Support qui migre. Il ne peut que baisser : aucune infraction n'y entre après la migration. C'est une dette, pas une Levée.
+_Avoid_: baseline, liste d'exceptions, tolérance
+
+**Planche**:
+Le rendu d'un Composant dans tous ses états, en clair et en sombre, qui sert de capture de référence dans le dépôt du design system. Un Support n'en a aucune.
+_Avoid_: story, démo, exemple (réservé au document d'exemple d'une Forme)
+
 ## Ce qui consomme le design system
 
 **Support**:
