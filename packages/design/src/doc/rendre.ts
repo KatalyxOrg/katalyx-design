@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, chromium, type Page } from 'playwright-core'
+import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
 import { verifierLaPage } from './page.ts'
@@ -22,7 +23,13 @@ import {
   verifierLeFormat,
   verifierLesPolicesDuPdf,
 } from './pdf.ts'
-import { FAMILLES, lireCouverture, nomsDesInstances, policesEmployees } from './polices.ts'
+import {
+  FAMILLES,
+  famillesEmployables,
+  lireCouverture,
+  nomsDesInstances,
+  policesEmployees,
+} from './polices.ts'
 import { bilan, type Faute, type Verification } from './verifications.ts'
 
 const PAQUET = join(import.meta.dirname, '..', '..')
@@ -77,12 +84,24 @@ async function attendreLesPolices(page: Page) {
 }
 
 /** Premier passage : titre, format et polices employées par le document. */
-async function lireLeDocument(navigateur: Browser, html: string, editorial: string) {
+async function lireLeDocument(
+  navigateur: Browser,
+  html: string,
+  editorial: string,
+  { css: composants, js }: Composants,
+  logo: (fichier: string) => string | undefined,
+) {
   const page = await navigateur.newPage()
   page.setDefaultTimeout(DELAI_MS)
   const employees = new Set<string>()
-  const css = feuille({ editorial, format: 'a4', police: (f) => `${ORIGINE}/polices/${f}` })
-  const servi = injecter(html, css) ?? html
+  const css = feuille({
+    editorial,
+    format: 'a4',
+    police: (f) => `${ORIGINE}/polices/${f}`,
+    composants,
+    logo,
+  })
+  const servi = injecter(html, css, js) ?? html
   await page.route('**/*', async (route) => {
     const url = route.request().url()
     if (url === DOCUMENT)
@@ -121,16 +140,24 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
   const manque = outilsManquants()
   if (manque) return echec(manque)
 
-  const html = readFileSync(chemin, 'utf8')
+  const texte = readFileSync(chemin, 'utf8')
   const editorial = readFileSync(join(PAQUET, 'editorial.css'), 'utf8')
-  if (injecter(html, '') === undefined)
+  if (injecter(texte, '') === undefined)
     return echec('le document n’a pas de <head> : katalyx-doc y injecte la feuille du paquet')
+  const composants = lireLesComposants(PAQUET)
+  const logos = lireLesLogos(PAQUET)
+  const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
+  const { html, inconnus } = poserLesLogos(texte, logos)
+  if (inconnus.length > 0)
+    return echec(
+      `logo inconnu : data-k-logo="${inconnus[0]}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
+    )
 
   const navigateur = await lancerChrome()
   if (typeof navigateur === 'string') return echec(navigateur)
   const temporaires: string[] = []
   try {
-    const lu = await lireLeDocument(navigateur, html, editorial)
+    const lu = await lireLeDocument(navigateur, html, editorial, composants, logo)
     if (lu.titre === '')
       return echec(
         'le document n’a pas de <title> : il donne le pied « titre · n / N » et le titre du PDF',
@@ -149,8 +176,10 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
       format,
       titre: lu.titre,
       police: (f) => (lu.employees.has(f) || f === POLICE_DU_PIED ? dataUri(f) : null),
+      composants: composants.css,
+      logo,
     })
-    const livre = injecter(html, css) as string
+    const livre = injecter(html, css, composants.js) as string
 
     // Second passage : les vérifications dans la page, en média `print`, sans réseau.
     const page = await navigateur.newPage({ viewport: VIEWPORTS[format] })
@@ -180,7 +209,11 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
       mots: MOTS_INTERDITS,
     })
     const cdp = await page.context().newCDPSession(page)
-    const employees = await policesEmployees(cdp, new Set(dansLaPage.cheminsDesGlyphesAbsents))
+    const employees = await policesEmployees(
+      cdp,
+      new Set(dansLaPage.cheminsDesGlyphesAbsents),
+      famillesEmployables(POLICES),
+    )
     const fautes = new Map<number, Faute[]>(
       Object.entries(dansLaPage.fautes).map(([n, f]) => [Number(n), f]),
     )

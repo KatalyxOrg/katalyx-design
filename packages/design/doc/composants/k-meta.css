@@ -1,0 +1,29 @@
+/* Métadonnées (`k-meta`) : qui écrit, pour qui, quand ; une liste de définitions en colonnes. */
+.k-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--k-espace-4) var(--k-espace-5);
+  margin: 0 0 var(--k-espace-5);
+  break-inside: avoid;
+}
+
+.k-meta__entree {
+  min-width: 0;
+  padding-top: var(--k-espace-2);
+  border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+
+.k-meta__entree > dt {
+  margin: 0;
+  font-size: var(--k-rendu-legende);
+  color: var(--k-texte-secondaire);
+}
+
+.k-meta__entree > dd {
+  margin: var(--k-espace-1) 0 0;
+  font-weight: var(--k-graisse-grasse);
+}
+
+:is(.k-couverture, .k-aplat) .k-meta__entree > dt {
+  color: var(--k-sur-aplat-secondaire);
+}

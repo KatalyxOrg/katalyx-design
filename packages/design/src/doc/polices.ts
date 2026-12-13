@@ -30,8 +30,8 @@ export function lireCouverture(dossierDesPolices: string): [number, number][] {
   return fusion
 }
 
-/** Le nom PostScript (nameID 6) d'un fichier TrueType, lu dans sa table `name`. */
-function nomPostScript(octets: Buffer): string | undefined {
+/** Un nom (nameID 6 : PostScript ; 1 : famille) d'un fichier TrueType, lu dans sa table `name`. */
+function nomDeLaTable(octets: Buffer, identifiant: number): string | undefined {
   const tables = octets.readUInt16BE(4)
   for (let t = 0; t < tables; t++) {
     const entree = 12 + t * 16
@@ -41,7 +41,7 @@ function nomPostScript(octets: Buffer): string | undefined {
     const chaines = table + octets.readUInt16BE(table + 4)
     for (let r = 0; r < nombre; r++) {
       const enreg = table + 6 + r * 12
-      if (octets.readUInt16BE(enreg + 6) !== 6) continue
+      if (octets.readUInt16BE(enreg + 6) !== identifiant) continue
       const plateforme = octets.readUInt16BE(enreg)
       const longueur = octets.readUInt16BE(enreg + 8)
       const debut = chaines + octets.readUInt16BE(enreg + 10)
@@ -56,13 +56,22 @@ function nomPostScript(octets: Buffer): string | undefined {
 }
 
 /** Les noms PostScript des instances statiques livrées : les seules polices permises dans le PDF. */
-export function nomsDesInstances(dossierDesPolices: string): Set<string> {
+export function nomsDesInstances(dossierDesPolices: string, identifiant = 6): Set<string> {
   const noms = new Set<string>()
   for (const fichier of readdirSync(dossierDesPolices).filter((f) => /-\d{3}\.ttf$/.test(f))) {
-    const nom = nomPostScript(readFileSync(join(dossierDesPolices, fichier)))
+    const nom = nomDeLaTable(readFileSync(join(dossierDesPolices, fichier)), identifiant)
     if (nom) noms.add(nom)
   }
   return noms
+}
+
+/**
+ * Les noms de famille que Chrome rapporte pour une police du design system : les trois familles, et
+ * le nom de famille interne (nameID 1) de chaque instance statique, qui porte sa graisse hors des
+ * quatre styles de base (« Bricolage Grotesque ExtraBold »).
+ */
+export function famillesEmployables(dossierDesPolices: string): Set<string> {
+  return new Set([...FAMILLES, ...nomsDesInstances(dossierDesPolices, 1)])
 }
 
 interface Noeud {
@@ -80,7 +89,11 @@ interface Noeud {
  * une police du design system chargée par le document, jamais une police du système. Les éléments
  * qui contiennent un caractère hors de la pile sont laissés à la vérification 2, qui le nomme.
  */
-export async function policesEmployees(cdp: CDPSession, ignores: Set<string>): Promise<Faute[]> {
+export async function policesEmployees(
+  cdp: CDPSession,
+  ignores: Set<string>,
+  permises: Set<string>,
+): Promise<Faute[]> {
   await cdp.send('DOM.enable')
   await cdp.send('CSS.enable')
   const { root } = (await cdp.send('DOM.getDocument', { depth: -1 })) as unknown as { root: Noeud }
@@ -99,7 +112,7 @@ export async function policesEmployees(cdp: CDPSession, ignores: Set<string>): P
         fonts: { familyName: string; isCustomFont: boolean }[]
       }
       for (const police of fonts) {
-        if (police.isCustomFont && FAMILLES.includes(police.familyName)) continue
+        if (police.isCustomFont && permises.has(police.familyName)) continue
         const cle = `${police.familyName}|${chemin}`
         if (vues.has(cle)) continue
         vues.add(cle)

@@ -1,0 +1,78 @@
+/*
+ * Encadré (`k-encadre`) : une remarque à part, sur le fond discret ; ni filet gauche ni pastel. La
+ * variante « attention » porte un carré et un libellé dans la couleur d'état ; la variante
+ * repliable est un <details>, toujours déplié à l'impression.
+ */
+.k-encadre {
+  margin: 0 0 var(--k-espace-5);
+  padding: var(--k-espace-5);
+  background: var(--k-fond-discret);
+  break-inside: avoid;
+}
+
+.k-encadre > :last-child {
+  margin-bottom: 0;
+}
+
+.k-encadre__titre {
+  margin: 0 0 var(--k-espace-2);
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}
+
+.k-encadre--attention .k-encadre__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--k-espace-2);
+  color: var(--k-attention);
+}
+
+.k-encadre--attention .k-encadre__titre::before {
+  content: "";
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  background: currentColor;
+}
+
+.k-encadre--repliable > .k-encadre__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--k-espace-2);
+  min-height: var(--k-cible-minimale);
+  margin: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.k-encadre--repliable > .k-encadre__titre::-webkit-details-marker {
+  display: none;
+}
+
+.k-encadre--repliable > .k-encadre__titre::after {
+  content: "+";
+  margin-left: auto;
+  font-family: var(--k-police-texte);
+}
+
+.k-encadre--repliable[open] > .k-encadre__titre {
+  margin-bottom: var(--k-espace-2);
+}
+
+.k-encadre--repliable[open] > .k-encadre__titre::after {
+  content: "−";
+}
+
+@media print {
+  .k-encadre--repliable::details-content {
+    content-visibility: visible;
+  }
+  .k-encadre--repliable > .k-encadre__titre {
+    margin-bottom: var(--k-espace-2);
+  }
+  .k-encadre--repliable > .k-encadre__titre::after {
+    content: none;
+  }
+}

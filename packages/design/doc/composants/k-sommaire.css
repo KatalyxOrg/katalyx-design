@@ -1,0 +1,44 @@
+/* Sommaire (`k-sommaire`) : les Sections du document, cliquables, sans numéros de page. */
+.k-sommaire {
+  margin: 0 0 var(--k-espace-6);
+  break-inside: avoid;
+}
+
+.k-sommaire__titre {
+  margin: 0 0 var(--k-espace-3);
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}
+
+.k-sommaire__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-sommaire__liste > li {
+  border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+
+.k-sommaire__lien {
+  display: grid;
+  grid-template-columns: 2.5em 1fr;
+  gap: var(--k-espace-3);
+  align-items: baseline;
+  min-height: var(--k-cible-minimale);
+  padding: var(--k-espace-2) 0;
+  color: var(--k-texte);
+  text-decoration: none;
+}
+
+.k-sommaire__lien:hover .k-sommaire__intitule {
+  text-decoration: underline;
+}
+
+.k-sommaire__numero {
+  font-weight: var(--k-graisse-grasse);
+  font-variant-numeric: tabular-nums;
+  color: var(--k-texte-secondaire);
+}

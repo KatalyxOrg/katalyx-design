@@ -1,0 +1,49 @@
+/* Comparaison (`k-comparaison`) : des options côte à côte ; la recommandée en aplat. */
+.k-comparaison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin: 0 0 var(--k-espace-5);
+  border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+  border-bottom: var(--k-epaisseur-trait) solid var(--k-trait);
+  break-inside: avoid;
+}
+
+.k-comparaison__option {
+  min-width: 0;
+  padding: var(--k-espace-5);
+  border-left: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+
+.k-comparaison__option:first-child,
+.k-comparaison__option--recommandee,
+.k-comparaison__option--recommandee + .k-comparaison__option {
+  border-left: 0;
+}
+
+.k-comparaison__option--recommandee {
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+}
+
+.k-comparaison__option > :last-child {
+  margin-bottom: 0;
+}
+
+.k-comparaison__mention {
+  margin: 0 0 var(--k-espace-2);
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+  color: var(--k-texte-secondaire);
+}
+
+.k-comparaison__option--recommandee .k-comparaison__mention {
+  color: var(--k-sur-aplat-secondaire);
+}
+
+.k-comparaison__titre {
+  margin: 0 0 var(--k-espace-3);
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}

@@ -27,7 +27,16 @@ describe('editorial.css : les rôles des Composants Éditoriaux', () => {
       diapo: [16, 12, 15, 20, 24, 28, 56, 44],
       ecran: [16, 13, 15, 20, 20, 28, 44, 32],
     }
-    const roles = ['texte', 'legende', 'cellule', 'chapo', 'titre-3', 'titre-2', 'titre-1', 'chiffre']
+    const roles = [
+      'texte',
+      'legende',
+      'cellule',
+      'chapo',
+      'titre-3',
+      'titre-2',
+      'titre-1',
+      'chiffre',
+    ]
     for (const [rendu, tailles] of Object.entries(attendu))
       roles.forEach((role, i) => {
         expect(css).toContain(`--k-taille-${role}-${rendu}: ${tailles[i]}px;`)
