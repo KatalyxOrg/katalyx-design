@@ -38,7 +38,7 @@ _Avoid_: bloc noir, fond noir, encadré
 
 **Registre**:
 Le choix entre vouvoyer et tutoyer le lecteur. Le vouvoiement vaut partout ; le tutoiement est réservé aux documents internes. Katalyx parle en « nous », jamais en « je ».
-_Avoid_: ton (qui désigne la manière, pas le pronom), tutoiement ou vouvoiement employés seuls pour la règle
+_Avoid_: ton (qui désigne la manière, pas le pronom), tutoiement ou vouvoiement employés seuls pour la règle ; « Registre » pour la direction visuelle de Produit, qui reste un nom de prototype (écrire la direction « Registre »)
 
 **Thème**:
 Le rendu clair ou sombre d'un Support Produit. Tout Support Produit a les deux ; Éditorial n'a que le clair. Le choix du thème est la préférence de la personne : Système (par défaut), Clair ou Sombre. Il ne vaut que pour l'écran : ce qui sort du Support (impression, PDF, e-mail) reste clair.
@@ -55,7 +55,7 @@ Un élément d'interface ou de document, avec sa Fiche, qui sert dans au moins d
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle**:
-Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS).
+Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS). Un Modèle est une Fiche et un exemple, jamais du code livré par le paquet : il s'assemble dans le Support. Comme celle d'un Composant, sa Fiche naît au deuxième Support de sa Déclinaison.
 _Avoid_: template, gabarit (réservé au patron d'une Fiche), pattern
 
 **Forme**:
