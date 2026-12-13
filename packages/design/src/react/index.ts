@@ -12,3 +12,13 @@ export { Status, type StatusProps, type StatusTone } from './Status.tsx'
 export { Tag, type TagProps } from './Tag.tsx'
 export { TextArea, type TextAreaProps } from './TextArea.tsx'
 export { TextField, type TextFieldProps, type TextFieldType } from './TextField.tsx'
+export {
+  Menu,
+  type MenuActionItem,
+  type MenuCheckboxItem,
+  type MenuItem,
+  type MenuProps,
+  type MenuRadioGroupItem,
+  type MenuSeparatorItem,
+} from './Menu.tsx'
+export { Tooltip, type TooltipProps } from './Tooltip.tsx'
