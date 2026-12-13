@@ -36,6 +36,10 @@ _Avoid_: moment signature, effet waouh
 Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un bandeau, une barre latérale. C'est le « noir en aplats » des Signatures. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
 _Avoid_: bloc noir, fond noir, encadré
 
+**Thème**:
+Le rendu clair ou sombre d'un Support Produit. Tout Support Produit a les deux ; Éditorial n'a que le clair. Le choix du thème est la préférence de la personne : Système (par défaut), Clair ou Sombre. Il ne vaut que pour l'écran : ce qui sort du Support (impression, PDF, e-mail) reste clair.
+_Avoid_: mode, apparence, skin ; « thème » pour parler d'une Déclinaison
+
 ## La doc du design system
 
 **Fondation**:
