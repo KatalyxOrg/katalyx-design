@@ -23,6 +23,9 @@
   "trait": {
     "$value": "{couleur.neutre.700}"
   },
+  "trait-flottant": {
+    "$value": "{couleur.neutre.600}"
+  },
   "accent": {
     "$value": "{couleur.orange.aplat}"
   },
@@ -30,6 +33,12 @@
     "$value": "{couleur.neutre.950}"
   },
   "accent-texte": {
+    "$value": "{couleur.orange.texte-sombre}"
+  },
+  "selection": {
+    "$value": "{couleur.selection.sombre}"
+  },
+  "focus": {
     "$value": "{couleur.orange.texte-sombre}"
   },
   "erreur": {
@@ -43,5 +52,8 @@
   },
   "info": {
     "$value": "{couleur.info.sombre}"
+  },
+  "ombre-flottant": {
+    "$value": []
   }
 }

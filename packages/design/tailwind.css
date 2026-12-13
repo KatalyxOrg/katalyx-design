@@ -25,9 +25,12 @@
   --color-texte: var(--k-texte);
   --color-texte-secondaire: var(--k-texte-secondaire);
   --color-trait: var(--k-trait);
+  --color-trait-flottant: var(--k-trait-flottant);
   --color-accent: var(--k-accent);
   --color-sur-accent: var(--k-sur-accent);
   --color-accent-texte: var(--k-accent-texte);
+  --color-selection: var(--k-selection);
+  --color-focus: var(--k-focus);
   --color-erreur: var(--k-erreur);
   --color-succes: var(--k-succes);
   --color-attention: var(--k-attention);
@@ -36,4 +39,7 @@
   --font-texte: var(--k-police-texte);
   --font-code: var(--k-police-code);
   --radius-k: var(--k-rayon);
+  --shadow-flottant: var(--k-ombre-flottant);
+  --ease-entree: var(--k-courbe-entree);
+  --ease-sortie: var(--k-courbe-sortie);
 }

@@ -47,7 +47,7 @@ Chaque Fiche de Fondation, de Composant et de Modèle porte un champ `statut` :
 | **Prête** | En plus, la preuve est faite. Pour un Composant de Produit : sa Planche, en clair et en sombre, dans tous ses états, avec ses captures comparées, et, s'il est interactif, son passage au lecteur d'écran. Pour un Composant Éditorial : son emploi dans le document d'exemple d'une Forme, rendu et vérifié par `katalyx-doc` en CI. Pour une Fondation : ses jetons émis par la chaîne et employés par les Pilotes. Toutes les Fiches P1 sont Prêtes au tag `v1.0.0`. |
 | **Dépréciée** | La Fiche nomme son remplaçant ; tout nouvel emploi est refusé. |
 
-Les Fondations du Socle sont en Brouillon tant que leurs valeurs proposées ne sont pas arbitrées.
+Les onze Fondations du Socle sont Spécifiées depuis l'arbitrage de leurs valeurs ([#26](https://github.com/KatalyxOrg/katalyx-design/issues/26)).
 
 ## La forme d'une Fiche
 
@@ -58,13 +58,13 @@ Chaque Fiche part d'un gabarit, qui fixe ses rubriques et leur ordre : [Fondatio
 
 ## Provenance des valeurs
 
-Les valeurs que les ADR ne fixent pas (espacements, tailles, interlignes, graisses, crénages, ombre, durées) sont **relevées dans les deux prototypes de direction**, où elles sont écrites en dur, puis proposées dans les Fiches, qui restent en Brouillon jusqu'à leur arbitrage. Chaque valeur proposée dit d'où elle vient :
+Les valeurs que les ADR ne fixent pas (espacements, tailles, interlignes, graisses, crénages, ombre, durées) sont **relevées dans les deux prototypes de direction**, où elles sont écrites en dur, puis proposées dans les Fiches, qui restent en Brouillon jusqu'à leur arbitrage. Chaque valeur dit d'où elle vient :
 
 - **`ED:l.N`** : la ligne N de `proto/direction-editorial/index.html`, sur la branche `proto/direction-editorial` (direction « Aplats », ADR 0004). Ce prototype est en millimètres et en points ; les Fiches convertissent en px (1 mm = 3,78 px, 1 pt = 1,333 px).
 - **`PR:l.N`** : la ligne N de `prototypes/direction-produit/index.html`, sur la branche `proto/direction-produit` (direction « Registre », ADR 0005), en px.
 - **« aucun relevé »** : une valeur proposée sans source dans les prototypes (l'ombre, les durées), avec la référence qui l'inspire.
 
-Ces branches seront supprimées avant le passage du dépôt en public : les Fiches gardent les valeurs relevées elles-mêmes, pas seulement leur ligne. Chaque Fiche qui propose des valeurs a une section « À trancher » : des questions numérotées (`ESP-1`, `TYP-1`…), chacune avec la valeur proposée et l'autre option, à trancher une par une ; et dans ses tableaux, une colonne « Autre option » permet de trancher valeur par valeur.
+Ces branches seront supprimées avant le passage du dépôt en public : les Fiches gardent les valeurs relevées elles-mêmes, pas seulement leur ligne. Tant qu'une Fiche propose des valeurs, elle a une section « À trancher » : des questions numérotées (`ESP-1`, `TYP-1`…), chacune avec la valeur proposée et l'autre option ; et dans ses tableaux, une colonne « Autre option ». Une fois arbitrée, la section devient « Tranché », qui garde chaque question et sa décision, et la colonne devient « Écartée ». Les Fondations du Socle ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
 
 ## Les tests de cohérence
 

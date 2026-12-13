@@ -1,6 +1,6 @@
 ---
 nom: Espacement
-statut: Brouillon
+statut: Spécifiée
 resume: L'échelle d'espacement unique en neuf crans, la marge de page, les hauteurs de contrôle et la cible minimale.
 ---
 
@@ -12,7 +12,7 @@ L'Espacement fixe les distances de Katalyx : l'échelle des marges, des écarts 
 
 - Elle ne fixe pas : les rayons ([Rayon](rayon.md)), les traits et l'ombre ([Élévation](elevation.md)), la taille des icônes ([Icônes](icones.md)), ni la mise en page d'un Composant, qui vit dans sa Fiche (largeur de la Barre latérale, du Panneau).
 
-**Toutes les valeurs sont des propositions** relevées dans les deux prototypes, à arbitrer avant que la Fiche passe Spécifiée. Le prototype Éditorial est en millimètres (1 mm = 3,78 px), le prototype Produit en px.
+Les valeurs ont été relevées dans les deux prototypes, puis arbitrées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26). Le prototype Éditorial est en millimètres (1 mm = 3,78 px), le prototype Produit en px.
 
 ## Règles
 
@@ -24,12 +24,12 @@ L'Espacement fixe les distances de Katalyx : l'échelle des marges, des écarts 
 
 ## Échelle ou valeurs
 
-### L'échelle (proposée)
+### L'échelle
 
-Neuf crans sur une base de 4 px. Chaque ligne se tranche seule : garder la valeur, ou prendre l'autre option.
+Neuf crans sur une grille stricte de 4 px, sans demi-cran : la densité de Produit vient des hauteurs de contrôle et de ligne, pas de pas de 2 px. La colonne « Écartée » garde l'option que l'arbitrage n'a pas retenue.
 
 <!-- jetons:debut espace -->
-| Jeton | Valeur | Autre option | Relevés repris | Provenance |
+| Jeton | Valeur | Écartée | Relevés repris | Provenance |
 |---|---|---|---|---|
 | `dimension.espace-1` | 4 px | — | PR 4 (marge de titre, bouton Fermer), 2 (entre onglets) ; ED 1,5 à 1,8 mm = 6 à 7 px (légende, statut, définitions) | PR:l.109, 145, 156, 164 ; ED:l.96, 97, 122 |
 | `dimension.espace-2` | 8 px | — | PR 8 (le `gap` le plus fréquent), 6 et 7 (bouton, compteur) ; ED 2 à 2,5 mm = 8 à 9 px (cellules) | PR:l.80, 110, 116, 118, 119 ; ED:l.100, 101, 125 |
@@ -42,27 +42,29 @@ Neuf crans sur une base de 4 px. Chaque ligne se tranche seule : garder la valeu
 | `dimension.espace-9` | 64 px | — | ED 15 et 16 mm = 57 et 60 px (couverture, colonne de diapositive) | ED:l.70, 134, 137 |
 <!-- jetons:fin -->
 
-### La page et les contrôles (proposés)
+### La page et les contrôles
 
 <!-- jetons:debut mise-en-page -->
-| Jeton | Valeur | Autre option | Relevés repris | Provenance |
+| Jeton | Valeur | Écartée | Relevés repris | Provenance |
 |---|---|---|---|---|
 | `dimension.marge-page` | 68 px | 64 px (`espace-9`) | ED 18 mm = 68 px, marge latérale de la page A4 et de la diapositive | ED:l.68, 70, 77, 90, 108, 112, 137 |
 | `dimension.hauteur-controle` | 32 px | — | PR bouton ≈ 31 px (`padding` 6 × 12, 13 px / 1,45, bord 1 px), recherche ≈ 30 px | PR:l.80, 119 |
-| `dimension.hauteur-ligne` | 38 px | 36 px ou 40 px | PR ligne de table 38 px ; 36 px (direction « Dossier ») | PR:l.127 |
+| `dimension.hauteur-ligne` | 36 px | 38 px (relevé) ou 40 px | PR ligne de table 38 px ; 36 px (direction « Dossier ») | PR:l.127 |
 | `dimension.cible-minimale` | 24 px | — | WCAG 2.2, critère 2.5.8 (pas un relevé) | ADR 0012 |
 <!-- jetons:fin -->
 
 Les dimensions d'un format restent dans sa Forme : page A4 de 210 × 297 mm, diapositive de 960 × 540 pt (1280 × 720 px), bloc noir de couverture de 166 mm (ED:l.70), colonne noire de diapositive de 118 mm (ED:l.133). Les largeurs de Composant restent dans sa Fiche : barre latérale de 232 px (PR:l.89), fiche latérale de `min(620px, 92vw)` (PR:l.150), recherche de 280 px (PR:l.119), colonne de définitions de 140 px (PR:l.160).
 
-### À trancher
+### Tranché
 
-| Question | Proposée | Autre option | Provenance |
-|---|---|---|---|
-| **ESP-1** Le prototype Produit vit sur une grille de 2 px (6, 10, 14, 18, 22 px), entre deux pas de 4. Faut-il des demi-crans ? | non : une grille stricte de 4 ; les cellules prennent `espace-3` et `espace-2`, la densité vient des hauteurs de contrôle | ajouter `espace-0-5` (2), `espace-1-5` (6), `espace-2-5` (10), `espace-3-5` (14) | PR:l.80, 98, 112, 119, 121, 151 |
-| **ESP-2** La marge de page de 18 mm n'est pas sur l'échelle. | une primitive à part, `marge-page`, à 68 px (18 mm relevés) | la marge prend `espace-9` (64 px, 17 mm) ; ou 72 px (19 mm) | ED:l.68 et suivantes |
-| **ESP-3** `espace-5` : 24 ou 20 px ? Le prototype Produit emploie 22 px partout dans la fiche et la barre latérale. | 24 px | 20 px, plus dense | PR:l.91, 104, 159 |
-| **ESP-4** La hauteur de ligne de table, hors de la grille de 4 | 38 px, relevée | 36 px ou 40 px, sur la grille | PR:l.127 |
+Les questions de la Fiche ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), par un conseil de trois arbitres.
+
+| Question | Décision |
+|---|---|
+| **ESP-1** Des demi-crans pour la grille de 2 px du prototype Produit ? | non : neuf crans `espace-1` à `espace-9` (4 à 64 px), aucun `espace-0-5`, `-1-5`, `-2-5` ni `-3-5` |
+| **ESP-2** La marge de page de 18 mm | une primitive à part, `marge-page`, à 68 px |
+| **ESP-3** `espace-5` | 24 px |
+| **ESP-4** La hauteur de ligne de table | 36 px, sur la grille de 4 |
 
 ## Accessibilité
 
@@ -78,4 +80,4 @@ Les dimensions d'un format restent dans sa Forme : page A4 de 210 × 297 mm, dia
 
 ## Jetons
 
-Les primitives vivent dans `tokens/socle.tokens.json`, sous `dimension.espace-*`, `dimension.marge-page`, `dimension.hauteur-*` et `dimension.cible-minimale`. Elles ne sortent jamais en variable : à l'arbitrage, chaque Déclinaison les choisit par des rôles, et le pont Tailwind remplace son `--spacing` (aujourd'hui gardé) par l'échelle : un nom `--spacing-<nom>` y crée une classe utilitaire de plus, à éviter.
+Les primitives vivent dans `tokens/socle.tokens.json`, sous `dimension.espace-*`, `dimension.marge-page`, `dimension.hauteur-*` et `dimension.cible-minimale`. Elles ne sortent jamais en variable : chaque Déclinaison les choisit par des rôles, qui entrent dans la source avec les Composants qui les emploient (#31 pour Produit). Le pont Tailwind remplacera alors son `--spacing` (aujourd'hui gardé) par l'échelle : un nom `--spacing-<nom>` y crée une classe utilitaire de plus, à éviter.

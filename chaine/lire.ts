@@ -40,11 +40,13 @@ export interface Jeton {
   type: string
   valeur: unknown
   description?: string
-  /** L'extension `fr.katalyx.design` : `usage`, `eviter`, `contraste`. */
+  /** L'extension `fr.katalyx.design` : `usage`, `eviter`, `contraste`, `mouvement-reduit`. */
   katalyx: {
     usage?: string
     eviter?: string
     contraste?: Paire[]
+    /** Une durée qui tombe à 0 en mouvement réduit (`prefers-reduced-motion: reduce`). */
+    'mouvement-reduit'?: boolean
   }
   /** Le jeton dont il est l'alias (`couleur.neutre.950`), s'il en est un. */
   alias?: string

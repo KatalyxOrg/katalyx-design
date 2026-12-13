@@ -1,6 +1,6 @@
 ---
 nom: Logo
-statut: Brouillon
+statut: Spécifiée
 resume: Les fichiers du logo livrés par le paquet, leurs fonds, leur taille minimale, leur zone de protection et ce qui leur est interdit.
 ---
 
@@ -18,7 +18,7 @@ Le Logo est une **Signature** (ADR 0001) : il fait reconnaître Katalyx sur tout
 ## Règles
 
 - **Règle** · Floor · relecture `logo-deforme` : le logo se pose tel que livré par le paquet, sans le redessiner ni le recolorer.
-- **Règle** · Floor · relecture `logo-trop-petit` : le logotype fait au moins `dimension.logo-largeur-minimale` de large, le symbole `dimension.symbole-largeur-minimale`.
+- **Règle** · Floor · relecture `logo-trop-petit` : le logotype fait au moins `dimension.logo-largeur-minimale` de large, le symbole `dimension.symbole-largeur-minimale`, à l'écran comme à l'impression (37 mm de large en A4).
 - **Règle** · Floor · relecture `logo-sans-zone` : la zone de protection reste libre.
 - **Règle** · Reflex · relecture : la version noire va sur un fond clair, la blanche sur l'aplat ou un fond sombre ; jamais sur un fond qui ne tient pas l'AA avec le texte du logo.
 - **Règle** · Reflex · relecture : le X géant d'une couverture Éditoriale (le Temps fort, ADR 0004) est le symbole blanc, ton sur ton dans l'aplat d'encre : c'est la seule opacité permise, nommée par l'ADR 0004.
@@ -49,12 +49,14 @@ Les SVG du paquet préfixent leurs identifiants internes (`k-<nom>-`), pour qu'u
 - **Zone de protection** : autour du logo, un espace libre égal à 1,618 fois la hauteur du X (charte, p. 7).
 - **X géant de couverture** : 250 mm de haut, décalé de −48 mm à droite et −70 mm en bas, à 7,5 % d'opacité dans l'aplat (ED:l.73, 417).
 
-### À trancher
+### Tranché
 
-| Question | Proposée | Autre option | Provenance |
-|---|---|---|---|
-| **LOG-1** Le prototype Éditorial affiche le logo sous la taille minimale : 7 mm de haut ≈ 120 px de large en couverture, 6 mm ≈ 103 px en diapositive. | la taille minimale vaut pour l'imprimé : au moins 37 mm de large en A4 (140 px) | une taille minimale propre à l'imprimé, plus petite (amendement de la règle de la charte) | ED:l.418, 463 |
-| **LOG-2** La version du logo pour un fond sombre de Produit | `logo-blanc.svg`, dont le texte est blanc pur | une version au texte `couleur.neutre.50`, ce qui recolore la Signature (amendement) | charte, p. 5 |
+Les questions de la Fiche ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), par un conseil de trois arbitres.
+
+| Question | Décision |
+|---|---|
+| **LOG-1** Le prototype Éditorial affiche le logo sous la taille minimale. | la taille minimale vaut partout, imprimé compris : au moins 140 px (≈ 37 mm en A4) pour le logotype, 32 px pour le symbole ; les petits logos des prototypes sont un écart à corriger |
+| **LOG-2** La version du logo pour un fond sombre de Produit | `logo-blanc.svg` tel que livré, texte `#FFFFFF` ; aucune recoloration |
 
 ## Accessibilité
 

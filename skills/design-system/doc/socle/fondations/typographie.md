@@ -1,6 +1,6 @@
 ---
 nom: Typographie
-statut: Brouillon
+statut: Spécifiée
 resume: Le couple typographique et la mono, une échelle de tailles unique pour tous les rendus, les interlignes, les graisses et le crénage.
 ---
 
@@ -15,7 +15,7 @@ La Typographie fixe les polices de Katalyx et une **seule échelle** de tailles,
 - Les polices sont livrées par le paquet (woff2 variables pour l'écran, instances statiques pour l'impression et Flutter), jamais chargées depuis Google Fonts. Les e-mails sont l'exception nommée : ils prennent les polices du système ([E-mails](e-mails.md)).
 - Elle ne fixe pas : l'écriture ([Rédaction](redaction.md)), ni le choix des tailles d'un Composant, qui vit dans sa Fiche.
 
-Les polices sont fixées par l'ADR 0002. **L'échelle, les interlignes, les graisses et le crénage sont des propositions** relevées dans les deux prototypes : elles sont à arbitrer avant que la Fiche passe Spécifiée.
+Les polices sont fixées par l'ADR 0002. L'échelle, les interlignes, les graisses et le crénage ont été relevés dans les deux prototypes, puis arbitrés en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
 
 ## Règles
 
@@ -24,7 +24,8 @@ Les polices sont fixées par l'ADR 0002. **L'échelle, les interlignes, les grai
 - **Règle** · Floor · relecture `titre-colore` : aucun mot d'un titre mis en valeur par la couleur, l'italique ou la graisse.
 - **Règle** · Floor · relecture `capitales-espacees` : aucun libellé en capitales espacées ni en petites capitales.
 - **Règle** · Reflex · relecture : une taille prend un cran `taille-texte-*` ; une valeur hors de l'échelle demande une Levée.
-- **Règle** · Reflex · relecture : trois graisses au plus par rendu, deux pour le texte (`normale`, `demi-grasse`) et une pour les titres.
+- **Règle** · Reflex · relecture : trois graisses au plus par rendu : Produit prend `normale`, `demi-grasse` et `grasse` (400, 600, 700) ; chaque rendu d'Éditorial prend `normale`, `grasse` et `extra-grasse` (400, 700, 800).
+- **Règle** · Reflex · relecture : dans Éditorial, le gras d'un mot dans le texte et l'en-tête d'une cellule prennent `grasse` (700), jamais 500 ni 600.
 - **Règle** · Finish · relecture `chiffres-tabulaires` : les chiffres d'une colonne sont tabulaires, ceux d'une phrase ne le sont pas.
 
 ## Échelle ou valeurs
@@ -43,18 +44,18 @@ Les valeurs relevées viennent des deux prototypes de direction (voir [Provenanc
 
 Les instances statiques de Bricolage Grotesque sont figées à la chasse 100 et à la taille optique 96 (celle du prototype validé) ; les woff2 variables gardent tous leurs axes. La pile de repli d'un document Éditorial est Bricolage Grotesque, puis Schibsted Grotesk, puis JetBrains Mono, sans police système (ADR 0010).
 
-### L'échelle des tailles (proposée)
+### L'échelle des tailles
 
-Douze crans en px. Chaque ligne se tranche seule : garder la valeur, ou prendre l'autre option.
+Douze crans en px. La colonne « Écartée » garde l'option que l'arbitrage n'a pas retenue.
 
 <!-- jetons:debut taille-texte -->
-| Jeton | Valeur | Autre option | Relevés repris (px) | Provenance |
+| Jeton | Valeur | Écartée | Relevés repris (px) | Provenance |
 |---|---|---|---|---|
 | `dimension.taille-texte-1` | 10 px | — | ED 7,5 pt = 10 (pied, métadonnées, en-tête courant) | ED:l.68, 79, 100 |
 | `dimension.taille-texte-2` | 11 px | — | ED 8,3 pt = 11,1 (cellule) ; 8,5 pt = 11,3 (définition, note, horaires en mono) | ED:l.80, 95, 101, 129 |
 | `dimension.taille-texte-3` | 12 px | — | ED 9 pt = 12 (corps A4) ; PR 12 et 12,5 (légendes, `th`, filtres) | ED:l.66 ; PR:l.97, 117, 126 |
 | `dimension.taille-texte-4` | 13 px | — | PR 13 (tables, boutons, champs) et 13,5 ; ED 10 pt = 13,3 (phrase-clé) | PR:l.80, 119, 125 ; ED:l.88 |
-| `dimension.taille-texte-5` | 14 px | 15 px | PR 14 (`body`), 14,5 et 15 (h3) ; ED 11 pt = 14,7 (chapo, h3) | PR:l.71, 163 ; ED:l.76, 89 |
+| `dimension.taille-texte-5` | 15 px | 14 px | PR 14 (`body`), 14,5 et 15 (h3) ; ED 11 pt = 14,7 (chapo, h3) | PR:l.71, 163 ; ED:l.76, 89 |
 | `dimension.taille-texte-6` | 16 px | — | ED 12 pt = 16 (texte et séquence de diapositive, h3 en trois colonnes) ; ED 13 pt = 17,3 (carré de section) | ED:l.92, 106, 135, 143 |
 | `dimension.taille-texte-7` | 20 px | — | ED 15 pt = 20 (intro de diapositive) ; ED 14 pt = 18,7 (h2 de programme) | ED:l.124, 138 |
 | `dimension.taille-texte-8` | 24 px | 22 px | PR 22 (h2 de fiche, chiffre de compteur) ; ED 19 pt = 25,3 (h3 de diapositive) | PR:l.116, 153 ; ED:l.142 |
@@ -64,7 +65,7 @@ Douze crans en px. Chaque ligne se tranche seule : garder la valeur, ou prendre 
 | `dimension.taille-texte-12` | 56 px | 60 px | ED 42 pt = 56 (titre de diapositive) ; 44 pt = 58,7 (h1 de couverture) | ED:l.75, 136 |
 <!-- jetons:fin -->
 
-### Les interlignes (proposés)
+### Les interlignes
 
 <!-- jetons:debut interligne -->
 | Jeton | Valeur | Relevés repris | Provenance |
@@ -76,21 +77,20 @@ Douze crans en px. Chaque ligne se tranche seule : garder la valeur, ou prendre 
 | `interligne.ample` | 1.5 | 1,5 (phrase-clé) | ED:l.88 |
 <!-- jetons:fin -->
 
-### Les graisses (proposées)
+### Les graisses
 
-Ce sont les instances statiques livrées par le paquet (400 à 800). Les prototypes emploient aussi 650 et 750, qu'aucune instance ne porte (question TYP-1).
+Quatre graisses, prises dans les instances statiques livrées par le paquet. Les 650 des titres de Produit sont ramenées à 700, les 750 des titres d'affiche d'Éditorial à 800 ; la 500 des prototypes (boutons, horaires) n'est plus employée.
 
 <!-- jetons:debut graisse -->
 | Jeton | Valeur | Emploi | Provenance |
 |---|---|---|---|
-| `graisse.normale` | 400 | le texte | ED:l.66 ; PR:l.71 |
-| `graisse.moyenne` | 500 | les boutons, la mono des horaires | PR:l.80 ; ED:l.129 |
-| `graisse.demi-grasse` | 600 | les en-têtes de table, les chiffres de compteur, les h3 | PR:l.116, 126, 163 |
-| `graisse.grasse` | 700 | les titres d'Éditorial | ED:l.67 |
-| `graisse.extra-grasse` | 800 | les titres d'affiche (couverture, chiffre clé) | — (750 relevé, voir TYP-1) |
+| `graisse.normale` | 400 | le texte ; les horaires d'Éditorial | ED:l.66 ; PR:l.71 |
+| `graisse.demi-grasse` | 600 | Produit : les boutons, les en-têtes de table, les chiffres de compteur, les h3 | PR:l.116, 126, 163 |
+| `graisse.grasse` | 700 | les titres ; dans Éditorial, le gras d'un mot et l'en-tête de cellule | ED:l.67 |
+| `graisse.extra-grasse` | 800 | Éditorial : les titres d'affiche (couverture, chiffre clé) | 750 relevé, ramené à 800 (TYP-1) |
 <!-- jetons:fin -->
 
-### Le crénage (proposé)
+### Le crénage
 
 En em, négatif : il resserre les titres.
 
@@ -102,33 +102,36 @@ En em, négatif : il resserre les titres.
 | `crenage.affiche` | -0.025 | les titres de 40 px et plus | −.025em (h1 de couverture) | ED:l.75 ; PR:l.244 |
 <!-- jetons:fin -->
 
-### Les rôles par rendu (proposés)
+### Les rôles par rendu
 
-Chaque Déclinaison donnera ces rôles à ses jetons (#26, puis les Fiches de Composant). Une ligne se lit : taille / interligne, graisse.
+Chaque Déclinaison donne ces rôles à ses Composants et à ses Formes. Une ligne se lit : cran (taille en px) / interligne, graisse. Les graisses employées sont 400, 600 et 700 dans Produit, 400, 700 et 800 dans chaque rendu d'Éditorial.
 
 | Rôle | Interface dense (Produit) | A4 (Éditorial) | Diapositive (Éditorial) | Écran continu (Éditorial) |
 |---|---|---|---|---|
-| texte courant | 4 (13) / corps, normale | 3 (12) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
+| texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
 | texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 3 (12) / corps, normale | 4 (13) / corps, normale |
-| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps | 5 (14) / corps | 5 (14) / corps |
-| chapo | 5 (14) / corps | 5 (14) / corps | 7 (20) / titre | 7 (20) / corps |
-| titre de niveau 3 | 5 (14) / sous-titre, demi-grasse | 5 (14) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse |
+| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
+| bouton | 4 (13) / corps, demi-grasse | — | — | — |
+| chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 7 (20) / titre, normale | 7 (20) / corps, normale |
+| titre de niveau 3 | 5 (15) / sous-titre, demi-grasse | 5 (15) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse |
 | titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 9 (28) / titre, grasse | 9 (28) / titre, grasse |
 | titre de niveau 1 | 9 (28) / titre, grasse | 11 (44) / serre, grasse | 12 (56) / serre, grasse | 11 (44) / serre, grasse |
 | chiffre clé, compteur | 8 (24) / serre, demi-grasse, tabulaire | 10 (32) / serre, extra-grasse | 11 (44) / serre, extra-grasse | 10 (32) / serre, extra-grasse |
 | titre de couverture | — | 12 (56) / serre, extra-grasse, affiche | — | 11 (44) / serre, extra-grasse, affiche |
 
-La colonne « Écran continu » n'a **aucun relevé** : les prototypes ne montrent qu'une page A4 et une diapositive. Ses valeurs sont posées sans provenance, sur la base web de 16 px.
+La colonne « Écran continu » n'a **aucun relevé** : les prototypes ne montrent qu'une page A4 et une diapositive. Ses valeurs partent de la base web de 16 px.
 
-### À trancher
+### Tranché
 
-| Question | Proposée | Autre option | Provenance |
-|---|---|---|---|
-| **TYP-1** Les graisses 650 (titres de Produit) et 750 (titres d'affiche d'Éditorial) n'ont pas d'instance statique. | 650 → 700 (`grasse`) et 750 → 800 (`extra-grasse`) : une graisse de titre par Déclinaison, et l'affiche plus noire que le titre | 650 → 600 et 750 → 700 : moins de graisses (hallmark en conseille trois au plus) ; ou ajouter 650 et 750 aux instances (`GRAISSES` du script `polices`) | PR:l.108, 153 ; ED:l.75, 84, 92, 117, 141, 144 |
-| **TYP-2** Le corps A4 à 12 px (9 pt) | 12 px | 13 px, plus confortable à l'impression | ED:l.66 |
-| **TYP-3** Les crans 5, 8, 9, 11 et 12 : arrondir vers le bas ou vers le haut ? | colonne « Valeur » | colonne « Autre option » du tableau des tailles | voir le tableau |
-| **TYP-4** Le crénage −.015em des titres d'Éditorial | ramené à `titre` (−.02) | un quatrième cran `crenage.sous-titre` à −0.015 | ED:l.67 ; PR:l.153 |
-| **TYP-5** La taille optique des instances statiques de Bricolage Grotesque | 96 partout (celle du prototype) | une seconde instance à 24 pour les titres de moins de 24 px | ED (police du prototype, sans `font-optical-sizing`) |
+Les questions de la Fiche ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), par un conseil de trois arbitres.
+
+| Question | Décision |
+|---|---|
+| **TYP-1** Les graisses 650 et 750, sans instance statique | 650 → 700 (`grasse`), 750 → 800 (`extra-grasse`) ; aucune instance 650 ni 750 |
+| **TYP-2** Le corps A4 | 13 px (`taille-texte-4`), au lieu des 12 px relevés |
+| **TYP-3** Les crans 5, 8, 9, 11 et 12 | 15, 24, 28, 44 et 56 px |
+| **TYP-4** Le crénage −.015em des titres d'Éditorial | ramené à `crenage.titre` (−0.02) ; pas de `crenage.sous-titre` |
+| **TYP-5** La taille optique des instances statiques de Bricolage Grotesque | 96 seulement, à la chasse 100 |
 
 ## Accessibilité
 
@@ -147,4 +150,4 @@ La colonne « Écran continu » n'a **aucun relevé** : les prototypes ne montre
 
 ## Jetons
 
-Les primitives vivent dans `tokens/socle.tokens.json` : `police.*`, `dimension.taille-texte-*`, `interligne.*`, `graisse.*`, `crenage.*`. Elles ne sortent jamais en variable : chaque Déclinaison les choisit par des rôles. Aujourd'hui seuls `police-titre`, `police-texte` et `police-code` sont des rôles (`--k-police-*`, classes Tailwind `font-titre`, `font-texte`, `font-code`). Les rôles de taille par rendu entrent avec l'arbitrage, avec leurs namespaces Tailwind (`text-*`, `leading-*`, `tracking-*`, `font-weight-*`), aujourd'hui vidés par le pont. Les `@font-face` sont écrits par la chaîne dans `produit.css` (woff2, `swap`) et `editorial.css` (TTF statiques, `block`).
+Les primitives vivent dans `tokens/socle.tokens.json` : `police.*`, `dimension.taille-texte-*`, `interligne.*`, `graisse.*`, `crenage.*`. Elles ne sortent jamais en variable : chaque Déclinaison les choisit par des rôles. Aujourd'hui seuls `police-titre`, `police-texte` et `police-code` sont des rôles (`--k-police-*`, classes Tailwind `font-titre`, `font-texte`, `font-code`). Les rôles par rendu du tableau ci-dessus entrent dans la source avec les Composants qui les emploient, avec leurs namespaces Tailwind (`text-*`, `leading-*`, `tracking-*`, `font-weight-*`), aujourd'hui vidés par le pont. Les `@font-face` sont écrits par la chaîne dans `produit.css` (woff2, `swap`) et `editorial.css` (TTF statiques, `block`).

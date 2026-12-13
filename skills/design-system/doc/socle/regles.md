@@ -116,6 +116,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
 | `registre` | Reflex | relecture | On vouvoie partout ; le tutoiement est réservé aux documents internes de `katalyx-doc` (atelier, préparation). Katalyx écrit « nous », jamais « je ». | ADR 0012 |
+| `cadence-creuse` | Reflex | relecture | Pas de cadence du registre IA (« Pas une fonctionnalité. Une plateforme. »), qui ne se détecte pas par un mot : c'est la relecture qui la juge, à part de `mots-creux`. | hallmark 19 ; #26 (RED-2) |
 | `exclamation` | Reflex | lint | Pas de point d'exclamation dans un texte d'interface. | ADR 0012, 0015 |
 | `rayon-en-dur` | Reflex | lint | Un rayon prend le rôle `rayon` de sa Déclinaison : ni valeur littérale, ni classe de rayon hors du pont. | ADR 0002, 0015 |
 | `espacement-en-dur` | Reflex | relecture | Une marge, un écart ou un retrait prend un cran `espace-*` ; 1 à 3 px ne sont pas des espacements (ils vivent dans le trait et le focus). | ADR 0015 ; hallmark 24a |
