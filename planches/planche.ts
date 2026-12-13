@@ -1,0 +1,26 @@
+// Le contrat d'une Planche (glossaire : le rendu d'un Composant dans tous ses états, en clair et en
+// sombre, qui sert de capture de référence dans ce dépôt ; récit 91). Un fichier `<id>.planche.tsx`
+// de `planches/` exporte par défaut sa Planche : la construction du site (`construire.ts`) et la
+// suite des captures (`captures/`) les trouvent seules. L'`id` est le nom de fichier de la Fiche.
+import type { ComponentType } from 'react'
+
+export interface Scene {
+  /** En kebab-case : il entre dans le nom de la capture (`fenetre-ouverte-sombre.png`). */
+  nom: string
+  /** Ce qui flotte au-dessus de l'écran (une Fenêtre, un Menu ouvert), capturé dans la fenêtre. */
+  Rendu: ComponentType
+}
+
+export interface Planche {
+  titre: string
+  /** La Fiche que la Planche prouve, depuis `docs/design-system/`. */
+  fiche: string
+  /**
+   * Chaque variante dans chaque état de la Fiche, capturés d'un bloc. Les états `:hover`,
+   * `:focus-visible` et `:active` se demandent par `data-forcer` sur l'élément ; les autres passent
+   * par les props.
+   */
+  Rendu?: ComponentType
+  /** Les états qui flottent, chacun capturé seul dans la fenêtre de 1280 × 800. */
+  scenes?: Scene[]
+}

@@ -171,6 +171,70 @@ describe('pnpm design:tokens : les sorties', () => {
     expect(css).not.toMatch(/\.shadow-lg/)
   })
 
+  it('tailwind.css, compilé : l’espacement, la typographie et la rotation de Produit (#31)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const { compile } = await import('tailwindcss')
+    const base = join(DEPOT, 'node_modules/tailwindcss')
+    const feuille = lire(racine, 'packages/design/tailwind.css').replace(/@source[^;]*;/, '')
+    const compilateur = await compile(
+      `@import "tailwindcss/theme";\n${feuille}\n@tailwind utilities;`,
+      {
+        base,
+        loadStylesheet: async (id: string, dossier: string) => {
+          const chemin = id === 'tailwindcss/theme' ? join(base, 'theme.css') : join(dossier, id)
+          return { path: chemin, base: dirname(chemin), content: readFileSync(chemin, 'utf8') }
+        },
+      },
+    )
+    const css = compilateur.build([
+      'p-4',
+      'gap-9',
+      'p-10',
+      'h-controle',
+      'h-ligne',
+      'min-h-cible',
+      'text-corps',
+      'text-titre-1',
+      'text-lg',
+      'leading-corps',
+      'font-demi-grasse',
+      'font-medium',
+      'tracking-titre',
+      'bg-voile',
+      'border-trait-controle',
+      'bg-surface-flottante',
+      'animate-tourner',
+      'animate-spin',
+    ])
+    // L'échelle du Socle par son cran : `p-4` vaut 16 px, et rien n'existe au-delà du 9e cran.
+    expect(css).toMatch(/\.p-4 \{\s*padding: var\(--k-espace-4\)/)
+    expect(css).toMatch(/\.gap-9 \{\s*gap: var\(--k-espace-9\)/)
+    expect(css).not.toMatch(/\.p-10/)
+    expect(css).toMatch(/\.h-controle \{\s*height: var\(--k-hauteur-controle\)/)
+    expect(css).toMatch(/\.h-ligne \{\s*height: var\(--k-hauteur-ligne\)/)
+    expect(css).toMatch(/\.min-h-cible \{\s*min-height: var\(--k-cible-minimale\)/)
+    expect(css).toMatch(/\.text-corps \{\s*font-size: var\(--k-taille-corps\)/)
+    expect(css).toMatch(/\.text-titre-1 \{\s*font-size: var\(--k-taille-titre-1\)/)
+    expect(css).not.toMatch(/\.text-lg|\.font-medium|\.animate-spin/)
+    expect(css).toMatch(/\.leading-corps \{[^}]*line-height: var\(--k-interligne-corps\)/)
+    expect(css).toMatch(/\.font-demi-grasse \{[^}]*font-weight: var\(--k-graisse-demi-grasse\)/)
+    expect(css).toMatch(/\.tracking-titre \{[^}]*letter-spacing: var\(--k-crenage-titre\)/)
+    expect(css).toMatch(/\.bg-voile \{\s*background-color: var\(--k-voile\)/)
+    expect(css).toMatch(/\.border-trait-controle \{\s*border-color: var\(--k-trait-controle\)/)
+    expect(css).toMatch(/\.bg-surface-flottante \{/)
+    expect(css).toMatch(/\.animate-tourner \{[^}]*animation:/)
+    expect(css).toMatch(/@keyframes tourner/)
+
+    // Les tailles de texte sortent en rem (WCAG 1.4.4), le crénage en em, l'espacement en px.
+    const produit = lire(racine, 'packages/design/produit.css')
+    expect(produit).toContain('--k-taille-corps: 0.8125rem;')
+    expect(produit).toContain('--k-crenage-titre: -0.02em;')
+    expect(produit).toContain('--k-espace-4: 16px;')
+    expect(produit).toContain('--k-interligne-corps: 1.45;')
+    expect(produit).toContain('--k-graisse-demi-grasse: 600;')
+  })
+
   it('n’émet jamais la permutation (Éditorial, sombre)', async () => {
     const racine = essai()
     await designTokens(racine)

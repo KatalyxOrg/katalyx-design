@@ -15,6 +15,7 @@ Les règles propres à la Déclinaison Produit : les SaaS internes et les apps F
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
 | `classname-orange` | Floor | lint | Un `className` posé sur un Composant de `@katalyx/design/react` ne touche jamais à l'orange (`accent`, `orange`) : l'orange d'un Composant est décidé par ses props. | ADR 0008, 0015 |
+| `element-deprecie` | Floor | lint | Aucun emploi d'un élément que l'inventaire retire : `Badge` (le Statut et l'Étiquette), `Sheet` (le Panneau), `FilterBar` (les Compteurs de statut et le Choix segmenté), `InfoBlock` (la Liste de définitions), `StatusMessage` (l'Avis), `DropdownMenu` (le Menu). Voir l'[inventaire](inventaire.md#retirés). | ADR 0013 ; glossaire (Floor) |
 
 ## Reflex
 
