@@ -35,6 +35,18 @@
       }
     }
   },
+  "surface-flottante": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "La surface de ce qui flotte : Menu, Infobulle (#31).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Menu, Infobulle, avec trait-flottant et ombre-flottant",
+        "eviter": "une Fenêtre ou un Panneau, qui portent des formulaires et des Statuts : surface ; une Carte",
+        "contraste": []
+      }
+    }
+  },
   "aplat": {
     "$type": "color",
     "$value": "{couleur.neutre.950}",
@@ -88,6 +100,10 @@
           {
             "sur": "selection",
             "min": 4.5
+          },
+          {
+            "sur": "surface-flottante",
+            "min": 4.5
           }
         ]
       }
@@ -117,6 +133,10 @@
           {
             "sur": "selection",
             "min": 4.5
+          },
+          {
+            "sur": "surface-flottante",
+            "min": 4.5
           }
         ]
       }
@@ -134,6 +154,31 @@
       }
     }
   },
+  "trait-controle": {
+    "$type": "color",
+    "$value": "{couleur.neutre.500}",
+    "$description": "Le contour d’un contrôle : champ, case à cocher, bouton secondaire (#31, WCAG 1.4.11).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bord d’un Champ, d’une Zone de texte, d’une Liste de choix, d’une Case à cocher, d’un Bouton secondaire",
+        "eviter": "un filet de table ou le bord d’une Carte : trait, décoratif",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 3
+          },
+          {
+            "sur": "surface",
+            "min": 3
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
   "trait-flottant": {
     "$type": "color",
     "$value": "{couleur.neutre.200}",
@@ -142,6 +187,18 @@
       "fr.katalyx.design": {
         "usage": "bord d’un Menu, d’une Infobulle, d’une Fenêtre ou d’un Panneau modal, d’épaisseur dimension.trait",
         "eviter": "le bord d’une Carte ou d’un champ : trait ; en sombre, trait sur la surface relevée, invisible (1:1)",
+        "contraste": []
+      }
+    }
+  },
+  "voile": {
+    "$type": "color",
+    "$value": "{couleur.voile}",
+    "$description": "Le voile derrière une Fenêtre ou un Panneau modal, le même dans les deux thèmes (#31).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond (backdrop) d’une Fenêtre, d’une Confirmation, d’un Panneau modal",
+        "eviter": "un Panneau non modal, un Menu ; un flou (backdrop-blur)",
         "contraste": []
       }
     }
@@ -244,6 +301,10 @@
           },
           {
             "sur": "surface-relevee",
+            "min": 3
+          },
+          {
+            "sur": "surface-flottante",
             "min": 3
           }
         ]
@@ -481,6 +542,323 @@
       "fr.katalyx.design": {
         "usage": "fermeture d’un Menu, d’une Fenêtre, d’un Panneau",
         "eviter": "un rebond, un dépassement"
+      }
+    }
+  },
+  "espace-1": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-1}",
+    "$description": "Le cran 1 de l’espacement (4 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart entre une icône et son libellé",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-2": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-2}",
+    "$description": "Le cran 2 de l’espacement (8 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart entre deux contrôles, marge d’un Statut",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-3": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-3}",
+    "$description": "Le cran 3 de l’espacement (12 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marge intérieure d’un contrôle",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-4": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-4}",
+    "$description": "Le cran 4 de l’espacement (16 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marge intérieure d’une Fenêtre, écart entre deux champs",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-5": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-5}",
+    "$description": "Le cran 5 de l’espacement (24 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marge d’une page, d’un Panneau",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-6": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-6}",
+    "$description": "Le cran 6 de l’espacement (32 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart entre deux sections",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-7": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-7}",
+    "$description": "Le cran 7 de l’espacement (40 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bas d’une fiche",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-8": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-8}",
+    "$description": "Le cran 8 de l’espacement (48 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "grand écart de mise en page",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-9": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-9}",
+    "$description": "Le cran 9 de l’espacement (64 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart d’une page vide",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "hauteur-controle": {
+    "$type": "dimension",
+    "$value": "{dimension.hauteur-controle}",
+    "$description": "La hauteur d’un contrôle : Bouton, Champ, Liste de choix (32 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "hauteur d’un Bouton md, d’un Champ, d’une Liste de choix",
+        "eviter": "une hauteur en dur ; la hauteur d’une ligne de table : hauteur-ligne"
+      }
+    }
+  },
+  "hauteur-ligne": {
+    "$type": "dimension",
+    "$value": "{dimension.hauteur-ligne}",
+    "$description": "La hauteur minimale d’une ligne de table (36 px), qui grandit avec son texte.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "ligne de Table, ligne de Menu",
+        "eviter": "une hauteur fixe qui coupe le texte agrandi (WCAG 1.4.12)"
+      }
+    }
+  },
+  "cible-minimale": {
+    "$type": "dimension",
+    "$value": "{dimension.cible-minimale}",
+    "$description": "La cible minimale d’un élément interactif (24 px, WCAG 2.5.8).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Bouton sm, Case à cocher et son libellé, bouton Fermer",
+        "eviter": "une cible plus petite"
+      }
+    }
+  },
+  "taille-legende": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-3}",
+    "$description": "La légende, le texte secondaire, l’aide d’un Champ, le Statut (12 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "aide et erreur d’un Champ, Statut, Étiquette, Infobulle",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-corps": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-4}",
+    "$description": "Le texte courant de l’interface dense, la cellule, le bouton (13 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, cellule, Bouton, Champ, ligne de Menu",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-chapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "Le chapo, la description d’une Fenêtre (15 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "description sous un titre de page",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-titre-3": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "Le titre de niveau 3 (15 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre d’une section de fiche, d’une Fenêtre",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-titre-2": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "Le titre de niveau 2 (24 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre d’un Panneau, d’une fiche",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-titre-1": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-9}",
+    "$description": "Le titre de niveau 1 (28 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre de page",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-chiffre": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "Le chiffre d’un compteur (24 px), tabulaire.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "chiffre clé, compteur",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "interligne-serre": {
+    "$type": "number",
+    "$value": "{interligne.serre}",
+    "$description": "L’interligne serre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "chiffre, compteur",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "interligne-titre": {
+    "$type": "number",
+    "$value": "{interligne.titre}",
+    "$description": "L’interligne titre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de niveau 1 et 2",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "interligne-sous-titre": {
+    "$type": "number",
+    "$value": "{interligne.sous-titre}",
+    "$description": "L’interligne sous titre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre de niveau 3",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "interligne-corps": {
+    "$type": "number",
+    "$value": "{interligne.corps}",
+    "$description": "L’interligne corps.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, cellule, aide",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "graisse-normale": {
+    "$type": "fontWeight",
+    "$value": "{graisse.normale}",
+    "$description": "La graisse normale.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, cellule, aide",
+        "eviter": "une quatrième graisse dans Produit (500, 800)"
+      }
+    }
+  },
+  "graisse-demi-grasse": {
+    "$type": "fontWeight",
+    "$value": "{graisse.demi-grasse}",
+    "$description": "La graisse demi grasse.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bouton, libellé de champ, en-tête de table, titre de niveau 3, chiffre",
+        "eviter": "une quatrième graisse dans Produit (500, 800)"
+      }
+    }
+  },
+  "graisse-grasse": {
+    "$type": "fontWeight",
+    "$value": "{graisse.grasse}",
+    "$description": "La graisse grasse.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de niveau 1 et 2",
+        "eviter": "une quatrième graisse dans Produit (500, 800)"
+      }
+    }
+  },
+  "crenage-titre": {
+    "$type": "number",
+    "$value": "{crenage.titre}",
+    "$description": "Le crénage des titres, en em.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de niveau 1 et 2",
+        "eviter": "le texte courant, qui garde son crénage",
+        "unite": "em"
+      }
+    }
+  },
+  "crenage-code": {
+    "$type": "number",
+    "$value": "{crenage.code}",
+    "$description": "Le crénage des identifiants en mono, en em.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "identifiants en JetBrains Mono",
+        "eviter": "les chiffres d’une cellule, en Schibsted tabulaire",
+        "unite": "em"
       }
     }
   }

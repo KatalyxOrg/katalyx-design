@@ -52,8 +52,13 @@ export function valeurCss(j: Jeton): string | undefined {
   switch (j.type) {
     case 'color':
       return couleurCss(v as { hex: string; alpha?: number })
-    case 'dimension':
-      return mesure(v as Mesure)
+    case 'dimension': {
+      const m = v as Mesure
+      // 16 px font 1 rem : la taille de texte de base du navigateur.
+      return j.katalyx.unite === 'rem' && m.unit === 'px'
+        ? mesure({ value: m.value / 16, unit: 'rem' })
+        : mesure(m)
+    }
     case 'duration':
       return duree(v as Mesure)
     case 'shadow': {
@@ -68,6 +73,7 @@ export function valeurCss(j: Jeton): string | undefined {
     case 'fontFamily':
       return familles(v as string[])
     case 'number':
+      return j.katalyx.unite === 'em' && v !== 0 ? `${v}em` : String(v)
     case 'string':
       return String(v)
     default:
@@ -158,10 +164,11 @@ export function editorialCss(source: Source, polices: PoliceLivree[]): string {
 
 /**
  * Les namespaces de Tailwind vidés : une classe de la palette par défaut (`bg-blue-500`) ne produit
- * plus rien. L'espacement, les points de rupture et les conteneurs restent ceux de Tailwind tant que
- * Produit n'a pas de rôles d'espacement (#31).
+ * plus rien. L'espacement est l'échelle du Socle, par son cran (`p-4` = `espace-4`, 16 px, #31) ;
+ * les points de rupture et les conteneurs restent ceux de Tailwind.
  */
 const NAMESPACES_VIDES = [
+  'spacing',
   'color',
   'font',
   'font-weight',
@@ -178,16 +185,48 @@ const NAMESPACES_VIDES = [
   'animate',
 ]
 
+/**
+ * Les rôles d'espacement qui ne sont pas un cran : un nom court, pour `h-controle`, `h-ligne`,
+ * `min-h-cible`. Tout nom `--spacing-<nom>` crée une classe de plus dans chaque utilitaire
+ * d'espacement : la liste reste courte.
+ */
+const ESPACEMENTS_NOMMES: Record<string, string> = {
+  'hauteur-controle': 'controle',
+  'hauteur-ligne': 'ligne',
+  'cible-minimale': 'cible',
+}
+
 /** Le nom Tailwind d'un rôle : `fond` → `--color-fond`, `police-titre` → `--font-titre`, `rayon` → `--radius-k`. */
 function nomTailwind(j: Jeton): string | undefined {
   if (j.type === 'color') return `--color-${j.nom}`
   if (j.type === 'fontFamily') return `--font-${j.nom.replace(/^police-/, '')}`
+  if (j.type === 'fontWeight') return `--font-weight-${j.nom.replace(/^graisse-/, '')}`
+  if (j.type === 'number' && j.nom.startsWith('interligne-')) return `--leading-${j.nom.slice(11)}`
+  if (j.type === 'number' && j.nom.startsWith('crenage-')) return `--tracking-${j.nom.slice(8)}`
+  if (j.type === 'dimension' && j.nom.startsWith('espace-')) return `--spacing-${j.nom.slice(7)}`
+  if (j.type === 'dimension' && j.nom in ESPACEMENTS_NOMMES)
+    return `--spacing-${ESPACEMENTS_NOMMES[j.nom]}`
+  if (j.type === 'dimension' && j.nom.startsWith('taille-')) return `--text-${j.nom.slice(7)}`
   if (j.type === 'dimension' && j.nom === 'rayon') return '--radius-k'
   if (j.type === 'dimension' && j.nom.startsWith('rayon-')) return `--radius-${j.nom.slice(6)}`
   if (j.type === 'shadow') return `--shadow-${j.nom.replace(/^ombre-/, '')}`
   if (j.type === 'cubicBezier') return `--ease-${j.nom.replace(/^courbe-/, '')}`
   return undefined
 }
+
+/**
+ * La seule animation de Produit : la rotation de l'indicateur de chargement du Bouton (#31). Une
+ * boucle n'est pas une transition : elle n'a pas de rôle de durée. Le Composant la coupe en
+ * mouvement réduit (`motion-safe:`).
+ */
+const ROTATION = [
+  '--animate-tourner: tourner 1s linear infinite;',
+  '@keyframes tourner {',
+  '  to {',
+  '    transform: rotate(360deg);',
+  '  }',
+  '}',
+]
 
 /**
  * Le pont `@theme inline` vers les variables `--k-*` de `produit.css` : le sombre passe par les
@@ -205,6 +244,11 @@ export function tailwindCss(source: Source): string {
   return assembler([
     `/* ${ENTETE} À importer après produit.css. */`,
     '@source "./dist/react";',
-    regle('@theme inline', [...NAMESPACES_VIDES.map((n) => `--${n}-*: initial;`), ...alias]),
+    regle('@theme inline', [
+      '--spacing: initial;',
+      ...NAMESPACES_VIDES.map((n) => `--${n}-*: initial;`),
+      ...alias,
+      ...ROTATION,
+    ]),
   ])
 }
