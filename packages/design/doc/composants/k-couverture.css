@@ -4,8 +4,6 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--k-espace-8);
   min-height: 26rem;
   margin: 0 0 var(--k-espace-6);
   padding: var(--k-espace-8) var(--k-marge-page);
@@ -36,6 +34,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--k-espace-4);
+  margin: 0 0 var(--k-espace-8);
 }
 
 .k-couverture__logo {
@@ -46,7 +45,8 @@
 
 .k-couverture__titre {
   max-width: 16em;
-  margin: 0;
+  /* Le titre et le chapo se posent en bas de l'aplat. */
+  margin: auto 0 0;
   font-family: var(--k-police-titre);
   font-size: var(--k-rendu-couverture);
   font-weight: var(--k-graisse-extra-grasse);

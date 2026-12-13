@@ -72,7 +72,8 @@
   .k-encadre--repliable > .k-encadre__titre {
     margin-bottom: var(--k-espace-2);
   }
-  .k-encadre--repliable > .k-encadre__titre::after {
+  .k-encadre--repliable > .k-encadre__titre::after,
+  .k-encadre--repliable[open] > .k-encadre__titre::after {
     content: none;
   }
 }

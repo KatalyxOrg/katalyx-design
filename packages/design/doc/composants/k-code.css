@@ -32,6 +32,8 @@
   line-height: var(--k-interligne-corps);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  /* Les ligatures de JetBrains Mono changent « -- » en un tiret : le code se lit tel qu'il se tape. */
+  font-variant-ligatures: none;
 }
 
 /* Un message en français (un e-mail, une réponse) se copie aussi, mais n'est pas du code. */
