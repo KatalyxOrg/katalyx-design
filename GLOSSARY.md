@@ -50,6 +50,10 @@ _Avoid_: widget, bloc, élément partagé
 Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS).
 _Avoid_: template, gabarit (réservé au patron d'une Fiche), pattern
 
+**Forme**:
+Un type de document Éditorial (mémo d'analyse, programme de formation, proposition, présentation…), avec son format de page et son document d'exemple. Une Forme assemble des Modèles et des Composants.
+_Avoid_: template, type de document, gabarit
+
 **Fiche**:
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, écrite depuis un gabarit et portant un statut : Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
