@@ -31,3 +31,13 @@ Décidé au ticket [Sources de vérité de l'identité](https://github.com/Katal
 - Les mémos et le skill `katalyx-doc` perdent leur thème sombre.
 - katamdiag repasse en thème clair par défaut.
 - Les fichiers du logo entrent dans le dépôt du design system.
+
+## Amendement : valeurs des neutres et des couleurs d'état
+
+La première direction prototypée, Éditorial, fixe les valeurs. Direction visuelle Produit les vérifie, y compris en thème sombre.
+
+- **Neutres** : douze pas en OKLCH, à la teinte de l'orange (34,5°), d'un chroma de 0,0015 pour le papier à 0,010 pour les gris foncés. Papier `#fdfcfc`, puis `#f8f5f4`, `#f0edec`, `#e3dedd`, `#cbc6c5`, `#a9a3a2`, `#888280`, `#6b6463`, `#524b49`, `#38312f`, `#251f1d`, et l'encre `#161110` (18,3:1 sur le papier). Le texte courant tient l'AA jusqu'à `#6b6463` (5,7:1).
+- **Couleurs d'état** : erreur `#b1243b`, décalée vers 18° pour s'écarter de l'orange sombre ; succès `#2f6b3a` et info `#1e4ea0`, inchangés ; attention `#92600b`, assombrie depuis `#b07b15` pour atteindre 5,3:1. Les quatre tiennent l'AA sur le papier.
+- **Orange** : du texte noir sur `#E85431` donne 5,1:1 avec l'encre. `#E85431` ne se pose jamais en texte sur le papier (3,6:1).
+
+Décidé au ticket [Direction visuelle Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/9).
