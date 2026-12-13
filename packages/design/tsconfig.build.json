@@ -7,5 +7,10 @@
     "noEmit": false,
     "declaration": true
   },
-  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/react/essai.tsx", "src/garde-fous/fixtures"]
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/react/essai.tsx",
+    "src/garde-fous/fixtures"
+  ]
 }
