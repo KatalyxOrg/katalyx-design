@@ -1,0 +1,15 @@
+/* Mention de diffusion (`k-diffusion`) : à qui le document peut être remis, dans un cadre de filet. */
+.k-diffusion {
+  display: inline-block;
+  margin: 0;
+  padding: var(--k-espace-1) var(--k-espace-2);
+  border: var(--k-epaisseur-trait) solid currentColor;
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-corps);
+  color: var(--k-texte);
+}
+
+:is(.k-couverture, .k-aplat) .k-diffusion {
+  color: var(--k-sur-aplat-secondaire);
+}

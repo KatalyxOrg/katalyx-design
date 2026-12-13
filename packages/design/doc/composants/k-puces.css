@@ -1,0 +1,26 @@
+/* Puces (`k-puces`) : la seule puce est le carré orange (repère) ; jamais de puce ronde. */
+.k-puces {
+  margin: 0 0 var(--k-espace-4);
+  padding: 0;
+  list-style: none;
+}
+
+.k-puces > li {
+  position: relative;
+  margin: 0 0 var(--k-espace-2);
+  padding-left: 1.3em;
+}
+
+.k-puces > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc((1lh - 0.5em) / 2);
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--k-accent);
+}
+
+.k-puces .k-puces {
+  margin: var(--k-espace-2) 0 0;
+}

@@ -1,0 +1,58 @@
+/* Tableau (`k-tableau`) : en-tête en aplat, filets fins, chiffres tabulaires. */
+.k-tableau {
+  width: 100%;
+  margin: 0 0 var(--k-espace-5);
+  border-collapse: collapse;
+  font-size: var(--k-rendu-cellule);
+  line-height: var(--k-interligne-corps);
+  font-variant-numeric: tabular-nums;
+}
+
+.k-tableau thead th {
+  padding: var(--k-espace-2) var(--k-espace-3);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  font-weight: var(--k-graisse-grasse);
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.k-tableau td,
+.k-tableau tbody th,
+.k-tableau tfoot th {
+  padding: var(--k-espace-2) var(--k-espace-3);
+  border-bottom: var(--k-epaisseur-trait) solid var(--k-trait);
+  text-align: left;
+  vertical-align: top;
+}
+
+.k-tableau tbody th,
+.k-tableau tfoot th {
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-tableau .k-tableau__nombre {
+  text-align: right;
+}
+
+.k-tableau__total > * {
+  border-top: var(--k-epaisseur-indicateur) solid var(--k-aplat);
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-tableau__legende {
+  caption-side: bottom;
+  padding-top: var(--k-espace-2);
+  font-size: var(--k-rendu-legende);
+  color: var(--k-texte-secondaire);
+  text-align: left;
+}
+
+@media print {
+  .k-tableau thead {
+    display: table-header-group;
+  }
+  .k-tableau tr {
+    break-inside: avoid;
+  }
+}

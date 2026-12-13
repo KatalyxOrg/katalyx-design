@@ -1,0 +1,78 @@
+---
+nom: Section
+identifiant: [k-section]
+statut: Spécifiée
+resume: Une partie numérotée du document, dont le numéro se lit dans un carré noir.
+rendus: [écran, A4]
+orange: —
+lies: [Sommaire, Surtitre]
+---
+
+# Section
+
+## Usage
+
+Découper un document en parties qu'on cite par leur numéro (« voir la section 03 ») : le mémo, la proposition, le rapport. Le numéro dans un carré noir est une Signature de la direction « Aplats » (ADR 0004) : il se reconnaît encore imprimé en noir et blanc.
+
+- Prendre une Section pour chaque partie listée dans le [Sommaire](sommaire.md) ; son `id` est la cible du lien.
+- Un intertitre sans numéro reste un simple `h3` dans la Section.
+- Une diapositive n'est pas une Section : elle est une page fixe (`.k-page`), voir [Diapositive en aplat](../modeles/diapositive-en-aplat.md).
+
+## Anatomie
+
+- `k-section` : la partie, un `<section>` avec un `id`.
+- `k-section__titre` : son titre, un `h2`, au corps du titre de niveau 2 du rendu.
+- `k-section__numero` : le numéro sur deux chiffres (`01`, `02`), dans un carré d'aplat de 2,6 fois sa taille, texte `sur-aplat`, en extra-grasse et chiffres tabulaires.
+
+## Variantes
+
+- `k-section--saut` : la Section commence une nouvelle page A4 (une annexe, une partie longue). Sans effet à l'écran.
+
+## Comportement
+
+Aucune interactivité. À l'écran, les Sections se suivent dans la colonne de lecture ; le Sommaire y mène par leur `id`.
+
+## Impression
+
+- Le titre ne reste jamais seul en bas de page : `break-after: avoid` sur `k-section__titre`.
+- Une Section se coupe entre ses blocs, jamais à l'intérieur d'un Composant qui l'interdit (Tableau ligne à ligne, Chiffres clés, Aplat, Encadré).
+- `k-section--saut` pose `break-before: page`.
+- Le titre de chaque Section devient un signet du PDF (les `h2`, par `outline` de la chaîne).
+
+## Rédaction
+
+- **Règle** · Reflex · relecture : le titre d'une Section dit ce qu'elle établit (« Trois chaînes pour un seul métier »), pas son thème (« Contexte »), sauf dans une Forme dont l'ordre des sections est fixé.
+- **Règle** · Finish · relecture : un titre de Section tient sur une ligne en A4.
+
+## Accessibilité
+
+- Le titre est un vrai `h2` : il donne le plan du document au lecteur d'écran et les signets du PDF balisé. Le numéro fait partie du nom (« 01 Le contexte »).
+- Les Sections ne sautent pas de niveau : un `h3` suit un `h2` (`niveaux-de-titre`).
+- Le carré tient le contraste `sur-aplat` sur `aplat` (paire déclarée).
+
+## À faire / À éviter
+
+- **À faire** · Reflex · relecture : numéroter les Sections sur deux chiffres, dans l'ordre du Sommaire.
+- **À éviter** · Floor · relecture `titre-colore` : mettre un mot du titre en orange ou en italique pour le faire ressortir.
+- **À faire** · Reflex · relecture : donner à chaque Section un `id` court en ASCII, cible du Sommaire.
+- **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir le carré du numéro, ou le remplacer par une pastille ronde.
+- **À éviter** · Floor · relecture `mono-decorative` : écrire le numéro en JetBrains Mono.
+
+## Jetons consommés
+
+`aplat`, `sur-aplat`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `taille-titre-2-a4`, `taille-titre-2-ecran` (par `--k-rendu-titre-2`), `espace-4`, `espace-5`, `espace-8`.
+
+## Balisage
+
+Le numéro est écrit dans le titre, pas généré : il reste dans le texte copié et dans le signet.
+
+```html
+<section class="k-section" id="constats">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Trois chaînes pour un seul métier</h2>
+  <p>…</p>
+</section>
+
+<section class="k-section k-section--saut" id="annexes">
+  <h2 class="k-section__titre"><span class="k-section__numero">06</span> Annexes</h2>
+</section>
+```

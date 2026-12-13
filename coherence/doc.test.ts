@@ -2,6 +2,7 @@
 // sur des docs d'essai dans son propre fichier de test ; ici, la vraie doc doit les passer toutes.
 import { describe, expect, it } from 'vitest'
 import { FICHES_A_VENIR, REGLES_LINT_A_VENIR } from './a-venir.ts'
+import { verifierComposantsEditoriaux } from './composants-editoriaux.ts'
 import { lireDoc } from './doc.ts'
 import { verifierFloorRecopie } from './floor.ts'
 import { verifierFrontiere } from './frontiere.ts'
@@ -36,6 +37,10 @@ describe('la doc du dépôt', () => {
   })
   it('inventaires et Fiches d’accord', () => {
     expect(verifierInventaires(doc, FICHES_A_VENIR)).toEqual([])
+  })
+  it('Composants Éditoriaux : feuilles du paquet, Fiches et exemples des Formes d’accord', () => {
+    expect(doc.fichiers.has('editorial/inventaire.md'), 'editorial/inventaire.md').toBe(true)
+    expect(verifierComposantsEditoriaux(doc)).toEqual([])
   })
   it('valeurs de jetons entre balises seulement', () => {
     expect(verifierValeurs(doc)).toEqual([])

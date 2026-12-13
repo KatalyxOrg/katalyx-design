@@ -6,11 +6,22 @@ Les douze vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des
 
 ## Floor
 
-### Élévation
+### Élévation et rayon
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `ombre-editorial` | Floor | relecture | Aucune ombre dans Éditorial, ni portée ni intérieure : la hiérarchie passe par l'Aplat, le filet et le blanc. Voir [Élévation](../socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0004 |
+| `ombre-editorial` | Floor | test, relecture | Aucune ombre dans Éditorial, ni portée ni intérieure : la hiérarchie passe par l'Aplat, le filet et le blanc. Voir [Élévation](../socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0004 |
+| `rayon-editorial` | Floor | test, relecture | Aucun coin arrondi dans Éditorial : le rôle `rayon` vaut 0, pour un Aplat, une image, un Billet comme pour un bouton. Un aplat arrondi se lit comme une carte. | ADR 0004 |
+
+### Signatures d'Éditorial
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `puces-rondes` | Floor | test, relecture | La seule puce est le carré orange des [Puces](composants/puces.md) : ni puce ronde, ni tiret, ni icône en guise de puce. | ADR 0004, 0012, 0016 |
+| `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
+| `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](composants/billet.md), et un carré pour les repères. | ADR 0016 |
+| `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
+| `billet-hors-prix` | Floor | relecture | Le [Billet](composants/billet.md) ne porte qu'un prix, celui d'une proposition ou d'un devis, une fois par document. | ADR 0004, 0016 |
 
 ### Vérifications de `katalyx-doc`
 
@@ -24,3 +35,11 @@ Les douze vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
 | `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
 | `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
+
+## Reflex
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `composant-hors-paquet` | Reflex | relecture | Un document s'assemble avec les Composants `k-` du paquet ; le CSS écrit dans un document se limite à la disposition d'un Modèle (grille, position), avec des rôles. Un besoin que nul Composant ne couvre se signale par une PR sur katalyx-design. | ADR 0016 |
+| `crenage-petit-titre` | Reflex | relecture | Pas de crénage de titre sous 20 px : le titre de niveau 3 d'une page A4 (15 px) garde l'espacement de la police. | #26 ; [Typographie](../socle/fondations/typographie.md#le-crénage) |
+| `frise-disproportionnee` | Reflex | relecture | Une [Frise](composants/frise.md) dit ses durées par ses attributs, et la barre de chaque étape leur est proportionnelle : jamais des étapes de même largeur pour des durées différentes. | ADR 0004, 0016 |

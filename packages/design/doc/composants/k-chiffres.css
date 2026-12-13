@@ -1,0 +1,55 @@
+/* Chiffres clés (`k-chiffres`) : une rangée de chiffres ; seul le décisif est en orange, texte encre. */
+.k-chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  margin: 0 0 var(--k-espace-5);
+  break-inside: avoid;
+}
+
+.k-chiffres__chiffre {
+  min-width: 0;
+  padding: var(--k-espace-4);
+  border-left: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+
+.k-chiffres__chiffre:first-child,
+.k-chiffres__chiffre--decisif,
+.k-chiffres__chiffre--decisif + .k-chiffres__chiffre {
+  border-left: 0;
+}
+
+.k-chiffres__chiffre--decisif {
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
+}
+
+.k-chiffres__valeur {
+  margin: 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-chiffre);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: var(--k-interligne-serre);
+  letter-spacing: calc(var(--k-crenage-titre) * 1em);
+  font-variant-numeric: tabular-nums;
+}
+
+.k-chiffres__libelle {
+  margin: var(--k-espace-2) 0 0;
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-chiffres__note {
+  margin: var(--k-espace-1) 0 0;
+  font-size: var(--k-rendu-legende);
+  color: var(--k-texte-secondaire);
+}
+
+.k-chiffres__chiffre--decisif .k-chiffres__note {
+  color: var(--k-sur-accent);
+}
+
+:is(.k-couverture, .k-aplat)
+  .k-chiffres__chiffre:not(.k-chiffres__chiffre--decisif)
+  .k-chiffres__note {
+  color: var(--k-sur-aplat-secondaire);
+}

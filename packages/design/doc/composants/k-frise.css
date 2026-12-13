@@ -1,0 +1,112 @@
+/*
+ * Frise (`k-frise`) : un déroulé, une ligne par étape et une barre proportionnelle à sa durée. Les
+ * durées sont des attributs (`data-total` sur la Frise, `data-debut` et `data-duree` sur l'étape),
+ * en minutes pour une séance, en semaines ou en mois pour des phases. L'étape en cours est en aplat,
+ * jamais en orange ; la variante en direct la calcule à l'écran, et l'impression l'oublie.
+ */
+.k-frise {
+  --k-frise-total: attr(data-total type(<number>), 1);
+  margin: 0 0 var(--k-espace-5);
+  padding: 0;
+  list-style: none;
+}
+
+.k-frise__etape {
+  --k-frise-debut: attr(data-debut type(<number>), 0);
+  --k-frise-duree: attr(data-duree type(<number>), 0);
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr) 28%;
+  column-gap: var(--k-espace-4);
+  align-items: baseline;
+  padding: var(--k-espace-2) var(--k-espace-2);
+  border-bottom: var(--k-epaisseur-trait) solid var(--k-trait);
+  break-inside: avoid;
+}
+
+.k-frise__quand {
+  grid-column: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--k-texte-secondaire);
+}
+
+.k-frise__contenu {
+  grid-column: 2;
+}
+
+.k-frise__intitule {
+  font-weight: var(--k-graisse-grasse);
+}
+
+/* La piste, puis la barre, dans la troisième colonne : la barre commence à son début, pour sa durée. */
+.k-frise__etape::before,
+.k-frise__etape::after {
+  content: "";
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  height: var(--k-espace-3);
+}
+
+.k-frise__etape::before {
+  background: var(--k-fond-discret);
+}
+
+.k-frise__etape::after {
+  justify-self: start;
+  width: calc(var(--k-frise-duree) / var(--k-frise-total) * 100%);
+  margin-left: calc(var(--k-frise-debut) / var(--k-frise-total) * 100%);
+  background: var(--k-texte-secondaire);
+}
+
+.k-frise__etape--pause {
+  color: var(--k-texte-secondaire);
+}
+
+.k-frise__etape--pause::after {
+  background: var(--k-trait);
+}
+
+.k-frise__etape--en-cours {
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+}
+
+.k-frise__etape--en-cours .k-frise__quand {
+  color: var(--k-sur-aplat-secondaire);
+}
+
+.k-frise__etape--en-cours::before {
+  background: var(--k-texte-secondaire);
+}
+
+.k-frise__etape--en-cours::after {
+  background: var(--k-sur-aplat);
+}
+
+@media screen {
+  .k-frise--direct .k-frise__etape[data-k-maintenant] {
+    background: var(--k-aplat);
+    color: var(--k-sur-aplat);
+  }
+  .k-frise--direct .k-frise__etape[data-k-maintenant] .k-frise__quand {
+    color: var(--k-sur-aplat-secondaire);
+  }
+  .k-frise--direct .k-frise__etape[data-k-maintenant]::before {
+    background: var(--k-texte-secondaire);
+  }
+  .k-frise--direct .k-frise__etape[data-k-maintenant]::after {
+    background: var(--k-sur-aplat);
+  }
+}
+
+@media screen and (max-width: 40rem) {
+  .k-frise__etape {
+    grid-template-columns: 6.5em minmax(0, 1fr);
+  }
+  .k-frise__etape::before,
+  .k-frise__etape::after {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: var(--k-espace-2);
+  }
+}
