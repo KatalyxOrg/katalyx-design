@@ -24,6 +24,14 @@ _Avoid_: public, marketing, contenu
 La Déclinaison des Supports qu'on utilise pour travailler : les SaaS internes (kstart, parkour, katapulse…) et les apps Flutter de Katalyx.
 _Avoid_: SaaS, app, interne
 
+**Signature**:
+Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout Support. En changer une se décide par un ADR. Une Déclinaison n'a pas de Signature propre : un trait qui ne vaut que pour elle est un trait de Déclinaison.
+_Avoid_: marque de fabrique, ADN, élément signature
+
+**Temps fort**:
+Le seul passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le footer du site, la couverture d'un mémo, la dernière slide. Un par Support au plus, jamais dans Produit.
+_Avoid_: moment signature, effet waouh
+
 ## Ce qui consomme le design system
 
 **Support**:
