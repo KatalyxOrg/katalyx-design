@@ -37,6 +37,12 @@ const PREMIER_LOT = [
   'rayon-en-dur',
   'typographie-francaise',
 ]
+/** Les règles lint entrées après le premier lot. */
+const APRES_LE_PREMIER_LOT = ['element-deprecie']
+/** Toutes les règles lint, dans l'ordre où `init` les écrit. */
+const REGLES_LINT = [...PREMIER_LOT, ...APRES_LE_PREMIER_LOT].sort()
+/** Celles de `produit/regles.md`, qu'un Support Éditorial n'active pas. */
+const REGLES_DE_PRODUIT = ['classname-orange', 'classname-visuel', 'element-deprecie']
 
 const supports: string[] = []
 afterAll(() => {
@@ -143,7 +149,7 @@ describe('katalyx-design init', () => {
     expect(settings.hooks.Stop[0].hooks[0].command).toMatch(/bin\.js" hook stop$/)
     expect(configuration(racine)).toEqual({
       declinaison: 'produit',
-      regles: PREMIER_LOT,
+      regles: REGLES_LINT,
       cliquet: {},
     })
   })
@@ -152,7 +158,7 @@ describe('katalyx-design init', () => {
     const racine = support()
     lancer(racine, ['init', '--declinaison', 'editorial'])
     expect(configuration(racine).regles).toEqual(
-      PREMIER_LOT.filter((r) => !r.startsWith('classname-')),
+      REGLES_LINT.filter((r) => !REGLES_DE_PRODUIT.includes(r)),
     )
   })
 
@@ -220,7 +226,7 @@ describe('katalyx-design verifier : le premier lot de règles', () => {
     expect(sortie).not.toContain('Biome, hors règles du design system')
   })
 
-  for (const regle of PREMIER_LOT)
+  for (const regle of REGLES_LINT)
     describe(regle, () => {
       const fichiers = readdirSync(join(FIXTURES, regle), { recursive: true, withFileTypes: true })
         .filter((f) => f.isFile())

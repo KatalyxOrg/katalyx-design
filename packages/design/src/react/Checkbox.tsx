@@ -1,0 +1,98 @@
+'use client'
+// La Case à cocher (Fiche `produit/composants/case-a-cocher.md`) : un `<input type="checkbox">`
+// natif, transparent, qui couvre la cible de 24 px (WCAG 2.5.8) ; la case visible de 16 px, sa coche
+// et son trait d'indéterminé sont dessinés à côté. Cochée, la case prend l'orange de la sélection,
+// avec la coche à l'encre.
+import { Check, Minus } from 'lucide-react'
+import { type InputHTMLAttributes, type Ref, useEffect, useRef } from 'react'
+import { cn } from './cn.ts'
+import { AideEtErreur, type FieldOwnProps, LIBELLE, useField } from './Field.tsx'
+
+export interface CheckboxProps
+  extends FieldOwnProps,
+    Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'className'> {
+  /** Une sélection partielle (« Tout sélectionner » quand une partie l'est). */
+  indeterminate?: boolean
+  /** La mise en page seulement. */
+  className?: string
+  ref?: Ref<HTMLInputElement>
+}
+
+const SIGNE =
+  'pointer-events-none absolute top-1/2 left-1/2 hidden size-3 -translate-x-1/2 -translate-y-1/2 text-sur-accent'
+
+export function Checkbox({
+  label,
+  hint,
+  error,
+  hideLabel,
+  indeterminate = false,
+  id,
+  className,
+  ref,
+  ...props
+}: CheckboxProps) {
+  const champ = useField(id, { label, hint, error })
+  const interne = useRef<HTMLInputElement | null>(null)
+  useEffect(() => {
+    if (interne.current) interne.current.indeterminate = indeterminate
+  }, [indeterminate])
+  const relier = (noeud: HTMLInputElement | null) => {
+    interne.current = noeud
+    if (typeof ref === 'function') ref(noeud)
+    else if (ref) ref.current = noeud
+  }
+  return (
+    <div className={cn('flex flex-col gap-1', className)}>
+      <div className="flex min-h-cible items-center gap-1">
+        <span className="relative inline-flex size-cible shrink-0 items-center justify-center">
+          <input
+            {...props}
+            {...champ.aria}
+            ref={relier}
+            id={champ.id}
+            type="checkbox"
+            className="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-not-allowed"
+          />
+          <span
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none size-4 rounded-k border border-solid border-trait-controle bg-surface',
+              'peer-checked:border-accent peer-checked:bg-accent peer-indeterminate:border-accent peer-indeterminate:bg-accent',
+              'peer-focus-visible:outline-solid peer-focus-visible:outline-(length:--k-focus-epaisseur) peer-focus-visible:outline-offset-(--k-focus-decalage) peer-focus-visible:outline-focus',
+              'peer-disabled:opacity-50',
+              error && 'border-erreur',
+            )}
+          />
+          <Check
+            aria-hidden="true"
+            strokeWidth={3}
+            className={cn(SIGNE, 'peer-checked:block peer-indeterminate:hidden')}
+          />
+          <Minus
+            aria-hidden="true"
+            strokeWidth={3}
+            className={cn(SIGNE, 'peer-indeterminate:block')}
+          />
+        </span>
+        <label
+          htmlFor={champ.id}
+          className={cn(
+            LIBELLE,
+            'cursor-pointer font-normale',
+            hideLabel && 'sr-only',
+            props.disabled && 'cursor-not-allowed opacity-50',
+          )}
+        >
+          {label}
+        </label>
+      </div>
+      <AideEtErreur
+        {...champ}
+        hint={hint}
+        error={error}
+        className="pl-[calc(var(--k-cible-minimale)+var(--k-espace-1))]"
+      />
+    </div>
+  )
+}

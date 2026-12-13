@@ -3,6 +3,8 @@
 @source "./dist/react";
 
 @theme inline {
+  --spacing: initial;
+  --spacing-*: initial;
   --color-*: initial;
   --font-*: initial;
   --font-weight-*: initial;
@@ -20,12 +22,15 @@
   --color-fond: var(--k-fond);
   --color-surface: var(--k-surface);
   --color-surface-relevee: var(--k-surface-relevee);
+  --color-surface-flottante: var(--k-surface-flottante);
   --color-aplat: var(--k-aplat);
   --color-sur-aplat: var(--k-sur-aplat);
   --color-texte: var(--k-texte);
   --color-texte-secondaire: var(--k-texte-secondaire);
   --color-trait: var(--k-trait);
+  --color-trait-controle: var(--k-trait-controle);
   --color-trait-flottant: var(--k-trait-flottant);
+  --color-voile: var(--k-voile);
   --color-accent: var(--k-accent);
   --color-sur-accent: var(--k-sur-accent);
   --color-accent-texte: var(--k-accent-texte);
@@ -42,4 +47,38 @@
   --shadow-flottant: var(--k-ombre-flottant);
   --ease-entree: var(--k-courbe-entree);
   --ease-sortie: var(--k-courbe-sortie);
+  --spacing-1: var(--k-espace-1);
+  --spacing-2: var(--k-espace-2);
+  --spacing-3: var(--k-espace-3);
+  --spacing-4: var(--k-espace-4);
+  --spacing-5: var(--k-espace-5);
+  --spacing-6: var(--k-espace-6);
+  --spacing-7: var(--k-espace-7);
+  --spacing-8: var(--k-espace-8);
+  --spacing-9: var(--k-espace-9);
+  --spacing-controle: var(--k-hauteur-controle);
+  --spacing-ligne: var(--k-hauteur-ligne);
+  --spacing-cible: var(--k-cible-minimale);
+  --text-legende: var(--k-taille-legende);
+  --text-corps: var(--k-taille-corps);
+  --text-chapo: var(--k-taille-chapo);
+  --text-titre-3: var(--k-taille-titre-3);
+  --text-titre-2: var(--k-taille-titre-2);
+  --text-titre-1: var(--k-taille-titre-1);
+  --text-chiffre: var(--k-taille-chiffre);
+  --leading-serre: var(--k-interligne-serre);
+  --leading-titre: var(--k-interligne-titre);
+  --leading-sous-titre: var(--k-interligne-sous-titre);
+  --leading-corps: var(--k-interligne-corps);
+  --font-weight-normale: var(--k-graisse-normale);
+  --font-weight-demi-grasse: var(--k-graisse-demi-grasse);
+  --font-weight-grasse: var(--k-graisse-grasse);
+  --tracking-titre: var(--k-crenage-titre);
+  --tracking-code: var(--k-crenage-code);
+  --animate-tourner: tourner 1s linear infinite;
+  @keyframes tourner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }

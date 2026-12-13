@@ -23,6 +23,9 @@ const ETAPES: Etape[] = [
   { nom: 'vitest', commande: ['pnpm', 'test'], delaiMs: 10 * 60_000 },
   // Le rendu vérifié des documents d'exemple des Formes, par la commande `katalyx-doc`.
   { nom: 'exemples', commande: ['pnpm', 'exemples'], delaiMs: 10 * 60_000 },
+  // Les Planches des Composants de Produit, comparées à leurs captures dans l'image Docker de
+  // Playwright (récits 91 et 92). Le premier passage tire l'image.
+  { nom: 'planches', commande: ['pnpm', 'planches'], delaiMs: 15 * 60_000 },
   // Le code mort : fichiers et dépendances inutilisés.
   { nom: 'knip', commande: ['pnpm', 'knip'] },
 ]
