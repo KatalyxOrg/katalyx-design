@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « préparation » (ADR 0016), document interne : il tutoie (récit 48).
+  Contenu réel, sur Katalyx elle-même : le travail qui a fait passer les Formes de l'ancien skill de
+  documents aux Composants du paquet (ticket #29 de la spec #23). Aucun client. Rendu et vérifié en
+  CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparation : passer une Forme au paquet</title>
+</head>
+<body>
+
+<header class="k-couverture">
+  <div class="k-couverture__haut">
+    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    <p class="k-diffusion">Document interne</p>
+  </div>
+  <h1 class="k-couverture__titre">Passer une Forme de l'ancien skill au paquet</h1>
+  <p class="k-couverture__chapo">Quatre étapes pour refaire une Forme avec les seuls Composants du paquet, son exemple compris, jusqu'à ce que le dépôt soit vert.</p>
+</header>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Les étapes</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#etape-1"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Relire l'ancien gabarit</span></a></li>
+    <li><a class="k-sommaire__lien" href="#etape-2"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Écrire la description de la Forme</span></a></li>
+    <li><a class="k-sommaire__lien" href="#etape-3"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Écrire l'exemple et le rendre</span></a></li>
+    <li><a class="k-sommaire__lien" href="#etape-4"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Faire passer le dépôt au vert</span></a></li>
+  </ol>
+</nav>
+
+<section class="k-section" id="etape-1">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Relire l'ancien gabarit</h2>
+  <p class="k-surtitre">Étape 1, 20 min</p>
+  <p><strong>Objectif :</strong> savoir à qui la Forme parle, dans quel registre, et dans quel ordre viennent ses sections.</p>
+  <p>Le commentaire en tête de chaque gabarit de l'ancien skill donne le lecteur, le registre, le mode du panneau et l'ordre des sections. Ne le modifie pas : le skill installé reste intact jusqu'à la première version publiée du paquet.</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Lire l'en-tête d'un gabarit</p></div>
+    <pre class="k-code__contenu"><code>sed -n '1,/--&gt;/p' ~/.claude/skills/katalyx-doc/formes/rapport.html</code></pre>
+  </div>
+  <p><strong>C'est fini quand :</strong></p>
+  <ul class="k-puces">
+    <li>tu as noté l'ordre des sections et le registre ;</li>
+    <li>tu as repéré chaque composant de l'ancienne feuille, et le Composant du paquet qui le remplace dans l'inventaire.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="etape-2">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Écrire la description de la Forme</h2>
+  <p class="k-surtitre">Étape 2, 30 min</p>
+  <p><strong>Objectif :</strong> une page que l'agent lit avant d'écrire un document de cette Forme.</p>
+  <ol class="k-etapes">
+    <li><strong class="k-etapes__titre">Le tableau</strong> Lecteur, registre, format, diffusion. Le tutoiement n'est permis que dans l'atelier et la préparation.</li>
+    <li><strong class="k-etapes__titre">L'ordre des sections</strong> Chaque section avec ses Composants, dans l'ordre de lecture.</li>
+    <li><strong class="k-etapes__titre">Les Composants employés</strong> Les seuls P1 de l'inventaire ; un Composant P2 se remplace par un P1.</li>
+  </ol>
+  <p><strong>C'est fini quand :</strong></p>
+  <ul class="k-puces">
+    <li>la description nomme les Fiches, sans lien vers la doc ;</li>
+    <li>la ligne « Registre » est remplie.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="etape-3">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Écrire l'exemple et le rendre</h2>
+  <p class="k-surtitre">Étape 3, 1 h</p>
+  <p><strong>Objectif :</strong> un document réel, sur Katalyx elle-même, que la commande accepte.</p>
+  <p>Le contenu vient de nos propres sources : un programme publié, une issue, un ADR. Aucun nom de client, aucune personne nommée. Puis rends-le avec la commande du workspace :</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Rendre l'exemple</p></div>
+    <pre class="k-code__contenu"><code>pnpm katalyx-doc skills/katalyx-doc/formes/rapport/exemple.html --sortie /tmp/rendu</code></pre>
+  </div>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Les refus les plus fréquents</p>
+    <p>Une espace ordinaire avant un deux-points, un point médian, un mot creux, ou une diapositive qui déborde. Corrige le document, jamais la vérification.</p>
+  </aside>
+  <p><strong>C'est fini quand :</strong></p>
+  <ul class="k-puces">
+    <li>les douze vérifications passent ;</li>
+    <li>tu as ouvert le PDF, et aucun bloc n'y est coupé en deux.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="etape-4">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Faire passer le dépôt au vert</h2>
+  <p class="k-surtitre">Étape 4, 15 min</p>
+  <p><strong>Objectif :</strong> la vérification complète du dépôt, celle de la CI, est verte.</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Tout vérifier</p></div>
+    <pre class="k-code__contenu"><code>pnpm verifier</code></pre>
+  </div>
+  <p><strong>C'est fini quand :</strong></p>
+  <ul class="k-puces">
+    <li>l'étape des exemples rend chaque Forme ;</li>
+    <li>les tests de la doc ne signalent ni Forme sans exemple, ni classe hors des Composants.</li>
+  </ul>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Document interne de Katalyx.</p>
+</footer>
+
+</body>
+</html>
