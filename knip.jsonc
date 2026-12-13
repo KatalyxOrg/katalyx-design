@@ -27,8 +27,9 @@
       "entry": ["scripts/*.ts"]
     },
     "packages/design": {
-      // Les fixtures des plugins GritQL imitent le code d’un Support, que Biome lit.
-      "ignore": ["src/garde-fous/fixtures/**"],
+      // Les fixtures des plugins GritQL imitent le code d’un Support, que Biome lit. Le JavaScript
+      // des Composants Éditoriaux est lu comme du texte par `katalyx-doc`, qui l’injecte.
+      "ignore": ["src/garde-fous/fixtures/**", "doc/interactivite.js"],
       // Biome est lancé par son binaire, résolu par `require.resolve` dans `src/garde-fous/biome.ts`.
       "ignoreDependencies": ["@biomejs/biome"]
     }

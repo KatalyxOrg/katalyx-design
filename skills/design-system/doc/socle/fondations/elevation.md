@@ -20,7 +20,7 @@ Le voile, le trait et l'indicateur sont relevés dans le prototype Produit. L'om
 
 ## Règles
 
-- **Règle** · Floor · relecture `ombre-editorial` : aucune ombre dans Éditorial.
+- **Règle** · Floor · test, relecture `ombre-editorial` : aucune ombre dans Éditorial.
 - **Règle** · Floor · relecture `ombre-hors-flottant` : dans Produit, `ombre.flottant` seulement, et seulement sur le Menu, l'Infobulle, la Fenêtre et le Panneau modal ; aucune en sombre.
 - **Règle** · Floor · lint `degrade-ou-halo` : ni halo, ni lueur, ni ombre colorée à offset nul.
 - **Règle** · Reflex · relecture : le Menu, l'Infobulle, la Fenêtre et le Panneau modal portent un bord de `dimension.trait` au rôle `trait-flottant`, en clair sous l'ombre comme en sombre.
@@ -59,7 +59,7 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 - **À faire** · Reflex · relecture : détacher un panneau non modal par son bord seul.
 - **À éviter** · Floor · relecture `ombre-hors-flottant` : poser une ombre sur une Carte, un Panneau non modal ou un bouton.
 - **À faire** · Reflex · relecture : en sombre, faire flotter un Menu sur la surface relevée, avec son trait.
-- **À éviter** · Floor · relecture `ombre-editorial` : ombrer un encadré, un chiffre clé ou une diapositive dans un document.
+- **À éviter** · Floor · test, relecture `ombre-editorial` : ombrer un encadré, un chiffre clé ou une diapositive dans un document.
 
 ## Jetons
 

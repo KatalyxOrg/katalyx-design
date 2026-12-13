@@ -2,13 +2,15 @@
 nom: Nom du Modèle
 statut: Brouillon
 resume: Une phrase qui dit quel problème le Modèle résout.
+rendus: [écran, A4]
+orange: —
 ---
 
 # Nom du Modèle
 
 ### Consignes du gabarit
 
-Recopier ce fichier dans `editorial/modeles/<nom-en-ascii>.md`, au statut **Brouillon**, quand l'inventaire de la Déclinaison (editorial/inventaire.md) inscrit le Modèle en P1. Un Modèle est une Fiche et un exemple, jamais du code livré par le paquet. Retirer seulement ces consignes, puis remplir chaque rubrique sans en changer ni le titre ni l'ordre. Les règles suivent le format de la [Fiche de Fondation](../../socle/_gabarits/fiche-fondation.md#consignes-du-gabarit).
+Recopier ce fichier dans `editorial/modeles/<nom-en-ascii>.md`, au statut **Brouillon**, quand l'inventaire de la Déclinaison (editorial/inventaire.md) inscrit le Modèle en P1. Un Modèle est une Fiche et un exemple, jamais du code livré par le paquet ; `rendus` et `orange` suivent sa ligne d'inventaire (un test les compare), et l'exemple le repère par `data-k-modele="<nom du fichier>"`. Retirer seulement ces consignes, puis remplir chaque rubrique sans en changer ni le titre ni l'ordre. Les règles suivent le format de la [Fiche de Fondation](../../socle/_gabarits/fiche-fondation.md#consignes-du-gabarit).
 
 ## Problème et usage
 

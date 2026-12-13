@@ -1,0 +1,86 @@
+---
+nom: Encadré
+identifiant: [k-encadre]
+statut: Spécifiée
+resume: Une remarque à part, sur le fond discret, sans filet ni pastel ; repliable à l'écran, toujours dépliée à l'impression.
+rendus: [écran, A4]
+orange: —
+lies: [Aplat, Statut]
+---
+
+# Encadré
+
+## Usage
+
+Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, une collecte prévue, un avertissement. Il remplace les cinq encadrés colorés à filet gauche pastel des anciens mémos (ADR 0016) : il n'y a plus qu'un Encadré, sur le fond discret.
+
+- Un point qui doit dominer la page est un [Aplat](aplat.md), pas un Encadré.
+- Un risque ou une condition prend la variante « attention ».
+- Un contenu long et secondaire (une méthode détaillée, une annexe courte) peut être repliable à l'écran.
+
+## Anatomie
+
+- `k-encadre` : le bloc, un `<aside>` (ou un `<details>` pour la variante repliable), fond `fond-discret`, marge intérieure `espace-5`.
+- `k-encadre__titre` : son titre, un paragraphe en Bricolage Grotesque au corps du titre de niveau 3 (un `<summary>` dans la variante repliable).
+- Son contenu : des paragraphes, des [Puces](puces.md). Le dernier enfant perd sa marge basse.
+
+## Variantes
+
+- `k-encadre--attention` : le titre est précédé d'un carré, et carré et titre prennent la couleur d'état `attention`. Le fond reste discret : jamais un fond coloré.
+- `k-encadre--repliable` : un `<details>` dont le titre est le `<summary>`, avec un « + » ou un « − » à droite.
+
+## Comportement
+
+- La variante repliable s'ouvre et se ferme au clic ou au clavier (natif de `<details>`), sans JavaScript ; sa cible fait au moins `cible-minimale` de haut.
+- À l'impression, elle est toujours dépliée : la feuille rend son contenu visible (`::details-content`), et le JavaScript du paquet ouvre les détails fermés avant l'impression puis les referme. Le « + » disparaît.
+
+## Impression
+
+- Un Encadré ne se coupe jamais : `break-inside: avoid`.
+- Un Encadré plus haut qu'une demi-page A4 se découpe ou passe au texte courant.
+- Replié à l'écran, déplié sur le papier.
+
+## Rédaction
+
+- **Règle** · Reflex · relecture : le titre dit ce que l'Encadré apporte (« Collecte prévue pendant la formation »), pas « Note » ni « Info ».
+- **Règle** · Reflex · relecture : la variante « attention » dit le risque et ce qu'il faut faire, en une ou deux phrases.
+
+## Accessibilité
+
+- `<aside>` signale un contenu à part ; son titre n'entre pas au plan du document, sauf à l'écrire en `h3`.
+- La variante « attention » ne repose pas sur la couleur seule : le carré et le libellé du titre portent le sens.
+- Le `<summary>` est un contrôle natif, au focus visible (anneau `focus`) ; son état ouvert ou fermé est annoncé par le lecteur d'écran.
+- `texte` et `attention` tiennent 4,5:1 sur `fond-discret` (paires déclarées).
+
+## À faire / À éviter
+
+- **À faire** · Reflex · relecture : un seul Encadré par sujet, avec un titre qui en dit l'apport.
+- **À éviter** · Floor · test, relecture `filet-gauche-pastel` : signaler une remarque par un filet gauche coloré ou un fond pastel.
+- **À faire** · Floor · relecture `sens-par-la-couleur-seule` : doubler la couleur d'état de la variante « attention » par le carré et le libellé.
+- **À éviter** · Floor · lint `orange-en-statut` : marquer un avertissement en orange.
+- **À éviter** · Floor · relecture `contenu-cache-sans-js` : cacher un contenu qui manquerait à l'impression ; un détail replié s'imprime déplié.
+
+## Jetons consommés
+
+`fond-discret`, `texte`, `attention`, `police-titre`, `police-texte`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `cible-minimale`, `focus`, `espace-2`, `espace-5`.
+
+## Balisage
+
+Trois formes : l'Encadré simple, sa variante « attention », et sa variante repliable.
+
+```html
+<aside class="k-encadre">
+  <p class="k-encadre__titre">Ce que la chaîne ne vérifie pas</p>
+  <p>Le sens du texte reste l'affaire de la relecture.</p>
+</aside>
+
+<aside class="k-encadre k-encadre--attention">
+  <p class="k-encadre__titre">À vérifier avant l'envoi</p>
+  <p>Le prix suppose cinq participants au plus.</p>
+</aside>
+
+<details class="k-encadre k-encadre--repliable">
+  <summary class="k-encadre__titre">La méthode en détail</summary>
+  <p>Déplié à l'impression.</p>
+</details>
+```
