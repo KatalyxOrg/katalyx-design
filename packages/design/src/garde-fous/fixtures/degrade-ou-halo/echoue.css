@@ -1,0 +1,7 @@
+.bandeau {
+  background-image: linear-gradient(to right, var(--k-accent), var(--k-fond));
+}
+
+.halo {
+  box-shadow: 0 0 24px var(--k-accent);
+}

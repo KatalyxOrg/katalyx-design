@@ -1,0 +1,21 @@
+// police-hors-design-system (Floor) : ni `next/font/google`, ni `@fontsource`, ni lien vers un
+// service de polices, ni `fontFamily` écrite dans un style en ligne, ni classe arbitraire
+// `font-['Inter']`. Les polices viennent du paquet.
+language js
+
+or {
+  JsImport() as $e where {
+    $e <: r"(?s).*['\x22](?:next/font/google|@fontsource(?:-variable)?/[^'\x22]+)['\x22].*"
+  },
+  JsPropertyObjectMember() as $e where {
+    $e <: r"(?is)\s*['\x22]?fontFamily['\x22]?\s*:\s*['\x22\x60].*"
+  },
+  JsStringLiteralExpression() as $e where {
+    $e <: r"(?s).*(?:fonts\.googleapis\.com|fonts\.bunny\.net|use\.typekit\.net|(?:^|[\s`'\x22:])font-\[[^\]0-9]).*"
+  },
+  JsxString() as $e where {
+    $e <: r"(?s).*(?:fonts\.googleapis\.com|fonts\.bunny\.net|use\.typekit\.net|(?:^|[\s`'\x22:])font-\[[^\]0-9]).*"
+  }
+} where {
+  register_diagnostic(span=$e, message="police-hors-design-system : pas de police hors du design system ; les polices viennent de @katalyx/design (classes font-titre, font-texte, font-code), voir doc/socle/fondations/typographie.md", severity="error")
+}

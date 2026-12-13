@@ -1,0 +1,24 @@
+// police-hors-design-system (Floor) : aucune police hors des trois du Socle, qui viennent du paquet.
+// Ni `font-family` écrite en dur (seul `var(--k-police-…)` passe), ni famille dans un `font`
+// abrégé, ni `@font-face` du Support, ni `@import` d'un service de polices.
+language css
+
+or {
+  CssDeclaration() as $d where {
+    or {
+      and {
+        $d <: r"(?is)\s*font-family\s*:.*",
+        not $d <: r"(?is)\s*font-family\s*:\s*(?:var\([^)]*\)|inherit|initial|unset)\s*(?:!important)?\s*;?\s*"
+      },
+      $d <: r"(?is)\s*font\s*:.*(?:['\x22]|\b(?:serif|sans-serif|monospace|system-ui|ui-[a-z-]+|cursive)\b).*"
+    }
+  },
+  CssAtRule() as $d where {
+    or {
+      $d <: r"(?is)\s*@font-face\b.*",
+      $d <: r"(?is)\s*@import\b.*(?:fonts\.googleapis\.com|fonts\.bunny\.net|use\.typekit\.net|@fontsource).*"
+    }
+  }
+} where {
+  register_diagnostic(span=$d, message="police-hors-design-system : pas de police hors du design system ; les polices viennent de @katalyx/design (var(--k-police-titre), font-texte), voir doc/socle/fondations/typographie.md", severity="error")
+}

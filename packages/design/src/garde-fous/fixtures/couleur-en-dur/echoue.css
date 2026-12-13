@@ -1,0 +1,7 @@
+.carte {
+  color: rgb(22 17 16);
+}
+
+.titre {
+  @apply text-white;
+}
