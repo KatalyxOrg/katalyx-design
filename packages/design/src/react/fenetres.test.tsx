@@ -153,7 +153,7 @@ describe('Panneau', () => {
       <Ouvrable>
         {(ouvert, changer) => (
           <Panel open={ouvert} onOpenChange={changer} title="Fiche du lead">
-            <p>Société : Atelier Lumière</p>
+            <p>Société : Cabinet comptable</p>
           </Panel>
         )}
       </Ouvrable>,
@@ -172,7 +172,7 @@ describe('Panneau', () => {
     render(
       <>
         <Panel open onOpenChange={() => {}} title="Fiche du lead">
-          <p>Société : Atelier Lumière</p>
+          <p>Société : Cabinet comptable</p>
         </Panel>
         <Button>Lead suivant</Button>
       </>,
@@ -186,7 +186,7 @@ describe('Panneau', () => {
     render(
       <>
         <Panel open onOpenChange={() => {}} title="Fiche du lead">
-          <p>Société : Atelier Lumière</p>
+          <p>Société : Cabinet comptable</p>
         </Panel>
         <Panel modal open onOpenChange={() => {}} title="Prendre rendez-vous">
           <TextField label="Date" type="date" />

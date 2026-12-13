@@ -7,15 +7,19 @@ import { violationsAxe } from './essai.tsx'
 import { Button, Menu, type MenuItem, Tooltip } from './index.ts'
 
 const declencheur = () => screen.getByRole('button', { name: 'Actions' })
-const lignes = () =>
-  [...document.querySelectorAll('[role^="menuitem"]')].map((l) => l.textContent)
+const lignes = () => [...document.querySelectorAll('[role^="menuitem"]')].map((l) => l.textContent)
 
 function MenuDActions({ choisir = () => {} }: { choisir?: (id: string) => void }) {
   const [archives, setArchives] = useState(false)
   const items: MenuItem[] = [
     { label: 'Renommer', icon: <Pencil />, onSelect: () => choisir('renommer') },
     { label: 'Archiver', icon: <Archive />, onSelect: () => choisir('archiver'), disabled: true },
-    { type: 'checkbox', label: 'Montrer les archivés', checked: archives, onCheckedChange: setArchives },
+    {
+      type: 'checkbox',
+      label: 'Montrer les archivés',
+      checked: archives,
+      onCheckedChange: setArchives,
+    },
     { type: 'separator' },
     { label: 'Supprimer', icon: <Trash2 />, danger: true, onSelect: () => choisir('supprimer') },
   ]
@@ -123,7 +127,9 @@ describe('Menu', () => {
     render(<Filtre />)
     await userEvent.click(screen.getByRole('button', { name: 'Source' }))
     const salon = await screen.findByRole('menuitemradio', { name: 'Salon' })
-    expect(screen.getByRole('menuitemradio', { name: 'Toutes' }).getAttribute('aria-checked')).toBe('true')
+    expect(screen.getByRole('menuitemradio', { name: 'Toutes' }).getAttribute('aria-checked')).toBe(
+      'true',
+    )
     await userEvent.click(salon)
     await userEvent.click(screen.getByRole('button', { name: 'Source' }))
     expect(

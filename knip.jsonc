@@ -23,14 +23,26 @@
   "ignoreBinaries": ["uv", "pdffonts", "pdfinfo", "pdftotext"],
   "workspaces": {
     ".": {
-      // Les commandes de l’usine (`pnpm verifier`, `pnpm release`), lancées par le package.json.
-      "entry": ["scripts/*.ts"]
+      // Les commandes de l’usine (`pnpm verifier`, `pnpm release`), lancées par le package.json ;
+      // les Planches, lues sur le disque par leur construction et par la suite des captures.
+      "entry": [
+        "scripts/*.ts",
+        "planches/*.planche.tsx",
+        "planches/montage.tsx",
+        "planches/planches.css",
+        "planches/captures/*.captures.ts",
+        "planches/captures/playwright.config.ts"
+      ],
+      // Tailwind est lancé par son binaire (`planches/construire.ts`) ; Playwright, dans l’image
+      // Docker, par `node_modules/@playwright/test/cli.js`.
+      "ignoreDependencies": ["@tailwindcss/cli"]
     },
     "packages/design": {
       // Les fixtures des plugins GritQL imitent le code d’un Support, que Biome lit.
       "ignore": ["src/garde-fous/fixtures/**"],
-      // Biome est lancé par son binaire, résolu par `require.resolve` dans `src/garde-fous/biome.ts`.
-      "ignoreDependencies": ["@biomejs/biome"]
+      // Biome est lancé par son binaire, résolu par `require.resolve` dans `src/garde-fous/biome.ts` ;
+      // happy-dom est l’environnement du projet Vitest `react`, déclaré à la racine.
+      "ignoreDependencies": ["@biomejs/biome", "happy-dom"]
     }
   }
 }

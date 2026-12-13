@@ -57,9 +57,10 @@ function PanneauEnPage({
   const id = useId()
   const aside = useRef<HTMLElement>(null)
   const corps = useRef<HTMLDivElement>(null)
-  const pied = useRef<HTMLDivElement>(null)
   const fermer = () => onOpenChange(false)
-  useOuverture({ conteneur: aside, modal: false, initialFocus, zones: [corps, pied] })
+  // Non modal : le focus va au premier champ du corps, sinon au Panneau lui-même, jamais à l'action
+  // de son pied.
+  useOuverture({ conteneur: aside, modal: false, initialFocus, zones: [corps] })
   return (
     <aside
       ref={aside}
@@ -101,10 +102,7 @@ function PanneauEnPage({
         {children}
       </div>
       {footer && (
-        <div
-          ref={pied}
-          className="flex flex-wrap items-center justify-end gap-2 border-t border-solid border-trait px-5 py-4"
-        >
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-solid border-trait px-5 py-4">
           {footer}
         </div>
       )}

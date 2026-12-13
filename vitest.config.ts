@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 // L'usine (la chaîne et ses scripts) est un projet ; chaque paquet de `packages/` en sera un autre.
@@ -8,7 +9,12 @@ export default defineConfig({
       {
         test: {
           name: 'usine',
-          include: ['chaine/**/*.test.ts', 'scripts/**/*.test.ts', 'coherence/**/*.test.ts'],
+          include: [
+            'chaine/**/*.test.ts',
+            'scripts/**/*.test.ts',
+            'coherence/**/*.test.ts',
+            'planches/**/*.test.ts',
+          ],
         },
       },
       // La commande `katalyx-doc` : chaque test lance Chrome (Playwright) et poppler.
@@ -21,7 +27,9 @@ export default defineConfig({
           name: 'react',
           include: ['src/react/**/*.test.tsx'],
           environment: 'happy-dom',
-          setupFiles: ['src/react/essai.tsx'],
+          setupFiles: [
+            fileURLToPath(new URL('packages/design/src/react/essai.tsx', import.meta.url)),
+          ],
         },
       },
     ],
