@@ -1,0 +1,96 @@
+# Inventaire d'Éditorial
+
+La liste des Composants, des Modèles et des Formes de la Déclinaison Éditorial, et leur priorité. Elle a la forme de l'inventaire de Produit, avec deux colonnes propres à Éditorial : **Rendus** (`écran`, `A4`, `diapo`) et **Orange** (`chiffre` : le chiffre décisif et le Billet ; `repère` : le carré orange des Puces et du Surtitre ; `—`). Décidé au ticket [Inventaire des Composants et Modèles Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/17), consigné dans l'[ADR 0016](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0016-inventaire-editorial.md).
+
+- **Chaque Forme est un Support Éditorial** : un élément présent dans deux Formes remplit la règle du deuxième Support. katalyx.fr en est un de plus ; ce qui n'appartient qu'à lui reste dans son dépôt.
+- **P1** : présente dans deux Supports, ou nécessaire à la preuve du Pilote `katalyx-doc` (un mémo réel reproduit en « Aplats »). L'ordre des P1 est celui de la migration des Formes du Pilote : le mémo d'abord, puis la proposition.
+- **Le seul code partagé est celui de la plateforme `doc`** : le balisage et les classes `k-` en BEM de chaque Composant P1, livrés par le paquet avec la commande `katalyx-doc` (`packages/design/doc/`). Le site code ses Composants à partir des Fiches et des jetons.
+- **Un Modèle n'a jamais de code dans le paquet** : sa Fiche, et l'exemple de Forme qui le montre (repéré par `data-k-modele`).
+- **Une Forme n'a pas de Fiche** : elle vit dans le skill `katalyx-doc` (`skills/katalyx-doc/formes/<identifiant>/`), avec son document d'exemple, rendu et vérifié en CI.
+- **Un Composant Éditorial se vérifie par les exemples** des Formes qui l'emploient, rendus par `katalyx-doc` : il n'a pas de Planche (ADR 0015). Chaque Composant et chaque Modèle P1 figure dans l'exemple d'au moins une Forme P1.
+
+## P1
+
+Dans l'ordre de la migration des Formes du Pilote : ce que la première page du mémo emploie, puis le corps du mémo, puis ce que la proposition ajoute.
+
+| Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
+|---|---|---|---|---|---|---|
+| Composant | Couverture | `k-couverture` | écran, A4 | P1 | — | `.hero`, `.a-top`, `.cover-title` ; aplat d'encre, X géant comme Temps fort |
+| Composant | Métadonnées | `k-meta` | écran, A4, diapo | P1 | — | `.hero__meta`, `.meta`, `.kv`, `.a-meta` (`<dl>`) |
+| Composant | Mention de diffusion | `k-diffusion` | écran, A4 | P1 | — | `.badge-internal` |
+| Composant | Pied de page | `k-pied` | A4, diapo | P1 | — | pieds `@page` et `::after` ; « titre · n / N » est écrit par la chaîne |
+| Composant | Section | `k-section` | écran, A4 | P1 | — | `.bloc` ; numéro dans un carré noir |
+| Composant | Surtitre | `k-surtitre` | écran, A4, diapo | P1 | repère | `.eyebrow`, `.kicker` |
+| Composant | Puces | `k-puces` | écran, A4, diapo | P1 | repère | `ul.sq`, `.puces` ; les puces rondes disparaissent |
+| Composant | Sommaire | `k-sommaire` | écran, A4 | P1 | — | `.toc`, panneau `recap` ; cliquable, sans numéros de page |
+| Composant | Chiffres clés | `k-chiffres` | écran, A4, diapo | P1 | chiffre | `.kpis`, `.big`, `.a-fig`, `.bandeau__chiffres`, `Facts` ; seul le décisif est orange |
+| Composant | Aplat | `k-aplat` | écran, A4, diapo | P1 | — | `.encart`, `.box.dark`, `.banner`, `.bandeau`, `.card.dark` |
+| Composant | Phrase-clé | `k-phrase` | écran, A4, diapo | P1 | — | callout « en une phrase », `.a-phrase`, `.bandeau__promesse` |
+| Composant | Encadré | `k-encadre` | écran, A4 | P1 | — | `.callout.*`, `.alerte`, `.box`, `.note`, `.encadre` |
+| Composant | Tableau | `k-tableau` | écran, A4, diapo | P1 | — | `.tableau`, `.a-tab` ; en-tête en aplat, chiffres tabulaires |
+| Composant | Statut | `k-statut` | écran, A4, diapo | P1 | — | `.tag g/y`, `.badge--*`, `.pastille` ; carré et libellé, jamais orange |
+| Composant | Barre des statuts | `k-barre-statuts` | écran, A4, diapo | P1 | — | `.legend`, `.legende-certitude` ; calculée à partir du Tableau |
+| Composant | Frise | `k-frise` | écran, A4, diapo | P1 | — | `.agenda`, `.timeline`, `.creneaux`, `.phases`, `.weeks`, `.frise`, `.a-der` |
+| Composant | Étapes | `k-etapes` | écran, A4, diapo | P1 | — | `ol.steps`, `.steps4`, `.a-ol` ; numéros dans un carré noir |
+| Composant | Grille | `k-grille` | écran, A4, diapo | P1 | — | `.cards`, `.grid2/3`, `.cols2/3`, `.cards3` ; sans cadre ni rayon |
+| Composant | Comparaison | `k-comparaison` | écran, A4, diapo | P1 | — | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat |
+| Composant | Billet | `k-billet` | écran, A4 | P1 | chiffre | `OfferTicket`, `.prices`, `.scen .price` ; uniquement pour un prix |
+| Composant | Figure | `k-figure` | écran, A4, diapo | P1 | — | `figure.figure`, `.capture`, `.b-photo` ; légende, `alt` exigé, emplacement visible si l'image manque |
+| Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
+| Composant | Contact | `k-contact` | écran, A4, diapo | P1 | — | `.contact` |
+| Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
+| Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
+| Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` |
+| Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |
+| Forme | Proposition | `proposition` | écran, A4 | P1 | — | `formes/proposition.html` de l'ancien skill |
+| Forme | Mémoire technique | `memoire-technique` | écran, A4 | P1 | — | `formes/memoire-technique.html` de l'ancien skill |
+| Forme | Rapport | `rapport` | écran, A4 | P1 | — | `formes/rapport.html` de l'ancien skill |
+| Forme | Compte-rendu | `compte-rendu` | écran, A4 | P1 | — | `formes/compte-rendu.html` de l'ancien skill |
+| Forme | Programme de formation | `programme-de-formation` | écran, A4 | P1 | — | les programmes des formations et du site |
+| Forme | Présentation | `presentation` | diapo | P1 | — | le diaporama des formations (`katalyx-slides.css`) |
+
+## P2
+
+Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxième Support en a besoin.
+
+| Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
+|---|---|---|---|---|---|---|
+| Composant | Citation | `k-citation` | écran, A4, diapo | P2 | — | `blockquote` des Formes |
+| Composant | Liste de contrôle | `k-controle` | écran, A4 | P2 | — | `.check`, `.options` ; interrupteurs mémorisés à l'écran, case vide à l'impression |
+| Composant | À dire | `k-a-dire` | écran, A4 | P2 | — | `.dire` de l'atelier |
+| Composant | Barres | `k-barres` | écran, A4, diapo | P2 | — | barres horizontales des rapports |
+| Composant | Schéma | `k-schema` | écran, A4, diapo | P2 | — | `.sch-*` ; vocabulaire des SVG à unifier |
+| Composant | Lignes | `k-lignes` | écran, A4 | P2 | — | `.lignes` |
+| Composant | Étiquette | `k-etiquette` | écran, A4, diapo | P2 | — | `.tag` neutre |
+| Modèle | Page de prix | — | écran, A4 | P2 | — | page « Tarifs et modalités » des programmes |
+| Modèle | Dernière page | — | A4, diapo | P2 | — | dernière page des programmes, dernière diapositive |
+| Modèle | Diapositive de consigne | — | diapo | P2 | — | diapositive d'exercice des formations |
+| Forme | Atelier | `atelier` | écran, A4 | P2 | — | `formes/atelier.html` de l'ancien skill |
+| Forme | Préparation | `preparation` | écran, A4 | P2 | — | `formes/preparation.html` de l'ancien skill |
+| Forme | Guide d'équipe | `guide-equipe` | écran, A4 | P2 | — | `formes/guide-equipe.html` de l'ancien skill |
+| Forme | Fiche | `fiche` | écran, A4 | P2 | — | `formes/fiche.html` de l'ancien skill |
+| Forme | Plan formateur | `plan-formateur` | écran, A4 | P2 | — | le plan formateur des formations |
+| Forme | Guide stagiaire | `guide-stagiaire` | écran, A4 | P2 | — | `guide.html` des formations |
+| Forme | Évaluation | `evaluation` | écran, A4 | P2 | — | `evaluation.html` des formations |
+| Forme | Aide-mémoire | `aide-memoire` | écran, A4 | P2 | — | `aide_memoire.html` des formations |
+| Forme | Note de recherche | `note-de-recherche` | écran, A4 | P2 | — | rendu du skill `research` ; hors de la spec #23 |
+| Forme | Revue d'architecture | `revue-architecture` | écran, A4 | P2 | — | rendu d'un skill interne ; hors de la spec #23 |
+| Forme | Spec | `spec` | écran, A4 | P2 | — | rendu d'un skill interne ; hors de la spec #23 |
+| Forme | Diagnostic | `diagnostic` | écran, A4 | P2 | — | rendu d'un skill interne ; hors de la spec #23 |
+| Forme | Carte de route | `carte-de-route` | écran, A4 | P2 | — | rendu d'un skill interne ; hors de la spec #23 |
+| Forme | Revue de code | `revue-de-code` | écran, A4 | P2 | — | rendu d'un skill interne ; hors de la spec #23 |
+
+## P3
+
+| Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
+|---|---|---|---|---|---|---|
+| Composant | Photo légendée | `k-photo` | écran, A4 | P3 | — | photos légendées comme un reportage (ADR 0004), faute de vraie photo |
+| Composant | Récapitulatif latéral | `k-recapitulatif` | écran | P3 | — | panneau `aside.recap` de l'ancien skill (horloge, progression) |
+
+## Hors inventaire
+
+- Ce qui n'existe que dans une Forme : champs des évaluations, tickets et hypothèses du skill, bande des livrables d'un appel d'offres.
+- La maquette de conversation `.chat`, à émojis (ADR 0012).
+- Le marqueur `[À compléter]`, qui est une vérification de la chaîne (`a-completer-restant`).
+- La diapositive en aplat orange (« partage coupé »), écartée : un aplat orange fait de l'orange un fond, pas un signal.
+- Ce qui n'appartient qu'à katalyx.fr : mega-menu, FAQ, avis, logos clients, cas clients, formulaires, cookies, écran d'agent, briques `ui/`, footer et son halo.

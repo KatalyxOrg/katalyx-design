@@ -1,0 +1,39 @@
+/*
+ * Pied de page (`k-pied`) : la fin sobre d'un document, logo et mention en aplat. Le pied courant
+ * « titre · n / N » de chaque page A4 est écrit par katalyx-doc dans le @page, pas ici.
+ */
+.k-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-espace-5);
+  margin: var(--k-espace-8) 0 0;
+  padding: var(--k-espace-6);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat-secondaire);
+  font-size: var(--k-rendu-legende);
+  break-inside: avoid;
+}
+
+.k-pied__logo {
+  display: block;
+  width: var(--k-logo-largeur);
+  height: auto;
+}
+
+.k-pied__mention {
+  max-width: 34em;
+  margin: 0;
+}
+
+/* Sur une diapositive : une ligne posée en bas à droite, sur le fond, logo noir. */
+.k-pied--diapo {
+  position: absolute;
+  right: var(--k-marge-page);
+  bottom: var(--k-espace-6);
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--k-texte-secondaire);
+}

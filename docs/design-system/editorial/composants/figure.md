@@ -1,0 +1,85 @@
+---
+nom: Figure
+identifiant: [k-figure]
+statut: Spécifiée
+resume: Une image ou un schéma et sa légende, avec un emplacement visible tant que l'image manque.
+rendus: [écran, A4, diapo]
+orange: —
+lies: [Section]
+---
+
+# Figure
+
+## Usage
+
+Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une capture d'écran, un graphique. Chaque Figure a sa légende, qui dit ce qu'il faut y voir.
+
+- Un schéma s'écrit en SVG dans le document, avec les rôles d'Éditorial pour couleurs : il reste net à l'impression et ne fait aucune requête.
+- Une image (capture, photo) s'embarque en data URI : le document reste autonome (`document-non-autonome`).
+- Une image qui manque encore se pose comme un emplacement visible : le rendu refuse alors le document tant qu'il reste (`a-completer-restant`). Rien n'est remplacé par une image d'illustration.
+
+## Anatomie
+
+- `k-figure` : un `<figure>`.
+- L'image (`<img>` avec `alt`) ou le schéma (`<svg role="img" aria-label="…">`), à pleine largeur de la colonne au plus.
+- `k-figure__legende` : un `<figcaption>`, au corps de la légende du rendu, en `texte-secondaire`.
+- `k-figure__emplacement` : à la place de l'image, un bloc sur le fond discret qui dit ce qui manque, avec le marqueur `[À compléter : …]`.
+
+## Variantes
+
+- Image : `<img>` en data URI.
+- Schéma : `<svg>` en ligne.
+- Emplacement : `k-figure__emplacement`, pour un brouillon seulement.
+
+## Comportement
+
+Aucune interactivité.
+
+## Impression
+
+- Une Figure ne se coupe jamais, légende comprise : `break-inside: avoid`.
+- Une Figure plus haute qu'une demi-page A4 se réduit, ou passe sur une Section qui commence une page (`k-section--saut`).
+
+## Rédaction
+
+- **Règle** · Reflex · relecture : la légende dit ce que la Figure montre et ce qu'il faut en retenir (« La chaîne : un HTML en entrée, un HTML et un PDF vérifiés en sortie »), pas « Figure 1 ».
+- **Règle** · Floor · relecture `rien-d-invente` : aucune image générée pour illustrer, aucune capture retouchée ; une image qui manque reste un emplacement `[À compléter : …]`.
+
+## Accessibilité
+
+- Toute image porte un `alt` qui dit ce qu'elle apporte, vide (`alt=""`) seulement si la légende dit tout (`alt-manquant`, vérification 9 de `katalyx-doc`).
+- Un schéma SVG porte `role="img"` et un `aria-label` (ou un `<title>`) qui en donne le sens ; un SVG purement décoratif porte `aria-hidden="true"`.
+- Le texte d'un schéma est du texte SVG, dans les polices du Socle : il passe les vérifications de glyphes et de typographie.
+
+## À faire / À éviter
+
+- **À faire** · Floor · katalyx-doc, test `alt-manquant` : donner à chaque image un `alt`, à chaque schéma un `aria-label`.
+- **À éviter** · Floor · katalyx-doc `image-cassee` : livrer une Figure dont l'image ne se charge pas.
+- **À faire** · Floor · katalyx-doc `a-completer-restant` : poser un emplacement `[À compléter : …]` tant que l'image manque, et le remplacer avant de livrer.
+- **À éviter** · Floor · katalyx-doc `document-non-autonome` : lier une image par une adresse réseau au lieu de l'embarquer.
+- **À éviter** · Floor · relecture `imagerie-ia` : illustrer par un cerveau, un robot ou une étincelle.
+
+## Jetons consommés
+
+`texte-secondaire`, `fond-discret`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`, `espace-5`. Un schéma prend en plus `texte`, `trait`, `aplat` et `sur-aplat` pour ses traits et ses boîtes.
+
+## Balisage
+
+Une image, un schéma, ou l'emplacement d'une image à venir ; chacun avec sa légende.
+
+```html
+<figure class="k-figure">
+  <img src="data:image/png;base64,…" alt="La page d'accueil de katalyx.fr, à l'écran">
+  <figcaption class="k-figure__legende">La page d'accueil, telle qu'elle s'affiche à la première visite.</figcaption>
+</figure>
+
+<figure class="k-figure">
+  <svg viewBox="0 0 600 120" role="img" aria-label="Un HTML entre dans katalyx-doc, qui livre un HTML et un PDF vérifiés">…</svg>
+  <figcaption class="k-figure__legende">La chaîne : une source, deux livrables vérifiés.</figcaption>
+</figure>
+
+<figure class="k-figure">
+  <div class="k-figure__emplacement">[À compléter : capture de l'écran de connexion]</div>
+  <figcaption class="k-figure__legende">L'écran de connexion.</figcaption>
+</figure>
+```
