@@ -1,0 +1,31 @@
+# katalyx-design
+
+Le design system de Katalyx : ce qui fait qu'un document, une page ou un écran se reconnaît comme Katalyx, et comment cela s'applique à chaque support.
+
+## Structure
+
+**Design system Katalyx**:
+L'unique design system de la marque Katalyx, fait d'un Socle et de deux Déclinaisons. On dit « le design system ».
+_Avoid_: charte (qui n'en est qu'une source), les design systems (au pluriel)
+
+**Socle**:
+Ce qui vaut pour tout Support Katalyx, quelle que soit la Déclinaison : identité, logo, jetons primitifs, rédaction, accessibilité, règles.
+_Avoid_: base, noyau, core, fondation commune
+
+**Déclinaison**:
+L'application du Socle à une famille de Supports qui partagent un usage. Il y en a deux : Éditorial et Produit (noms provisoires).
+_Avoid_: thème, variante, sous-design-system, direction
+
+**Éditorial** (nom provisoire):
+La Déclinaison des Supports qu'on lit, qu'on imprime ou qu'on présente : katalyx.fr, mémos d'analyse, programmes de formation, propositions et devis, présentations.
+_Avoid_: public, marketing, contenu
+
+**Produit** (nom provisoire):
+La Déclinaison des Supports qu'on utilise pour travailler : les SaaS internes (kstart, parkour, katapulse…) et les apps Flutter de Katalyx.
+_Avoid_: SaaS, app, interne
+
+## Ce qui consomme le design system
+
+**Support**:
+Un type de livrable ou une application qui porte l'identité Katalyx et applique le design system (un mémo d'analyse, katalyx.fr, parkour…).
+_Avoid_: consommateur, projet, média

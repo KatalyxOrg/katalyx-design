@@ -1,6 +1,6 @@
 # katalyx-design
 
-Les design systems de Katalyx : celui des contenus publics (katalyx.fr, mémos d'analyse en HTML, programmes de formation) et celui des SaaS internes (kstart, parkour…). Le design system de Kather (`../kather/docs/design-system/`) sert de référence de méthode.
+Le design system de Katalyx : un Socle commun et deux Déclinaisons, Éditorial (katalyx.fr, mémos d'analyse, programmes de formation, propositions, présentations) et Produit (SaaS internes comme kstart et parkour, apps Flutter). Vocabulaire dans `GLOSSARY.md`. Le design system de Kather (`../kather/docs/design-system/`) sert de référence de méthode.
 
 ## Conventions
 
