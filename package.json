@@ -10,10 +10,12 @@
     "verifier": "node scripts/verifier.ts",
     "design:tokens": "node chaine/design-tokens.ts",
     "polices": "uv run --no-project --python 3.12 --with fonttools==4.66.1 --with brotli==1.1.0 python chaine/polices/polices.py",
+    "katalyx-doc": "node packages/design/src/doc/bin.ts",
+    "exemples": "node scripts/exemples.ts",
     "release": "node scripts/release.ts",
     "format": "biome check --write .",
     "lint": "biome check .",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p packages/design/tsconfig.json",
     "test": "vitest run --testTimeout=15000 --hookTimeout=15000",
     "knip": "knip --no-progress"
   },

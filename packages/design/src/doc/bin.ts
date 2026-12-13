@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// La commande `katalyx-doc` du paquet (récits 32 et 33, ADR 0010 et 0014) : un HTML autonome en
+// entrée, le HTML livré et son PDF en sortie, après les douze vérifications Floor. Aucune option ne
+// contourne une vérification. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est
+// refusé, 2 si la commande est mal appelée.
+import { relative } from 'node:path'
+import { parseArgs } from 'node:util'
+import { rendre } from './rendre.ts'
+
+const USAGE = `usage : katalyx-doc <document.html> [--sortie <dossier>]
+
+Rend un document Éditorial : le HTML livré (feuille et polices du paquet embarquées) et son PDF,
+écrits dans --sortie (par défaut livrable/, à côté du document) seulement si les douze
+vérifications passent. Sinon, le livrable précédent est conservé.`
+
+/** Au-delà, les fautes d'une vérification sont résumées. */
+const FAUTES_MONTREES = 20
+
+function lireLesArguments() {
+  try {
+    return parseArgs({
+      options: { sortie: { type: 'string' }, aide: { type: 'boolean', short: 'h' } },
+      allowPositionals: true,
+    })
+  } catch (e) {
+    console.error(`katalyx-doc : ${e instanceof Error ? e.message : String(e)}\n\n${USAGE}`)
+    process.exit(2)
+  }
+}
+
+const arguments_ = lireLesArguments()
+if (arguments_.values.aide) {
+  console.log(USAGE)
+  process.exit(0)
+}
+const [source, ...reste] = arguments_.positionals
+if (source === undefined || reste.length > 0) {
+  console.error(USAGE)
+  process.exit(2)
+}
+
+const rendu = await rendre(source, { sortie: arguments_.values.sortie })
+if (rendu.erreur) {
+  console.error(`katalyx-doc : ${rendu.erreur}`)
+  process.exit(1)
+}
+
+const lignes = [`katalyx-doc : ${source}`]
+for (const v of rendu.verifications) {
+  const signe = { ok: '✓', echec: '✗', 'non-lancee': '–' }[v.etat]
+  lignes.push(
+    `  ${signe} ${String(v.numero).padStart(2)}. ${v.nom}${v.etat === 'non-lancee' ? ' : non lancée' : ''}`,
+  )
+  for (const f of v.fautes.slice(0, FAUTES_MONTREES))
+    lignes.push(`       [${f.regle}] ${f.message}`)
+  if (v.fautes.length > FAUTES_MONTREES)
+    lignes.push(`       … et ${v.fautes.length - FAUTES_MONTREES} autres`)
+}
+if (rendu.ok) {
+  lignes.push(`HTML : ${relative(process.cwd(), rendu.html ?? '')}`)
+  lignes.push(
+    `PDF  : ${relative(process.cwd(), rendu.pdf ?? '')} (${rendu.pages} page${rendu.pages === 1 ? '' : 's'})`,
+  )
+  console.log(lignes.join('\n'))
+} else {
+  const echecs = rendu.verifications.filter((v) => v.etat === 'echec').length
+  lignes.push(
+    `Rendu refusé : ${echecs} vérification${echecs > 1 ? 's' : ''} en échec. Le livrable précédent est conservé.`,
+  )
+  console.error(lignes.join('\n'))
+  process.exit(1)
+}
