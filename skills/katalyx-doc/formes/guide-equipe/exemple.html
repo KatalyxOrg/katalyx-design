@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « guide d'équipe » (ADR 0016). Contenu réel, sur Katalyx elle-même :
+  l'installation des garde-fous du design system dans un Support, telle que le README du paquet
+  @katalyx/design la décrit (ticket #30). Aucun client. Rendu et vérifié en CI par `pnpm exemples`
+  (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d'équipe : installer les garde-fous du design system</title>
+</head>
+<body>
+
+<header class="k-couverture">
+  <div class="k-couverture__haut">
+    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    <p class="k-diffusion">Interne, pour l'équipe d'un Support</p>
+  </div>
+  <h1 class="k-couverture__titre">Installer les garde-fous du design system dans votre Support</h1>
+  <p class="k-couverture__chapo">Quatre étapes dans une seule PR : le paquet et les skills, la commande init, l'absorption de l'existant, puis l'étape du workflow de déploiement. À la fin, vous nous renvoyez trois éléments.</p>
+</header>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#attendu"><span class="k-sommaire__numero">00</span><span class="k-sommaire__intitule">Ce que le design system attend</span></a></li>
+    <li><a class="k-sommaire__lien" href="#etape-1"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Installer le paquet et les skills</span></a></li>
+    <li><a class="k-sommaire__lien" href="#etape-2"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Lancer init</span></a></li>
+    <li><a class="k-sommaire__lien" href="#etape-3"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Absorber l'existant</span></a></li>
+    <li><a class="k-sommaire__lien" href="#etape-4"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Bloquer le déploiement</span></a></li>
+    <li><a class="k-sommaire__lien" href="#envoi"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Ce que vous nous renvoyez</span></a></li>
+  </ol>
+</nav>
+
+<section class="k-section" id="attendu">
+  <h2 class="k-section__titre"><span class="k-section__numero">00</span> Ce que le design system attend</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Ce qui est attendu</th><th scope="col">Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Le paquet et les skills à la même version</th><td>Le skill décrit les règles du paquet installé ; <code>design:check</code> refuse un écart.</td></tr>
+      <tr><th scope="row">La Déclinaison du Support déclarée</th><td>Les règles actives ne sont pas les mêmes pour Éditorial et Produit.</td></tr>
+      <tr><th scope="row">L'historique complet en CI</th><td>Le Cliquet compare la branche à sa base, qu'il lit dans l'historique.</td></tr>
+    </tbody>
+  </table>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Le réglage qui casse tout</p>
+    <p>L'absorption de l'existant n'est possible que dans la PR qui installe les garde-fous, ou qui monte le paquet. Faites les quatre étapes dans la même PR : une règle déjà active n'absorbe plus rien.</p>
+  </aside>
+</section>
+
+<section class="k-section" id="etape-1">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Installer le paquet et les skills</h2>
+  <p class="k-surtitre">Étape 1, 5 min</p>
+  <p>À la racine du Support, remplacez la version par celle à installer :</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Installer</p></div>
+    <pre class="k-code__contenu"><code>npm install --save-exact @katalyx/design
+npx skills add KatalyxOrg/katalyx-design#v&lt;version&gt; --skill design-system</code></pre>
+  </div>
+  <p>Un Support qui produit des documents installe aussi le skill katalyx-doc, au même tag.</p>
+</section>
+
+<section class="k-section" id="etape-2">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Lancer init</h2>
+  <p class="k-surtitre">Étape 2, 5 min</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Initialiser</p></div>
+    <pre class="k-code__contenu"><code>npx katalyx-design init --declinaison produit</code></pre>
+  </div>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Ce que init écrit, et seulement cela. On le relance à chaque montée du paquet.</caption>
+    <thead><tr><th scope="col">Fichier</th><th scope="col">Ce qui y est écrit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">package.json</th><td>Le script <code>design:check</code>, qui lance katalyx-design verifier.</td></tr>
+      <tr><th scope="row">.claude/settings.json</th><td>Les hooks PostToolUse et Stop de Claude Code, fusionnés avec ceux du Support.</td></tr>
+      <tr><th scope="row">katalyx-design.json</th><td>La Déclinaison, les règles actives et le Cliquet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="etape-3">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Absorber l'existant</h2>
+  <p class="k-surtitre">Étape 3, 10 min</p>
+  <p>Lancez d'abord la vérification pour voir ce qu'elle relève, puis absorbez les règles qui échouent. Le Cliquet garde leur compte et ne fera ensuite que baisser.</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Vérifier, puis absorber</p></div>
+    <pre class="k-code__contenu"><code>npm run design:check
+npx katalyx-design verifier --absorber=rayon-en-dur,couleur-en-dur</code></pre>
+  </div>
+  <details class="k-encadre k-encadre--repliable">
+    <summary class="k-encadre__titre">Une règle Floor échoue sur du code juste</summary>
+    <p>Une règle Floor n'a jamais de Levée. Arrêtez-vous et signalez-la par une issue sur katalyx-design, avec le fichier et la ligne.</p>
+  </details>
+</section>
+
+<section class="k-section" id="etape-4">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Bloquer le déploiement</h2>
+  <p class="k-surtitre">Étape 4, 10 min</p>
+  <p><code>design:check</code> entre dans le workflow du Support, après l'installation des dépendances et avant la construction de l'image. Le dépôt est cloné en entier.</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Workflow de déploiement</p></div>
+    <pre class="k-code__contenu"><code>      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npm ci
+      - run: npm run design:check</code></pre>
+  </div>
+</section>
+
+<section class="k-section" id="envoi">
+  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Ce que vous nous renvoyez</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Quoi</th><th scope="col">Où le trouver</th><th scope="col">Comment</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Le lien de la PR</th><td>Sur GitHub</td><td>Dans le message ci-dessous</td></tr>
+      <tr><th scope="row">Les comptes absorbés</th><td>katalyx-design.json, entrée du Cliquet</td><td>Copiés dans le message</td></tr>
+      <tr><th scope="row">La sortie de <code>design:check</code></th><td>Le journal de la CI</td><td>Le lien du journal</td></tr>
+    </tbody>
+  </table>
+  <div class="k-code k-code--texte">
+    <div class="k-code__entete"><p class="k-code__titre">Message à envoyer</p></div>
+    <div class="k-code__contenu">Les garde-fous sont installés dans notre Support.
+PR : [lien]
+Comptes absorbés : [règle et compte, une ligne par règle]
+<code>design:check</code> en CI : [lien du journal]</div>
+  </div>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Document interne de Katalyx.</p>
+</footer>
+
+</body>
+</html>

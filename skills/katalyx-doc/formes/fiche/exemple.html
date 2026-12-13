@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « fiche » (ADR 0016). Contenu réel, sur Katalyx elle-même : le
+  pense-bête de la commande katalyx-doc du paquet @katalyx/design, d'après son contrat (ADR 0010,
+  tickets #27 et #28). Aucun client. Rendu et vérifié en CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche : rendre un document avec katalyx-doc</title>
+</head>
+<body>
+
+<header class="k-couverture">
+  <div class="k-couverture__haut">
+    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    <p class="k-diffusion">Diffusion libre</p>
+  </div>
+  <h1 class="k-couverture__titre">Rendre un document avec katalyx-doc</h1>
+  <p class="k-couverture__chapo">Quatre rubriques, à lire chacune seule : la commande, le contrat d'un document, les refus fréquents et l'interactivité permise.</p>
+</header>
+
+<section class="k-section" id="commande">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> La commande</h2>
+  <p>Un HTML entre, le HTML livré et son PDF sortent, dans <code>livrable/</code> à côté du document, ou dans le dossier donné.</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Rendre un document</p></div>
+    <pre class="k-code__contenu"><code>npx --yes --package @katalyx/design@&lt;version&gt; katalyx-doc memo.html --sortie livrable</code></pre>
+  </div>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Code de sortie</th><th scope="col">Ce qu'il veut dire</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0</th><td>Le livrable est écrit.</td></tr>
+      <tr><th scope="row">1</th><td>Le rendu est refusé ; le livrable précédent est gardé.</td></tr>
+      <tr><th scope="row">2</th><td>La commande est mal appelée.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="contrat">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Le contrat d'un document</h2>
+  <ul class="k-puces">
+    <li>Un seul fichier HTML, avec <code>lang="fr"</code> et un titre : il donne le pied de chaque page et le titre du PDF.</li>
+    <li><code>data-k-format="presentation"</code> sur la racine pour des diapositives de 960 × 540 pt ; rien pour de l'A4.</li>
+    <li>La classe <code>k-page</code> sur ce qui a une taille fixe : une diapositive, une première page.</li>
+    <li>Le logo par <code>data-k-logo</code>, sans source : la commande la pose.</li>
+    <li>Aucune ressource externe : une image s'écrit dans le fichier.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="refus">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Les refus fréquents</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Règle affichée</th><th scope="col">La cause la plus courante</th><th scope="col">La correction</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">typographie-francaise</th><td>Une espace ordinaire avant « : », « ; », « ? » ou « ! ».</td><td>Une espace insécable.</td></tr>
+      <tr><th scope="row">point-median</th><td>Un point médian employé comme séparateur.</td><td>Une virgule, un deux-points, ou une phrase de plus.</td></tr>
+      <tr><th scope="row">page-fixe-debordee</th><td>Une diapositive trop chargée.</td><td>La couper en deux, jamais réduire le texte.</td></tr>
+      <tr><th scope="row">glyphe-absent</th><td>Une coche ou un symbole hors des trois polices.</td><td>Un mot, ou un Statut.</td></tr>
+      <tr><th scope="row">a-completer-restant</th><td>Un fait encore manquant.</td><td>Le demander, puis l'écrire.</td></tr>
+      <tr><th scope="row">mots-creux</th><td>Une expression de la liste des mots creux.</td><td>Le fait concret qu'elle cachait.</td></tr>
+    </tbody>
+  </table>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Aucune option ne contourne une vérification</p>
+    <p>Corriger le document, jamais la vérification. Si elle bloque un contenu juste, le signaler par une issue sur katalyx-design.</p>
+  </aside>
+</section>
+
+<section class="k-section" id="interactivite">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> L'interactivité permise</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Composant</th><th scope="col">À l'écran</th><th scope="col">Dans le PDF</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bloc à copier</th><td>Un bouton « Copier »</td><td>Sans bouton</td></tr>
+      <tr><th scope="row">Encadré repliable</th><td>Replié, il s'ouvre au clic</td><td>Imprimé déplié</td></tr>
+      <tr><th scope="row">Frise en direct</th><td>L'étape de l'heure en aplat</td><td>Aucune étape marquée</td></tr>
+      <tr><th scope="row">Barre des statuts</th><td>Calculée à partir du Tableau</td><td>Calculée, le Tableau garde l'information</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, 67 cours Mirabeau, 13100 Aix-en-Provence. contact@katalyx.fr</p>
+</footer>
+
+</body>
+</html>
