@@ -1,0 +1,62 @@
+/*
+ * Bloc à copier (`k-code`) : un code, une commande ou un message prêt à copier. À l'écran, le
+ * JavaScript du paquet ajoute un bouton « Copier » ; l'impression le retire.
+ */
+.k-code {
+  margin: 0 0 var(--k-espace-5);
+  border: var(--k-epaisseur-trait) solid var(--k-trait);
+  break-inside: avoid;
+}
+
+.k-code__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-espace-3);
+  padding: var(--k-espace-2) var(--k-espace-4);
+  border-bottom: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+
+.k-code__titre {
+  margin: 0;
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+  color: var(--k-texte-secondaire);
+}
+
+.k-code__contenu {
+  margin: 0;
+  padding: var(--k-espace-4);
+  font-family: var(--k-police-code);
+  font-size: var(--k-rendu-cellule);
+  line-height: var(--k-interligne-corps);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Un message en français (un e-mail, une réponse) se copie aussi, mais n'est pas du code. */
+.k-code--texte .k-code__contenu {
+  font-family: var(--k-police-texte);
+  font-size: inherit;
+}
+
+.k-code__copier {
+  flex: none;
+  min-width: var(--k-cible-minimale);
+  min-height: var(--k-cible-minimale);
+  padding: 0 var(--k-espace-3);
+  border: 0;
+  border-radius: var(--k-rayon);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  font: inherit;
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+  cursor: pointer;
+}
+
+@media print {
+  .k-code__copier {
+    display: none;
+  }
+}

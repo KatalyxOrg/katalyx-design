@@ -1,0 +1,37 @@
+/* Section (`k-section`) : une partie du document, son numéro dans un carré noir. */
+.k-section {
+  margin: var(--k-espace-8) 0 0;
+}
+
+.k-section__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--k-espace-4);
+  margin: 0 0 var(--k-espace-5);
+  font-size: var(--k-rendu-titre-2);
+  line-height: var(--k-interligne-serre);
+  break-after: avoid;
+}
+
+.k-section__numero {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  font-size: 0.6em;
+  font-weight: var(--k-graisse-extra-grasse);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+@media print {
+  .k-section--saut {
+    break-before: page;
+  }
+  .k-section--saut > .k-section__titre {
+    margin-top: 0;
+  }
+}

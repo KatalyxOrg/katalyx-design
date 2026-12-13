@@ -1,0 +1,49 @@
+/* Étapes (`k-etapes`) : une suite ordonnée, chaque numéro dans un carré noir. */
+.k-etapes {
+  display: grid;
+  gap: var(--k-espace-3) var(--k-espace-6);
+  margin: 0 0 var(--k-espace-5);
+  padding: 0;
+  list-style: none;
+  counter-reset: k-etapes;
+}
+
+.k-etapes--colonnes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.k-etapes > li {
+  position: relative;
+  min-height: 1.9em;
+  padding-left: 2.6em;
+  counter-increment: k-etapes;
+  break-inside: avoid;
+}
+
+.k-etapes > li::before {
+  content: counter(k-etapes);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  font-family: var(--k-police-titre);
+  font-weight: var(--k-graisse-extra-grasse);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.k-etapes__titre {
+  display: block;
+  font-weight: var(--k-graisse-grasse);
+}
+
+@media screen and (max-width: 40rem) {
+  .k-etapes--colonnes {
+    grid-template-columns: 1fr;
+  }
+}

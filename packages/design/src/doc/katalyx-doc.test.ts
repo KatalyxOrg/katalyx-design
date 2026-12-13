@@ -149,6 +149,23 @@ describe('katalyx-doc : un document juste (suite)', () => {
   )
 
   it(
+    'accepte chaque graisse livrée : 400, 500, 600, 700 et 800 (les instances statiques)',
+    async () => {
+      const graisses = [400, 500, 600, 700, 800]
+        .map(
+          (g) =>
+            `<h2 style="font-weight: ${g}">Titre ${g}</h2><p style="font-weight: ${g}">Texte ${g}</p>`,
+        )
+        .join('\n')
+      const { chemin, sortie } = documentDEssai({ corps: graisses })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+      expect(rendu.ok).toBe(true)
+    },
+    DELAI,
+  )
+
+  it(
     'accepte la typographie française juste, le code et le texte dans une autre langue',
     async () => {
       const { chemin, sortie } = documentDEssai({

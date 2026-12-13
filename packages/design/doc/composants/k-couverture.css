@@ -1,0 +1,76 @@
+/* Couverture (`k-couverture`) : l'aplat d'encre de la première page, le X géant pour Temps fort. */
+.k-couverture {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--k-espace-8);
+  min-height: 26rem;
+  margin: 0 0 var(--k-espace-6);
+  padding: var(--k-espace-8) var(--k-marge-page);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+}
+
+/* Le X géant, ton sur ton : le symbole du logo, très grand et presque effacé dans l'aplat. */
+.k-couverture::before {
+  content: "";
+  position: absolute;
+  right: -22%;
+  bottom: -40%;
+  height: 150%;
+  aspect-ratio: 229 / 236;
+  background: url("../../logos/symbole-blanc.svg") center / contain no-repeat;
+  opacity: 0.075;
+  pointer-events: none;
+}
+
+.k-couverture > * {
+  position: relative;
+}
+
+.k-couverture__haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-espace-4);
+}
+
+.k-couverture__logo {
+  display: block;
+  width: var(--k-logo-largeur);
+  height: auto;
+}
+
+.k-couverture__titre {
+  max-width: 16em;
+  margin: 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-couverture);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: var(--k-interligne-serre);
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+  color: var(--k-sur-aplat);
+}
+
+.k-couverture__chapo {
+  max-width: 36em;
+  margin: var(--k-espace-5) 0 0;
+  font-size: var(--k-rendu-chapo);
+  line-height: var(--k-interligne-corps);
+  color: var(--k-sur-aplat-secondaire);
+}
+
+@media print {
+  .k-couverture {
+    min-height: 0;
+    break-inside: avoid;
+  }
+  /* Sur la Première page, l'aplat prend un peu plus de la moitié de la feuille. */
+  .k-page > .k-couverture {
+    height: 56%;
+    margin: 0;
+  }
+}

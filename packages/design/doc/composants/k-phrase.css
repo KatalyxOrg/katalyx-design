@@ -1,0 +1,47 @@
+/* Phrase-clé (`k-phrase`) : le document en une phrase, sous un trait d'encre. */
+.k-phrase {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 3fr;
+  gap: var(--k-espace-5);
+  margin: var(--k-espace-6) 0;
+  padding-top: var(--k-espace-4);
+  border-top: var(--k-epaisseur-indicateur) solid var(--k-aplat);
+  break-inside: avoid;
+}
+
+.k-phrase__intitule {
+  margin: 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}
+
+.k-phrase__texte {
+  margin: 0;
+  font-size: var(--k-rendu-chapo);
+  line-height: var(--k-interligne-ample);
+}
+
+/* En affiche : la phrase seule, au corps d'un titre (Diapositive en une phrase). */
+.k-phrase--affiche {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.k-phrase--affiche .k-phrase__texte {
+  max-width: 18em;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-1);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}
+
+@media screen and (max-width: 40rem) {
+  .k-phrase {
+    grid-template-columns: 1fr;
+  }
+}

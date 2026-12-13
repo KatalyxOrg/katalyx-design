@@ -1,0 +1,50 @@
+/* Billet (`k-billet`) : le prix d'une proposition, en aplat orange, texte encre ; rien d'autre. */
+.k-billet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-width: 34rem;
+  margin: 0 0 var(--k-espace-5);
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
+  break-inside: avoid;
+}
+
+.k-billet__corps,
+.k-billet__talon {
+  padding: var(--k-espace-5) var(--k-espace-6);
+}
+
+.k-billet__talon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: var(--k-epaisseur-trait) dashed var(--k-sur-accent);
+}
+
+.k-billet__libelle {
+  margin: 0;
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-billet__prix {
+  margin: var(--k-espace-1) 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-chiffre);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: var(--k-interligne-serre);
+  letter-spacing: calc(var(--k-crenage-titre) * 1em);
+}
+
+.k-billet__valeur {
+  margin: var(--k-espace-1) 0 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}
+
+.k-billet__note {
+  margin: 0;
+  font-size: var(--k-rendu-legende);
+}
