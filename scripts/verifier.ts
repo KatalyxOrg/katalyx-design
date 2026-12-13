@@ -19,8 +19,10 @@ const ETAPES: Etape[] = [
   // Biome : format et organisation des imports.
   { nom: 'biome', commande: ['pnpm', 'lint'] },
   { nom: 'typecheck', commande: ['pnpm', 'typecheck'] },
-  // Vitest : les seams (dont `pnpm design:tokens`) et le test de dérive (chaine/derive.test.ts).
+  // Vitest : les seams (dont `pnpm design:tokens` et `katalyx-doc`) et le test de dérive.
   { nom: 'vitest', commande: ['pnpm', 'test'], delaiMs: 10 * 60_000 },
+  // Le rendu vérifié des documents d'exemple des Formes, par la commande `katalyx-doc`.
+  { nom: 'exemples', commande: ['pnpm', 'exemples'], delaiMs: 10 * 60_000 },
   // Le code mort : fichiers et dépendances inutilisés.
   { nom: 'knip', commande: ['pnpm', 'knip'] },
 ]
