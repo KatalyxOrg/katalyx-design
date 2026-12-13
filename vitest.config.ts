@@ -5,7 +5,12 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     projects: [
-      { test: { name: 'usine', include: ['chaine/**/*.test.ts', 'scripts/**/*.test.ts'] } },
+      {
+        test: {
+          name: 'usine',
+          include: ['chaine/**/*.test.ts', 'scripts/**/*.test.ts', 'coherence/**/*.test.ts'],
+        },
+      },
       // La commande `katalyx-doc` : chaque test lance Chrome (Playwright) et poppler.
       { test: { name: 'design', include: ['packages/design/src/**/*.test.ts'] } },
     ],

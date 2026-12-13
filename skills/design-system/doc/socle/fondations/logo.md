@@ -1,0 +1,73 @@
+---
+nom: Logo
+statut: Brouillon
+resume: Les fichiers du logo livrés par le paquet, leurs fonds, leur taille minimale, leur zone de protection et ce qui leur est interdit.
+---
+
+# Logo
+
+## Rôle
+
+Le Logo est une **Signature** (ADR 0001) : il fait reconnaître Katalyx sur tout Support. Le design system reprend les fichiers et les règles de l'ancienne charte graphique, qu'il remplace (ADR 0002) : tailles minimales, zone de protection ×1,618, fonds, interdits.
+
+- Le logotype (« KATALYX » et « Digital Performance ») et le symbole (le X) existent en deux versions : **noire**, pour un fond clair, et **blanche**, pour un fond sombre ou un aplat. Le X et les points restent orange dans les deux.
+- Les fichiers gardent leurs couleurs d'origine (`#1B1B1E` et `#FFFFFF` pour le texte, `#E85431` pour l'orange) : on ne recolore pas une Signature. La règle `noir-ou-blanc-purs` vise la source des jetons, pas les fichiers de marque.
+- Produit n'affiche pas le logo dans la barre latérale (le nom du Support y suffit, PR:l.92 à 93) : seulement sur l'écran d'accès et dans les e-mails.
+- Elle ne fixe pas : le PNG des e-mails, décrit dans [E-mails](e-mails.md).
+
+## Règles
+
+- **Règle** · Floor · relecture `logo-deforme` : le logo se pose tel que livré par le paquet, sans le redessiner ni le recolorer.
+- **Règle** · Floor · relecture `logo-trop-petit` : le logotype fait au moins `dimension.logo-largeur-minimale` de large, le symbole `dimension.symbole-largeur-minimale`.
+- **Règle** · Floor · relecture `logo-sans-zone` : la zone de protection reste libre.
+- **Règle** · Reflex · relecture : la version noire va sur un fond clair, la blanche sur l'aplat ou un fond sombre ; jamais sur un fond qui ne tient pas l'AA avec le texte du logo.
+- **Règle** · Reflex · relecture : le X géant d'une couverture Éditoriale (le Temps fort, ADR 0004) est le symbole blanc, ton sur ton dans l'aplat d'encre : c'est la seule opacité permise, nommée par l'ADR 0004.
+
+## Échelle ou valeurs
+
+### Les fichiers
+
+| Fichier du paquet | Source (`assets/logos/`) | Emploi |
+|---|---|---|
+| `logos/logo-noir.svg` | `logo-noir.svg` (charte, « Logo-Black ») | en-tête et pied d'un document, page web sur papier, écran d'accès en clair |
+| `logos/logo-blanc.svg` | `logo-blanc.svg` (« Logo-white ») | couverture en aplat, diapositive, écran d'accès en sombre |
+| `logos/symbole-noir.svg` | `symbole-noir.svg` (« X-black ») | favicon, icône d'application, pied discret |
+| `logos/symbole-blanc.svg` | `symbole-blanc.svg` (« X-white ») | X géant de couverture |
+| `logos/logo-email.png` | rendu du logo noir sur le papier, 320 px de large | e-mails ([E-mails](e-mails.md)) |
+
+Les SVG du paquet préfixent leurs identifiants internes (`k-<nom>-`), pour qu'un logo et un symbole posés dans la même page ne se marchent pas dessus. Il n'y a pas de version monochrome : la charte la réserve à l'impression en une couleur, qu'aucun Support ne fait.
+
+### Les mesures
+
+<!-- jetons:debut logo -->
+| Jeton | Valeur | Provenance |
+|---|---|---|
+| `dimension.logo-largeur-minimale` | 140 px | charte, p. 8 ; ADR 0002 |
+| `dimension.symbole-largeur-minimale` | 32 px | charte, p. 8 ; ADR 0002 |
+<!-- jetons:fin -->
+
+- **Zone de protection** : autour du logo, un espace libre égal à 1,618 fois la hauteur du X (charte, p. 7).
+- **X géant de couverture** : 250 mm de haut, décalé de −48 mm à droite et −70 mm en bas, à 7,5 % d'opacité dans l'aplat (ED:l.73, 417).
+
+### À trancher
+
+| Question | Proposée | Autre option | Provenance |
+|---|---|---|---|
+| **LOG-1** Le prototype Éditorial affiche le logo sous la taille minimale : 7 mm de haut ≈ 120 px de large en couverture, 6 mm ≈ 103 px en diapositive. | la taille minimale vaut pour l'imprimé : au moins 37 mm de large en A4 (140 px) | une taille minimale propre à l'imprimé, plus petite (amendement de la règle de la charte) | ED:l.418, 463 |
+| **LOG-2** La version du logo pour un fond sombre de Produit | `logo-blanc.svg`, dont le texte est blanc pur | une version au texte `couleur.neutre.50`, ce qui recolore la Signature (amendement) | charte, p. 5 |
+
+## Accessibilité
+
+- Le logo, quand il est une image, porte `alt="Katalyx"` ; décoratif (le X géant), il porte `alt=""` ou `aria-hidden` (WCAG 1.1.1, `alt-manquant`).
+- Le texte du logo tient l'AA sur son fond : la version noire sur le papier, la blanche sur l'aplat.
+
+## À faire / À éviter
+
+- **À faire** · Floor · relecture `logo-deforme` : prendre le SVG du paquet tel quel.
+- **À éviter** · Floor · relecture `logo-deforme` : redessiner le logotype en JSX, l'incliner ou le poser dans une boîte.
+- **À faire** · Floor · relecture `logo-sans-zone` : laisser la zone de protection libre autour du logo de couverture.
+- **À éviter** · Floor · relecture `logo-trop-petit` : réduire le logotype sous 140 px de large dans un pied de page.
+
+## Jetons
+
+Les deux tailles minimales vivent dans `tokens/socle.tokens.json` et ne sortent pas en variable. Les fichiers sont produits par `pnpm design:tokens` dans `packages/design/logos/`, depuis `assets/logos/` (exports `@katalyx/design/logos/*`) ; un Support ne garde aucune copie du logo. `katalyx-doc` les intègre au document en données, sans requête réseau.
