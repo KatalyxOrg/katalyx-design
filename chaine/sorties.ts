@@ -30,6 +30,20 @@ export interface PoliceLivree {
 
 const familles = (f: string[]) => f.map((n) => (/\s/.test(n) ? `"${n}"` : n)).join(', ')
 
+const mesure = (m: Mesure) => (m.value === 0 ? '0' : `${m.value}${m.unit}`)
+
+interface Ombre {
+  color: { hex: string; alpha?: number }
+  offsetX: Mesure
+  offsetY: Mesure
+  blur: Mesure
+  spread: Mesure
+  inset?: boolean
+}
+
+const ombreCss = (o: Ombre) =>
+  `${o.inset ? 'inset ' : ''}${[o.offsetX, o.offsetY, o.blur, o.spread].map(mesure).join(' ')} ${couleurCss(o.color)}`
+
 /** La valeur CSS d'un jeton, ou `undefined` s'il ne sort pas en variable. */
 export function valeurCss(j: Jeton): string | undefined {
   const v = j.valeur
@@ -38,7 +52,11 @@ export function valeurCss(j: Jeton): string | undefined {
       return couleurCss(v as { hex: string; alpha?: number })
     case 'dimension':
     case 'duration':
-      return (v as Mesure).value === 0 ? '0' : `${(v as Mesure).value}${(v as Mesure).unit}`
+      return mesure(v as Mesure)
+    case 'shadow':
+      return (Array.isArray(v) ? v : [v]).map(ombreCss).join(', ')
+    case 'fontWeight':
+      return String(v)
     case 'cubicBezier':
       return `cubic-bezier(${(v as number[]).join(', ')})`
     case 'fontFamily':

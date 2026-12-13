@@ -47,6 +47,9 @@ export function verifierSource(source: Source): string[] {
       const v = j.valeur as { colorSpace?: string; hex?: string }
       if (j.type === 'color' && (v.colorSpace !== 'srgb' || !/^#[0-9a-f]{6}$/.test(v.hex ?? '')))
         fautes.add(`${j.nom} : couleur hors sRGB ou sans hex (source-des-jetons)`)
+      // La rampe est teintée vers l'orange : ni noir ni blanc purs (hallmark n° 7a, ADR 0002).
+      else if (j.type === 'color' && /^#(000000|ffffff)$/.test(v.hex ?? ''))
+        fautes.add(`${j.nom} : noir ou blanc purs (noir-ou-blanc-purs)`)
       if (estPrimitif(j.nom)) continue
       if (!j.description) fautes.add(`${j.nom} : $description absente (source-des-jetons)`)
       for (const champ of ['usage', 'eviter'] as const)

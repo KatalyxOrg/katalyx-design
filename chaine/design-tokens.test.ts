@@ -217,6 +217,19 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
     )
   })
 
+  it('un primitif noir ou blanc pur dans la source', async () => {
+    const racine = essai()
+    fausser(racine, 'socle.tokens.json', (j) => {
+      j.couleur.neutre['0'].$value = {
+        colorSpace: 'srgb',
+        components: [1, 1, 1],
+        alpha: 1,
+        hex: '#ffffff',
+      }
+    })
+    await refuse(racine, /couleur\.neutre\.0 : noir ou blanc purs \(noir-ou-blanc-purs\)/)
+  })
+
   it('une Fiche qui nomme un jeton absent de la source', async () => {
     const racine = essai()
     ecrireFichier(
@@ -259,6 +272,96 @@ describe('pnpm design:tokens : la doc', () => {
     expect(lire(racine, 'docs/design-system/socle/fondations/rayon.md')).toContain(
       '| `dimension.rayon-petit` | 4 px |',
     )
+  })
+
+  it('une Fiche du Socle nomme les primitifs de toutes les Fondations, qui ne sortent jamais en variable', async () => {
+    const racine = essai()
+    fausser(racine, 'socle.tokens.json', (j) => {
+      j.duree = { $type: 'duration', rapide: { $value: { value: 100, unit: 'ms' } } }
+      j.courbe = { $type: 'cubicBezier', entree: { $value: [0.2, 0, 0, 1] } }
+      j.graisse = { $type: 'fontWeight', normale: { $value: 400 } }
+      j.interligne = { $type: 'number', corps: { $value: 1.45 } }
+      j.ombre = {
+        $type: 'shadow',
+        flottant: {
+          $value: {
+            color: {
+              colorSpace: 'srgb',
+              components: [0.0863, 0.0667, 0.0627],
+              alpha: 0.14,
+              hex: '#161110',
+            },
+            offsetX: { value: 0, unit: 'px' },
+            offsetY: { value: 4, unit: 'px' },
+            blur: { value: 16, unit: 'px' },
+            spread: { value: 0, unit: 'px' },
+          },
+        },
+      }
+    })
+    const lignes = [
+      'duree.rapide',
+      'courbe.entree',
+      'graisse.normale',
+      'interligne.corps',
+      'ombre.flottant',
+    ]
+    ecrireFichier(
+      racine,
+      'docs/design-system/socle/fondations/mouvement.md',
+      `<!-- jetons:debut divers -->\n| Jeton | Valeur |\n|---|---|\n${lignes.map((n) => `| \`${n}\` | ? |`).join('\n')}\n<!-- jetons:fin -->\n`,
+    )
+    expect((await designTokens(racine)).fautes).toEqual([])
+    const fiche = lire(racine, 'docs/design-system/socle/fondations/mouvement.md')
+    expect(fiche).toContain('| `duree.rapide` | 100 ms |')
+    expect(fiche).toContain('| `courbe.entree` | `cubic-bezier(0.2, 0, 0, 1)` |')
+    expect(fiche).toContain('| `graisse.normale` | 400 |')
+    expect(fiche).toContain('| `interligne.corps` | 1.45 |')
+    expect(fiche).toContain('| `ombre.flottant` | `0 4px 16px 0 rgba(22, 17, 16, 0.14)` |')
+    for (const sortie of SORTIES)
+      expect(lire(racine, sortie)).not.toMatch(/--k-(duree|courbe|graisse|interligne|ombre)/)
+  })
+
+  it('calcule les ratios d’un tableau de paires de contraste, et dit si la paire tient son seuil', async () => {
+    const racine = essai()
+    const fiche = [
+      '<!-- jetons:debut contraste -->',
+      '| Jeton | Sur | Seuil | Ratio | Tient | Emploi |',
+      '|---|---|---|---|---|---|',
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.900` | 4,5:1 | ? | ? | texte orange sur le fond sombre |',
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.700` | 4,5:1 | ? | ? | rédigé |',
+      '| `couleur.orange.aplat` | `couleur.neutre.0` | 3:1 | ? | ? | rédigé |',
+      '<!-- jetons:fin -->',
+      '',
+    ].join('\n')
+    ecrireFichier(racine, 'docs/design-system/socle/fondations/couleur.md', fiche)
+    expect((await designTokens(racine)).fautes).toEqual([])
+    const ecrite = lire(racine, 'docs/design-system/socle/fondations/couleur.md')
+    // Ratios calculés à part (WCAG 2), tronqués au centième : jamais arrondis vers le haut.
+    expect(ecrite).toContain(
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.900` | 4,5:1 | 7,19:1 | oui | texte orange sur le fond sombre |',
+    )
+    expect(ecrite).toContain(
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.700` | 4,5:1 | 3,77:1 | non | rédigé |',
+    )
+    expect(ecrite).toContain(
+      '| `couleur.orange.aplat` | `couleur.neutre.0` | 3:1 | 3,57:1 | oui | rédigé |',
+    )
+  })
+
+  it('une paire de contraste sur un jeton inconnu, ou sans seuil lisible', async () => {
+    const racine = essai()
+    ecrireFichier(
+      racine,
+      'docs/design-system/socle/fondations/couleur.md',
+      '<!-- jetons:debut contraste -->\n| Jeton | Sur | Seuil | Ratio | Tient |\n|---|---|---|---|---|\n| `couleur.neutre.950` | `couleur.neutre.25` | 4,5:1 | ? | ? |\n| `couleur.neutre.950` | `couleur.neutre.0` | beaucoup | ? | ? |\n<!-- jetons:fin -->\n',
+    )
+    const { fautes, ecrits } = await designTokens(racine)
+    expect(fautes.join('\n')).toMatch(
+      /contraste : `couleur\.neutre\.25` n’est pas un jeton de la source/,
+    )
+    expect(fautes.join('\n')).toMatch(/contraste : seuil « beaucoup » illisible/)
+    expect(ecrits).toEqual([])
   })
 
   it('copie la doc dans le skill design-system, et retire ce qui n’y est plus', async () => {
