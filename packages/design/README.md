@@ -6,6 +6,39 @@ Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit
 - `@katalyx/design/tailwind.css` : le pont Tailwind v4, à importer après `produit.css` ;
 - `@katalyx/design/editorial.css` : la feuille autonome des documents Éditoriaux ;
 - `@katalyx/design/polices/*` et `@katalyx/design/logos/*` : les fichiers bruts ;
+- `@katalyx/design/email` : la fonction `email({ objet, titre, paragraphes, bouton?, pied, logo? })`, sans dépendance, qui renvoie le HTML (tableaux, toujours en clair, polices du système, un seul bouton orange) et le texte d'un e-mail transactionnel ; le logo est servi par jsDelivr à la version du paquet, et `logo` remplace son URL ;
+- la commande `katalyx-design` : les garde-fous d'un Support (voir plus bas) ;
 - la commande `katalyx-doc <document.html> [--sortie <dossier>]` : rend un document Éditorial (un HTML autonome) en HTML livré et en PDF, après douze vérifications qui bloquent le rendu. Elle a besoin de poppler (`pdffonts`, `pdfinfo`) et du Chromium de Playwright (`npx playwright-core@<version> install chromium-headless-shell`, la version étant celle dont dépend le paquet).
 
 Tout est généré depuis la source des jetons du dépôt [KatalyxOrg/katalyx-design](https://github.com/KatalyxOrg/katalyx-design). Le code est sous licence MIT ; le nom et le logo Katalyx sont réservés (`TRADEMARKS.md`) ; les polices gardent leur licence OFL.
+
+## Les garde-fous d'un Support
+
+À la racine du Support, après l'installation du paquet et du skill à la même version :
+
+```bash
+npm install --save-exact @katalyx/design
+npx skills add KatalyxOrg/katalyx-design#v<version> --skill design-system
+npx katalyx-design init --declinaison <editorial|produit>
+```
+
+`init` écrit le script `"design:check": "katalyx-design verifier"`, les hooks PostToolUse et Stop de Claude Code dans `.claude/settings.json` (fusionnés avec ceux du Support), et `katalyx-design.json` (la Déclinaison, les règles actives, le Cliquet). On le relance à chaque montée du paquet : il ne touche qu'à ces trois entrées.
+
+`npm run design:check` lance le lint des règles Floor et Reflex de la Déclinaison avec le Biome du paquet, à côté de l'ESLint du Support, passé par le Cliquet ; il contrôle les Levées, et l'accord du skill (`skills-lock.json`) et du paquet. La PR qui installe les garde-fous, ou qui monte le paquet avec une règle nouvelle, absorbe l'existant : `npx katalyx-design verifier --absorber=<règle>[,<règle>…]`. Le Cliquet ne fait ensuite que baisser.
+
+### L'étape du workflow de déploiement
+
+`design:check` bloque le déploiement : il entre dans le workflow du Support, après l'installation des dépendances et **avant la construction de l'image**. La base de la branche se lit dans l'historique : le dépôt est cloné en entier.
+
+```yaml
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run design:check
+      # … puis la construction et la publication de l'image.
+```

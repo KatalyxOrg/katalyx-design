@@ -18,5 +18,7 @@
     "outDir": "dist",
     "noEmit": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Les fixtures des plugins GritQL imitent le code d’un Support : elles ne se compilent pas ici.
+  "exclude": ["src/garde-fous/fixtures"]
 }

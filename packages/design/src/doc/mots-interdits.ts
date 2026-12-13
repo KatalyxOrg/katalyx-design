@@ -1,7 +1,7 @@
 // La liste fermée des mots creux et du registre IA (ADR 0012), vérification 12 de `katalyx-doc`.
 // Une expression est cherchée en minuscules, en mot entier, apostrophe droite. La source de la
-// liste est la Fiche Rédaction du Socle : cette copie doit la suivre (un test de divergence viendra
-// avec la Fiche et les règles GritQL du premier lot).
+// liste est la Fiche Rédaction du Socle : cette copie doit la suivre, comme le plugin GritQL
+// `mots-creux` (le test de divergence est `coherence/mots-creux.ts`).
 export const MOTS_INTERDITS = [
   // Mots creux de la promesse publicitaire.
   'découvrez',
