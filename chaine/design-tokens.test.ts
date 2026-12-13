@@ -86,6 +86,35 @@ describe('pnpm design:tokens : les sorties', () => {
     expect(impression).toContain('--k-accent-texte: #b53a1c;')
   })
 
+  it('produit.css : l’ombre du flottant en clair, aucune en sombre (#26, ELE-1)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const racineClaire = /:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(racineClaire).toContain('--k-ombre-flottant: 0 2px 8px 0 rgba(22, 17, 16, 0.16);')
+    const attribut = /:root\[data-theme="sombre"\] \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(attribut).toContain('--k-ombre-flottant: none;')
+    expect(attribut).toContain('--k-focus: #fb906a;')
+    expect(attribut).toContain('--k-selection: #3a221b;')
+    expect(attribut).toContain('--k-trait-flottant: #6b6463;')
+  })
+
+  it('produit.css : en mouvement réduit, les durées moyenne et lente tombent à 0 (#26, MOU-3)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const racineClaire = /:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(racineClaire).toContain('--k-duree-rapide: 100ms;')
+    expect(racineClaire).toContain('--k-duree-lente: 280ms;')
+    expect(racineClaire).toContain('--k-courbe-entree: cubic-bezier(0.2, 0, 0, 1);')
+    const reduit =
+      /@media \(prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(reduit).toContain('--k-duree-moyenne: 0s;')
+    expect(reduit).toContain('--k-duree-lente: 0s;')
+    // Le fondu d'opacité de `duree.rapide` reste permis.
+    expect(reduit).not.toContain('--k-duree-rapide')
+  })
+
   it('editorial.css : les rôles d’Éditorial en clair seulement, sans mise en page', async () => {
     const racine = essai()
     await designTokens(racine)
@@ -129,11 +158,17 @@ describe('pnpm design:tokens : les sorties', () => {
       'bg-fond',
       'font-titre',
       'rounded-k',
+      'shadow-flottant',
+      'ease-entree',
+      'shadow-lg',
     ])
     expect(css).not.toMatch(/\.bg-blue-500|\.text-white/)
     expect(css).toMatch(/\.bg-fond \{\s*background-color: var\(--k-fond\)/)
     expect(css).toMatch(/\.font-titre \{\s*font-family: var\(--k-police-titre\)/)
     expect(css).toMatch(/\.rounded-k \{\s*border-radius: var\(--k-rayon\)/)
+    expect(css).toMatch(/\.shadow-flottant \{[^}]*var\(--k-ombre-flottant\)/)
+    expect(css).toMatch(/\.ease-entree \{[^}]*var\(--k-courbe-entree\)/)
+    expect(css).not.toMatch(/\.shadow-lg/)
   })
 
   it('n’émet jamais la permutation (Éditorial, sombre)', async () => {
@@ -276,29 +311,6 @@ describe('pnpm design:tokens : la doc', () => {
 
   it('une Fiche du Socle nomme les primitifs de toutes les Fondations, qui ne sortent jamais en variable', async () => {
     const racine = essai()
-    fausser(racine, 'socle.tokens.json', (j) => {
-      j.duree = { $type: 'duration', rapide: { $value: { value: 100, unit: 'ms' } } }
-      j.courbe = { $type: 'cubicBezier', entree: { $value: [0.2, 0, 0, 1] } }
-      j.graisse = { $type: 'fontWeight', normale: { $value: 400 } }
-      j.interligne = { $type: 'number', corps: { $value: 1.45 } }
-      j.ombre = {
-        $type: 'shadow',
-        flottant: {
-          $value: {
-            color: {
-              colorSpace: 'srgb',
-              components: [0.0863, 0.0667, 0.0627],
-              alpha: 0.14,
-              hex: '#161110',
-            },
-            offsetX: { value: 0, unit: 'px' },
-            offsetY: { value: 4, unit: 'px' },
-            blur: { value: 16, unit: 'px' },
-            spread: { value: 0, unit: 'px' },
-          },
-        },
-      }
-    })
     const lignes = [
       'duree.rapide',
       'courbe.entree',
@@ -317,9 +329,9 @@ describe('pnpm design:tokens : la doc', () => {
     expect(fiche).toContain('| `courbe.entree` | `cubic-bezier(0.2, 0, 0, 1)` |')
     expect(fiche).toContain('| `graisse.normale` | 400 |')
     expect(fiche).toContain('| `interligne.corps` | 1.45 |')
-    expect(fiche).toContain('| `ombre.flottant` | `0 4px 16px 0 rgba(22, 17, 16, 0.14)` |')
+    expect(fiche).toContain('| `ombre.flottant` | `0 2px 8px 0 rgba(22, 17, 16, 0.16)` |')
     for (const sortie of SORTIES)
-      expect(lire(racine, sortie)).not.toMatch(/--k-(duree|courbe|graisse|interligne|ombre)/)
+      expect(lire(racine, sortie)).not.toMatch(/--k-(duree|courbe|graisse|interligne|ombre)\./)
   })
 
   it('calcule les ratios d’un tableau de paires de contraste, et dit si la paire tient son seuil', async () => {

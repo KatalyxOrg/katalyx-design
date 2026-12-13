@@ -1,7 +1,7 @@
 ---
 nom: Couleur
-statut: Brouillon
-resume: Les couleurs primitives du Socle (la rampe des neutres, l'orange, les quatre états) et les paires de contraste qu'elles tiennent.
+statut: Spécifiée
+resume: Les couleurs primitives du Socle (la rampe des neutres, l'orange, les quatre états, la sélection) et les paires de contraste qu'elles tiennent.
 ---
 
 # Couleur
@@ -14,7 +14,7 @@ La Couleur fixe toutes les valeurs brutes de couleur de Katalyx : une rampe de d
 - Le noir en aplats entiers est une autre Signature : l'aplat prend l'encre la plus profonde, `couleur.neutre.950`, dans les deux thèmes.
 - Elle ne fixe pas : le voile et l'ombre ([Élévation](elevation.md)), ni les rôles de chaque Déclinaison, qui vivent dans la source (`tokens/editorial.tokens.json`, `tokens/produit.tokens.json`, `tokens/produit-sombre.tokens.json`).
 
-Les valeurs sont celles de l'ADR 0002 et de ses deux amendements ; aucune n'est à arbitrer.
+Les valeurs sont celles de l'ADR 0002 et de ses deux amendements, plus les deux fonds de sélection de Produit, arbitrés en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
 
 ## Règles
 
@@ -26,6 +26,7 @@ Les valeurs sont celles de l'ADR 0002 et de ses deux amendements ; aucune n'est 
 - **Règle** · Reflex · relecture `orange-plafond` : l'orange couvre moins de 5 % de la surface.
 - **Règle** · Floor · test `noir-ou-blanc-purs` : ni `#000000` ni `#ffffff` dans la source ; le papier est `couleur.neutre.0`, l'encre `couleur.neutre.950`.
 - **Règle** · Floor · relecture `sens-par-la-couleur-seule` : une couleur d'état est toujours doublée d'une forme ou d'un libellé.
+- **Règle** · Reflex · relecture : en sombre, ni texte orange, ni libellé d'état coloré, ni orange des aplats sur la surface relevée ; la ligne sélectionnée prend `selection`, le focus `focus`.
 - **Règle** · Reflex · relecture : le thème sombre parcourt la rampe à l'envers ; il ne l'inverse pas, et l'aplat y reste l'encre la plus profonde, plus sombre que le fond.
 
 ## Échelle ou valeurs
@@ -78,17 +79,31 @@ Elles sont communes aux deux Déclinaisons. L'erreur claire est décalée vers 1
 | `couleur.info.sombre` | `#85aff4` | information, sur un fond sombre |
 <!-- jetons:fin -->
 
+### La sélection
+
+Le fond de l'élément sélectionné de Produit : une ligne ouverte ou active, toujours avec le trait indicateur orange. Produit le prend par son rôle `selection`. Il remplace la surface relevée, sur laquelle les libellés d'état et le trait orange tombent sous l'AA en sombre.
+
+<!-- jetons:debut couleur-selection -->
+| Jeton | Valeur | Emploi |
+|---|---|---|
+| `couleur.selection.clair` | `#fcebe6` | la ligne ouverte ou active, en clair |
+| `couleur.selection.sombre` | `#3a221b` | la ligne ouverte ou active, en sombre |
+<!-- jetons:fin -->
+
 ### Ce qui a été écarté
 
 - Les couleurs secondaires de l'ancienne charte (beige `#F4E3D7`, bleu nuit `#0D1B2A`, rouge `#E2194C`, rose), le `#E8553A` des formations et les couleurs d'état de Material (ADR 0002).
+- Les quatre fonds d'état pâles du prototype Produit (`#f8e6ea`, `#e5f0e8`, `#f6eedd`, `#e7ecf7` et leurs sombres) : le Statut n'a pas de fond (ADR 0013), et l'Avis est un carré et un libellé dans la couleur d'état, sur la surface (COU-2).
 - Une palette catégorielle pour les graphiques : à concevoir pour eux le jour où un Support en a besoin (ADR 0002).
 
-### À trancher
+### Tranché
 
-| Question | Proposée | Autre option | Provenance |
-|---|---|---|---|
-| **COU-1** Le prototype Produit pose une couleur de sélection (ligne ouverte, ligne active) qu'aucun ADR ne fixe. Faut-il deux primitives de plus ? | ne rien ajouter : la ligne ouverte est marquée par le trait indicateur orange et la surface relevée | ajouter `couleur.selection.clair` `#fcebe6` et `couleur.selection.sombre` `#3a221b`, avec un rôle `selection` dans Produit | PR:l.44, 55 |
-| **COU-2** Le prototype Produit pose quatre fonds d'état pâles. L'ADR 0013 veut un Statut sans fond ; seul l'Avis pourrait s'en servir. | ne rien ajouter : l'Avis est un carré et un libellé dans la couleur d'état, sur la surface | ajouter les fonds clairs `#f8e6ea`, `#e5f0e8`, `#f6eedd`, `#e7ecf7` et sombres `#3a1d23`, `#1b2e21`, `#33281a`, `#1d2639` | PR:l.46, 57 (pilule `badgeA`, direction écartée) |
+Les questions de la Fiche ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), par un conseil de trois arbitres.
+
+| Question | Décision |
+|---|---|
+| **COU-1** Une couleur de sélection pour Produit ? | oui : `couleur.selection.clair` `#fcebe6` et `couleur.selection.sombre` `#3a221b`, rôle `selection` de Produit, avec le trait indicateur orange de 3 px |
+| **COU-2** Des fonds d'état pour l'Avis ? | non : l'Avis est un carré et un libellé dans la couleur d'état, sur `surface` |
 
 ## Accessibilité
 
@@ -125,11 +140,32 @@ Le tableau ci-dessous donne les paires des primitives, calculées par la chaîne
 | `couleur.attention.sombre` | `couleur.neutre.700` | 4,5:1 | 4,63:1 | oui | l'attention sur la surface relevée sombre |
 | `couleur.info.sombre` | `couleur.neutre.800` | 4,5:1 | 5,72:1 | oui | l'information sur la surface sombre |
 | `couleur.info.sombre` | `couleur.neutre.700` | 4,5:1 | 3,83:1 | non | jamais : l'information en texte sur la surface relevée sombre |
+| `couleur.neutre.950` | `couleur.selection.clair` | 4,5:1 | 16,19:1 | oui | le texte sur la ligne sélectionnée claire |
+| `couleur.neutre.600` | `couleur.selection.clair` | 4,5:1 | 5,00:1 | oui | le texte secondaire sur la ligne sélectionnée claire |
+| `couleur.orange.texte-clair` | `couleur.selection.clair` | 4,5:1 | 5,06:1 | oui | le texte orange sur la ligne sélectionnée claire |
+| `couleur.erreur.clair` | `couleur.selection.clair` | 4,5:1 | 5,70:1 | oui | l'erreur sur la ligne sélectionnée claire |
+| `couleur.succes.clair` | `couleur.selection.clair` | 4,5:1 | 5,52:1 | oui | le succès sur la ligne sélectionnée claire |
+| `couleur.attention.clair` | `couleur.selection.clair` | 4,5:1 | 4,65:1 | oui | l'attention sur la ligne sélectionnée claire |
+| `couleur.info.clair` | `couleur.selection.clair` | 4,5:1 | 6,84:1 | oui | l'information sur la ligne sélectionnée claire |
+| `couleur.orange.aplat` | `couleur.selection.clair` | 3:1 | 3,16:1 | oui | le trait indicateur sur la ligne sélectionnée claire |
+| `couleur.neutre.50` | `couleur.selection.sombre` | 4,5:1 | 13,58:1 | oui | le texte sur la ligne sélectionnée sombre |
+| `couleur.neutre.300` | `couleur.selection.sombre` | 4,5:1 | 8,72:1 | oui | le texte secondaire sur la ligne sélectionnée sombre |
+| `couleur.orange.texte-sombre` | `couleur.selection.sombre` | 4,5:1 | 6,52:1 | oui | le texte orange sur la ligne sélectionnée sombre |
+| `couleur.erreur.sombre` | `couleur.selection.sombre` | 4,5:1 | 5,58:1 | oui | l'erreur sur la ligne sélectionnée sombre |
+| `couleur.succes.sombre` | `couleur.selection.sombre` | 4,5:1 | 7,18:1 | oui | le succès sur la ligne sélectionnée sombre |
+| `couleur.attention.sombre` | `couleur.selection.sombre` | 4,5:1 | 8,01:1 | oui | l'attention sur la ligne sélectionnée sombre |
+| `couleur.info.sombre` | `couleur.selection.sombre` | 4,5:1 | 6,62:1 | oui | l'information sur la ligne sélectionnée sombre |
+| `couleur.orange.aplat` | `couleur.selection.sombre` | 3:1 | 4,03:1 | oui | le trait indicateur sur la ligne sélectionnée sombre |
+| `couleur.orange.aplat` | `couleur.neutre.700` | 3:1 | 2,33:1 | non | jamais : l'orange (focus, trait indicateur) sur la surface relevée sombre |
 | `couleur.orange.aplat` | `couleur.neutre.900` | 3:1 | 4,44:1 | oui | l'anneau de focus et l'action sur le fond sombre |
 | `couleur.neutre.950` | `couleur.neutre.900` | 3:1 | 1,15:1 | non | l'aplat sur le fond sombre : la Signature s'y lit par la structure (ADR 0001) |
 <!-- jetons:fin -->
 
-**En sombre, la surface relevée est un piège.** Le texte orange, l'erreur, le succès et l'information tiennent l'AA sur le fond (`neutre.900`) et sur la surface (`neutre.800`) sombres, mais **pas sur la surface relevée** (`neutre.700`), où seuls l'attention, le texte et le texte secondaire passent. Dans Produit, les rôles `accent-texte`, `erreur`, `succes` et `info` ne déclarent donc leurs paires que sur `fond` et `surface`, et leur `eviter` le dit. Un Menu, une Infobulle ou une Fenêtre posés en sombre sur la surface relevée n'y mettent ni texte orange ni couleur d'état en texte : un état s'y dit par son carré, son libellé à l'encre et son icône.
+**En sombre, la surface relevée est un piège.** Le texte orange, l'erreur, le succès et l'information tiennent l'AA sur le fond (`neutre.900`) et sur la surface (`neutre.800`) sombres, mais **pas sur la surface relevée** (`neutre.700`), où seuls l'attention, le texte et le texte secondaire passent ; l'orange des aplats (2,33:1) n'y tient même pas 3:1. Dans Produit, les rôles `accent-texte`, `erreur`, `succes` et `info` ne déclarent donc leurs paires que sur `fond`, `surface` et `selection`, et leur `eviter` le dit. Trois conséquences :
+
+- une ligne ouverte ou active prend le rôle `selection`, pas la surface relevée : textes, libellés d'état et trait indicateur orange y tiennent dans les deux thèmes ;
+- l'anneau de focus prend le rôle `focus`, en `couleur.orange.texte-sombre` en sombre, qui tient 3:1 sur la surface relevée ([Accessibilité](accessibilite.md)) ;
+- un Composant qui porte le libellé coloré d'un Statut (ADR 0005, 0013) le pose sur une surface neutre compatible, `surface` ou `fond`, et non sur la surface relevée sombre ; il ne neutralise pas le libellé pour le poser là. Un Menu, une Infobulle ou une Fenêtre sombres, qui flottent sur la surface relevée, n'y mettent ni texte orange ni couleur d'état en texte : un état s'y dit par son carré, son libellé à l'encre et son icône.
 
 ## À faire / À éviter
 
@@ -142,4 +178,4 @@ Le tableau ci-dessous donne les paires des primitives, calculées par la chaîne
 
 ## Jetons
 
-Les primitives de couleur vivent dans `tokens/socle.tokens.json`, sous `couleur.*`. **Elles ne sortent jamais en variable** : un Support ne voit que les rôles de sa Déclinaison, `--k-<rôle>` dans `produit.css` ou `editorial.css` (`--k-fond`, `--k-texte`, `--k-accent`…), et, dans un Support Produit, leurs classes Tailwind (`bg-fond`, `text-texte-secondaire`, `border-trait`), seules couleurs que le pont définit. En sombre, `produit.css` ne réécrit que les rôles qui changent, sous `:root[data-theme="sombre"]` et sous la media query quand le choix du thème est Système ; l'impression revient au clair.
+Les primitives de couleur vivent dans `tokens/socle.tokens.json`, sous `couleur.*`. Produit les choisit aussi par ses rôles `selection`, `focus` et `trait-flottant`, qui déclarent leurs paires comme les autres. **Elles ne sortent jamais en variable** : un Support ne voit que les rôles de sa Déclinaison, `--k-<rôle>` dans `produit.css` ou `editorial.css` (`--k-fond`, `--k-texte`, `--k-accent`…), et, dans un Support Produit, leurs classes Tailwind (`bg-fond`, `text-texte-secondaire`, `border-trait`), seules couleurs que le pont définit. En sombre, `produit.css` ne réécrit que les rôles qui changent, sous `:root[data-theme="sombre"]` et sous la media query quand le choix du thème est Système ; l'impression revient au clair.
