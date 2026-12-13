@@ -1,0 +1,11 @@
+{
+  // Le build publié (ADR 0014) : `tsc` seul écrit `dist/` au `prepack`, un fichier par module, avec
+  // ses `.d.ts`. `src/doc` et `dist/doc` sont à la même profondeur : les chemins vers `editorial.css`
+  // et `polices/` valent pour les deux.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true
+  },
+  "exclude": ["src/**/*.test.ts"]
+}
