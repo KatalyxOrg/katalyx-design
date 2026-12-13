@@ -10,8 +10,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 const PAQUET = join(import.meta.dirname, '../..')
 const manifeste = JSON.parse(readFileSync(join(PAQUET, 'package.json'), 'utf8'))
 
-/** Les Composants des rangs 1 à 4 de l'inventaire de Produit. */
-const RANGS_1_A_4 = [
+/** Les Composants P1 de l'inventaire de Produit, rangs 1 à 7. */
+const COMPOSANTS_P1 = [
   'Button',
   'TextField',
   'TextArea',
@@ -24,6 +24,22 @@ const RANGS_1_A_4 = [
   'ConfirmDialog',
   'Menu',
   'Tooltip',
+  'Tabs',
+  'SegmentedControl',
+  'StatusCounters',
+  'Table',
+  'Pagination',
+  'DefinitionList',
+  'Sidebar',
+  'UserMenu',
+  'PageHeader',
+  'ThemeChoice',
+  'Toaster',
+  'Notice',
+  'EmptyState',
+  'Skeleton',
+  'ProgressBar',
+  'Card',
 ]
 const RETIRES = ['Badge', 'Sheet', 'DropdownMenu', 'FilterBar', 'InfoBlock', 'StatusMessage']
 
@@ -41,14 +57,33 @@ describe('@katalyx/design/react, compilé par tsc', () => {
   }, 60_000)
   afterAll(() => rmSync(dist, { recursive: true, force: true }))
 
-  it('exporte les Composants des rangs 1 à 4, et aucun de ceux que l’ADR 0013 retire', async () => {
+  it('exporte les Composants P1, et aucun de ceux que l’ADR 0013 retire', async () => {
     const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
-    for (const nom of RANGS_1_A_4) expect(typeof module[nom], nom).toBe('function')
+    for (const nom of COMPOSANTS_P1) expect(typeof module[nom], nom).toBe('function')
     for (const nom of RETIRES) expect(module[nom], nom).toBeUndefined()
   })
 
+  it('exporte la mécanique du thème, appelable par le serveur (sans "use client")', async () => {
+    const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
+    expect(module.themeFromCookies('k-theme=sombre')).toBe('sombre')
+    expect(module.themeAttributes('sombre')).toEqual({ 'data-theme': 'sombre' })
+    expect(readFileSync(join(dist, 'react/theme.js'), 'utf8')).not.toMatch(/^['"]use client['"];/)
+    expect(typeof module.toast).toBe('function')
+  })
+
   it('garde la directive "use client" des Composants interactifs, et ses types', () => {
-    for (const fichier of ['Button.js', 'Dialog.js', 'Menu.js', 'Tooltip.js'])
+    for (const fichier of [
+      'Button.js',
+      'Dialog.js',
+      'Menu.js',
+      'Tooltip.js',
+      'Tabs.js',
+      'Table.js',
+      'Sidebar.js',
+      'UserMenu.js',
+      'ThemeChoice.js',
+      'Toaster.js',
+    ])
       expect(readFileSync(join(dist, 'react', fichier), 'utf8')).toMatch(/^['"]use client['"];/)
     expect(readFileSync(join(dist, 'react/index.d.ts'), 'utf8')).toContain('ButtonProps')
   })
