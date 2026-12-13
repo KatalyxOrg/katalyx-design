@@ -144,5 +144,20 @@ export async function lireSource(dossier: string): Promise<Source> {
   return { appliquer, fichiers, contextes }
 }
 
-/** Un jeton primitif du Socle, qui ne sort jamais en variable : une Déclinaison le choisit par un rôle. */
-export const estPrimitif = (nom: string) => /^(couleur|police|dimension)\./.test(nom)
+/**
+ * Un jeton primitif du Socle, qui ne sort jamais en variable : une Déclinaison le choisit par un
+ * rôle. Une famille par Fondation qui porte des valeurs brutes.
+ */
+export const FAMILLES_PRIMITIVES = [
+  'couleur',
+  'police',
+  'dimension',
+  'graisse',
+  'interligne',
+  'crenage',
+  'ombre',
+  'duree',
+  'courbe',
+] as const
+const PRIMITIF = new RegExp(`^(${FAMILLES_PRIMITIVES.join('|')})\\.`)
+export const estPrimitif = (nom: string) => PRIMITIF.test(nom)
