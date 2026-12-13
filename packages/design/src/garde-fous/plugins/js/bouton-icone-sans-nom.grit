@@ -1,0 +1,9 @@
+// bouton-icone-sans-nom (Floor) : un bouton fait d'une seule icône (ou de plusieurs, sans texte)
+// porte un nom accessible, verbe et objet : `aria-label` ou `aria-labelledby` non vides.
+language js
+
+JsxElement() as $e where {
+  $e <: r"(?s)<\s*(?:button|Button|Bouton)\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*>\s*(?:<[A-Z][A-Za-z0-9_.]*\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*/>\s*)+</\s*(?:button|Button|Bouton)\s*>",
+  not $e <: r"(?s)<\s*(?:button|Button|Bouton)\b(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*\baria-label(?:ledby)?\s*=\s*(?:\x22[^\x22]+\x22|'[^']+'|\{[^}]*[^\s}][^}]*\}).*",
+  register_diagnostic(span=$e, message="bouton-icone-sans-nom : un bouton fait d'une icône porte un nom accessible, verbe et objet, par aria-label (« Fermer la fiche »)", severity="error")
+}

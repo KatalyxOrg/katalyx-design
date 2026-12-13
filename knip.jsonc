@@ -26,6 +26,11 @@
       // Les commandes de l’usine (`pnpm verifier`, `pnpm release`), lancées par le package.json.
       "entry": ["scripts/*.ts"]
     },
-    "packages/design": {}
+    "packages/design": {
+      // Les fixtures des plugins GritQL imitent le code d’un Support, que Biome lit.
+      "ignore": ["src/garde-fous/fixtures/**"],
+      // Biome est lancé par son binaire, résolu par `require.resolve` dans `src/garde-fous/biome.ts`.
+      "ignoreDependencies": ["@biomejs/biome"]
+    }
   }
 }

@@ -33,6 +33,10 @@ Les e-mails transactionnels (invitation, réinitialisation, notification) sont u
 |---|---|---|---|
 | `dimension.email-colonne` | 600 px | la largeur de la colonne | ADR 0012 |
 | `dimension.rayon-aucun` | 0 px | le rayon du bouton | ADR 0012 |
+| `police.systeme` | `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif` | la pile des polices du système (EML-1) | ADR 0012 |
+| `dimension.taille-texte-6` | 16 px | le texte (EML-2) | proposition |
+| `dimension.taille-texte-8` | 24 px | le titre (EML-2) | proposition |
+| `dimension.taille-texte-4` | 13 px | le pied (EML-2) | proposition |
 <!-- jetons:fin -->
 
 - **Couleurs** : le papier `couleur.neutre.0` en fond, l'encre `couleur.neutre.950` en texte, `couleur.neutre.600` pour le pied, `couleur.orange.aplat` pour le seul bouton, avec l'encre dessus. Écrites en hex dans le HTML de l'e-mail, qui n'a pas de variables : c'est le gabarit du paquet qui les écrit, depuis la source des jetons.
@@ -61,4 +65,4 @@ Les e-mails transactionnels (invitation, réinitialisation, notification) sont u
 
 ## Jetons
 
-`dimension.email-colonne` vit dans `tokens/socle.tokens.json` ; le gabarit lit la source des jetons à sa construction, et un e-mail n'a aucune variable CSS. Le PNG du logo est produit par `pnpm design:tokens` dans `packages/design/logos/`.
+Les jetons vivent dans `tokens/socle.tokens.json`. Un e-mail n'a aucune variable CSS : `pnpm design:tokens` écrit les valeurs du gabarit dans `packages/design/src/email/valeurs.ts`, depuis les jetons nommés dans `chaine/email.ts` (couleurs, pile du système, tailles, interlignes, graisses, crans d'espacement), avec la version du paquet qui donne l'URL du logo. Le PNG du logo est produit par `pnpm design:tokens` dans `packages/design/logos/`.
