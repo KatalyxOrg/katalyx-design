@@ -20,8 +20,22 @@
     "./logos/*": "./logos/*",
     "./package.json": "./package.json"
   },
+  "bin": {
+    "katalyx-doc": "./dist/doc/bin.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
+  },
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
   }
 }

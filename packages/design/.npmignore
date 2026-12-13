@@ -1,0 +1,4 @@
+# Ce qui ne part pas sur npm. Ce fichier remplace .gitignore pour npm : `dist/` (non versionné) part.
+*.test.ts
+tsconfig*.json
+.npmignore
