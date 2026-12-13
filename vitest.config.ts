@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     projects: [
       { test: { name: 'usine', include: ['chaine/**/*.test.ts', 'scripts/**/*.test.ts'] } },
+      // La commande `katalyx-doc` : chaque test lance Chrome (Playwright) et poppler.
+      { test: { name: 'design', include: ['packages/design/src/**/*.test.ts'] } },
     ],
     passWithNoTests: true,
   },

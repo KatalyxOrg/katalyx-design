@@ -29,4 +29,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Les outils de `katalyx-doc` (ADR 0014) : poppler (pdffonts, pdfinfo, pdftotext), et le
+      # Chromium de la version de Playwright épinglée par le paquet.
+      - run: sudo apt-get update && sudo apt-get install --yes poppler-utils
+      - run: pnpm --filter @katalyx/design exec playwright-core install --with-deps chromium-headless-shell
       - run: pnpm verifier
