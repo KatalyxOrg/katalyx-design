@@ -6,7 +6,7 @@ L'ensemble des Signatures doit faire reconnaître Katalyx **sans l'orange**, y c
 
 Deux interdits découlent de la personnalité. Ils surprendront chez une entreprise qui vend de l'IA :
 
-- **Aucune imagerie de l'IA** : ni cerveaux, ni robots, ni étincelles, ni néons, ni dégradés violet-cyan. L'IA se montre par ce qu'elle produit.
+- **Aucune imagerie de l'IA** : ni cerveaux, ni robots, ni étincelles, ni néons, ni dégradés violet-cyan. L'IA se montre par ses résultats.
 - **Rien d'inventé** dans un Support publié ou remis à un client, y compris les photos de personnes générées par IA.
 
 Décidé au ticket [Personnalité et principes de Katalyx](https://github.com/KatalyxOrg/katalyx-design/issues/6).
@@ -23,5 +23,5 @@ Décidé au ticket [Personnalité et principes de Katalyx](https://github.com/Ka
 
 - Le brief de refonte de katalyx.fr autorise des photos générées comme provisoires jusqu'à la Bascule. Avec cette décision, elles doivent être remplacées avant toute publication.
 - Les néons de katamdiag sortent.
-- Le halo et le grain du footer du site restent possibles, comme **Temps fort** de la Déclinaison Éditoriale. C'est une exception nommée au tic des halos, et non une Signature.
+- Le halo et le grain du footer du site restent possibles, comme **Temps fort** de la Déclinaison Éditorial. C'est une exception nommée au tic des halos, et non une Signature.
 - Le noir en aplats sera vérifié côté Produit, en thème sombre, par la direction visuelle Produit. Le remettre en cause demanderait un amendement.

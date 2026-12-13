@@ -13,16 +13,16 @@ Ce qui vaut pour tout Support Katalyx, quelle que soit la Déclinaison : identit
 _Avoid_: base, noyau, core, fondation commune
 
 **Déclinaison**:
-L'application du Socle à une famille de Supports qui partagent un usage. Il y en a deux : Éditorial et Produit (noms provisoires).
+L'application du Socle à une famille de Supports qui partagent un usage. Il y en a exactement deux, Éditorial et Produit : un nouveau Support entre dans l'une des deux, et en ajouter une troisième se décide par un ADR. Leurs noms s'écrivent toujours avec une majuscule et restent invariables, comme des noms propres (« la Déclinaison Éditorial », « côté Produit »).
 _Avoid_: thème, variante, sous-design-system, direction
 
-**Éditorial** (nom provisoire):
+**Éditorial**:
 La Déclinaison des Supports qu'on lit, qu'on imprime ou qu'on présente : katalyx.fr, mémos d'analyse, programmes de formation, propositions et devis, présentations.
-_Avoid_: public, marketing, contenu
+_Avoid_: Éditoriale (accordé), public, marketing, contenu
 
-**Produit** (nom provisoire):
+**Produit**:
 La Déclinaison des Supports qu'on utilise pour travailler : les SaaS internes (kstart, parkour, katapulse…) et les apps Flutter de Katalyx.
-_Avoid_: SaaS, app, interne
+_Avoid_: SaaS, app, interne ; le mot courant « produit » dans une phrase qui nomme la Déclinaison (reformuler)
 
 **Signature**:
 Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout Support. En changer une se décide par un ADR. Une Déclinaison n'a pas de Signature propre : un trait qui ne vaut que pour elle est un trait de Déclinaison.
