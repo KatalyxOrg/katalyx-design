@@ -1,0 +1,33 @@
+# Sources de vérité de l'identité
+
+La charte graphique PDF n'est appliquée nulle part : ni ses polices, ni ses couleurs secondaires, ni ses couleurs d'état. Le design system la **remplace** et devient la seule source de vérité de l'identité Katalyx. Le Socle reprend le logo, ses fichiers et ses règles (tailles minimales, zone de protection ×1,618, fonds, interdits). La charte est archivée comme document historique. Si un tiers a un jour besoin d'une charte en PDF, elle sera produite à partir du design system.
+
+**Toute valeur brute vit dans le Socle** : couleur, police, rayon, espacement. Une Déclinaison n'en crée aucune. Elle choisit parmi les valeurs du Socle et leur donne un rôle. Ainsi, le 10 px du site et le 8 px des SaaS ne sont plus deux identités, mais deux choix dans la même échelle.
+
+Décidé au ticket [Sources de vérité de l'identité](https://github.com/KatalyxOrg/katalyx-design/issues/7).
+
+## Valeurs retenues
+
+- **Orange** : `#E85431`, et `#B53A1C` pour le texte orange sur blanc. Le `#E8553A` des formations disparaît.
+- **Polices** : Bricolage Grotesque pour les titres, Schibsted Grotesk pour le texte, JetBrains Mono pour le code et les chiffres seulement. Les trois sont libres (OFL) et disponibles sur Google Fonts : web, Flutter et PDF. Les prototypes de direction visuelle les valident. Côté Produit, il faut vérifier la lisibilité de Schibsted en petite taille dans une interface dense et la présence de chiffres tabulaires. Un échec rouvrirait la question.
+- **Neutres** : une seule rampe dans le Socle, de l'encre au papier. Ses gris sont très légèrement teintés vers la teinte de l'orange, et son papier reste quasi neutre pour ne pas tirer vers le crème. L'encre est celle des aplats noirs de la Signature. La première direction visuelle prototypée fixe les valeurs, et l'autre les vérifie.
+- **Couleurs d'état** : des primitives du Socle, communes aux deux Déclinaisons. Elles partent des valeurs atténuées du site (`#b8341d`, `#2f6b3a`, `#b07b15`, `#1e4ea0`) et sont vérifiées pour le contraste. L'erreur doit s'écarter de l'orange sombre, dont elle est aujourd'hui trop proche.
+- **Rayons** : un trait de Déclinaison, choisi dans une échelle du Socle.
+- **Thème sombre** : seulement pour Produit, où il suit le réglage du système. Éditorial n'a qu'un thème clair, mémos compris.
+
+## Pistes écartées
+
+- **Garder la charte PDF comme source** à côté du design system : cela entretiendrait deux vérités, dont l'une n'est appliquée nulle part.
+- **Sora et Avenir Next** (la charte) : aucun Support ne les utilise, et Avenir Next est sous licence commerciale pour le web, les apps et l'intégration dans les PDF.
+- **DM Sans, Inter, Geist et Geist Mono** : hallmark classe ces polices parmi les « bannies par défaut » ou les « saturées ».
+- **Les couleurs secondaires de la charte** (beige `#F4E3D7`, bleu nuit `#0D1B2A`, rouge `#E2194C`, rose) : aucun Support ne s'en sert, et le beige frôle le crème. Si les graphiques ont un jour besoin d'une palette catégorielle, elle sera conçue pour eux.
+- **Les couleurs d'état de Material** : c'est la palette par défaut d'un framework, donc un tic interdit.
+- **Un thème sombre dans les mémos** : ils sont faits pour être imprimés ou envoyés en PDF, et le site n'a qu'un thème clair.
+
+## Conséquences
+
+- Les formations passent à `#E85431` et au couple Bricolage / Schibsted.
+- Les SaaS abandonnent DM Sans et Geist Mono.
+- Les mémos et le skill `katalyx-doc` perdent leur thème sombre.
+- katamdiag repasse en thème clair par défaut.
+- Les fichiers du logo entrent dans le dépôt du design system.

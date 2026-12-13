@@ -5,15 +5,15 @@ Le design system de Katalyx : ce qui fait qu'un document, une page ou un écran 
 ## Structure
 
 **Design system Katalyx**:
-L'unique design system de la marque Katalyx, fait d'un Socle et de deux Déclinaisons. On dit « le design system ».
-_Avoid_: charte (qui n'en est qu'une source), les design systems (au pluriel)
+L'unique design system de la marque Katalyx, fait d'un Socle et de deux Déclinaisons. On dit « le design system ». C'est la seule source de vérité de l'identité : il remplace la charte graphique PDF.
+_Avoid_: charte (l'ancien document qu'il remplace), les design systems (au pluriel)
 
 **Socle**:
 Ce qui vaut pour tout Support Katalyx, quelle que soit la Déclinaison : identité, logo, jetons primitifs, rédaction, accessibilité, règles.
 _Avoid_: base, noyau, core, fondation commune
 
 **Déclinaison**:
-L'application du Socle à une famille de Supports qui partagent un usage. Il y en a exactement deux, Éditorial et Produit : un nouveau Support entre dans l'une des deux, et en ajouter une troisième se décide par un ADR. Leurs noms s'écrivent toujours avec une majuscule et restent invariables, comme des noms propres (« la Déclinaison Éditorial », « côté Produit »).
+L'application du Socle à une famille de Supports qui partagent un usage. Une Déclinaison ne crée aucune valeur : elle choisit parmi celles du Socle et leur donne un rôle. Il y en a exactement deux, Éditorial et Produit : un nouveau Support entre dans l'une des deux, et en ajouter une troisième se décide par un ADR. Leurs noms s'écrivent toujours avec une majuscule et restent invariables, comme des noms propres (« la Déclinaison Éditorial », « côté Produit »).
 _Avoid_: thème, variante, sous-design-system, direction
 
 **Éditorial**:
