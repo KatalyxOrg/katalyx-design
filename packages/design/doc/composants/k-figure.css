@@ -1,0 +1,29 @@
+/* Figure (`k-figure`) : une image ou un schéma, sa légende ; un emplacement visible s'il manque. */
+.k-figure {
+  margin: 0 0 var(--k-espace-5);
+  break-inside: avoid;
+}
+
+.k-figure > img,
+.k-figure > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.k-figure__legende {
+  margin-top: var(--k-espace-2);
+  font-size: var(--k-rendu-legende);
+  color: var(--k-texte-secondaire);
+}
+
+.k-figure__emplacement {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  padding: var(--k-espace-5);
+  background: var(--k-fond-discret);
+  color: var(--k-texte-secondaire);
+  font-size: var(--k-rendu-legende);
+  text-align: center;
+}

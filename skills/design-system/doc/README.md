@@ -36,6 +36,10 @@ Dans chaque dossier : `regles.md` (Floor en tête), `_gabarits/` (les patrons de
 | [E-mails](socle/fondations/e-mails.md) | le gabarit transactionnel unique |
 | [Accessibilité](socle/fondations/accessibilite.md) | WCAG 2.2 AA en Floor, le focus, les cibles, le lecteur d'écran |
 
+### Les Composants d'Éditorial
+
+L'[inventaire d'Éditorial](editorial/inventaire.md) liste 23 Composants, 3 Modèles et 7 Formes en P1 ; chaque Composant et chaque Modèle P1 a sa Fiche dans `editorial/composants/` et `editorial/modeles/`. Le code partagé est celui de la plateforme `doc` : la feuille et le JavaScript des Composants `k-`, livrés par le paquet (`packages/design/doc/`) et injectés par `katalyx-doc` dans chaque document. Un Composant Éditorial se vérifie par les documents d'exemple des Formes, rendus en CI (`skills/katalyx-doc/formes/<forme>/exemple.html`).
+
 ## Statuts
 
 Chaque Fiche de Fondation, de Composant et de Modèle porte un champ `statut` :
@@ -75,6 +79,7 @@ La doc est tenue par des tests (`coherence/`, lancés par `pnpm verifier`), qui 
 - **règles des Fiches** : une ligne, un niveau, l'identifiant cité au même niveau ;
 - **frontière** : le rangement, les valeurs brutes au Socle seulement, pas de sombre dans Éditorial, les liens qui ne franchissent pas la frontière ;
 - **inventaires** : chaque Fiche suit sa ligne d'inventaire, chaque P1 a sa Fiche ;
+- **Composants Éditoriaux** : chaque Composant P1 a sa feuille dans le paquet, et le paquet rien d'autre ; une feuille ne nomme que ses classes et tient les règles d'Éditorial (ni ombre, ni rayon, ni puce ronde, ni filet gauche coloré, ni aplat orange hors du chiffre décisif et du Billet) ; le Balisage d'une Fiche n'emploie que des classes du paquet ; chaque Composant et chaque Modèle P1 figure dans un exemple de Forme ;
 - **valeurs** : tout tableau de jetons est entre balises, et la chaîne le régénère à l'identique (test de dérive) ;
 - **liens** : tout lien relatif mène à un fichier et à une ancre, sans sortir de la doc, pour rester vrai dans la copie du skill ;
 - **skill** : sa version est celle du paquet, son Floor est la copie exacte des trois sections Floor ;

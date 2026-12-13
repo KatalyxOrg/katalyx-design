@@ -1,7 +1,8 @@
 // La feuille que `katalyx-doc` injecte en tête du document, dans `<style data-katalyx>` : la feuille
 // Éditoriale du paquet (variables et `@font-face` des instances statiques), la pile de repli des
-// polices, le `@page` et le pied « titre · n / N » (ADR 0010). Elle est réécrite à chaque rendu :
-// rendre le HTML livré redonne le même HTML.
+// polices, le `@page` et le pied « titre · n / N » (ADR 0010), puis la feuille des Composants `k-`
+// (ADR 0016), ses logos en data URI. Le JavaScript d'interactivité suit, dans `<script
+// data-katalyx>`. Les deux sont réécrits à chaque rendu : rendre le HTML livré redonne le même HTML.
 import type { Format } from './pdf.ts'
 
 /** Où chaque fichier de police est servi : une adresse, une data URI, ou `null` pour l'omettre. */
@@ -14,6 +15,10 @@ export interface Options {
   /** Le titre du document, écrit dans le pied ; absent, aucun pied (premier passage). */
   titre?: string
   police: SourceDePolice
+  /** La feuille des Composants : `doc/document.css`, puis `doc/composants/*.css`. */
+  composants?: string
+  /** La data URI d'un logo du paquet (`symbole-blanc.svg`), pour les `url()` de la feuille des Composants. */
+  logo?: (fichier: string) => string | undefined
 }
 
 /** La police et la graisse du pied : elle est toujours embarquée, même si le texte ne l'emploie pas. */
@@ -67,7 +72,22 @@ const PAGES: Record<Format, (titre: string | undefined, couleur: string) => stri
 }`,
 }
 
-export function feuille({ editorial, format, titre, police }: Options): string {
+/** Les `url("…/logos/<fichier>")` de la feuille des Composants, réécrites en data URI. */
+function logosServis(css: string, logo: Options['logo']): string {
+  return css.replace(/url\("(?:\.\.\/)*logos\/([a-z0-9-]+\.svg)"\)/g, (url, fichier: string) => {
+    const source = logo?.(fichier)
+    return source === undefined ? url : `url("${source}")`
+  })
+}
+
+export function feuille({
+  editorial,
+  format,
+  titre,
+  police,
+  composants = '',
+  logo,
+}: Options): string {
   const couleur = /--k-texte-secondaire:\s*([^;]+);/.exec(editorial)?.[1] ?? 'currentColor'
   return `/* Injectée par katalyx-doc (ADR 0010) : réécrite à chaque rendu, ne pas modifier. */
 ${policesServies(editorial, police).trim()}
@@ -93,16 +113,20 @@ ${PAGES[format](titre, couleur.trim())}
   break-after: page;
   break-inside: avoid;
 }
-`
+${composants === '' ? '' : `\n/* Les Composants Éditoriaux (ADR 0016). */\n${logosServis(composants, logo).trim()}\n`}`
 }
 
 /**
  * Le document avec la feuille injectée en tête de `<head>`, après la déclaration du jeu de
- * caractères. Une feuille déjà injectée est remplacée : le HTML livré se rend à l'identique.
+ * caractères, et le JavaScript des Composants juste après. Une feuille ou un script déjà injectés
+ * sont remplacés : le HTML livré se rend à l'identique.
  */
-export function injecter(html: string, css: string): string | undefined {
-  const sans = html.replace(/<style data-katalyx>[\s\S]*?<\/style>\n?/, '')
-  const bloc = `<style data-katalyx>\n${css}</style>\n`
+export function injecter(html: string, css: string, js = ''): string | undefined {
+  const sans = html
+    .replace(/<style data-katalyx>[\s\S]*?<\/style>\n?/, '')
+    .replace(/<script data-katalyx>[\s\S]*?<\/script>\n?/, '')
+  const script = js === '' ? '' : `<script data-katalyx>\n${js}</script>\n`
+  const bloc = `<style data-katalyx>\n${css}</style>\n${script}`
   const charset = /<meta\s+charset=["']?[\w-]+["']?\s*\/?>\n?/i.exec(sans)
   if (charset)
     return sans.replace(
