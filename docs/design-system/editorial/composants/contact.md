@@ -1,0 +1,74 @@
+---
+nom: Contact
+identifiant: [k-contact]
+statut: Spécifiée
+resume: À qui écrire, et comment, à la fin d'un document ou d'une diapositive.
+rendus: [écran, A4, diapo]
+orange: —
+lies: [Pied de page, Aplat]
+---
+
+# Contact
+
+## Usage
+
+Dire au lecteur à qui s'adresser pour la suite : la personne qui porte la proposition, l'adresse de Katalyx. Il se pose en fin de document, dans une Section ou un [Aplat](aplat.md), ou sur la dernière diapositive.
+
+- Le [Pied de page](pied-de-page.md) porte la mention de Katalyx (logo, adresse légale) ; le Contact porte une personne et ses coordonnées.
+- Un seul Contact par document, sauf quand deux personnes ont deux rôles distincts.
+
+## Anatomie
+
+- `k-contact` : un `<address>`, en colonne, sans italique.
+- `k-contact__nom` : le nom de la personne, en grasse.
+- `k-contact__role` : son rôle (« CTO, Katalyx »), en `texte-secondaire` (ou `sur-aplat-secondaire` sur l'aplat).
+- Les coordonnées : des liens `mailto:` et `tel:`, et l'adresse postale en paragraphe.
+
+## Variantes
+
+- Sur l'aplat (dans un `k-aplat` ou un `k-pied`) : le rôle et les liens prennent les couleurs `sur-aplat`.
+
+## Comportement
+
+Aucune interactivité, sinon les liens : à l'écran, `mailto:` ouvre la messagerie, `tel:` le téléphone.
+
+## Impression
+
+- Le Contact ne se coupe jamais : `break-inside: avoid`.
+- Les liens restent cliquables dans le PDF ; leur texte est l'adresse elle-même, lisible sur le papier.
+
+## Rédaction
+
+- **Règle** · Floor · relecture `rien-d-invente` : les coordonnées sont réelles et publiques (celles de katalyx.fr) ; jamais une adresse plausible.
+- **Règle** · Reflex · relecture : le texte du lien est l'adresse ou le numéro lui-même, jamais « Cliquez ici » ni « Écrivez-nous ».
+
+## Accessibilité
+
+- `<address>` dit au lecteur d'écran qu'il s'agit des coordonnées de l'auteur du document.
+- Les liens ont un nom qui dit où ils mènent : l'adresse elle-même.
+- Sur l'aplat, le texte tient le contraste `sur-aplat` sur `aplat` (paire déclarée).
+
+## À faire / À éviter
+
+- **À faire** · Reflex · relecture : écrire le nom, le rôle, l'e-mail et le téléphone, dans cet ordre.
+- **À éviter** · Floor · relecture `fleche-de-gabarit` : chaîner les coordonnées par des séparateurs (« e-mail / téléphone / site ») ou une flèche.
+- **À faire** · Floor · relecture `rien-d-invente` : reprendre les coordonnées publiques de Katalyx.
+- **À éviter** · Floor · lint `emoji-comme-icone` : précéder l'e-mail ou le téléphone d'un émoji.
+
+## Jetons consommés
+
+`texte-secondaire`, `sur-aplat`, `sur-aplat-secondaire`, `accent-texte`, `graisse-grasse`, `espace-1`, `espace-5`.
+
+## Balisage
+
+Une personne, son rôle, puis ses coordonnées, chacune sur sa ligne.
+
+```html
+<address class="k-contact">
+  <p class="k-contact__nom">Katalyx</p>
+  <p class="k-contact__role">Formations IA et agents sur mesure</p>
+  <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+  <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+  <p>67 cours Mirabeau, 13100 Aix-en-Provence</p>
+</address>
+```

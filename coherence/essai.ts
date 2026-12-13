@@ -1,18 +1,21 @@
 // Fabrique de docs en mémoire pour les tests de cohérence : chaque clé est un chemin relatif à
 // `docs/design-system/`, chaque valeur le contenu du fichier. `horsDoc` donne les fichiers du dépôt
 // hors de la doc (skill, paquet, plugins), par chemin depuis la racine.
-import { posix } from 'node:path'
 import type { Doc } from './doc.ts'
 
 export function docDe(fichiers: Record<string, string>, horsDoc: Record<string, string> = {}): Doc {
   return {
     fichiers: new Map(Object.entries(fichiers)),
     lire: (chemin) => horsDoc[chemin],
+    // Comme `readdirSync` : les fichiers du dossier et ses sous-dossiers, une fois chacun.
     lister: (dossier) =>
-      Object.keys(horsDoc)
-        .filter((c) => posix.dirname(c) === dossier)
-        .map((c) => posix.basename(c))
-        .sort(),
+      [
+        ...new Set(
+          Object.keys(horsDoc)
+            .filter((c) => c.startsWith(`${dossier}/`))
+            .map((c) => c.slice(dossier.length + 1).split('/')[0] ?? ''),
+        ),
+      ].sort(),
   }
 }
 

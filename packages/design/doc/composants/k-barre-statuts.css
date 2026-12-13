@@ -1,0 +1,58 @@
+/*
+ * Barre des statuts (`k-barre-statuts`) : la répartition des Statuts d'un Tableau, calculée par le
+ * JavaScript du paquet à partir du Tableau qu'elle résume (`data-k-tableau`). Vide sans lui.
+ */
+.k-barre-statuts {
+  margin: 0 0 var(--k-espace-4);
+  break-inside: avoid;
+}
+
+.k-barre-statuts:empty {
+  display: none;
+}
+
+.k-barre-statuts__barre {
+  display: flex;
+  gap: var(--k-espace-1);
+  height: var(--k-espace-3);
+  margin: 0 0 var(--k-espace-2);
+}
+
+.k-barre-statuts__segment {
+  flex: 1 1 0;
+  background: currentColor;
+}
+
+.k-barre-statuts__segment--succes {
+  color: var(--k-succes);
+}
+
+.k-barre-statuts__segment--attention {
+  color: var(--k-attention);
+}
+
+.k-barre-statuts__segment--info {
+  color: var(--k-info);
+}
+
+.k-barre-statuts__segment--erreur {
+  color: var(--k-erreur);
+}
+
+.k-barre-statuts__segment--neutre {
+  color: var(--k-texte-secondaire);
+}
+
+.k-barre-statuts__legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-espace-2) var(--k-espace-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--k-rendu-legende);
+}
+
+.k-barre-statuts__compte {
+  font-variant-numeric: tabular-nums;
+}

@@ -21,6 +21,21 @@
     ],
     "partie": "socle"
   },
+  "aplat-orange-diapo": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test",
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
+  "billet-hors-prix": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
   "bouton-icone-sans-nom": {
     "niveau": "Floor",
     "verificateurs": [
@@ -41,6 +56,13 @@
       "relecture"
     ],
     "partie": "socle"
+  },
+  "chiffre-decisif-unique": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
   },
   "chiffres-tabulaires": {
     "niveau": "Finish",
@@ -70,6 +92,13 @@
     ],
     "partie": "produit"
   },
+  "composant-hors-paquet": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
   "contenu-cache-sans-js": {
     "niveau": "Floor",
     "verificateurs": [
@@ -90,6 +119,13 @@
       "lint"
     ],
     "partie": "socle"
+  },
+  "crenage-petit-titre": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
   },
   "defilement-automatique": {
     "niveau": "Floor",
@@ -168,6 +204,14 @@
     ],
     "partie": "socle"
   },
+  "filet-gauche-pastel": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test",
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
   "fleche-de-gabarit": {
     "niveau": "Floor",
     "verificateurs": [
@@ -181,6 +225,13 @@
       "relecture"
     ],
     "partie": "socle"
+  },
+  "frise-disproportionnee": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
   },
   "glyphe-absent": {
     "niveau": "Floor",
@@ -306,6 +357,7 @@
   "ombre-editorial": {
     "niveau": "Floor",
     "verificateurs": [
+      "test",
       "relecture"
     ],
     "partie": "editorial"
@@ -385,6 +437,22 @@
     "niveau": "Floor",
     "verificateurs": [
       "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
+  "puces-rondes": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test",
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
+  "rayon-editorial": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "test",
+      "relecture"
     ],
     "partie": "editorial"
   },

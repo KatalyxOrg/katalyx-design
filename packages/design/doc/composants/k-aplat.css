@@ -1,0 +1,12 @@
+/* Aplat (`k-aplat`) : un bloc d'encre qui porte la hiérarchie ; sans rayon, sans ombre. */
+.k-aplat {
+  margin: 0 0 var(--k-espace-5);
+  padding: var(--k-espace-6);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  break-inside: avoid;
+}
+
+.k-aplat > :last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « mémo d'analyse » (ADR 0016). Contenu réel, sur Katalyx elle-même :
+  le constat qui a mené à la spec #23 du design system (ADR 0010, 0014, 0016). Aucun client.
+  Rendu et vérifié en CI par `pnpm exemples` (katalyx-doc). Il montre aussi l'interactivité et son
+  rendu A4 dégradé : bouton de copie retiré, détail replié imprimé déplié.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une seule chaîne pour les documents de Katalyx</title>
+<style>
+/* La disposition du Modèle « Première page » : le bas de la page, sous la Couverture. */
+.premiere-page__bas {
+  padding: var(--k-espace-6) var(--k-marge-page) 0;
+}
+</style>
+</head>
+<body>
+
+<div class="k-page" data-k-modele="premiere-page">
+  <header class="k-couverture">
+    <div class="k-couverture__haut">
+      <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+      <p class="k-diffusion">Interne, diffusion libre</p>
+    </div>
+    <h1 class="k-couverture__titre">Une seule chaîne pour les documents de Katalyx</h1>
+    <p class="k-couverture__chapo">Nos documents sortent aujourd'hui de trois chaînes de rendu et de trois feuilles de style qui ne se parlent pas. Ce mémo fait l'état des lieux, compare deux voies et recommande une chaîne unique, livrée par le paquet du design system.</p>
+  </header>
+  <div class="premiere-page__bas">
+    <dl class="k-meta">
+      <div class="k-meta__entree"><dt>Rédigé par</dt><dd>L'équipe Katalyx</dd></div>
+      <div class="k-meta__entree"><dt>Pour</dt><dd>Toute personne qui produit un document Katalyx</dd></div>
+      <div class="k-meta__entree"><dt>Version</dt><dd>Décembre 2026</dd></div>
+      <div class="k-meta__entree"><dt>Décidé dans</dt><dd>ADR 0010, 0014 et 0016</dd></div>
+    </dl>
+    <div class="k-chiffres">
+      <div class="k-chiffres__chiffre k-chiffres__chiffre--decisif">
+        <p class="k-chiffres__valeur">1 chaîne</p>
+        <p class="k-chiffres__libelle">au lieu de trois</p>
+        <p class="k-chiffres__note">la commande katalyx-doc du paquet</p>
+      </div>
+      <div class="k-chiffres__chiffre">
+        <p class="k-chiffres__valeur">3</p>
+        <p class="k-chiffres__libelle">feuilles de style</p>
+        <p class="k-chiffres__note">sans lien entre elles</p>
+      </div>
+      <div class="k-chiffres__chiffre">
+        <p class="k-chiffres__valeur">14</p>
+        <p class="k-chiffres__libelle">Formes dans l'ancien skill</p>
+        <p class="k-chiffres__note">une seule feuille pour toutes</p>
+      </div>
+      <div class="k-chiffres__chiffre">
+        <p class="k-chiffres__valeur">12</p>
+        <p class="k-chiffres__libelle">vérifications bloquantes</p>
+        <p class="k-chiffres__note">avant chaque livrable</p>
+      </div>
+    </div>
+    <div class="k-phrase">
+      <p class="k-phrase__intitule">Le mémo en une phrase</p>
+      <p class="k-phrase__texte">Un seul HTML par document, assemblé avec les Composants du paquet et rendu par une commande qui refuse de livrer tant qu'une police, un glyphe, une image ou la typographie est fausse.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#constats"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Ce que l'on sait</span></a></li>
+    <li><a class="k-sommaire__lien" href="#pourquoi"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Pourquoi agir maintenant</span></a></li>
+    <li><a class="k-sommaire__lien" href="#options"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Deux voies possibles</span></a></li>
+    <li><a class="k-sommaire__lien" href="#recommandation"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Ce que nous recommandons</span></a></li>
+    <li><a class="k-sommaire__lien" href="#suite"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Risques et suite</span></a></li>
+  </ol>
+</nav>
+
+<section class="k-section" id="constats">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Ce que l'on sait</h2>
+  <p>Le relevé a été fait sur nos propres outils : le skill de documents, les mémos d'analyse, les dossiers des formations. Chaque fait porte son statut ; la barre en résume la répartition.</p>
+  <div class="k-barre-statuts" data-k-tableau="faits"></div>
+  <table class="k-tableau" id="faits">
+    <thead><tr><th scope="col">Sujet</th><th scope="col">Ce que l'on sait</th><th scope="col">Statut</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Feuilles de style</th><td>Trois : celle du skill, celle des mémos (avec un thème sombre), celle des formations (Archivo, Inter et un autre orange).</td><td><span class="k-statut k-statut--succes">Connu</span></td></tr>
+      <tr><th scope="row">Chaînes de rendu</th><td>Trois : le script du skill, celui des formations, et un script Bash pour une formation. Les ADR n'en comptaient que deux.</td><td><span class="k-statut k-statut--succes">Connu</span></td></tr>
+      <tr><th scope="row">Polices</th><td>Des sous-ensembles latins dans le skill ; la police de code n'y est jamais embarquée et tombe sur une police du système.</td><td><span class="k-statut k-statut--succes">Connu</span></td></tr>
+      <tr><th scope="row">Contrôles</th><td>Un marqueur « À compléter » oublié ou un lien cassé donnent un message, mais le PDF est produit quand même.</td><td><span class="k-statut k-statut--succes">Connu</span></td></tr>
+      <tr><th scope="row">Copilote formateur</th><td>Un outil de séance des formations, qu'aucun ADR ne nomme : il reste probablement dans le dépôt des formations.</td><td><span class="k-statut k-statut--attention">Hypothèse</span></td></tr>
+      <tr><th scope="row">Rendus des skills internes</th><td>Six Formes P2 hors de la spec du design system : leur chaîne après la bascule reste à décider.</td><td><span class="k-statut k-statut--erreur">À vérifier</span></td></tr>
+      <tr><th scope="row">Durée d'un rendu</th><td>Deux passages dans Chrome par document ; le temps sur un mémo long n'a pas été relevé.</td><td><span class="k-statut k-statut--info">À mesurer</span></td></tr>
+    </tbody>
+  </table>
+  <figure class="k-figure">
+    <svg viewBox="0 0 640 120" role="img" aria-label="Un document HTML entre dans la commande katalyx-doc, qui fait douze vérifications, puis sort en HTML livré et en PDF.">
+      <rect x="0" y="30" width="150" height="60" style="fill: var(--k-fond-discret)"/>
+      <text x="75" y="65" text-anchor="middle" style="fill: var(--k-texte); font-size: 15px">Un seul HTML</text>
+      <rect x="230" y="20" width="180" height="80" style="fill: var(--k-aplat)"/>
+      <text x="320" y="55" text-anchor="middle" style="fill: var(--k-sur-aplat); font-size: 15px; font-weight: 700">katalyx-doc</text>
+      <text x="320" y="78" text-anchor="middle" style="fill: var(--k-sur-aplat-secondaire); font-size: 13px">12 vérifications</text>
+      <rect x="490" y="10" width="150" height="45" style="fill: var(--k-fond-discret)"/>
+      <text x="565" y="38" text-anchor="middle" style="fill: var(--k-texte); font-size: 15px">HTML livré</text>
+      <rect x="490" y="65" width="150" height="45" style="fill: var(--k-fond-discret)"/>
+      <text x="565" y="93" text-anchor="middle" style="fill: var(--k-texte); font-size: 15px">PDF balisé</text>
+      <path d="M150 60 H230 M410 45 H490 M410 75 H490" style="stroke: var(--k-texte-secondaire); stroke-width: 2"/>
+    </svg>
+    <figcaption class="k-figure__legende">La chaîne unique : un document entre, deux livrables sortent, ou rien si une vérification échoue.</figcaption>
+  </figure>
+</section>
+
+<section class="k-section" id="pourquoi">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Pourquoi agir maintenant</h2>
+  <div class="k-grille">
+    <div class="k-grille__cellule">
+      <h3>Un échec qui ne dit rien</h3>
+      <p>Une police manquante est remplacée par Chrome sans message : le document part dans une police que nous n'avons pas choisie.</p>
+    </div>
+    <div class="k-grille__cellule">
+      <h3>Trois identités</h3>
+      <p>Un programme de formation et un mémo ne portent ni le même orange ni les mêmes polices : le lecteur ne voit pas une seule maison.</p>
+    </div>
+    <div class="k-grille__cellule">
+      <h3>Un dépôt bientôt public</h3>
+      <p>Le design system devient public : sa chaîne de documents doit être celle qu'il décrit, à la même version.</p>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="options">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Deux voies possibles</h2>
+  <div class="k-comparaison">
+    <div class="k-comparaison__option">
+      <p class="k-comparaison__mention">Voie 1</p>
+      <h3 class="k-comparaison__titre">Réparer chaque chaîne</h3>
+      <ul class="k-puces">
+        <li>Embarquer les polices complètes dans les trois chaînes.</li>
+        <li>Ajouter les contrôles à chaque script.</li>
+        <li>Garder trois feuilles à tenir d'accord à la main.</li>
+      </ul>
+    </div>
+    <div class="k-comparaison__option k-comparaison__option--recommandee">
+      <p class="k-comparaison__mention">Voie 2, recommandée</p>
+      <h3 class="k-comparaison__titre">Une chaîne dans le paquet</h3>
+      <ul class="k-puces">
+        <li>Une commande katalyx-doc, à la version du design system.</li>
+        <li>Des Composants partagés par toutes les Formes.</li>
+        <li>Douze vérifications qui bloquent le livrable.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="recommandation">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Ce que nous recommandons</h2>
+  <div class="k-aplat">
+    <p class="k-surtitre">Recommandation</p>
+    <h3>Chaque document passe par la commande du paquet</h3>
+    <ul class="k-puces">
+      <li>Écrire un seul HTML, avec les Composants k- de la Forme.</li>
+      <li>Le rendre par katalyx-doc, qui livre le HTML et le PDF ensemble.</li>
+      <li>Retirer les anciennes chaînes une fois la première version du paquet publiée.</li>
+    </ul>
+  </div>
+  <p>La commande se lance depuis le dépôt du design system, sur le document à rendre :</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Rendre un document</p></div>
+    <pre class="k-code__contenu"><code>pnpm katalyx-doc memo.html --sortie livrable</code></pre>
+  </div>
+  <details class="k-encadre k-encadre--repliable">
+    <summary class="k-encadre__titre">Ce que la commande ne vérifie pas</summary>
+    <p>Le sens du texte, l'ordre des sections et la justesse des chiffres restent l'affaire de la relecture. Les liens internes cassés ne sont pas non plus contrôlés : les douze vérifications sont celles de l'ADR 0010.</p>
+  </details>
+</section>
+
+<section class="k-section" id="suite">
+  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Risques et suite</h2>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Ne pas basculer trop tôt</p>
+    <p>Le skill installé sur nos postes reste intact jusqu'à la première version publiée du paquet : nous ne restons jamais sans chaîne de documents.</p>
+  </aside>
+  <ul class="k-puces">
+    <li>Le mémo et la proposition passent les premiers, puis les cinq autres Formes P1.</li>
+    <li>Un mémo réel est reproduit en local, hors du dépôt, pour éprouver la direction « Aplats ».</li>
+  </ul>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, 67 cours Mirabeau, 13100 Aix-en-Provence. contact@katalyx.fr</p>
+</footer>
+
+</body>
+</html>

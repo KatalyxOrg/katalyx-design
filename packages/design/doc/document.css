@@ -1,0 +1,164 @@
+/*
+ * La feuille des documents Éditoriaux (ADR 0016) : la base commune aux Composants `k-`, injectée par
+ * `katalyx-doc` après `editorial.css`. Elle ne prend que des rôles d'Éditorial (`--k-*`). Les
+ * variables `--k-rendu-*` choisissent, pour chaque rôle typographique, la taille du rendu courant :
+ * l'écran continu, la page A4 (impression) ou la diapositive (`data-k-format="presentation"`).
+ */
+:root {
+  --k-rendu-texte: var(--k-taille-texte-ecran);
+  --k-rendu-legende: var(--k-taille-legende-ecran);
+  --k-rendu-cellule: var(--k-taille-cellule-ecran);
+  --k-rendu-chapo: var(--k-taille-chapo-ecran);
+  --k-rendu-titre-3: var(--k-taille-titre-3-ecran);
+  --k-rendu-titre-2: var(--k-taille-titre-2-ecran);
+  --k-rendu-titre-1: var(--k-taille-titre-1-ecran);
+  --k-rendu-chiffre: var(--k-taille-chiffre-ecran);
+  --k-rendu-couverture: var(--k-taille-couverture-ecran);
+  /* Le crénage des titres ne vaut qu'à 20 px et plus : le titre de niveau 3 en A4 (15 px) n'en a pas. */
+  --k-rendu-crenage-3: var(--k-crenage-titre);
+}
+
+@media print {
+  :root {
+    --k-rendu-texte: var(--k-taille-texte-a4);
+    --k-rendu-legende: var(--k-taille-legende-a4);
+    --k-rendu-cellule: var(--k-taille-cellule-a4);
+    --k-rendu-chapo: var(--k-taille-chapo-a4);
+    --k-rendu-titre-3: var(--k-taille-titre-3-a4);
+    --k-rendu-titre-2: var(--k-taille-titre-2-a4);
+    --k-rendu-titre-1: var(--k-taille-titre-1-a4);
+    --k-rendu-chiffre: var(--k-taille-chiffre-a4);
+    --k-rendu-couverture: var(--k-taille-couverture-a4);
+    --k-rendu-crenage-3: 0;
+  }
+}
+
+:root[data-k-format="presentation"] {
+  --k-rendu-texte: var(--k-taille-texte-diapo);
+  --k-rendu-legende: var(--k-taille-legende-diapo);
+  --k-rendu-cellule: var(--k-taille-cellule-diapo);
+  --k-rendu-chapo: var(--k-taille-chapo-diapo);
+  --k-rendu-titre-3: var(--k-taille-titre-3-diapo);
+  --k-rendu-titre-2: var(--k-taille-titre-2-diapo);
+  --k-rendu-titre-1: var(--k-taille-titre-1-diapo);
+  --k-rendu-chiffre: var(--k-taille-chiffre-diapo);
+  --k-rendu-couverture: var(--k-taille-titre-1-diapo);
+  --k-rendu-crenage-3: var(--k-crenage-titre);
+}
+
+html {
+  color: var(--k-texte);
+  background: var(--k-fond);
+  font-size: var(--k-rendu-texte);
+  font-weight: var(--k-graisse-normale);
+  line-height: var(--k-interligne-corps);
+  font-kerning: normal;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  background: var(--k-fond);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--k-espace-4);
+  font-weight: var(--k-graisse-grasse);
+  break-after: avoid;
+}
+
+h1 {
+  font-size: var(--k-rendu-titre-1);
+  line-height: var(--k-interligne-serre);
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}
+
+h2 {
+  font-size: var(--k-rendu-titre-2);
+  line-height: var(--k-interligne-serre);
+  letter-spacing: calc(var(--k-crenage-titre) * 1em);
+}
+
+h3,
+h4 {
+  font-size: var(--k-rendu-titre-3);
+  line-height: var(--k-interligne-titre);
+  letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+}
+
+p,
+ul,
+ol,
+dl,
+table,
+figure,
+pre,
+blockquote {
+  margin: 0 0 var(--k-espace-4);
+}
+
+p {
+  orphans: 3;
+  widows: 3;
+}
+
+b,
+strong {
+  font-weight: var(--k-graisse-grasse);
+}
+
+a {
+  color: var(--k-accent-texte);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: var(--k-focus-epaisseur) solid var(--k-focus);
+  outline-offset: var(--k-focus-decalage);
+}
+
+/* Ce qui est posé sur l'aplat (Couverture, Aplat, Pied de page, option recommandée) prend sur-aplat. */
+:is(.k-couverture, .k-aplat, .k-pied, .k-comparaison__option--recommandee) :is(h1, h2, h3, h4, a) {
+  color: var(--k-sur-aplat);
+}
+
+/* L'écran continu : une colonne de lecture ; la page fixe A4 y devient un bloc de la colonne. */
+@media screen {
+  :root:not([data-k-format="presentation"]) body {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 var(--k-espace-5) var(--k-espace-9);
+  }
+  :root:not([data-k-format="presentation"]) .k-page {
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+  /* La présentation à l'écran : les diapositives empilées, chacune cernée d'un filet. */
+  :root[data-k-format="presentation"] body {
+    display: grid;
+    justify-content: center;
+    gap: var(--k-espace-6);
+    padding: var(--k-espace-6);
+    background: var(--k-fond-discret);
+  }
+  :root[data-k-format="presentation"] .k-page {
+    background: var(--k-fond);
+    outline: var(--k-epaisseur-trait) solid var(--k-trait);
+  }
+}
+
+/* Une page fixe se compose avec la position absolue de ses parties (Pied de page de diapositive). */
+.k-page {
+  position: relative;
+  background: var(--k-fond);
+}

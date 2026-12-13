@@ -1,0 +1,36 @@
+/* Grille (`k-grille`) : deux à quatre colonnes de contenu, sans cadre ni rayon. */
+.k-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--k-espace-5) var(--k-espace-6);
+  margin: 0 0 var(--k-espace-5);
+}
+
+.k-grille--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.k-grille--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.k-grille__cellule {
+  min-width: 0;
+  break-inside: avoid;
+}
+
+.k-grille__cellule > :last-child {
+  margin-bottom: 0;
+}
+
+.k-grille__cellule > :is(h3, h4) {
+  margin-bottom: var(--k-espace-2);
+}
+
+@media screen and (max-width: 40rem) {
+  .k-grille,
+  .k-grille--2,
+  .k-grille--4 {
+    grid-template-columns: 1fr;
+  }
+}

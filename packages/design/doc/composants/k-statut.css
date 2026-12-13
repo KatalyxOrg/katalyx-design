@@ -1,0 +1,37 @@
+/* Statut (`k-statut`) : un carré et un libellé dans la couleur d'état ; jamais orange. */
+.k-statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: var(--k-graisse-grasse);
+  white-space: nowrap;
+  color: var(--k-texte);
+}
+
+.k-statut::before {
+  content: "";
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  background: currentColor;
+}
+
+.k-statut--succes {
+  color: var(--k-succes);
+}
+
+.k-statut--attention {
+  color: var(--k-attention);
+}
+
+.k-statut--info {
+  color: var(--k-info);
+}
+
+.k-statut--erreur {
+  color: var(--k-erreur);
+}
+
+.k-statut--neutre {
+  color: var(--k-texte-secondaire);
+}

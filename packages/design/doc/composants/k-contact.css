@@ -1,0 +1,24 @@
+/* Contact (`k-contact`) : à qui écrire, et comment. */
+.k-contact {
+  display: grid;
+  gap: var(--k-espace-1);
+  margin: 0 0 var(--k-espace-5);
+  font-style: normal;
+  break-inside: avoid;
+}
+
+.k-contact > * {
+  margin: 0;
+}
+
+.k-contact__nom {
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-contact__role {
+  color: var(--k-texte-secondaire);
+}
+
+:is(.k-couverture, .k-aplat, .k-pied) .k-contact__role {
+  color: var(--k-sur-aplat-secondaire);
+}

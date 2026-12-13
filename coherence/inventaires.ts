@@ -54,7 +54,7 @@ const entete = (d: Declinaison) => [
   'Remplace',
 ]
 
-interface Entree {
+export interface Entree {
   couche: string
   nom: string
   identifiants: string[]
@@ -72,24 +72,30 @@ const separer = (cellule: string) =>
 
 const memes = (a: string[], b: string[]) => [...a].sort().join('|') === [...b].sort().join('|')
 
-function verifierDeclinaison(doc: Doc, d: Declinaison, aVenir: readonly string[]): string[] {
-  const fichier = `${d}/inventaire.md`
-  const contenu = doc.fichiers.get(fichier)
-  const { cible, oranges, couches } = COLONNES[d]
+/** Les entrées de l'inventaire d'une Déclinaison, et ses tableaux illisibles. */
+export function lireInventaire(doc: Doc, d: Declinaison) {
+  const contenu = doc.fichiers.get(`${d}/inventaire.md`)
   const lus = tableauxNommes(texteVisible(contenu ?? ''), entete(d))
-  const fautes = lus.illisibles.map(
-    ({ ligne, absentes }) =>
-      `${fichier}:${ligne} : tableau d’inventaire illisible, colonnes absentes : ${absentes.join(', ')}`,
-  )
   const entrees: Entree[] = lus.lignes.map(({ cellules: c, ligne }) => ({
     couche: c.Couche ?? '',
     nom: c.Nom ?? '',
     identifiants: codes(c.Identifiant ?? ''),
-    cibles: separer(c[cible.colonne] ?? ''),
+    cibles: separer(c[COLONNES[d].cible.colonne] ?? ''),
     priorite: c['Priorité'] ?? '',
     orange: c.Orange ?? '',
     ligne,
   }))
+  return { contenu, entrees, illisibles: lus.illisibles }
+}
+
+function verifierDeclinaison(doc: Doc, d: Declinaison, aVenir: readonly string[]): string[] {
+  const fichier = `${d}/inventaire.md`
+  const { cible, oranges, couches } = COLONNES[d]
+  const { contenu, entrees, illisibles } = lireInventaire(doc, d)
+  const fautes = illisibles.map(
+    ({ ligne, absentes }) =>
+      `${fichier}:${ligne} : tableau d’inventaire illisible, colonnes absentes : ${absentes.join(', ')}`,
+  )
   const chemin = (e: Entree) =>
     `${d}/${couches[e.couche] ?? 'composants'}/${nomDeFichier(e.nom)}.md`
   const aFiche = (e: Entree) => couches[e.couche] !== undefined

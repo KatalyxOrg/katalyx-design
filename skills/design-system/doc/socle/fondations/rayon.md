@@ -17,7 +17,7 @@ Les deux valeurs sont fixées par les ADR 0004 et 0005 ; l'échelle n'a rien à 
 ## Règles
 
 - **Règle** · Reflex · lint `rayon-en-dur` : un rayon prend le rôle `rayon` de la Déclinaison, jamais une valeur littérale ni une classe de rayon hors du pont.
-- **Règle** · Reflex · relecture : dans Éditorial, aucun rayon, ni sur un aplat, ni sur un tableau, ni sur un encadré, ni sur un bouton du site.
+- **Règle** · Floor · test, relecture `rayon-editorial` : dans Éditorial, aucun rayon, ni sur un aplat, ni sur un tableau, ni sur un encadré, ni sur un bouton du site.
 - **Règle** · Reflex · relecture : dans Produit, le rayon va aux contrôles, aux champs et aux conteneurs (Carte, table, Fenêtre) ; jamais à un aplat.
 - **Règle** · Reflex · relecture : le Statut est un carré, sans rayon, dans les deux Déclinaisons ; ni pastille ronde ni pilule.
 
@@ -51,7 +51,7 @@ Le rayon ne porte aucun sens. L'anneau de focus suit la forme du contrôle qu'il
 - **À faire** · Reflex · lint `rayon-en-dur` : prendre `rounded-k` (le rôle `rayon`) dans un Support Produit.
 - **À éviter** · Reflex · lint `rayon-en-dur` : écrire `rounded-lg`, `rounded-xl` ou `border-radius: 10px`.
 - **À faire** · Reflex · relecture : garder l'aplat de la barre latérale à angles vifs, même dans Produit.
-- **À éviter** · Reflex · relecture : arrondir un encadré ou un tableau dans un document Éditorial.
+- **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir un encadré ou un tableau dans un document Éditorial.
 
 ## Jetons
 
