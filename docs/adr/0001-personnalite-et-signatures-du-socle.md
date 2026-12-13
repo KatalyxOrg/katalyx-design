@@ -31,3 +31,9 @@ Décidé au ticket [Personnalité et principes de Katalyx](https://github.com/Ka
 La Signature désigne **un seul couple typographique**, le même pour tous les Supports, Produit compris : une police de titre et une police de texte, plus une mono réservée au code et aux chiffres. Produit peut se contenter de la police de texte. Il ne s'agit donc pas d'une famille de fontes unique, et la Signature reste cohérente avec le principe « deux familles au plus ». Les polices retenues sont fixées par l'[ADR 0002](0002-sources-de-verite-de-l-identite.md).
 
 Décidé au ticket [Sources de vérité de l'identité](https://github.com/KatalyxOrg/katalyx-design/issues/7).
+
+## Précision : l'aplat noir en thème sombre
+
+En thème sombre, côté Produit, l'**aplat** prend l'encre la plus profonde de la rampe (`#161110`). Il est donc plus sombre que le fond, et non clair (aplat inversé) ou gris (aplat relevé). Son contraste avec le fond sombre n'est que de 1,15:1 : en sombre, la Signature se lit surtout par la structure (une barre latérale pleine, des blocs entiers, aucun filet) et moins par la couleur. On l'accepte. La Signature reste inchangée, et cette précision dit seulement ce qu'elle devient en sombre.
+
+Décidé au ticket [Direction visuelle Produit](https://github.com/KatalyxOrg/katalyx-design/issues/10), après comparaison des trois réponses sur prototype.

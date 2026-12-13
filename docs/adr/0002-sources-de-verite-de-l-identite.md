@@ -41,3 +41,13 @@ La première direction prototypée, Éditorial, fixe les valeurs. Direction visu
 - **Orange** : du texte noir sur `#E85431` donne 5,1:1 avec l'encre. `#E85431` ne se pose jamais en texte sur le papier (3,6:1).
 
 Décidé au ticket [Direction visuelle Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/9).
+
+## Amendement : thème sombre de Produit
+
+Direction visuelle Produit a vérifié la rampe et les couleurs d'état fixées par Éditorial sur un écran dense, en clair et en sombre, et les **garde telles quelles**. Le thème sombre ajoute des primitives au Socle.
+
+- **Neutres en sombre** : la rampe ne change pas, et le thème sombre la parcourt à l'envers. Fond `#251f1d`, surface `#38312f`, surface relevée `#524b49`, aplat `#161110`, texte `#f8f5f4` (11,7:1 sur la surface) et texte secondaire `#cbc6c5` (7,5:1). En clair, le texte secondaire de Produit est `#6b6463`, car `#888280` ne tient pas l'AA (3,7:1).
+- **Couleurs d'état sombres** : succès `#79c685`, attention `#f0b464`, info `#85aff4`, sur les teintes d'Éditorial. L'erreur sombre `#e7809b` part vers le rose (4°, contre 18° en clair). Sur la teinte d'Éditorial, elle se confondait avec le texte orange sombre. Toutes tiennent l'AA sur la surface sombre (de 4,8:1 à 6,9:1).
+- **Texte orange sombre** : `#fb906a` (40°). L'orange `#E85431` reste celui des aplats, avec du texte `#161110` dessus (5,1:1).
+
+Décidé au ticket [Direction visuelle Produit](https://github.com/KatalyxOrg/katalyx-design/issues/10).
