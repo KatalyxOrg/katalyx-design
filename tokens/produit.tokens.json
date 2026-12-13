@@ -650,7 +650,7 @@
     "$description": "La hauteur d’un contrôle : Bouton, Champ, Liste de choix (32 px).",
     "$extensions": {
       "fr.katalyx.design": {
-        "usage": "hauteur d’un Bouton md, d’un Champ, d’une Liste de choix",
+        "usage": "hauteur d’un Bouton md, d’un Champ, d’une Liste de choix, d’une ligne de Menu",
         "eviter": "une hauteur en dur ; la hauteur d’une ligne de table : hauteur-ligne"
       }
     }
@@ -661,7 +661,7 @@
     "$description": "La hauteur minimale d’une ligne de table (36 px), qui grandit avec son texte.",
     "$extensions": {
       "fr.katalyx.design": {
-        "usage": "ligne de Table, ligne de Menu",
+        "usage": "ligne de Table",
         "eviter": "une hauteur fixe qui coupe le texte agrandi (WCAG 1.4.12)"
       }
     }
