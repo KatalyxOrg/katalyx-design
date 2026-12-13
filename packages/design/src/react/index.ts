@@ -4,6 +4,9 @@
 // `StatusMessage` ni `DropdownMenu` : leurs remplaçants sont ceux de l'ADR 0013.
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button.tsx'
 export { Checkbox, type CheckboxProps } from './Checkbox.tsx'
+export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog.tsx'
+export { Dialog, type DialogProps, type DialogSize } from './Dialog.tsx'
+export { Panel, type PanelProps } from './Panel.tsx'
 export { Select, type SelectOption, type SelectProps } from './Select.tsx'
 export { Status, type StatusProps, type StatusTone } from './Status.tsx'
 export { Tag, type TagProps } from './Tag.tsx'
