@@ -6,8 +6,11 @@ import { codes, type Doc, tableauxNommes, texteVisible } from './doc.ts'
 export const FICHE_REDACTION = 'socle/fondations/redaction.md'
 const SECTION = 'Mots creux et registre IA'
 
-/** Les copies de la liste, depuis la racine du dépôt. #30 y ajoute le plugin GritQL. */
-export const COPIES_DES_MOTS_CREUX = ['packages/design/src/doc/mots-interdits.ts']
+/** Les copies de la liste, depuis la racine du dépôt. */
+export const COPIES_DES_MOTS_CREUX = [
+  'packages/design/src/doc/mots-interdits.ts',
+  'packages/design/src/garde-fous/plugins/js/mots-creux.grit',
+]
 
 /** Les expressions du tableau de la section « Mots creux et registre IA » de la Fiche. */
 export function motsCreux(doc: Doc): string[] {
@@ -22,7 +25,19 @@ export function motsCreux(doc: Doc): string[] {
   )
 }
 
-/** Les chaînes d'une copie TypeScript ou GritQL : chaque littéral entre apostrophes ou guillemets. */
+/**
+ * Les expressions du plugin GritQL : les branches de l'alternative `\b(?:…)\b` de son expression
+ * régulière, l'apostrophe `['’]` et l'espace `\s+` ramenées à l'apostrophe droite et à l'espace.
+ */
+function motsDuPlugin(source: string): string[] {
+  const alternative = /\\b\(\?:(.*?)\)\\b/.exec(source)?.[1] ?? ''
+  return alternative
+    .split('|')
+    .filter(Boolean)
+    .map((m) => m.replaceAll("['’]", "'").replaceAll('\\s+', ' '))
+}
+
+/** Les chaînes d'une copie TypeScript : chaque littéral entre apostrophes ou guillemets. */
 function motsDeLaCopie(source: string): string[] {
   const sansCommentaires = source.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')
   const tableau = /=\s*\[([\s\S]*?)\]/.exec(sansCommentaires)?.[1] ?? sansCommentaires
@@ -34,7 +49,7 @@ export function verifierMotsCreux(doc: Doc): string[] {
   return COPIES_DES_MOTS_CREUX.flatMap((chemin) => {
     const contenu = doc.lire(chemin)
     if (contenu === undefined) return []
-    const copie = motsDeLaCopie(contenu)
+    const copie = chemin.endsWith('.grit') ? motsDuPlugin(contenu) : motsDeLaCopie(contenu)
     return [
       ...copie
         .filter((m) => !source.includes(m))

@@ -1,0 +1,32 @@
+// exclamation (Reflex) : pas de point d'exclamation dans un texte d'interface. Un message dit ce
+// qui s'est passé, sans s'exclamer (doc/socle/fondations/redaction.md).
+// Le texte d'interface : le texte JSX, les props de texte (`title`, `aria-label`, `placeholder`,
+// `alt`, `label`) et le premier argument de `toast()`, et nulle part ailleurs (ADR 0015).
+language js
+
+or {
+  JsxText() as $t,
+  JsxAttribute(name=$n, initializer=JsxAttributeInitializerClause(value=$v)) where {
+    $n <: r"title|aria-label|placeholder|alt|label",
+    $v <: or {
+      JsxString() as $t,
+      JsxExpressionAttributeValue(expression=$t)
+    },
+    $t <: or {
+      JsxString(),
+      JsStringLiteralExpression(),
+      JsTemplateExpression()
+    }
+  },
+  JsCallExpression(callee=$f, arguments=JsCallArguments(args=$args)) where {
+    $f <: r"toast(?:\.[a-z]+)?",
+    $args <: [$t, ...],
+    $t <: or {
+      JsStringLiteralExpression(),
+      JsTemplateExpression()
+    }
+  }
+} where {
+  $t <: r"(?s).*!.*",
+  register_diagnostic(span=$t, message="exclamation : pas de point d'exclamation dans un texte d'interface, voir doc/socle/fondations/redaction.md", severity="error")
+}

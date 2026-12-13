@@ -25,7 +25,8 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "katalyx-doc": "./dist/doc/bin.js"
+    "katalyx-doc": "./dist/doc/bin.js",
+    "katalyx-design": "./dist/garde-fous/bin.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -36,6 +37,7 @@
     "provenance": true
   },
   "dependencies": {
+    "@biomejs/biome": "2.6.7",
     "playwright-core": "1.66.0"
   },
   "devDependencies": {

@@ -1,0 +1,22 @@
+// orange-en-statut (Floor) : l'orange ne marque jamais un statut, une étape en cours ni un état.
+// Pris : une table de statuts dont une entrée pose une classe orange (`{ en_cours: 'bg-accent' }`),
+// une condition sur un statut qui choisit une classe orange, et un Statut coloré en orange.
+// Un statut prend une couleur d'état (attention, info, succes, erreur) ; voir doc/socle/fondations/couleur.md.
+language js
+
+or {
+  JsPropertyObjectMember() as $e where {
+    $e <: r"(?is)\s*['\x22]?(?:en[-_ ]?cours|en[-_ ]?attente|a[-_ ]?faire|termine|valide|refuse|brouillon|actif|inactif|erreur|succes|attention|pending|active|inactive|draft|done|todo|in[-_ ]?progress|warning|error|success|info|failed|completed|cancel+ed|annule|ouvert|ferme|open|closed|new|nouveau)['\x22]?\s*:.*(?:^|[\s`'\x22:\-])(?:bg|text|border|fill|stroke|ring|outline)-(?:accent|orange)\b.*"
+  },
+  JsConditionalExpression() as $e where {
+    $e <: r"(?is).*\b(?:statut|statuts|status|statuses|etat|state|step|etape)\b.*\?.*(?:^|[\s`'\x22:\-])(?:bg|text|border|fill|stroke|ring|outline)-(?:accent|orange)\b.*"
+  },
+  JsxSelfClosingElement() as $e where {
+    $e <: r"(?s)<\s*Statut\b.*\b(?:couleur|ton|tone|color|variant)\s*=\s*(?:\x22|'|\{\s*['\x22`])(?:accent|orange)\b.*"
+  },
+  JsxOpeningElement() as $e where {
+    $e <: r"(?s)<\s*Statut\b.*\b(?:couleur|ton|tone|color|variant)\s*=\s*(?:\x22|'|\{\s*['\x22`])(?:accent|orange)\b.*"
+  }
+} where {
+  register_diagnostic(span=$e, message="orange-en-statut : l'orange est réservé à l'action principale, à la sélection et au focus, jamais à un statut ; prendre une couleur d'état (attention, info, succes, erreur)", severity="error")
+}

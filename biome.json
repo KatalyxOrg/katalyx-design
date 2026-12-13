@@ -12,7 +12,8 @@
       "!packages/design/*.css",
       "!packages/design/polices",
       "!packages/design/logos",
-      "!skills/design-system/doc"
+      "!skills/design-system/doc",
+      "!packages/design/src/garde-fous/fixtures"
     ]
   },
   "formatter": {

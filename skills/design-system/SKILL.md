@@ -62,6 +62,8 @@ Pour une règle qui échoue, chercher son identifiant dans les trois `regles.md`
 
 Deux hooks de Claude Code, écrits par `init`, tiennent la boucle en cours de route : après chaque `Edit` ou `Write`, le Floor du fichier touché est vérifié ; à la fin du tour, les fichiers modifiés de la branche le sont, et l'arrêt est refusé une première fois tant qu'ils échouent. Ils ne remplacent pas `design:check`. Quand le Cliquet baisse un compte de `katalyx-design.json`, la réécriture du fichier fait partie du diff : la garder.
 
+Pour monter le paquet, monter le skill avec lui (`npx skills add KatalyxOrg/katalyx-design#v<version> --skill design-system`), relancer `npx katalyx-design init --declinaison <déclinaison>`, puis absorber l'existant des règles nouvelles avec `npx katalyx-design verifier --absorber=<règle>` dans la même PR. Une règle déjà active n'absorbe plus rien : son infraction se corrige.
+
 Pour un document Éditorial, la vérification est celle de la commande `katalyx-doc`, qui refuse de livrer un document dont une des douze vérifications échoue.
 
 ## Quand une règle bloque
