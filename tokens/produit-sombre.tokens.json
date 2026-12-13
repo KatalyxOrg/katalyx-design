@@ -8,6 +8,9 @@
   "surface-relevee": {
     "$value": "{couleur.neutre.700}"
   },
+  "surface-flottante": {
+    "$value": "{couleur.neutre.700}"
+  },
   "aplat": {
     "$value": "{couleur.neutre.950}"
   },
@@ -23,8 +26,14 @@
   "trait": {
     "$value": "{couleur.neutre.700}"
   },
+  "trait-controle": {
+    "$value": "{couleur.neutre.400}"
+  },
   "trait-flottant": {
     "$value": "{couleur.neutre.600}"
+  },
+  "voile": {
+    "$value": "{couleur.voile}"
   },
   "accent": {
     "$value": "{couleur.orange.aplat}"

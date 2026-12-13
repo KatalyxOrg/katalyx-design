@@ -155,6 +155,13 @@
     ],
     "partie": "editorial"
   },
+  "element-deprecie": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "lint"
+    ],
+    "partie": "produit"
+  },
   "email-hors-gabarit": {
     "niveau": "Reflex",
     "verificateurs": [
