@@ -3,7 +3,7 @@
 Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit. Ce paquet livre ce qui en sort :
 
 - `@katalyx/design/produit.css` : les variables `--k-*` de Produit, en clair puis en sombre (attribut `data-theme="sombre"` sur `<html>`, ou réglage du système en l'absence d'attribut), avec les polices ;
-- `@katalyx/design/tailwind.css` : le pont Tailwind v4, à importer après `produit.css` ;
+- `@katalyx/design/tailwind.css` : la feuille d'un Support Produit, seule à importer : elle porte Tailwind v4, `produit.css` et le pont ;
 - `@katalyx/design/editorial.css` : la feuille autonome des documents Éditoriaux ;
 - `@katalyx/design/react` : les Composants de Produit, publiés par rang d'inventaire (les 28 Composants P1 de l'inventaire, du Bouton à la Carte, et la mécanique du Choix du thème : `themeFromCookies`, `themeAttributes`, `THEME_SCRIPT`). Ils demandent `react`, `react-dom`, `lucide-react` et `sonner` (pour l'Annonce, dont `toast` est réexporté) ; leur style est en classes Tailwind, que la ligne `@source` de `tailwind.css` fait générer. `className` ne sert qu'à la mise en page, les variantes passent par les props, et un lien passe par `render` (`<Button render={<Link href="/leads" />}>`) ;
 - `@katalyx/design/polices/*` et `@katalyx/design/logos/*` : les fichiers bruts ;
@@ -17,10 +17,10 @@ Tout est généré depuis la source des jetons du dépôt [KatalyxOrg/katalyx-de
 ## La feuille d'un Support Produit
 
 ```css
-@import "tailwindcss";
-@import "@katalyx/design/produit.css";
 @import "@katalyx/design/tailwind.css";
 ```
+
+Cette ligne suffit : la feuille importe Tailwind (`tailwindcss`, à installer dans le Support, en v4) et `produit.css`, puis pose le pont. Ne pas importer `tailwindcss` une seconde fois.
 
 Le pont vide les palettes de Tailwind : seules existent les classes des rôles (`bg-surface`, `text-texte-secondaire`, `border-trait-controle`, `text-corps`, `font-demi-grasse`, `rounded-k`, `shadow-flottant`). L'espacement est l'échelle du Socle par son cran : `p-4` vaut 16 px, `gap-9` 64 px, et rien n'existe au-delà ; `h-controle` (32 px), `h-ligne` (36 px) et `min-h-cible` (24 px) nomment les trois hauteurs ; `m-0`, `p-0` et `inset-0` gardent leur cran zéro.
 

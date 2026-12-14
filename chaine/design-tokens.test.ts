@@ -32,6 +32,30 @@ function fausser(racine: string, fichier: string, modifier: (json: any) => void)
 
 const SORTIES = ['produit.css', 'tailwind.css', 'editorial.css'].map((f) => `packages/design/${f}`)
 
+/**
+ * Compile `tailwind.css` tel quel, comme la feuille unique d'un Support (récit 68) : `tailwindcss`
+ * se résout vers le paquet installé, un chemin relatif vers le dossier de la feuille. Le `@source`
+ * est retiré : les classes à produire sont données à `build`.
+ */
+async function compilerLePont(racine: string) {
+  const { compile } = await import('tailwindcss')
+  const tailwind = join(DEPOT, 'node_modules/tailwindcss')
+  const dossier = join(racine, 'packages/design')
+  const feuille = lire(racine, 'packages/design/tailwind.css').replace(/@source[^;]*;/, '')
+  return compile(feuille, {
+    base: dossier,
+    loadStylesheet: async (id: string, depuis: string) => {
+      const chemin = id.startsWith('tailwindcss')
+        ? join(
+            tailwind,
+            id === 'tailwindcss' ? 'index.css' : `${id.slice('tailwindcss/'.length)}.css`,
+          )
+        : join(depuis, id)
+      return { path: chemin, base: dirname(chemin), content: readFileSync(chemin, 'utf8') }
+    },
+  })
+}
+
 describe('pnpm design:tokens : les sorties', () => {
   it('écrit produit.css, tailwind.css et editorial.css dans le paquet', async () => {
     const racine = essai()
@@ -136,22 +160,22 @@ describe('pnpm design:tokens : les sorties', () => {
     expect(css).not.toMatch(/@variant dark|#[0-9a-f]{6}/)
   })
 
+  it('tailwind.css seul suffit : il importe Tailwind et les variables de Produit (récit 68)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = (await compilerLePont(racine)).build(['bg-fond', 'p-4'])
+    // Le preflight de Tailwind, les variables de produit.css, en clair et en sombre, et le pont.
+    expect(css).toContain('box-sizing: border-box')
+    expect(css).toMatch(/:root \{[^}]*--k-fond: #f8f5f4;/)
+    expect(css).toContain(':root[data-theme="sombre"]')
+    expect(css).toMatch(/\.bg-fond \{\s*background-color: var\(--k-fond\)/)
+    expect(css).toMatch(/\.p-4 \{\s*padding: var\(--k-espace-4\)/)
+  })
+
   it('tailwind.css, compilé par Tailwind : bg-blue-500 ne produit rien, bg-fond suit la variable', async () => {
     const racine = essai()
     await designTokens(racine)
-    const { compile } = await import('tailwindcss')
-    const base = join(DEPOT, 'node_modules/tailwindcss')
-    const feuille = lire(racine, 'packages/design/tailwind.css').replace(/@source[^;]*;/, '')
-    const compilateur = await compile(
-      `@import "tailwindcss/theme";\n${feuille}\n@tailwind utilities;`,
-      {
-        base,
-        loadStylesheet: async (id: string, dossier: string) => {
-          const chemin = id === 'tailwindcss/theme' ? join(base, 'theme.css') : join(dossier, id)
-          return { path: chemin, base: dirname(chemin), content: readFileSync(chemin, 'utf8') }
-        },
-      },
-    )
+    const compilateur = await compilerLePont(racine)
     const css = compilateur.build([
       'bg-blue-500',
       'text-white',
@@ -174,19 +198,7 @@ describe('pnpm design:tokens : les sorties', () => {
   it('tailwind.css, compilé : l’espacement, la typographie et la rotation de Produit (#31)', async () => {
     const racine = essai()
     await designTokens(racine)
-    const { compile } = await import('tailwindcss')
-    const base = join(DEPOT, 'node_modules/tailwindcss')
-    const feuille = lire(racine, 'packages/design/tailwind.css').replace(/@source[^;]*;/, '')
-    const compilateur = await compile(
-      `@import "tailwindcss/theme";\n${feuille}\n@tailwind utilities;`,
-      {
-        base,
-        loadStylesheet: async (id: string, dossier: string) => {
-          const chemin = id === 'tailwindcss/theme' ? join(base, 'theme.css') : join(dossier, id)
-          return { path: chemin, base: dirname(chemin), content: readFileSync(chemin, 'utf8') }
-        },
-      },
-    )
+    const compilateur = await compilerLePont(racine)
     const css = compilateur.build([
       'p-4',
       'm-0',
