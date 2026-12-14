@@ -119,6 +119,21 @@ describe('Composants Éditoriaux : le code du paquet, les Fiches et les exemples
       'editorial/inventaire.md:6 : le Modèle « Première page » ne figure dans aucun exemple (data-k-modele="premiere-page")',
     ])
   })
+
+  it('refuse, dans un exemple de Forme, une classe `k-` que le paquet ne définit pas : les seuls Composants P1', () => {
+    const fautes = verifierComposantsEditoriaux(
+      doc(
+        juste({
+          [`${FORMES}/atelier/exemple.html`]:
+            '<section class="k-section k-page"><p class="k-a-dire">Dire.</p><a class="k-billet__lien">x</a></section>',
+        }),
+      ),
+    )
+    expect(fautes).toEqual([
+      `${FORMES}/atelier/exemple.html : « k-a-dire » n’est pas une classe des Composants du paquet`,
+      `${FORMES}/atelier/exemple.html : « k-billet__lien » n’est pas une classe des Composants du paquet`,
+    ])
+  })
 })
 
 describe('Composants Éditoriaux : la feuille du paquet tient les règles d’Éditorial', () => {

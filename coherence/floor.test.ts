@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { docDe } from './essai.ts'
-import { SKILL_DESIGN_SYSTEM, verifierFloorRecopie } from './floor.ts'
+import { SKILL_DESIGN_SYSTEM, SKILL_KATALYX_DOC, verifierFloorRecopie } from './floor.ts'
 
 const SOCLE = [
   '# Règles du Socle',
@@ -63,5 +63,42 @@ describe('floor : le Floor recopié dans le skill design-system', () => {
 
   it('ne juge rien tant que le skill n’existe pas', () => {
     expect(verifierFloorRecopie(docDe({ 'socle/regles.md': SOCLE }))).toEqual([])
+  })
+})
+
+describe('floor : le Floor recopié dans le skill katalyx-doc', () => {
+  const EDITORIAL =
+    '# Règles d’Éditorial\n\n## Floor\n\n| Identifiant | Niveau | Vérificateur | Énoncé | Source |\n|---|---|---|---|---|\n| `rayon-editorial` | Floor | test | Voir [Rayon](../socle/fondations/rayon.md). | ADR 0016 |\n'
+  const katalyxDoc = (socle: string, editorial: string) =>
+    `---\nname: katalyx-doc\n---\n\n# Skill\n\n## Floor du Socle\n\n${socle}\n\n## Floor de la Déclinaison Éditorial\n\n${editorial}\n`
+  const COPIE_EDITORIAL =
+    '| Identifiant | Niveau | Vérificateur | Énoncé | Source |\n|---|---|---|---|---|\n| `rayon-editorial` | Floor | test | Voir [Rayon](../design-system/doc/socle/fondations/rayon.md). | ADR 0016 |'
+
+  it('accepte le Floor du Socle et d’Éditorial, liens écrits vers la doc du skill design-system', () => {
+    const doc = docDe(
+      { 'socle/regles.md': SOCLE, 'editorial/regles.md': EDITORIAL, 'produit/regles.md': PRODUIT },
+      {
+        [SKILL_KATALYX_DOC]: katalyxDoc(
+          COPIE_SOCLE.replaceAll('](doc/', '](../design-system/doc/'),
+          COPIE_EDITORIAL,
+        ),
+      },
+    )
+    expect(verifierFloorRecopie(doc)).toEqual([])
+  })
+
+  it('n’attend pas le Floor de Produit, et refuse un Floor d’Éditorial qui diverge', () => {
+    const doc = docDe(
+      { 'socle/regles.md': SOCLE, 'editorial/regles.md': EDITORIAL, 'produit/regles.md': PRODUIT },
+      {
+        [SKILL_KATALYX_DOC]: katalyxDoc(
+          COPIE_SOCLE.replaceAll('](doc/', '](../design-system/doc/'),
+          COPIE_EDITORIAL.replace('| test |', '| relecture |'),
+        ),
+      },
+    )
+    expect(verifierFloorRecopie(doc)).toEqual([
+      `${SKILL_KATALYX_DOC}:19 : le Floor de la Déclinaison Éditorial diffère de editorial/regles.md:7 : « | \`rayon-editorial\` | Floor | relecture | Voir [Rayon](../design-system/doc/socle/fondations/rayon.md). | ADR 0016 | » au lieu de « | \`rayon-editorial\` | Floor | test | Voir [Rayon](../design-system/doc/socle/fondations/rayon.md). | ADR 0016 | »`,
+    ])
   })
 })
