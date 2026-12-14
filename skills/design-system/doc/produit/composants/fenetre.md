@@ -30,7 +30,8 @@ La Fenêtre isole une tâche courte sans quitter l'écran : créer un lead, reno
 
 | Prop | Valeurs | Effet |
 |---|---|---|
-| `size` | `sm` (400 px), `md` (560 px, défaut), `lg` (720 px) | la largeur maximale ; la Fenêtre garde `espace-4` de chaque côté sur mobile |
+| `size` | `sm` (400 px), `md` (560 px, défaut), `lg` (720 px), `xl` (960 px) | la largeur maximale ; la Fenêtre garde `espace-4` de chaque côté sur mobile. `xl` est réservé au détail riche (onglets, lecteur, transcription) ; une fiche qu'on consulte en parcourant une liste va dans un Panneau |
+| `dismissible` | `true` (défaut), `false` | `false` : ni bouton Fermer, ni Échap, ni voile ; seule une action du pied ferme la Fenêtre |
 | `description` | une phrase | la décrit, reliée par `aria-describedby` |
 | `footer` | des Boutons | le pied |
 
@@ -49,6 +50,7 @@ En sombre, la Fenêtre reste sur `surface` : un formulaire et ses erreurs y gard
 - **À l'ouverture**, le focus va à `initialFocus` s'il est donné, sinon au premier élément focalisable du corps, puis du pied, sinon à la Fenêtre elle-même.
 - **À la fermeture**, le `<dialog>` est fermé par `close()` et le focus revient au déclencheur.
 - Tab reste dans la Fenêtre (modal natif).
+- **Sans échappatoire** (`dismissible={false}`) : Échap et le voile sont sans effet, et le bouton Fermer disparaît. Le pied porte toujours au moins une action qui ferme la Fenêtre, y compris une issue de repli (« Rappeler plus tard »).
 
 ## Rédaction
 
@@ -76,6 +78,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À éviter** · Reflex · relecture : fermer la Fenêtre en retirant `open` sans passer par `onOpenChange`, ou garder un `DialogTrigger` recopié.
 - **À faire** · Floor · relecture `ombre-hors-flottant` : l'ombre du flottant et son trait pour la Fenêtre, aucune ombre en sombre.
 - **À éviter** · Reflex · relecture : une Fenêtre dans une Fenêtre.
+- **À faire** · Reflex · relecture : `dismissible={false}` seulement pour une tâche qu'on ne peut pas laisser en plan (la qualification d'un appel connecté), avec une issue de repli dans le pied.
+- **À éviter** · Floor · relecture : une Fenêtre sans échappatoire dont le pied n'a aucune action qui la ferme (WCAG 2.1.2, piège au clavier).
 - **À faire** · Reflex · relecture : une description seulement quand elle apporte quelque chose.
 - **À éviter** · Floor · relecture `mouvement-reduit-ignore` : une entrée en glissement ou en zoom qui ignore le mouvement réduit.
 
@@ -127,8 +131,9 @@ const [ouverte, setOuverte] = useState(false)
 | `description` | `ReactNode` | — | la description, reliée |
 | `children` | `ReactNode` | — | le corps |
 | `footer` | `ReactNode` | — | le pied |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | la largeur maximale |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | la largeur maximale |
 | `initialFocus` | `RefObject<HTMLElement \| null>` | — | ce qui reçoit le focus à l'ouverture |
 | `closeLabel` | `string` | « Fermer » | le nom du bouton Fermer |
+| `dismissible` | `boolean` | `true` | `false` : sans Fermer, Échap et le voile sans effet |
 
 La Fenêtre n'a pas de `className` : sa place et sa taille sont celles du design system. Ni `DialogTrigger` ni `DialogClose` : l'appelant ouvre et ferme par son état.

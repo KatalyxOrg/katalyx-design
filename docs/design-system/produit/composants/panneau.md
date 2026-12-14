@@ -32,6 +32,8 @@ Le Panneau montre une fiche ou une tâche le long du bord droit. Il remplace `Sh
 |---|---|---|
 | `modal` | `false` (défaut) | `<aside>` dans la page, l'écran reste utilisable |
 | | `true` | `<dialog>` modal sur le voile, l'écran est inerte |
+| `size` | `md` (620 px, défaut en modal), `lg` (1 024 px) | la largeur ; `lg` pour une fiche à deux colonnes (une mini-liste à côté de la fiche, des onglets). Non modal, sans `size`, la largeur vient de la grille |
+| `framed` | non modal seulement | le trait sur les quatre côtés et le rayon des conteneurs : le Panneau posé en bloc dans une grille, à côté d'une Table (fiche toujours ouverte). Sans `framed`, un seul trait à gauche, pour un bord de page |
 | `className` | non modal seulement | sa place et sa largeur dans la grille de l'appelant |
 
 ## États
@@ -76,6 +78,9 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Floor · relecture `ombre-hors-flottant` : l'ombre pour le Panneau modal seulement ; le non modal n'a qu'un bord.
 - **À éviter** · Reflex · relecture : un Panneau modal pour une fiche qu'on consulte en parcourant une liste.
 - **À faire** · Reflex · relecture : la largeur d'un Panneau non modal fixée par la grille de l'appelant (`className`).
+- **À faire** · Reflex · relecture : `size="lg"` pour une fiche à deux colonnes, plutôt que de la tasser dans 620 px.
+- **À faire** · Reflex · relecture : `framed` pour un Panneau non modal posé à côté d'une Table.
+- **À éviter** · Reflex · lint `classname-visuel` : donner son cadre au Panneau par `className` (`rounded-k border`).
 
 ## Jetons consommés
 
@@ -118,4 +123,6 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `modal` | `boolean` | `false` | modal sur le voile, ou dans la page |
 | `initialFocus` | `RefObject<HTMLElement \| null>` | — | ce qui reçoit le focus à l'ouverture |
 | `closeLabel` | `string` | « Fermer » | le nom du bouton Fermer |
+| `size` | `'md' \| 'lg'` | `'md'` en modal | la largeur |
+| `framed` | `boolean` | `false` | non modal : le cadre complet et le rayon |
 | `className` | `string` | — | non modal : la mise en page seulement |

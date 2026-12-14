@@ -17,6 +17,11 @@ export interface FenetreProps {
   initialFocus?: RefObject<HTMLElement | null>
   /** `null` : sans bouton Fermer (la Confirmation). */
   closeLabel?: string | null
+  /**
+   * `false` : ni bouton Fermer, ni Échap, ni voile ; seule une action du pied la ferme (une tâche
+   * qu'on ne peut pas laisser en plan).
+   */
+  dismissible?: boolean
   role?: 'alertdialog'
   /** Les classes du `<dialog>` : sa place et sa taille. */
   forme: string
@@ -34,6 +39,7 @@ export function Fenetre({
   footer,
   initialFocus,
   closeLabel = 'Fermer',
+  dismissible = true,
   role,
   forme,
   titre,
@@ -43,7 +49,11 @@ export function Fenetre({
   const dialog = useRef<HTMLDialogElement>(null)
   const corps = useRef<HTMLDivElement>(null)
   const pied = useRef<HTMLDivElement>(null)
-  const fermer = () => onOpenChange(false)
+  // Échap, le voile et Fermer : sans effet quand la Fenêtre attend une action. Le `cancel` natif
+  // reste annulé, pour que le `<dialog>` ne se ferme pas dans le dos de React.
+  const fermer = () => {
+    if (dismissible) onOpenChange(false)
+  }
   useOuverture({ conteneur: dialog, modal: true, initialFocus, zones: [corps, pied] })
   return (
     <dialog
@@ -83,7 +93,7 @@ export function Fenetre({
             </p>
           )}
         </div>
-        {closeLabel !== null && (
+        {closeLabel !== null && dismissible && (
           <Button
             variant="ghost"
             icon={<X />}
@@ -96,7 +106,8 @@ export function Fenetre({
       <div
         ref={corps}
         className={cn(
-          'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 font-texte text-corps leading-corps',
+          // `relative` : un libellé masqué (`sr-only`, en absolu) reste rogné par le corps (#63).
+          'relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 font-texte text-corps leading-corps',
           children ? 'py-4' : 'py-2',
         )}
       >

@@ -27,7 +27,7 @@ export {
 export { Notice, type NoticeProps, type NoticeTone } from './Notice.tsx'
 export { type BreadcrumbItem, PageHeader, type PageHeaderProps } from './PageHeader.tsx'
 export { Pagination, type PaginationProps } from './Pagination.tsx'
-export { Panel, type PanelProps } from './Panel.tsx'
+export { Panel, type PanelProps, type PanelSize } from './Panel.tsx'
 export { ProgressBar, type ProgressBarProps } from './ProgressBar.tsx'
 export {
   SegmentedControl,

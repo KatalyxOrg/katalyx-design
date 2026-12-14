@@ -18,6 +18,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const BIN = join(import.meta.dirname, 'bin.ts')
 const FIXTURES = join(import.meta.dirname, 'fixtures')
+/** Les exemples des Modèles de Produit (`planches/demonstration/`), que les Supports recopient. */
+const DEMONSTRATION = join(import.meta.dirname, '../../../../planches/demonstration')
 const PAQUET = join(import.meta.dirname, '../../package.json')
 const VERSION = (JSON.parse(readFileSync(PAQUET, 'utf8')) as { version: string }).version
 
@@ -277,6 +279,18 @@ describe('katalyx-design verifier : le premier lot de règles', () => {
           expect(parFichier.get(f) ?? []).toEqual([])
         })
     })
+
+  it('accepte les exemples des Modèles de Produit, que les Supports recopient (#62)', async () => {
+    const racine = support()
+    cpSync(DEMONSTRATION, join(racine, 'src'), {
+      recursive: true,
+      filter: (f) => !f.endsWith('.css'),
+    })
+    expect((await lancerEnFond(racine, ['init', '--declinaison', 'produit'])).code).toBe(0)
+    const r = await lancerEnFond(racine, ['verifier'])
+    expect(r.sortie).not.toContain('Biome, hors règles du design system')
+    expect([...infractions(r.sortie).entries()]).toEqual([])
+  }, 120_000)
 
   it('ne juge pas un Support Éditorial avec les règles de Produit', () => {
     expect(editorial.get('fixtures/classname-orange/echoue.tsx') ?? []).toEqual([])

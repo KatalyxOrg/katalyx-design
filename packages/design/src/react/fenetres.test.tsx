@@ -113,6 +113,48 @@ describe('Fenêtre', () => {
     expect(screen.getByRole('button', { name: 'Créer' })).toBeTruthy()
   })
 
+  it('xl : la taille des fiches larges, 960 px (#54)', () => {
+    render(<Dialog open size="xl" onOpenChange={() => {}} title="Détail du rendez-vous" />)
+    expect(screen.getByRole('dialog').className).toContain('max-w-[960px]')
+  })
+
+  it('dismissible={false} : sans Fermer, Échap et le voile sans effet, jusqu’à l’action (#55)', async () => {
+    const changer = vi.fn()
+    render(
+      <Dialog
+        open
+        dismissible={false}
+        onOpenChange={changer}
+        title="Qualifier l’appel"
+        footer={<Button onClick={() => changer(false)}>Rappeler plus tard</Button>}
+      >
+        <TextField label="Note" />
+      </Dialog>,
+    )
+    const fenetre = screen.getByRole('dialog')
+    expect(screen.queryByRole('button', { name: 'Fermer' })).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    const annulation = new Event('cancel', { cancelable: true })
+    act(() => {
+      fenetre.dispatchEvent(annulation)
+    })
+    expect(annulation.defaultPrevented).toBe(true)
+    await userEvent.click(fenetre)
+    expect(changer).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: 'Rappeler plus tard' }))
+    expect(changer).toHaveBeenCalledWith(false)
+  })
+
+  it('son corps défilant est positionné : un libellé masqué y reste (#63)', () => {
+    render(
+      <Dialog open onOpenChange={() => {}} title="Nouveau lead">
+        <TextField label="Nom" />
+      </Dialog>,
+    )
+    const corps = screen.getByLabelText('Nom').closest('.overflow-y-auto')
+    expect(corps?.className).toContain('relative')
+  })
+
   it('n’a aucune violation axe', async () => {
     render(
       <Dialog
@@ -180,6 +222,47 @@ describe('Panneau', () => {
     await userEvent.tab()
     await userEvent.tab()
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Lead suivant' }))
+  })
+
+  it('modal : md par défaut (620 px), lg pour une fiche à deux colonnes (#54)', () => {
+    const { rerender } = render(<Panel modal open onOpenChange={() => {}} title="Fiche du lead" />)
+    expect(screen.getByRole('dialog').className).toContain('w-[min(620px,92vw)]')
+    rerender(<Panel modal open size="lg" onOpenChange={() => {}} title="Fiche du lead" />)
+    expect(screen.getByRole('dialog').className).toContain('w-[min(1024px,92vw)]')
+  })
+
+  it('non modal : la largeur vient de la grille, sauf si size la donne', () => {
+    const { rerender } = render(<Panel open onOpenChange={() => {}} title="Fiche du lead" />)
+    expect(screen.getByRole('complementary').className).not.toMatch(/\bw-\[/)
+    rerender(<Panel open size="lg" onOpenChange={() => {}} title="Fiche du lead" />)
+    expect(screen.getByRole('complementary').className).toContain('w-[min(1024px,100%)]')
+  })
+
+  it('non modal framed : le trait sur les quatre côtés et le rayon, pour une grille (#62)', () => {
+    const { rerender } = render(<Panel open onOpenChange={() => {}} title="Fiche du lead" />)
+    const seul = screen.getByRole('complementary').className
+    expect(seul).toContain('border-l')
+    expect(seul).not.toContain('rounded-k')
+    rerender(<Panel open framed onOpenChange={() => {}} title="Fiche du lead" />)
+    const cadre = screen.getByRole('complementary').className
+    expect(cadre).toMatch(/(^| )border( |$)/)
+    expect(cadre).toContain('rounded-k')
+    expect(cadre).not.toContain('border-l')
+  })
+
+  it('son corps défilant est positionné, modal ou non (#63)', () => {
+    render(
+      <>
+        <Panel open onOpenChange={() => {}} title="Fiche du lead">
+          <p>Société</p>
+        </Panel>
+        <Panel modal open onOpenChange={() => {}} title="Prendre rendez-vous">
+          <p>Date</p>
+        </Panel>
+      </>,
+    )
+    for (const texte of ['Société', 'Date'])
+      expect(screen.getByText(texte).closest('.overflow-y-auto')?.className).toContain('relative')
   })
 
   it('n’a aucune violation axe, modal ou non', async () => {

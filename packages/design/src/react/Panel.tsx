@@ -24,13 +24,40 @@ export interface PanelProps {
   modal?: boolean
   initialFocus?: RefObject<HTMLElement | null>
   closeLabel?: string
+  /**
+   * La largeur : `md` (620 px, défaut en modal), `lg` (1 024 px) pour une fiche à deux colonnes.
+   * Non modal, sans `size`, la largeur vient de la grille de l'appelant.
+   */
+  size?: PanelSize
+  /**
+   * Non modal seulement : le trait sur les quatre côtés et le rayon des conteneurs, pour un Panneau
+   * posé en bloc dans une grille, à côté d'une Table. Sinon, un seul trait à gauche (bord de page).
+   */
+  framed?: boolean
   /** Non modal seulement : la mise en page (largeur, place dans la grille). */
   className?: string
 }
 
-const TITRE = 'text-titre-2 leading-titre font-grasse tracking-titre'
+export type PanelSize = 'md' | 'lg'
 
-export function Panel({ open, modal = false, className, ...props }: PanelProps) {
+const TITRE = 'text-titre-2 leading-titre font-grasse tracking-titre'
+const LARGEUR_MODALE: Record<PanelSize, string> = {
+  md: 'w-[min(620px,92vw)]',
+  lg: 'w-[min(1024px,92vw)]',
+}
+const LARGEUR_EN_PAGE: Record<PanelSize, string> = {
+  md: 'w-[min(620px,100%)]',
+  lg: 'w-[min(1024px,100%)]',
+}
+
+export function Panel({
+  open,
+  modal = false,
+  size,
+  framed = false,
+  className,
+  ...props
+}: PanelProps) {
   if (!open) return null
   if (modal)
     return (
@@ -38,10 +65,19 @@ export function Panel({ open, modal = false, className, ...props }: PanelProps) 
         {...props}
         enTeteSepare
         titre={TITRE}
-        forme="fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full w-[min(620px,92vw)] max-w-none rounded-none border-0 border-l"
+        forme={`fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full ${LARGEUR_MODALE[size ?? 'md']} max-w-none rounded-none border-0 border-l`}
       />
     )
-  return <PanneauEnPage {...props} className={className} />
+  return (
+    <PanneauEnPage
+      {...props}
+      className={cn(
+        framed ? 'rounded-k border' : 'border-0 border-l',
+        size && LARGEUR_EN_PAGE[size],
+        className,
+      )}
+    />
+  )
 }
 
 function PanneauEnPage({
@@ -53,7 +89,7 @@ function PanneauEnPage({
   initialFocus,
   closeLabel = 'Fermer',
   className,
-}: Omit<PanelProps, 'open' | 'modal'>) {
+}: Omit<PanelProps, 'open' | 'modal' | 'size' | 'framed'>) {
   const id = useId()
   const aside = useRef<HTMLElement>(null)
   const corps = useRef<HTMLDivElement>(null)
@@ -69,7 +105,7 @@ function PanneauEnPage({
       aria-describedby={description ? `${id}-description` : undefined}
       onKeyDown={echapFerme(fermer)}
       className={cn(
-        'flex min-h-0 flex-col border-0 border-l border-solid border-trait bg-surface text-texte outline-none',
+        'flex min-h-0 flex-col border-solid border-trait bg-surface text-texte outline-none',
         className,
       )}
     >
@@ -97,7 +133,7 @@ function PanneauEnPage({
       </div>
       <div
         ref={corps}
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4 font-texte text-corps leading-corps"
+        className="relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4 font-texte text-corps leading-corps"
       >
         {children}
       </div>
