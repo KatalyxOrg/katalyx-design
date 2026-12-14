@@ -24,6 +24,8 @@ export interface UserMenuProps {
   children?: ReactNode
   /** `aplat` au pied de la Barre latérale (défaut), `surface` dans une page claire. */
   appearance?: 'aplat' | 'surface'
+  /** Ouvert au premier rendu. */
+  defaultOpen?: boolean
   /** La mise en page seulement. */
   className?: string
 }
@@ -36,10 +38,11 @@ export function UserMenu({
   signOutLabel = 'Se déconnecter',
   children,
   appearance = 'aplat',
+  defaultOpen = false,
   className,
 }: UserMenuProps) {
   const id = useId()
-  const [ouvert, setOuvert] = useState(false)
+  const [ouvert, setOuvert] = useState(defaultOpen)
   const racine = useRef<HTMLDivElement>(null)
   const bouton = useRef<HTMLButtonElement>(null)
 
@@ -101,7 +104,9 @@ export function UserMenu({
         >
           <ThemeChoice defaultValue={theme} />
           {children && (
-            <div className="flex flex-col gap-1 font-texte text-corps leading-corps">{children}</div>
+            <div className="flex flex-col gap-1 font-texte text-corps leading-corps">
+              {children}
+            </div>
           )}
           <div className="border-0 border-t border-solid border-trait-flottant pt-2">
             <Button

@@ -102,30 +102,32 @@ export function constatsDeRendu(racine: Element): Constat[] {
       })
   }
 
-  // Le libellé d'un Bouton tient sur une ligne (Fiche Bouton).
+  // Le libellé d'un Bouton tient sur une ligne (Fiche Bouton) : aucun de ses textes ne passe à la
+  // ligne. Deux textes empilés à dessein (le nombre et le libellé d'un Compteur de statut, le nom et
+  // le détail du Menu de l'utilisateur) sont chacun sur une ligne.
   for (const el of racine.querySelectorAll('button:not([role^="menuitem"]), [role="button"]')) {
     if (!visible(el)) continue
-    const boites: DOMRect[] = []
+    let pire = 1
     const parcours = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
     for (let noeud = parcours.nextNode(); noeud; noeud = parcours.nextNode()) {
       if (!noeud.textContent?.trim()) continue
       const plage = document.createRange()
       plage.selectNodeContents(noeud)
-      for (const r of plage.getClientRects()) if (r.width > 0) boites.push(r)
+      const boites = [...plage.getClientRects()].filter((r) => r.width > 0)
+      // Une nouvelle ligne commence sous le bas de la précédente.
+      let lignes = 0
+      let bas = Number.NEGATIVE_INFINITY
+      for (const r of boites.sort((a, b) => a.top - b.top)) {
+        if (r.top >= bas - TOLERANCE) lignes += 1
+        bas = Math.max(bas, r.bottom)
+      }
+      pire = Math.max(pire, lignes)
     }
-    // Une nouvelle ligne commence sous le bas de la précédente : deux tailles de texte sur une même
-    // ligne n'ont pas le même haut, mais se chevauchent.
-    let lignes = 0
-    let bas = Number.NEGATIVE_INFINITY
-    for (const r of boites.sort((a, b) => a.top - b.top)) {
-      if (r.top >= bas - TOLERANCE) lignes += 1
-      bas = Math.max(bas, r.bottom)
-    }
-    if (lignes > 1)
+    if (pire > 1)
       constats.push({
         regle: 'libelle-sur-deux-lignes',
         element: nom(el),
-        detail: `le libellé tient sur ${lignes} lignes`,
+        detail: `le libellé tient sur ${pire} lignes`,
       })
   }
 

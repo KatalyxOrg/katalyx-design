@@ -2,12 +2,13 @@
 // La Barre latérale (Fiche `produit/composants/barre-laterale.md`) : la navigation principale de
 // l'Enveloppe, en Aplat (la seule grande surface sombre de Produit, ADR 0005). Le lien de la page
 // courante porte `aria-current="page"`, le trait indicateur orange et la demi-grasse. Sous le point
-// de rupture `lg`, elle devient une barre d'en-tête dont le bouton ouvre la même navigation dans un
-// Panneau modal, à gauche. Le Menu de l'utilisateur se pose à son pied.
+// de rupture `lg`, le même `<header>` devient une barre d'en-tête dont le bouton ouvre la même
+// navigation dans un Panneau modal, à gauche. Le Menu de l'utilisateur se pose à son pied. Elle est l'en-tête de
+// l'Enveloppe (`<header>`, repère `banner`) : le nom du Support et la navigation y sont rangés.
 import { Menu as IconeMenu, X } from 'lucide-react'
 import { cloneElement, type ReactElement, type ReactNode, useId, useRef, useState } from 'react'
 import { cn, FOCUS } from './cn.ts'
-import { type RenderLink, lienNatif } from './lien.ts'
+import { lienNatif, type RenderLink } from './lien.ts'
 import { annulationFerme, echapFerme, useOuverture } from './ouverture.ts'
 
 export interface SidebarLink {
@@ -56,7 +57,10 @@ function Navigation({
 }) {
   const id = useId()
   return (
-    <nav aria-label={label} className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2 py-3">
+    <nav
+      aria-label={label}
+      className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2 py-3"
+    >
       {sections.map((section, i) => (
         <div key={section.label ?? `section-${i}`} className="flex flex-col gap-1">
           {section.label && (
@@ -153,28 +157,30 @@ export function Sidebar({
   const [ouvert, setOuvert] = useState(false)
   return (
     <>
-      <div
+      <header
         data-k-barre=""
-        className="sticky top-0 hidden h-dvh w-[240px] shrink-0 flex-col bg-aplat text-sur-aplat lg:flex"
+        className={cn(
+          'sticky top-0 z-20 flex h-ligne items-center gap-2 bg-aplat px-2 text-sur-aplat',
+          'lg:h-dvh lg:w-[240px] lg:shrink-0 lg:flex-col lg:items-stretch lg:gap-0 lg:px-0',
+        )}
       >
-        <div className="flex h-ligne shrink-0 items-center px-5 font-titre text-corps font-grasse">
-          {brand}
-        </div>
-        <Navigation sections={sections} label={label} renderLink={renderLink} />
-        {footer && <div className="shrink-0 p-2">{footer}</div>}
-      </div>
-      <div className="sticky top-0 z-20 flex h-ligne items-center gap-2 bg-aplat px-2 text-sur-aplat lg:hidden">
         <button
           type="button"
           aria-label={openLabel}
           aria-expanded={ouvert}
           onClick={() => setOuvert(true)}
-          className={BOUTON_SUR_APLAT}
+          className={cn(BOUTON_SUR_APLAT, 'lg:hidden')}
         >
           <IconeMenu aria-hidden="true" />
         </button>
-        <div className="min-w-0 flex-1 font-titre text-corps font-grasse">{brand}</div>
-      </div>
+        <div className="min-w-0 flex-1 font-titre text-corps font-grasse lg:flex lg:h-ligne lg:flex-none lg:items-center lg:px-5">
+          {brand}
+        </div>
+        <div className="hidden min-h-0 flex-1 flex-col lg:flex">
+          <Navigation sections={sections} label={label} renderLink={renderLink} />
+          {footer && <div className="shrink-0 p-2">{footer}</div>}
+        </div>
+      </header>
       {ouvert && (
         <PanneauMobile
           brand={brand}

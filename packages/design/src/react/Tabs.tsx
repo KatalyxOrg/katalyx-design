@@ -37,7 +37,7 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
       <div
         role="tablist"
         aria-label={label}
-        className="flex gap-4 overflow-x-auto border-b border-solid border-trait"
+        className="flex gap-2 overflow-x-auto border-b border-solid border-trait"
       >
         {items.map((item, index) => {
           const selectionne = item.value === choisi
@@ -59,13 +59,15 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
                 '[role="tab"]',
               )}
               className={cn(
-                '-mb-px inline-flex h-controle cursor-pointer items-center whitespace-nowrap border-0 border-b-2 border-solid bg-transparent px-1',
+                '-mb-px inline-flex h-controle cursor-pointer items-center whitespace-nowrap rounded-t-k border-0 border-b-2 border-solid bg-transparent px-2',
                 'font-texte text-corps leading-corps',
                 'disabled:cursor-not-allowed disabled:opacity-50',
                 selectionne
                   ? 'border-b-texte font-demi-grasse text-texte'
                   : 'border-b-transparent font-normale text-texte-secondaire hover:text-texte',
+                // L'anneau se trace en dedans : la liste défile, et couperait un anneau au-dehors.
                 FOCUS,
+                'focus-visible:-outline-offset-2',
               )}
             >
               {item.label}

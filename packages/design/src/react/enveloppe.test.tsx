@@ -20,7 +20,15 @@ function Barre({ pied }: { pied?: boolean }) {
     <Sidebar
       brand={<span>Outil</span>}
       sections={SECTIONS}
-      footer={pied ? <UserMenu name="Camille Martin" detail="Équipe commerciale" onSignOut={() => {}} /> : undefined}
+      footer={
+        pied ? (
+          <UserMenu
+            name="Compte de démonstration"
+            detail="Équipe commerciale"
+            onSignOut={() => {}}
+          />
+        ) : undefined
+      }
     />
   )
 }
@@ -33,7 +41,9 @@ describe('Barre latérale', () => {
     expect(courant.getAttribute('aria-current')).toBe('page')
     expect(courant.getAttribute('href')).toBe('/leads')
     expect(courant.className).toContain('border-l-accent')
-    expect(within(nav).getByRole('link', { name: 'Appels' }).getAttribute('aria-current')).toBeNull()
+    expect(
+      within(nav).getByRole('link', { name: 'Appels' }).getAttribute('aria-current'),
+    ).toBeNull()
     expect(nav.closest('[data-k-barre]')?.className).toContain('bg-aplat')
   })
 
@@ -84,14 +94,14 @@ describe('Barre latérale', () => {
 
 describe('Menu de l’utilisateur', () => {
   const menu = (onSignOut = () => {}) => (
-    <UserMenu name="Camille Martin" detail="Équipe commerciale" onSignOut={onSignOut}>
+    <UserMenu name="Compte de démonstration" detail="Équipe commerciale" onSignOut={onSignOut}>
       <a href="/profil">Mon profil</a>
     </UserMenu>
   )
 
   it('fermé, son bouton dit qui est connecté et qu’il déplie un menu', () => {
     render(menu())
-    const bouton = screen.getByRole('button', { name: /Camille Martin/ })
+    const bouton = screen.getByRole('button', { name: /Compte de démonstration/ })
     expect(bouton.getAttribute('aria-expanded')).toBe('false')
     expect(screen.queryByRole('radiogroup')).toBeNull()
   })
@@ -99,7 +109,7 @@ describe('Menu de l’utilisateur', () => {
   it('ouvert, il porte le Choix du thème, les liens de l’appelant et la déconnexion', async () => {
     const sortir = vi.fn()
     render(menu(sortir))
-    const bouton = screen.getByRole('button', { name: /Camille Martin/ })
+    const bouton = screen.getByRole('button', { name: /Compte de démonstration/ })
     await userEvent.click(bouton)
     expect(bouton.getAttribute('aria-expanded')).toBe('true')
     expect(screen.getByRole('radiogroup', { name: 'Thème' })).toBeTruthy()
@@ -110,7 +120,7 @@ describe('Menu de l’utilisateur', () => {
 
   it('Échap le ferme et rend le focus à son bouton', async () => {
     render(menu())
-    const bouton = screen.getByRole('button', { name: /Camille Martin/ })
+    const bouton = screen.getByRole('button', { name: /Compte de démonstration/ })
     await userEvent.click(bouton)
     await userEvent.tab()
     expect(screen.getByRole('radiogroup').contains(document.activeElement)).toBe(true)
@@ -126,14 +136,14 @@ describe('Menu de l’utilisateur', () => {
         <Button>Ailleurs</Button>
       </>,
     )
-    await userEvent.click(screen.getByRole('button', { name: /Camille Martin/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Compte de démonstration/ }))
     await userEvent.click(screen.getByRole('button', { name: 'Ailleurs' }))
     expect(screen.queryByRole('radiogroup')).toBeNull()
   })
 
   it('n’a aucune violation axe, ouvert', async () => {
     render(menu())
-    await userEvent.click(screen.getByRole('button', { name: /Camille Martin/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Compte de démonstration/ }))
     expect(await violationsAxe()).toEqual([])
   })
 })

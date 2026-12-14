@@ -4,12 +4,17 @@ import { render, screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { violationsAxe } from './essai.tsx'
-import { THEME_COOKIE, THEME_SCRIPT, ThemeChoice, themeAttributes, themeFromCookies } from './index.ts'
+import {
+  THEME_COOKIE,
+  THEME_SCRIPT,
+  ThemeChoice,
+  themeAttributes,
+  themeFromCookies,
+} from './index.ts'
 
 const html = document.documentElement
 const effacer = () => {
   html.removeAttribute('data-theme')
-  // biome-ignore lint/suspicious/noDocumentCookie: le test lit et écrit le cookie comme le navigateur.
   document.cookie = `${THEME_COOKIE}=; path=/; max-age=0`
 }
 afterEach(effacer)
@@ -32,7 +37,6 @@ describe('la mécanique du thème, côté serveur', () => {
 
 describe('la mécanique du thème, sans serveur', () => {
   it('le script de tête pose l’attribut lu dans le cookie, avant le premier rendu', () => {
-    // biome-ignore lint/suspicious/noDocumentCookie: le test écrit le cookie comme le navigateur.
     document.cookie = `${THEME_COOKIE}=sombre; path=/`
     new Function(THEME_SCRIPT)()
     expect(html.getAttribute('data-theme')).toBe('sombre')

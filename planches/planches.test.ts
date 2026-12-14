@@ -9,12 +9,19 @@ import { DEPOT, DOSSIER, planchesDuDepot } from './liste.ts'
 
 const doc = lireDoc()
 const fichesDeProduit = fiches(doc).filter((f) => f.partie === 'produit' && f.type === 'composant')
-/** Les Composants exportés par le paquet, lus dans son index. */
+/**
+ * Les Composants exportés par le paquet, lus dans son index : les valeurs en PascalCase. Les types,
+ * les constantes en capitales (`THEME_COOKIE`) et les fonctions (`toast`, `themeFromCookies`) n'en
+ * sont pas.
+ */
 const exportes = [
   ...readFileSync(join(DEPOT, 'packages/design/src/react/index.ts'), 'utf8').matchAll(
-    /^export \{\s*(\w+)/gm,
+    /^export \{([^}]*)\}/gm,
   ),
-].map((m) => m[1] ?? '')
+]
+  .flatMap((m) => (m[1] ?? '').split(','))
+  .map((nom) => nom.trim())
+  .filter((nom) => /^[A-Z][a-z]\w*$/.test(nom))
 
 describe('les Planches', () => {
   it('chaque Composant exporté par le paquet a sa Fiche et sa Planche', () => {

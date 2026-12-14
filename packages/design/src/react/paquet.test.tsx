@@ -65,7 +65,7 @@ describe('@katalyx/design/react, compilé par tsc', () => {
 
   it('exporte la mécanique du thème, appelable par le serveur (sans "use client")', async () => {
     const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
-    expect(module.themeFromCookies('k-theme=sombre')).toBe('sombre')
+    expect(module.themeFromCookies('katalyx-theme=sombre')).toBe('sombre')
     expect(module.themeAttributes('sombre')).toEqual({ 'data-theme': 'sombre' })
     expect(readFileSync(join(dist, 'react/theme.js'), 'utf8')).not.toMatch(/^['"]use client['"];/)
     expect(typeof module.toast).toBe('function')

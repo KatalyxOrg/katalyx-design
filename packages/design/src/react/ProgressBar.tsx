@@ -1,7 +1,8 @@
 // La Barre de progression (Fiche `produit/composants/barre-de-progression.md`) : un `progressbar`
 // nommé par son libellé visible, qui dit sa valeur en texte. Le remplissage est à l'encre sur la
 // surface relevée, jamais orange (l'orange marque l'action, pas une mesure). Elle remplace les `div`
-// à largeur en `style` des Supports.
+// à largeur en `style` des Supports. Le remplissage avance par `transform` (règle
+// `transition-hors-liste`), jamais par sa largeur.
 import { useId } from 'react'
 import { cn } from './cn.ts'
 
@@ -41,8 +42,8 @@ export function ProgressBar({ label, value, max = 100, valueText, className }: P
         className="h-2 overflow-hidden rounded-k bg-surface-relevee"
       >
         <div
-          className="h-full bg-texte transition-[width] duration-(--k-duree-moyenne) ease-sortie"
-          style={{ width: `${pourcentage}%` }}
+          className="h-full w-full origin-left bg-texte transition-transform duration-(--k-duree-moyenne) ease-sortie"
+          style={{ transform: `scaleX(${pourcentage / 100})` }}
         />
       </div>
     </div>
