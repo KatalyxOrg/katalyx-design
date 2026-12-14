@@ -4,7 +4,7 @@
 // déplacent le choix et le focus. Le segment coché prend la `selection`. Il remplace la part
 // bascule de `FilterBar`, et porte le Choix du thème.
 import { useId } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 import { flechesChoisissent, useValeur } from './fleches.ts'
 
 export interface SegmentedOption {
@@ -89,7 +89,7 @@ export function SegmentedControl({
                   ? 'bg-selection font-demi-grasse text-texte'
                   : 'bg-transparent font-normale text-texte-secondaire hover:bg-surface-relevee hover:text-texte',
                 fullWidth && 'flex-1',
-                FOCUS,
+                focusRing,
               )}
             >
               {option.label}

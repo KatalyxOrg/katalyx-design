@@ -4,7 +4,7 @@
 // Début et Fin parcourent et choisissent en passant (activation automatique, la copie la plus
 // avancée des Supports). L'onglet choisi est souligné à l'encre, jamais à l'orange.
 import { type ReactNode, useId } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 import { flechesChoisissent, useValeur } from './fleches.ts'
 
 export interface TabItem {
@@ -66,7 +66,7 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
                   ? 'border-b-texte font-demi-grasse text-texte'
                   : 'border-b-transparent font-normale text-texte-secondaire hover:text-texte',
                 // L'anneau se trace en dedans : la liste défile, et couperait un anneau au-dehors.
-                FOCUS,
+                focusRing,
                 'focus-visible:-outline-offset-2',
               )}
             >
@@ -81,7 +81,7 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
           id={`${id}-panneau`}
           aria-labelledby={`${id}-onglet-${items.indexOf(courant)}`}
           tabIndex={0}
-          className={cn('min-h-0 flex-1 pt-4 font-texte text-corps leading-corps', FOCUS)}
+          className={cn('min-h-0 flex-1 pt-4 font-texte text-corps leading-corps', focusRing)}
         >
           {courant.content}
         </div>

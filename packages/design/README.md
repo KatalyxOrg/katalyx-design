@@ -28,6 +28,16 @@ Chaque taille de texte pose aussi l'interligne de son rôle : `text-corps`, `tex
 
 Un bloc qui doit garder son thème au milieu de l'autre, l'aperçu d'un e-mail par exemple, porte l'attribut : `<div data-theme="clair" className="bg-surface">`. Les rôles y reprennent leurs valeurs claires, même dans une page sombre.
 
+## Les éléments propres à un Support Produit
+
+Un élément que le paquet n'a pas (un kanban, un lecteur audio) fusionne ses classes avec le `cn` de `@katalyx/design/react`, réglé sur les rôles du pont : le `cn` par défaut de tailwind-merge prend `text-corps` pour une couleur et le retire à côté de `text-texte`. S'il est interactif, il prend `focusRing`, l'anneau de focus de Produit.
+
+```tsx
+import { cn, focusRing } from '@katalyx/design/react'
+
+<button className={cn('rounded-k text-corps text-texte', focusRing, className)}>…</button>
+```
+
 ## Le thème d'un Support Produit
 
 Le Choix du thème (Système, Clair, Sombre) est mémorisé sur l'appareil dans le cookie `katalyx-theme` (ADR 0011). Le serveur le lit et pose l'attribut sur `<html>` dès le premier rendu, sans flash et sans Next :

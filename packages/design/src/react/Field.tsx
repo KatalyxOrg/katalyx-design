@@ -2,7 +2,7 @@
 // cocher) : le libellé, l'aide et l'erreur, reliés au contrôle par `useId` (jamais un id tiré du
 // libellé) et `aria-describedby`. Interne : non exporté par le paquet.
 import { type ReactNode, useId } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 
 export interface FieldOwnProps {
   /** Le libellé, toujours écrit ; masqué à l'écran par `hideLabel`, jamais retiré. */
@@ -40,7 +40,7 @@ export const CONTROLE = cn(
   'w-full min-w-0 rounded-k border border-solid border-trait-controle bg-surface px-3',
   'font-texte text-corps leading-corps font-normale text-texte placeholder:text-texte-secondaire',
   'disabled:cursor-not-allowed disabled:opacity-50',
-  FOCUS,
+  focusRing,
 )
 
 export function AideEtErreur({

@@ -4,7 +4,7 @@
 // carré du Statut, jamais orange ; le compteur pressé est marqué du trait indicateur orange (la
 // sélection), et pressé de nouveau il retire le filtre. Ils remplacent la part statut de
 // `FilterBar` et les barres de compteurs.
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 import { type StatusTone, TONS } from './Status.tsx'
 
 export interface StatusCounter {
@@ -50,7 +50,7 @@ export function StatusCounters({
               // Le trait indicateur, dessiné en dedans du bord bas : il ne change pas la taille.
               "after:absolute after:inset-x-0 after:bottom-0 after:h-(--k-epaisseur-indicateur) after:content-['']",
               presse ? 'bg-selection after:bg-accent' : 'hover:border-trait-controle',
-              FOCUS,
+              focusRing,
             )}
           >
             <span className="font-texte text-titre-3 leading-serre font-grasse text-texte tabular-nums">

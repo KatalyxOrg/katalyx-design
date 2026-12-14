@@ -6,7 +6,7 @@
 // au clavier par le bouton de sa première cellule. Les données et le tri restent chez l'appelant.
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import type { MouseEvent, ReactNode } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 
 export interface TableColumn<T> {
   key: string
@@ -117,7 +117,7 @@ export function Table<T>({
                         'font-texte text-legende leading-corps font-demi-grasse',
                         trie ? 'text-texte' : 'text-texte-secondaire hover:text-texte',
                         colonne.numeric && 'flex-row-reverse',
-                        FOCUS,
+                        focusRing,
                       )}
                     >
                       {colonne.header}
@@ -175,7 +175,7 @@ export function Table<T>({
                           className={cn(
                             'inline-flex min-h-cible cursor-pointer items-center rounded-k border-0 bg-transparent p-0 text-left font-texte text-corps leading-corps text-texte',
                             active ? 'font-demi-grasse' : 'font-normale',
-                            FOCUS,
+                            focusRing,
                           )}
                         >
                           {contenu}

@@ -63,6 +63,14 @@ describe('@katalyx/design/react, compilé par tsc', () => {
     for (const nom of RETIRES) expect(module[nom], nom).toBeUndefined()
   })
 
+  it('exporte cn réglé sur les rôles et l’anneau de focus, sans "use client" (#50)', async () => {
+    const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
+    expect(module.cn('text-corps', 'text-texte')).toBe('text-corps text-texte')
+    expect(module.cn('p-4 text-texte', 'p-2')).toBe('text-texte p-2')
+    expect(module.focusRing).toContain('focus-visible:outline-focus')
+    expect(readFileSync(join(dist, 'react/cn.js'), 'utf8')).not.toMatch(/^['"]use client['"];/)
+  })
+
   it('exporte la mécanique du thème, appelable par le serveur (sans "use client")', async () => {
     const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
     expect(module.themeFromCookies('katalyx-theme=sombre')).toBe('sombre')

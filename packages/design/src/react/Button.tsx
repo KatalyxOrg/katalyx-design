@@ -12,7 +12,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md'
@@ -80,7 +80,7 @@ export function Button({
     'font-texte text-corps leading-corps font-demi-grasse no-underline',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-progress',
     '[&_svg]:size-4 [&_svg]:shrink-0',
-    FOCUS,
+    focusRing,
     VARIANTES[variant],
     iconeSeule ? TAILLES[size].iconeSeule : TAILLES[size].avecTexte,
     className,

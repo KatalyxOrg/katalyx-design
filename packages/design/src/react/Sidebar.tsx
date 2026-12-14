@@ -7,7 +7,7 @@
 // l'Enveloppe (`<header>`, repère `banner`) : le nom du Support et la navigation y sont rangés.
 import { Menu as IconeMenu, X } from 'lucide-react'
 import { cloneElement, type ReactElement, type ReactNode, useId, useRef, useState } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 import { lienNatif, type RenderLink } from './lien.ts'
 import { annulationFerme, echapFerme, useOuverture } from './ouverture.ts'
 
@@ -43,7 +43,7 @@ export interface SidebarProps {
 
 const BOUTON_SUR_APLAT = cn(
   'inline-flex size-controle shrink-0 cursor-pointer items-center justify-center rounded-k border-0 bg-transparent text-sur-aplat hover:bg-sur-aplat/10 [&_svg]:size-5',
-  FOCUS,
+  focusRing,
 )
 
 function Navigation({
@@ -87,7 +87,7 @@ function Navigation({
                     lien.current
                       ? 'border-l-accent bg-sur-aplat/10 font-demi-grasse'
                       : 'border-l-transparent font-normale hover:bg-sur-aplat/10',
-                    FOCUS,
+                    focusRing,
                   ),
                   children: (
                     <>
