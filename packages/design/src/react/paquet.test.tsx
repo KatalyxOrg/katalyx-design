@@ -97,12 +97,13 @@ describe('le manifeste du paquet', () => {
     })
   })
 
-  it('met react, react-dom, sonner et Lucide en peer dependencies, et jamais Next', () => {
+  it('met react, react-dom, sonner, Lucide et Tailwind en peer dependencies, et jamais Next', () => {
     expect(Object.keys(manifeste.peerDependencies).sort()).toEqual([
       'lucide-react',
       'react',
       'react-dom',
       'sonner',
+      'tailwindcss',
     ])
     for (const champ of ['dependencies', 'peerDependencies', 'devDependencies'])
       expect(Object.keys(manifeste[champ] ?? {})).not.toContain('next')
