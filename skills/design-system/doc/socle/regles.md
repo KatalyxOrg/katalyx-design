@@ -2,7 +2,7 @@
 
 Les règles qui valent pour tout Support Katalyx, quelle que soit sa Déclinaison. Chacune a un identifiant stable, un niveau, un ou plusieurs vérificateurs, un énoncé et sa source. Un garde-fou qui échoue donne l'identifiant de sa règle : on la retrouve ici, ou dans `editorial/regles.md` ou `produit/regles.md`, en cherchant ce nom.
 
-Ce fichier reprend le catalogue de tics du rapport hallmark (branche `research/hallmark`, `docs/research/hallmark.md`), limité à ce qui vaut pour Katalyx, et y ajoute les tics nommés par les ADR. Les numéros hallmark (`hallmark 2a`) sont ceux de `skills/hallmark/references/gates.md` du dépôt [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92). Les ADR sont dans [docs/adr/](https://github.com/KatalyxOrg/katalyx-design/tree/main/docs/adr).
+Ce fichier reprend le catalogue de tics du [rapport hallmark](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/research/hallmark.md) (`docs/research/hallmark.md`), limité à ce qui vaut pour Katalyx, et y ajoute les tics nommés par les ADR. Les numéros hallmark (`hallmark 2a`) sont ceux de `skills/hallmark/references/gates.md` du dépôt [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92). Les ADR sont dans [docs/adr/](https://github.com/KatalyxOrg/katalyx-design/tree/main/docs/adr).
 
 ### Lire ce fichier
 
