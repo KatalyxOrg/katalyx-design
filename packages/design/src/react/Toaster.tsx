@@ -6,6 +6,7 @@
 import type { ComponentProps } from 'react'
 import { Toaster as Sonner, toast } from 'sonner'
 import { cn } from './cn.ts'
+import { type StatusTone, TONS } from './Status.tsx'
 
 export { toast }
 
@@ -18,9 +19,9 @@ export interface ToasterProps {
   expand?: boolean
 }
 
-const carre = (couleur: string) => (
+const carre = (ton: StatusTone) => (
   <span aria-hidden="true" className="flex h-[1lh] shrink-0 items-center">
-    <span className={cn('size-2', couleur)} />
+    <span className={cn('size-2', TONS[ton].carre)} />
   </span>
 )
 
@@ -37,10 +38,10 @@ export function Toaster({
       // Le thème suit les variables `--k-*` : rien à passer à sonner.
       theme="light"
       icons={{
-        success: carre('bg-succes'),
-        error: carre('bg-erreur'),
-        warning: carre('bg-attention'),
-        info: carre('bg-info'),
+        success: carre('success'),
+        error: carre('error'),
+        warning: carre('warning'),
+        info: carre('info'),
       }}
       toastOptions={{
         unstyled: true,

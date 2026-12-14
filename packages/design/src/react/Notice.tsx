@@ -4,8 +4,9 @@
 // (`role="status"`). Il remplace `StatusMessage`.
 import type { ReactNode } from 'react'
 import { cn } from './cn.ts'
+import { type StatusTone, TONS } from './Status.tsx'
 
-export type NoticeTone = 'info' | 'success' | 'warning' | 'error'
+export type NoticeTone = Extract<StatusTone, 'info' | 'success' | 'warning' | 'error'>
 
 export interface NoticeProps {
   tone: NoticeTone
@@ -19,15 +20,8 @@ export interface NoticeProps {
   className?: string
 }
 
-const TONS: Record<NoticeTone, { carre: string; titre: string }> = {
-  info: { carre: 'bg-info', titre: 'text-info' },
-  success: { carre: 'bg-succes', titre: 'text-succes' },
-  warning: { carre: 'bg-attention', titre: 'text-attention' },
-  error: { carre: 'bg-erreur', titre: 'text-erreur' },
-}
-
 export function Notice({ tone, title, children, action, className }: NoticeProps) {
-  const { carre, titre } = TONS[tone]
+  const { carre, libelle: titre } = TONS[tone]
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
