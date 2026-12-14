@@ -318,6 +318,40 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
   )
 
   it(
+    '1. une police du système employée à l’écran seulement',
+    async () => {
+      // Le HTML livré se lit aussi à l'écran : un texte masqué à l'impression est jugé quand même.
+      const { chemin, sortie } = documentDEssai({
+        tete: '<style>.ecran { font-family: "Comic Sans MS", serif; } @media print { .ecran { display: none; } }</style>',
+        corps: '<main><p>Juste.</p><p class="ecran">À l’écran seulement.</p></main>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 1)).toContainEqual({
+        regle: 'police-hors-design-system',
+        message: expect.stringMatching(
+          /^police du système « .+ » employée : body > main > p:nth-of-type\(2\)$/,
+        ),
+      })
+    },
+    DELAI,
+  )
+
+  it(
+    '5. une requête vers le réseau faite à l’écran seulement',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        tete: '<style>@media screen { main { background-image: url("https://exemple.invalid/fond.png"); } }</style>',
+        corps: '<main><p>Un fond chargé à l’écran.</p></main>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 5).map((f) => f.message)).toEqual([
+        expect.stringContaining('requête vers https://exemple.invalid/fond.png'),
+      ])
+    },
+    DELAI,
+  )
+
+  it(
     '6. un marqueur [À compléter], dans le texte ou dans un attribut',
     async () => {
       const { chemin, sortie } = documentDEssai({

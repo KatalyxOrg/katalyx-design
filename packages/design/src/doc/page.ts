@@ -1,7 +1,9 @@
 // Les vérifications faites dans la page, avant l'impression, sur le DOM tel que Chrome l'a mis en
-// page pour l'impression : 1 (polices déclarées), 2, 3, 4, 6, 9, 10, 11 et 12. La 5 (réseau) est
-// relevée par le routage de Playwright, et la part de la 1 qui lit les polices réellement employées
-// passe par le protocole de Chrome (`polices.ts`).
+// page : 1 (polices déclarées), 2, 3, 4, 6, 9, 10, 11 et 12. `rendre.ts` l'appelle à l'écran puis
+// pour l'impression ; seule la 1 garde les fautes des deux médias, les autres ne dépendent pas du
+// média ou ne valent que pour l'impression (la 3). La 5 (réseau) est relevée par le routage de
+// Playwright, et la part de la 1 qui lit les polices réellement employées passe par le protocole de
+// Chrome (`polices.ts`).
 //
 // `verifierLaPage` est envoyée telle quelle dans la page par `page.evaluate` : elle ne doit rien
 // référencer hors de son corps.
