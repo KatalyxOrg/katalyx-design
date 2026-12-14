@@ -202,7 +202,12 @@ export function Table<T>({
                     key={i}
                     className={cn(CELLULE, i === 0 && cn(INDICATEUR, 'border-l-transparent'))}
                   >
-                    <Skeleton className="w-full max-w-[160px]" />
+                    <Skeleton
+                      className={cn(
+                        'w-full max-w-[160px]',
+                        columns[i - (selection ? 1 : 0)]?.numeric && 'ml-auto max-w-[64px]',
+                      )}
+                    />
                   </td>
                 ))}
               </tr>

@@ -1,4 +1,5 @@
 import {
+  EmptyState,
   Status,
   type StatusTone,
   Table,
@@ -104,6 +105,54 @@ function Rendu() {
           rows={[...LEADS, ...LEADS.map((l) => ({ ...l, id: `${l.id}2` }))]}
           rowKey={(l) => l.id}
           className="h-[160px] max-w-[760px]"
+        />
+      </Rangee>
+      <Rangee
+        titre="Avec sélection"
+        note="une partie choisie : la case d'en-tête est indéterminée ; la ligne active garde son trait"
+      >
+        <Table
+          caption="Leads"
+          hideCaption
+          columns={COLONNES}
+          rows={LEADS}
+          rowKey={(l) => l.id}
+          activeRowKey="b"
+          onRowClick={rien}
+          selection={{
+            selected: ['a', 'c'],
+            onChange: rien,
+            rowLabel: (l) => `Sélectionner ${l.societe}`,
+          }}
+          className="max-w-[760px]"
+        />
+      </Rangee>
+      <Rangee titre="En chargement" note="l'en-tête reste, des lignes de squelette">
+        <Table
+          caption="Leads"
+          hideCaption
+          columns={COLONNES}
+          rows={[]}
+          rowKey={(l) => l.id}
+          loading
+          loadingRows={3}
+          className="max-w-[760px]"
+        />
+      </Rangee>
+      <Rangee titre="Vide" note="l'État vide dans le cadre, sous l'en-tête">
+        <Table
+          caption="Leads"
+          hideCaption
+          columns={COLONNES}
+          rows={[]}
+          rowKey={(l) => l.id}
+          empty={
+            <EmptyState
+              title="Aucun lead dans cette liste"
+              description="Importez un fichier pour la remplir."
+            />
+          }
+          className="max-w-[760px]"
         />
       </Rangee>
     </Rangees>

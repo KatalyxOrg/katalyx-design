@@ -45,7 +45,10 @@ const RETIRES = ['Badge', 'Sheet', 'DropdownMenu', 'FilterBar', 'InfoBlock', 'St
 
 describe('@katalyx/design/react, compilé par tsc', () => {
   let dist = ''
-  beforeAll(() => {
+  let module: any
+  // Compilé, puis importé une fois : sous une machine chargée, le premier import du module dépasse
+  // à lui seul le délai d'un test.
+  beforeAll(async () => {
     // Sous `node_modules` du paquet : le code compilé y résout React et Base UI.
     dist = mkdtempSync(join(PAQUET, 'node_modules/.cache-react-'))
     execFileSync(join(PAQUET, 'node_modules/.bin/tsc'), [
@@ -54,17 +57,16 @@ describe('@katalyx/design/react, compilé par tsc', () => {
       '--outDir',
       dist,
     ])
-  }, 60_000)
+    module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
+  }, 120_000)
   afterAll(() => rmSync(dist, { recursive: true, force: true }))
 
   it('exporte les Composants P1, et aucun de ceux que l’ADR 0013 retire', async () => {
-    const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
     for (const nom of COMPOSANTS_P1) expect(typeof module[nom], nom).toBe('function')
     for (const nom of RETIRES) expect(module[nom], nom).toBeUndefined()
   })
 
   it('exporte cn réglé sur les rôles et l’anneau de focus, sans "use client" (#50)', async () => {
-    const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
     expect(module.cn('text-corps', 'text-texte')).toBe('text-corps text-texte')
     expect(module.cn('p-4 text-texte', 'p-2')).toBe('text-texte p-2')
     expect(module.focusRing).toContain('focus-visible:outline-focus')
@@ -72,7 +74,6 @@ describe('@katalyx/design/react, compilé par tsc', () => {
   })
 
   it('exporte la mécanique du thème, appelable par le serveur (sans "use client")', async () => {
-    const module = await import(pathToFileURL(join(dist, 'react/index.js')).href)
     expect(module.themeFromCookies('katalyx-theme=sombre')).toBe('sombre')
     expect(module.themeAttributes('sombre')).toEqual({ 'data-theme': 'sombre' })
     expect(readFileSync(join(dist, 'react/theme.js'), 'utf8')).not.toMatch(/^['"]use client['"];/)
