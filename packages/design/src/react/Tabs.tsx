@@ -33,11 +33,16 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
   const courant = items.find((i) => i.value === choisi)
   const actifs = items.map((i) => !i.disabled)
   return (
-    <div className={cn('flex min-h-0 flex-col', className)}>
+    // La racine prend la hauteur de son contenu : posée dans un corps qui défile (Panneau, Fenêtre),
+    // elle ne s'écrase pas sur la hauteur disponible (#64).
+    <div className={cn('flex flex-col', className)}>
       <div
         role="tablist"
         aria-label={label}
-        className="flex gap-2 overflow-x-auto border-b border-solid border-trait"
+        // `shrink-0` : la liste garde sa hauteur. `overflow-y-hidden` : `overflow-x-auto` seul rend
+        // aussi l'axe vertical défilant. Le trait du bas est une ombre intérieure, peinte sous le
+        // soulignement de l'onglet choisi : rien ne déborde de la liste.
+        className="flex shrink-0 gap-2 overflow-x-auto overflow-y-hidden [box-shadow:inset_0_-1px_0_var(--k-trait)]"
       >
         {items.map((item, index) => {
           const selectionne = item.value === choisi
@@ -59,7 +64,7 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
                 '[role="tab"]',
               )}
               className={cn(
-                '-mb-px inline-flex h-controle cursor-pointer items-center whitespace-nowrap rounded-t-k border-0 border-b-2 border-solid bg-transparent px-2',
+                'inline-flex h-controle cursor-pointer items-center whitespace-nowrap rounded-t-k border-0 border-b-2 border-solid bg-transparent px-2',
                 'font-texte text-corps leading-corps',
                 'disabled:cursor-not-allowed disabled:opacity-50',
                 selectionne

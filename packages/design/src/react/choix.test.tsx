@@ -23,6 +23,19 @@ function OngletsDuLead() {
 }
 
 describe('Onglets', () => {
+  it('dans un corps qui défile : la liste garde sa hauteur et ne défile qu’à l’horizontale (#64)', () => {
+    render(<OngletsDuLead />)
+    const liste = screen.getByRole('tablist')
+    expect(liste.className).toContain('shrink-0')
+    expect(liste.className).toContain('overflow-x-auto')
+    expect(liste.className).toContain('overflow-y-hidden')
+    // La racine prend la hauteur de son contenu : le corps du Panneau défile, pas elle.
+    expect(liste.parentElement?.className).not.toContain('min-h-0')
+    // Le trait de la liste est une ombre intérieure, sous le soulignement de l'onglet choisi : rien
+    // ne déborde de la liste.
+    expect(screen.getByRole('tab', { name: 'Informations' }).className).not.toContain('-mb-px')
+  })
+
   it('lie chaque onglet à son panneau, et ne montre que le panneau choisi', () => {
     render(<OngletsDuLead />)
     expect(screen.getByRole('tablist', { name: 'Fiche du lead' })).toBeTruthy()
