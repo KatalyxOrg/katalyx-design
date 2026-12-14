@@ -4,9 +4,13 @@
 // s'alignent à droite en chiffres tabulaires ; la ligne active (la fiche ouverte à côté) prend la
 // `selection` et le trait indicateur orange. Une ligne cliquable s'ouvre à la souris partout, et
 // au clavier par le bouton de sa première cellule. Les données et le tri restent chez l'appelant.
+// La sélection multiple a sa colonne de cases, en premier, hors du bouton de la ligne ; le
+// chargement et l'état vide se posent dans le cadre, sous l'en-tête qui reste (#58).
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import type { MouseEvent, ReactNode } from 'react'
+import { Checkbox } from './Checkbox.tsx'
 import { cn, focusRing } from './cn.ts'
+import { Skeleton } from './Skeleton.tsx'
 
 export interface TableColumn<T> {
   key: string
@@ -25,6 +29,17 @@ export interface TableSort {
   direction: 'ascending' | 'descending'
 }
 
+export interface TableSelection<T> {
+  /** Les clés (`rowKey`) des lignes choisies. */
+  selected: readonly string[]
+  /** Appelé avec les clés choisies, dans l'ordre des lignes. */
+  onChange: (selected: string[]) => void
+  /** Le nom de la case d'une ligne : « Sélectionner Cabinet comptable ». */
+  rowLabel: (row: T) => string
+  /** Le nom de la case d'en-tête. Défaut : « Sélectionner toutes les lignes ». */
+  allLabel?: string
+}
+
 export interface TableProps<T> {
   /** La légende, qui nomme la Table : « Leads de la campagne ». */
   caption: string
@@ -40,11 +55,23 @@ export interface TableProps<T> {
   activeRowKey?: string | null
   /** Rend chaque ligne cliquable ; sa première cellule devient un bouton. */
   onRowClick?: (row: T) => void
+  /** Une première colonne de cases, et une case d'en-tête à trois états pour tout choisir. */
+  selection?: TableSelection<T>
+  /** Des lignes de squelette sous l'en-tête, la table dite occupée (`aria-busy`). */
+  loading?: boolean
+  /** Le nombre de lignes de squelette. Défaut : 5. */
+  loadingRows?: number
+  /** Ce qui s'affiche sur toute la largeur quand il n'y a aucune ligne (un État vide). */
+  empty?: ReactNode
   /** La mise en page seulement (la hauteur du conteneur qui défile). */
   className?: string
 }
 
 const INTERACTIFS = 'a, button, input, select, textarea, label, [role="button"]'
+
+/** La place du trait indicateur, sur la première cellule de chaque ligne et de l'en-tête. */
+const INDICATEUR = 'border-l-(length:--k-epaisseur-indicateur)'
+const CELLULE = 'border-0 border-b border-solid border-trait px-3 py-1 align-middle'
 
 function IconeDeTri({ direction }: { direction?: TableSort['direction'] }) {
   const Icone =
@@ -67,6 +94,10 @@ export function Table<T>({
   onSortChange,
   activeRowKey,
   onRowClick,
+  selection,
+  loading = false,
+  loadingRows = 5,
+  empty,
   className,
 }: TableProps<T>) {
   const trier = (key: string) =>
@@ -74,14 +105,26 @@ export function Table<T>({
       key,
       direction: sort?.key === key && sort.direction === 'ascending' ? 'descending' : 'ascending',
     })
+  const largeur = columns.length + (selection ? 1 : 0)
+  const cles = rows.map(rowKey)
+  const choisies = new Set(selection?.selected)
+  const toutes = cles.length > 0 && cles.every((c) => choisies.has(c))
+  const partie = !toutes && cles.some((c) => choisies.has(c))
+  const basculer = (cle: string) =>
+    selection?.onChange(cles.filter((c) => (c === cle ? !choisies.has(c) : choisies.has(c))))
   return (
     <div
       className={cn(
-        'overflow-auto rounded-k border border-solid border-trait bg-surface',
+        // `relative` : un libellé masqué (`sr-only`, en absolu) reste rogné par le cadre, au lieu
+        // d'élargir la page (#63).
+        'relative overflow-auto rounded-k border border-solid border-trait bg-surface',
         className,
       )}
     >
-      <table className="w-full border-separate [border-spacing:0] font-texte text-corps leading-corps text-texte">
+      <table
+        aria-busy={loading || undefined}
+        className="w-full border-separate [border-spacing:0] font-texte text-corps leading-corps text-texte"
+      >
         <caption
           className={cn(
             'px-3 py-2 text-left font-titre text-titre-3 leading-sous-titre font-demi-grasse',
@@ -92,6 +135,25 @@ export function Table<T>({
         </caption>
         <thead>
           <tr>
+            {selection && (
+              <th
+                scope="col"
+                className={cn(
+                  'sticky top-0 z-10 h-ligne w-px border-0 border-b border-solid border-trait bg-surface pr-0 pl-2 align-middle',
+                  INDICATEUR,
+                  'border-l-transparent',
+                )}
+              >
+                <Checkbox
+                  hideLabel
+                  label={selection.allLabel ?? 'Sélectionner toutes les lignes'}
+                  checked={toutes}
+                  indeterminate={partie}
+                  disabled={loading || cles.length === 0}
+                  onChange={() => selection.onChange(toutes ? [] : cles)}
+                />
+              </th>
+            )}
             {columns.map((colonne, i) => {
               const trie = sort?.key === colonne.key ? sort.direction : undefined
               return (
@@ -104,7 +166,7 @@ export function Table<T>({
                     'font-demi-grasse text-legende text-texte-secondaire whitespace-nowrap',
                     colonne.numeric ? 'text-right' : 'text-left',
                     // Aligné sur les cellules, qui gardent la place du trait indicateur.
-                    i === 0 && 'border-l-(length:--k-epaisseur-indicateur) border-l-transparent',
+                    i === 0 && !selection && cn(INDICATEUR, 'border-l-transparent'),
                     colonne.className,
                   )}
                 >
@@ -132,63 +194,101 @@ export function Table<T>({
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => {
-            const cle = rowKey(row)
-            const active = activeRowKey != null && cle === activeRowKey
-            const surClic = onRowClick
-              ? (evenement: MouseEvent<HTMLTableRowElement>) => {
-                  const cible = (evenement.target as Element).closest(INTERACTIFS)
-                  if (cible && !cible.hasAttribute('data-k-ligne')) return
-                  onRowClick(row)
-                }
-              : undefined
-            return (
-              <tr
-                key={cle}
-                aria-current={active || undefined}
-                onClick={surClic}
-                className={cn(
-                  'h-ligne',
-                  active ? 'bg-selection' : onRowClick && 'cursor-pointer hover:bg-fond',
-                )}
-              >
-                {columns.map((colonne, i) => {
-                  const contenu = colonne.cell(row)
-                  return (
+          {loading &&
+            Array.from({ length: loadingRows }, (_, n) => (
+              <tr key={n} className="h-ligne">
+                {Array.from({ length: largeur }, (_, i) => (
+                  <td
+                    key={i}
+                    className={cn(CELLULE, i === 0 && cn(INDICATEUR, 'border-l-transparent'))}
+                  >
+                    <Skeleton className="w-full max-w-[160px]" />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          {!loading && rows.length === 0 && empty != null && (
+            <tr>
+              <td colSpan={largeur} className="border-0 px-3 py-6 align-middle">
+                {empty}
+              </td>
+            </tr>
+          )}
+          {!loading &&
+            rows.map((row) => {
+              const cle = rowKey(row)
+              const active = activeRowKey != null && cle === activeRowKey
+              const surClic = onRowClick
+                ? (evenement: MouseEvent<HTMLTableRowElement>) => {
+                    const cible = (evenement.target as Element).closest(INTERACTIFS)
+                    if (cible && !cible.hasAttribute('data-k-ligne')) return
+                    onRowClick(row)
+                  }
+                : undefined
+              return (
+                <tr
+                  key={cle}
+                  aria-current={active || undefined}
+                  onClick={surClic}
+                  className={cn(
+                    'h-ligne',
+                    active ? 'bg-selection' : onRowClick && 'cursor-pointer hover:bg-fond',
+                  )}
+                >
+                  {selection && (
                     <td
-                      key={colonne.key}
+                      // La cellule de la case n'ouvre pas la ligne : on y vise la case.
+                      onClick={(e) => e.stopPropagation()}
                       className={cn(
-                        'border-0 border-b border-solid border-trait px-3 py-1 align-middle',
-                        colonne.numeric ? 'text-right tabular-nums' : 'text-left',
-                        i === 0 &&
-                          cn(
-                            'border-l-(length:--k-epaisseur-indicateur)',
-                            active ? 'border-l-accent' : 'border-l-transparent',
-                          ),
-                        colonne.className,
+                        CELLULE,
+                        'w-px pr-0 pl-2',
+                        INDICATEUR,
+                        active ? 'border-l-accent' : 'border-l-transparent',
                       )}
                     >
-                      {i === 0 && onRowClick ? (
-                        <button
-                          type="button"
-                          data-k-ligne=""
-                          className={cn(
-                            'inline-flex min-h-cible cursor-pointer items-center rounded-k border-0 bg-transparent p-0 text-left font-texte text-corps leading-corps text-texte',
-                            active ? 'font-demi-grasse' : 'font-normale',
-                            focusRing,
-                          )}
-                        >
-                          {contenu}
-                        </button>
-                      ) : (
-                        contenu
-                      )}
+                      <Checkbox
+                        hideLabel
+                        label={selection.rowLabel(row)}
+                        checked={choisies.has(cle)}
+                        onChange={() => basculer(cle)}
+                      />
                     </td>
-                  )
-                })}
-              </tr>
-            )
-          })}
+                  )}
+                  {columns.map((colonne, i) => {
+                    const contenu = colonne.cell(row)
+                    return (
+                      <td
+                        key={colonne.key}
+                        className={cn(
+                          CELLULE,
+                          colonne.numeric ? 'text-right tabular-nums' : 'text-left',
+                          i === 0 &&
+                            !selection &&
+                            cn(INDICATEUR, active ? 'border-l-accent' : 'border-l-transparent'),
+                          colonne.className,
+                        )}
+                      >
+                        {i === 0 && onRowClick ? (
+                          <button
+                            type="button"
+                            data-k-ligne=""
+                            className={cn(
+                              'inline-flex min-h-cible cursor-pointer items-center rounded-k border-0 bg-transparent p-0 text-left font-texte text-corps leading-corps text-texte',
+                              active ? 'font-demi-grasse' : 'font-normale',
+                              focusRing,
+                            )}
+                          >
+                            {contenu}
+                          </button>
+                        ) : (
+                          contenu
+                        )}
+                      </td>
+                    )
+                  })}
+                </tr>
+              )
+            })}
         </tbody>
       </table>
     </div>

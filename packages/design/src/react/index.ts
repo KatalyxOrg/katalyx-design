@@ -52,6 +52,7 @@ export {
   Table,
   type TableColumn,
   type TableProps,
+  type TableSelection,
   type TableSort,
 } from './Table.tsx'
 export { type TabItem, Tabs, type TabsProps } from './Tabs.tsx'
