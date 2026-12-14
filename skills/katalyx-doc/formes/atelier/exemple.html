@@ -1,0 +1,132 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « atelier » (ADR 0016), document interne : il tutoie l'animateur
+  (récit 48). Contenu réel : la séance du Format Essentiel de la Formation IA Dirigeants, avec le
+  déroulé de son programme public et les consignes, phrases et plans B du plan formateur de la
+  formation (dossier formations, couche commune, sans client). Rendu et vérifié en CI par
+  `pnpm exemples` (katalyx-doc). Il montre la Frise en direct et son rendu A4 dégradé.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier : animer le Format Essentiel</title>
+</head>
+<body>
+
+<header class="k-couverture">
+  <div class="k-couverture__haut">
+    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    <p class="k-diffusion">Guide interne, ne pas partager à l'écran</p>
+  </div>
+  <h1 class="k-couverture__titre">Animer le Format Essentiel</h1>
+  <p class="k-couverture__chapo">Trois heures, six blocs, une pause. Ce guide te donne l'heure de chaque bloc, ce que tu dis, ce qui peut coincer et ce que tu colles dans le chat.</p>
+</header>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#avant"><span class="k-sommaire__numero">00</span><span class="k-sommaire__intitule">Avant la séance</span></a></li>
+    <li><a class="k-sommaire__lien" href="#deroule"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Le déroulé</span></a></li>
+    <li><a class="k-sommaire__lien" href="#phrases"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Les phrases clés</span></a></li>
+    <li><a class="k-sommaire__lien" href="#objections"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Si ça coince</span></a></li>
+    <li><a class="k-sommaire__lien" href="#copier"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Prêt à copier</span></a></li>
+    <li><a class="k-sommaire__lien" href="#apres"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Après la séance</span></a></li>
+  </ol>
+</nav>
+
+<section class="k-section" id="avant">
+  <h2 class="k-section__titre"><span class="k-section__numero">00</span> Avant la séance</h2>
+  <ul class="k-puces">
+    <li>Relis les réponses au formulaire de cadrage : les questions sur l'IA nourrissent l'acculturation.</li>
+    <li>Ouvre le compte de démonstration dans ton navigateur ; les démonstrations se font là, jamais sur un compte de participant.</li>
+    <li>Prépare l'écran du comparatif des outils du guide : tu le montres en partage d'écran.</li>
+    <li>Garde ce guide ouvert sur un second écran : la frise marque le bloc de l'heure.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="deroule">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Trois heures, six blocs, une pause</h2>
+  <ol class="k-frise k-frise--direct" data-total="180">
+    <li class="k-frise__etape" data-heure="09:00" data-debut="0" data-duree="20"><span class="k-frise__quand">9 h 00, 20 min</span><span class="k-frise__contenu"><span class="k-frise__intitule">Acculturation.</span> Lis leurs questions du cadrage, réponds en deux minutes chacune, finis par l'idée centrale.</span></li>
+    <li class="k-frise__etape" data-heure="09:20" data-debut="20" data-duree="30"><span class="k-frise__quand">9 h 20, 30 min</span><span class="k-frise__contenu"><span class="k-frise__intitule">Panorama des outils.</span> Présente-les sans les démontrer, sous l'angle du dirigeant ; demande ce qu'ils ont déjà utilisé.</span></li>
+    <li class="k-frise__etape" data-heure="09:50" data-debut="50" data-duree="40"><span class="k-frise__quand">9 h 50, 40 min</span><span class="k-frise__contenu"><span class="k-frise__intitule">Bien parler à l'IA.</span> Une demande pauvre, puis la même avec les quatre ingrédients, puis deux itérations.</span></li>
+    <li class="k-frise__etape k-frise__etape--pause" data-heure="10:30" data-debut="90" data-duree="10"><span class="k-frise__quand">10 h 30</span><span class="k-frise__contenu">Pause</span></li>
+    <li class="k-frise__etape" data-heure="10:40" data-debut="100" data-duree="60"><span class="k-frise__quand">10 h 40, 1 h</span><span class="k-frise__contenu"><span class="k-frise__intitule">Les usages du dirigeant.</span> Un comité, une synthèse, une offre ou un mail délicat : chacun sur une tâche à lui.</span></li>
+    <li class="k-frise__etape" data-heure="11:40" data-debut="160" data-duree="20"><span class="k-frise__quand">11 h 40, 20 min</span><span class="k-frise__contenu"><span class="k-frise__intitule">Vérifier et faire le bilan.</span> Erreurs fréquentes, données à ne jamais partager, trois usages pour le lendemain.</span></li>
+  </ol>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">En cas de retard</p>
+    <p>Le panorama se réduit, le comparatif est dans le guide : garde seulement la justification orale du choix d'un outil. Les questions d'acculturation non traitées partent par écrit dans l'e-mail de fin de séance.</p>
+  </aside>
+</section>
+
+<section class="k-section" id="phrases">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Les phrases clés, à reformuler librement</h2>
+  <div class="k-phrase">
+    <p class="k-phrase__intitule">À la fin de l'acculturation</p>
+    <p class="k-phrase__texte">Retenez une chose : l'IA rédige la réponse la plus plausible, pas forcément la plus vraie. Quand vous lui donnez la matière, elle est remarquable ; quand vous lui demandez de savoir, elle peut inventer avec beaucoup d'aplomb.</p>
+  </div>
+  <div class="k-phrase">
+    <p class="k-phrase__intitule">Au panorama</p>
+    <p class="k-phrase__texte">La méthode que vous allez apprendre, les quatre ingrédients et les trois questions de vérification, marche de la même façon dans tous les outils.</p>
+  </div>
+  <div class="k-phrase">
+    <p class="k-phrase__intitule">À bien parler à l'IA</p>
+    <p class="k-phrase__texte">Une demande de dix mots donne une réponse passe-partout ; une demande de cinq lignes avec votre contexte donne votre texte. Une réponse moyenne ne se jette pas : on la corrige en lui parlant.</p>
+  </div>
+</section>
+
+<section class="k-section" id="objections">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Si ça coince</h2>
+  <details class="k-encadre k-encadre--repliable">
+    <summary class="k-encadre__titre">Un participant veut comparer en détail les tarifs des autres outils</summary>
+    <p>Renvoie au guide et à leur site, les offres changent souvent. N'affirme rien de mémoire sur un outil concurrent, et ne cite jamais un numéro de version de modèle : « le modèle proposé par défaut ».</p>
+  </details>
+  <details class="k-encadre k-encadre--repliable">
+    <summary class="k-encadre__titre">Un réglage n'apparaît pas au même endroit</summary>
+    <p>L'interface évolue : cherche « Confidentialité » dans les paramètres. N'improvise pas d'explication : vérifie après la séance et écris la réponse dans l'e-mail de suivi.</p>
+  </details>
+  <details class="k-encadre k-encadre--repliable">
+    <summary class="k-encadre__titre">Il écrit encore des demandes d'une ligne</summary>
+    <p>Fais-lui relire sa demande avec la grille des quatre ingrédients du guide et cocher ce qui manque. S'il recommence une conversation à chaque correction, montre-lui qu'on itère dans la même.</p>
+  </details>
+</section>
+
+<section class="k-section" id="copier">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Prêt à copier</h2>
+  <p>Les instructions permanentes d'un Projet, à coller dans le chat quand chacun crée le sien :</p>
+  <div class="k-code k-code--texte">
+    <div class="k-code__entete"><p class="k-code__titre">Instructions du Projet</p></div>
+    <div class="k-code__contenu">Je suis [fonction] de [entreprise], [activité en une phrase], [taille de l'équipe].
+Tu m'aides à rédiger, synthétiser et préparer mes décisions.
+Écris en français, vouvoiement par défaut, phrases courtes, sans jargon.
+Si une information te manque, pose-moi la question au lieu de l'inventer.
+Signale toujours ce qui vient de mes documents et ce qui vient de tes connaissances.</div>
+  </div>
+  <p>La demande pauvre de la démonstration, avant de la réécrire avec les quatre ingrédients :</p>
+  <div class="k-code k-code--texte">
+    <div class="k-code__entete"><p class="k-code__titre">Demande pauvre</p></div>
+    <div class="k-code__contenu">Écris un mail pour relancer un client.</div>
+  </div>
+</section>
+
+<section class="k-section" id="apres">
+  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Après la séance</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Quoi</th><th scope="col">Quand</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">L'e-mail de fin de séance, avec les demandes construites et les questions restées ouvertes</th><td>Le jour même</td></tr>
+      <tr><th scope="row">Le guide complet</th><td>Après la formation</td></tr>
+      <tr><th scope="row">L'attestation de fin de formation</th><td>Avec le guide</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Guide interne, ne pas partager à l'écran.</p>
+</footer>
+
+</body>
+</html>

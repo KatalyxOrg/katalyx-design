@@ -51,7 +51,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 
 ## P2
 
-Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxième Support en a besoin.
+Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxième Support en a besoin. Les Formes P2 sont l'exception : comme les P1, elles vivent dans le skill `katalyx-doc`, faites avec les seuls Composants P1 et chacune avec son exemple (récit 44), sauf les six rendus des skills internes, hors de la spec #23.
 
 | Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
 |---|---|---|---|---|---|---|

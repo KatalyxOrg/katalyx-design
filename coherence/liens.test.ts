@@ -49,4 +49,22 @@ describe('liens : tout lien mène quelque part, et reste vrai dans la copie du s
       'skills/design-system/SKILL.md:1 : lien « doc/rien.md » : fichier absent (skills/design-system/doc/rien.md)',
     ])
   })
+  it('les liens du skill katalyx-doc restent dans les skills : il lie la doc du skill design-system', () => {
+    const doc = docDe(
+      { 'socle/regles.md': '# Règles\n' },
+      {
+        'skills/katalyx-doc/SKILL.md':
+          '[Règles](../design-system/doc/socle/regles.md) [Mémo](formes/memo/forme.md) [Glossaire](../../GLOSSARY.md)\n',
+        'skills/katalyx-doc/formes/memo/forme.md':
+          '[Exemple](exemple.html) [Rien](../../../design-system/doc/rien.md)\n',
+        'skills/katalyx-doc/formes/memo/exemple.html': '<!doctype html>',
+        'skills/design-system/doc/socle/regles.md': '# Règles\n',
+        'GLOSSARY.md': '# Glossaire\n',
+      },
+    )
+    expect(verifierLiens(doc)).toEqual([
+      'skills/katalyx-doc/SKILL.md:1 : lien « ../../GLOSSARY.md » : sort des skills katalyx-doc et design-system, et casse une fois le skill installé',
+      'skills/katalyx-doc/formes/memo/forme.md:1 : lien « ../../../design-system/doc/rien.md » : fichier absent (skills/design-system/doc/rien.md)',
+    ])
+  })
 })
