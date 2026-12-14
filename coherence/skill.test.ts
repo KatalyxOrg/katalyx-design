@@ -43,6 +43,21 @@ describe('skill : l’en-tête du skill design-system', () => {
     ])
   })
 
+  it('refuse un en-tête que YAML ne lit pas, que l’outil d’installation des skills ignorerait', () => {
+    const doc = docDe(
+      {},
+      {
+        'skills/design-system/SKILL.md': skill(
+          'name: design-system\ndescription: Applique le design system (logo) : quoi charger.\nversion: 0.3.0',
+        ),
+        'packages/design/package.json': paquet('0.3.0'),
+      },
+    )
+    const fautes = verifierSkill(doc)
+    expect(fautes).toHaveLength(1)
+    expect(fautes[0]).toMatch(/^skills\/design-system\/SKILL\.md : en-tête YAML illisible/)
+  })
+
   it('exige le skill dès que la doc existe', () => {
     expect(verifierSkill(docDe({ 'socle/regles.md': '# R\n' }))).toEqual([
       'skills/design-system/SKILL.md : skill absent',
@@ -102,6 +117,24 @@ describe('skill : le skill katalyx-doc', () => {
     ])
     expect(verifierSkill(sans)).toEqual([
       'skills/katalyx-doc/SKILL.md : la commande du paquet n’est jamais appelée à sa version (« @katalyx/design@0.3.0 »)',
+    ])
+  })
+
+  it('refuse une installation du skill épinglée à un autre tag que sa version', () => {
+    const doc = docDe(
+      {},
+      {
+        'skills/design-system/SKILL.md': DS,
+        'packages/design/package.json': paquet('0.3.0'),
+        'skills/katalyx-doc/SKILL.md': kdoc(
+          '0.3.0',
+          'npx skills add KatalyxOrg/katalyx-design#v0.0.0 --skill katalyx-doc\nnpx @katalyx/design@0.3.0 katalyx-doc m.html',
+        ),
+        ...formes,
+      },
+    )
+    expect(verifierSkill(doc)).toEqual([
+      'skills/katalyx-doc/SKILL.md : installation à « #v0.0.0 » au lieu de « #v0.3.0 », la version du skill (pnpm release les aligne)',
     ])
   })
 
