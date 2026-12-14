@@ -2,7 +2,7 @@
 
 Trois directions de la Déclinaison Éditorial ont été prototypées sur un mémo d'analyse, une page de programme de formation et une diapositive : « Aplats », « Lettre » et « Fiches ». On retient **Aplats** : la hiérarchie vient d'aplats noirs entiers (couverture, bandeaux, en-têtes de tableau, numéro de section dans un carré noir), le rayon d'Éditorial est **0**, et l'orange ne marque que le chiffre décisif, en aplat avec du texte noir. C'est la seule des trois qui se reconnaît encore imprimée en noir et blanc, ce que les Signatures exigent (ADR 0001).
 
-Décidé au ticket [Direction visuelle Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/9). Prototype : branche [`proto/direction-editorial`](https://github.com/KatalyxOrg/katalyx-design/tree/proto/direction-editorial/proto/direction-editorial).
+Décidé au ticket [Direction visuelle Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/9). Prototype : branche `proto/direction-editorial`, supprimée depuis ; sa feuille de style est gardée dans [`docs/research/prototypes/direction-editorial.html`](../research/prototypes/direction-editorial.html).
 
 ## Emprunts aux deux autres directions
 

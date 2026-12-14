@@ -64,11 +64,11 @@ Chaque Fiche part d'un gabarit, qui fixe ses rubriques et leur ordre : [Fondatio
 
 Les valeurs que les ADR ne fixent pas (espacements, tailles, interlignes, graisses, crénages, ombre, durées) sont **relevées dans les deux prototypes de direction**, où elles sont écrites en dur, puis proposées dans les Fiches, qui restent en Brouillon jusqu'à leur arbitrage. Chaque valeur dit d'où elle vient :
 
-- **`ED:l.N`** : la ligne N de `proto/direction-editorial/index.html`, sur la branche `proto/direction-editorial` (direction « Aplats », ADR 0004). Ce prototype est en millimètres et en points ; les Fiches convertissent en px (1 mm = 3,78 px, 1 pt = 1,333 px).
-- **`PR:l.N`** : la ligne N de `prototypes/direction-produit/index.html`, sur la branche `proto/direction-produit` (direction « Registre », ADR 0005), en px.
+- **`ED:l.N`** : la ligne N du prototype Éditorial, dont l'en-tête et la feuille de style sont gardés à leurs numéros de ligne dans [`docs/research/prototypes/direction-editorial.html`](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/research/prototypes/direction-editorial.html) (direction « Aplats », ADR 0004). Ce prototype est en millimètres et en points ; les Fiches convertissent en px (1 mm = 3,78 px, 1 pt = 1,333 px).
+- **`PR:l.N`** : la ligne N du prototype Produit, gardé de même dans [`docs/research/prototypes/direction-produit.html`](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/research/prototypes/direction-produit.html) (direction « Registre », ADR 0005), en px.
 - **« aucun relevé »** : une valeur proposée sans source dans les prototypes (l'ombre, les durées), avec la référence qui l'inspire.
 
-Ces branches seront supprimées avant le passage du dépôt en public : les Fiches gardent les valeurs relevées elles-mêmes, pas seulement leur ligne. Tant qu'une Fiche propose des valeurs, elle a une section « À trancher » : des questions numérotées (`ESP-1`, `TYP-1`…), chacune avec la valeur proposée et l'autre option ; et dans ses tableaux, une colonne « Autre option ». Une fois arbitrée, la section devient « Tranché », qui garde chaque question et sa décision, et la colonne devient « Écartée ». Les Fondations du Socle ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
+Les branches des prototypes ont été supprimées avant le passage du dépôt en public ; seule leur feuille de style est gardée, et les Fiches gardent les valeurs relevées elles-mêmes, pas seulement leur ligne. Tant qu'une Fiche propose des valeurs, elle a une section « À trancher » : des questions numérotées (`ESP-1`, `TYP-1`…), chacune avec la valeur proposée et l'autre option ; et dans ses tableaux, une colonne « Autre option ». Une fois arbitrée, la section devient « Tranché », qui garde chaque question et sa décision, et la colonne devient « Écartée ». Les Fondations du Socle ont été tranchées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
 
 ## Les tests de cohérence
 

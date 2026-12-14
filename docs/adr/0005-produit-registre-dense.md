@@ -9,7 +9,7 @@ Les traits de Produit qui en découlent :
 - **L'orange est réservé à l'action principale, à la sélection et au focus.** Il ne sert jamais de couleur de statut : dans une liste, il dépasserait vite les 5 % de surface. Un statut « à faire » prend un neutre fort.
 - **Les chiffres sont en Schibsted Grotesk tabulaire**, dans les cellules de chiffres seulement : le réglage tabulaire élargit aussi la virgule, et il ne s'applique donc pas aux phrases. JetBrains Mono reste réservée aux identifiants et au code.
 
-Décidé au ticket [Direction visuelle Produit](https://github.com/KatalyxOrg/katalyx-design/issues/10). Prototype : branche [`proto/direction-produit`](https://github.com/KatalyxOrg/katalyx-design/tree/proto/direction-produit/prototypes/direction-produit).
+Décidé au ticket [Direction visuelle Produit](https://github.com/KatalyxOrg/katalyx-design/issues/10). Prototype : branche `proto/direction-produit`, supprimée depuis ; sa feuille de style est gardée dans [`docs/research/prototypes/direction-produit.html`](../research/prototypes/direction-produit.html).
 
 ## Emprunt
 

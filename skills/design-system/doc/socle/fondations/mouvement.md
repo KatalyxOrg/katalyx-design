@@ -39,7 +39,7 @@ Le Mouvement fixe comment une interface change d'état : trois durées, deux cou
 
 Le focus n'a pas de durée : il apparaît instantanément (`anneau-de-focus`).
 
-Les références : le design system de Kather, `packages/design/tokens/roles.tokens.json` (dépôt KatalyxOrg/kather) ; le rapport hallmark de la branche `research/hallmark` (trois durées, `transform` et `opacity` seulement, un repli `prefers-reduced-motion`, jamais `transition: all`).
+Les références : le design system de Kather, `packages/design/tokens/roles.tokens.json` (dépôt KatalyxOrg/kather) ; le [rapport hallmark](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/research/hallmark.md) (trois durées, `transform` et `opacity` seulement, un repli `prefers-reduced-motion`, jamais `transition: all`).
 
 ### Tranché
 
