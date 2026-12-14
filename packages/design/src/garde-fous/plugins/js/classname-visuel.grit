@@ -1,17 +1,20 @@
 // classname-visuel (Reflex, Produit) : un `className` posé sur un Composant importé de
 // `@katalyx/design/react` ne sert qu'à la mise en page (marges, grille, largeur) : il ne change ni
 // la couleur, ni le rayon, ni la typographie (ADR 0008). L'orange relève de classname-orange.
+// Seul l'attribut `className` du Composant compte : le JSX passé en prop (`footer={<div …>}`) vise
+// un élément de l'appelant.
 language js
 
 or {
-  JsxOpeningElement(name=$tag) as $e,
-  JsxSelfClosingElement(name=$tag) as $e
+  JsxOpeningElement(name=$tag, attributes=$attributs) as $e,
+  JsxSelfClosingElement(name=$tag, attributes=$attributs) as $e
 } where {
-  $e <: r"(?s).*\bclassName\s*=.*(?:^|[\s`'\x22:])(?:bg|text|border|ring|fill|stroke|rounded|font|leading|tracking|shadow|decoration|outline|underline|italic|uppercase|lowercase|capitalize)(?:-[^\s`'\x22]*)?(?:[\s`'\x22]|$).*",
-  not $e <: r"(?s).*\bclassName\s*=.*(?:[\s`'\x22:\-])(?:accent|orange)\b.*",
+  $attributs <: some JsxAttribute(name=r"className") as $classe,
+  $classe <: r"(?s).*\bclassName\s*=.*(?:^|[\s`'\x22:])(?:bg|text|border|ring|fill|stroke|rounded|font|leading|tracking|shadow|decoration|outline|underline|italic|uppercase|lowercase|capitalize)(?:-[^\s`'\x22]*)?(?:[\s`'\x22]|$).*",
+  not $classe <: r"(?s).*\bclassName\s*=.*(?:[\s`'\x22:\-])(?:accent|orange)\b.*",
   $program <: contains JsImport() as $i where {
     $i <: r"(?s).*['\x22]@katalyx/design/react['\x22].*",
     $i <: contains $tag
   },
-  register_diagnostic(span=$e, message="classname-visuel : un className sur un Composant du paquet ne sert qu'à la mise en page ; la couleur, le rayon et la typographie viennent de ses props", severity="error")
+  register_diagnostic(span=$classe, message="classname-visuel : un className sur un Composant du paquet ne sert qu'à la mise en page ; la couleur, le rayon et la typographie viennent de ses props", severity="error")
 }

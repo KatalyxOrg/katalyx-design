@@ -20,6 +20,7 @@ Les deux valeurs sont fixées par les ADR 0004 et 0005 ; l'échelle n'a rien à 
 - **Règle** · Floor · test, relecture `rayon-editorial` : dans Éditorial, aucun rayon, ni sur un aplat, ni sur un tableau, ni sur un encadré, ni sur un bouton du site.
 - **Règle** · Reflex · relecture : dans Produit, le rayon va aux contrôles, aux champs et aux conteneurs (Carte, table, Fenêtre) ; jamais à un aplat.
 - **Règle** · Reflex · relecture : le Statut est un carré, sans rayon, dans les deux Déclinaisons ; ni pastille ronde ni pilule.
+- **Règle** · Reflex · relecture : dans Produit, une forme réellement ronde prend `rounded-full` : le Portrait, un point (indicateur de présence), la piste et la jauge d'une barre de progression, la pastille d'un compteur. `rayon-en-dur` la laisse passer ; le relecteur juge si la forme est vraiment ronde, et refuse un bouton, un champ ou une étiquette en pilule.
 
 ## Échelle ou valeurs
 
@@ -50,9 +51,11 @@ Le rayon ne porte aucun sens. L'anneau de focus suit la forme du contrôle qu'il
 
 - **À faire** · Reflex · lint `rayon-en-dur` : prendre `rounded-k` (le rôle `rayon`) dans un Support Produit.
 - **À éviter** · Reflex · lint `rayon-en-dur` : écrire `rounded-lg`, `rounded-xl` ou `border-radius: 10px`.
+- **À faire** · Reflex · relecture : un Portrait ou un point de présence en `rounded-full`.
+- **À éviter** · Reflex · relecture : un bouton ou une étiquette en pilule avec `rounded-full`.
 - **À faire** · Reflex · relecture : garder l'aplat de la barre latérale à angles vifs, même dans Produit.
 - **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir un encadré ou un tableau dans un document Éditorial.
 
 ## Jetons
 
-Les primitives vivent dans `tokens/socle.tokens.json` (`dimension.rayon-aucun`, `dimension.rayon-petit`). Chaque Déclinaison les choisit par son rôle `rayon` : `--k-rayon` vaut `0` dans `editorial.css` et `4px` dans `produit.css`. Le pont Tailwind vide le namespace `radius` et n'expose que `--radius-k` (classe `rounded-k`).
+Les primitives vivent dans `tokens/socle.tokens.json` (`dimension.rayon-aucun`, `dimension.rayon-petit`). Chaque Déclinaison les choisit par son rôle `rayon` : `--k-rayon` vaut `0` dans `editorial.css` et `4px` dans `produit.css`. Le pont Tailwind vide le namespace `radius` et n'expose que `--radius-k` (classe `rounded-k`) ; `rounded-full`, qui n'est pas un jeton, reste réservé aux formes rondes.

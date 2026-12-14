@@ -1,14 +1,16 @@
 // rayon-en-dur (Reflex) : un rayon prend le rôle `rayon` de la Déclinaison (var(--k-rayon), classe
 // rounded-k) : ni `border-radius` littéral non nul, ni `@apply` d'une classe de rayon hors du pont.
+// Une forme réellement ronde passe : `rounded-full`, `border-radius: 50%` ou `9999px`.
 language css
 
 or {
   CssDeclaration() as $d where {
     $d <: r"(?is)\s*border(?:-[a-z]+)*-radius\s*:.*[\s:(,/]-?[0-9]*\.?[0-9]*[1-9].*",
-    not $d <: r"(?is)\s*border(?:-[a-z]+)*-radius\s*:\s*var\([^)]*\)\s*(?:!important)?\s*;?\s*"
+    not $d <: r"(?is)\s*border(?:-[a-z]+)*-radius\s*:\s*var\([^)]*\)\s*(?:!important)?\s*;?\s*",
+    not $d <: r"(?is)\s*border(?:-[a-z]+)*-radius\s*:\s*(?:50%|9999px)\s*(?:!important)?\s*;?\s*"
   },
   CssAtRule() as $d where {
-    $d <: r"(?s)\s*@apply\b.*(?:^|[\s:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|full|\[[^\]]*\]))?(?:[\s;!]|$).*"
+    $d <: r"(?s)\s*@apply\b.*(?:^|[\s:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|\[[^\]]*\]))?(?:[\s;!]|$).*"
   }
 } where {
   register_diagnostic(span=$d, message="rayon-en-dur : un rayon prend le rôle de la Déclinaison (var(--k-rayon), rounded-k), voir doc/socle/fondations/rayon.md", severity="error")

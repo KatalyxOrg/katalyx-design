@@ -1,7 +1,9 @@
 // typographie-francaise (Floor) : une espace insécable (U+00A0 ou U+202F) avant « ; : ! ? », des
 // guillemets « » avec leurs espaces insécables, jamais de guillemets anglais ni de guillemets droits
 // dans le texte. Passent : une heure (14:30), une URL (https://), une ponctuation doublée (?!),
-// l'entité `&nbsp;` (un point-virgule se juge à l'espace qui le suit).
+// une entité HTML (`&nbsp;`, `&lt;` : son point-virgule n'est pas une ponctuation).
+// D'un gabarit littéral, seules les parties texte comptent : le code des `${…}` (`?.`, `??`, une
+// ternaire, des guillemets droits) n'est pas affiché.
 // Le texte d'interface : le texte JSX, les props de texte (`title`, `aria-label`, `placeholder`,
 // `alt`, `label`) et le premier argument de `toast()`, et nulle part ailleurs (ADR 0015).
 language js
@@ -30,9 +32,32 @@ or {
   }
 } where {
   or {
-    $t <: r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|[^\s\u{a0}\u{202f};][;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*",
-    and { $t <: JsxText(), $t <: r"(?s).*\x22.*" },
-    and { not $t <: JsxText(), $t <: r"(?s).+\x22.+" }
+    and {
+      $t <: JsxText(),
+      or {
+        $t <: r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|(?:[^\s\u{a0}\u{202f};a-zA-Z0-9#]|(?:^|[^&a-zA-Z0-9#])[a-zA-Z0-9#]+)[;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*",
+        $t <: r"(?s).*\x22.*"
+      }
+    },
+    and {
+      $t <: or {
+        JsxString(),
+        JsStringLiteralExpression()
+      },
+      or {
+        $t <: r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|(?:[^\s\u{a0}\u{202f};a-zA-Z0-9#]|(?:^|[^&a-zA-Z0-9#])[a-zA-Z0-9#]+)[;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*",
+        $t <: r"(?s).+\x22.+"
+      }
+    },
+    and {
+      $t <: JsTemplateExpression(),
+      $t <: contains JsTemplateChunkElement() as $morceau where {
+        or {
+          $morceau <: r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|(?:[^\s\u{a0}\u{202f};a-zA-Z0-9#]|(?:^|[^&a-zA-Z0-9#])[a-zA-Z0-9#]+)[;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*",
+          $morceau <: r"(?s).*\x22.*"
+        }
+      }
+    }
   },
   register_diagnostic(span=$t, message="typographie-francaise : espace insécable avant ; : ! ?, guillemets « » ; voir doc/socle/fondations/redaction.md", severity="error")
 }

@@ -1,0 +1,6 @@
+.point {
+  border-radius: 50%;
+}
+.pastille {
+  @apply rounded-full;
+}

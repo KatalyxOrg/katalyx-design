@@ -1,17 +1,18 @@
 // rayon-en-dur (Reflex) : ni classe de rayon de Tailwind hors du pont (`rounded`, `rounded-xl`,
-// `rounded-[6px]` : seuls `rounded-k` et `rounded-none` passent), ni `borderRadius` littéral non
-// nul dans un style en ligne.
+// `rounded-[6px]` : seuls `rounded-k`, `rounded-none` et `rounded-full` passent), ni `borderRadius`
+// littéral non nul dans un style en ligne. `rounded-full` est réservé aux formes réellement rondes
+// (Portrait, point, barre de progression, pastille de compteur) : le relecteur en juge.
 language js
 
 or {
   JsStringLiteralExpression() as $c where {
-    $c <: r"(?s).*(?:^|[\s`'\x22:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|full|\[[^\]]*\]))?(?:[\s`'\x22]|$).*"
+    $c <: r"(?s).*(?:^|[\s`'\x22:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|\[[^\]]*\]))?(?:[\s`'\x22]|$).*"
   },
   JsTemplateExpression() as $c where {
-    $c <: r"(?s).*(?:^|[\s`'\x22:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|full|\[[^\]]*\]))?(?:[\s`'\x22]|$).*"
+    $c <: r"(?s).*(?:^|[\s`'\x22:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|\[[^\]]*\]))?(?:[\s`'\x22]|$).*"
   },
   JsxString() as $c where {
-    $c <: r"(?s).*(?:^|[\s`'\x22:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|full|\[[^\]]*\]))?(?:[\s`'\x22]|$).*"
+    $c <: r"(?s).*(?:^|[\s`'\x22:!])rounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|[2-4]xl|\[[^\]]*\]))?(?:[\s`'\x22]|$).*"
   },
   JsPropertyObjectMember() as $c where {
     $c <: r"(?is)\s*['\x22]?border[A-Za-z]*Radius['\x22]?\s*:\s*(?:-?[0-9]*\.?[0-9]*[1-9]|['\x22\x60](?:.*[\s(,])?-?[0-9]*\.?[0-9]*[1-9]).*"
