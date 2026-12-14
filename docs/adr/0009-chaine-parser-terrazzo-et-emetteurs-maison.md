@@ -4,7 +4,7 @@ La source des jetons est en DTCG 2025.10, avec un resolver à deux modifiers, `d
 
 **La chaîne n'emprunte à Terrazzo que `@terrazzo/parser`** (`parse` et `resolver.apply`), épinglé à une version exacte. **Chaque sortie est une fonction TypeScript maison**, copiée de la chaîne de Kather (`kather/packages/design/src/chaine/`) puis adaptée. On ne crée aucun paquet partagé avec Kather, qui reste hors périmètre. Kather a ce modèle en production : environ 650 lignes de chaîne et 500 de tests.
 
-Décidé au ticket [Chaîne de génération : plugins Terrazzo, ou parser et émetteurs maison](https://github.com/KatalyxOrg/katalyx-design/issues/19). Entrée : le rapport `docs/research/jetons.md` de la branche `research/jetons`.
+Décidé au ticket [Chaîne de génération : plugins Terrazzo, ou parser et émetteurs maison](https://github.com/KatalyxOrg/katalyx-design/issues/19). Entrée : le rapport [`docs/research/jetons.md`](../research/jetons.md).
 
 ## Ce que fait la chaîne
 

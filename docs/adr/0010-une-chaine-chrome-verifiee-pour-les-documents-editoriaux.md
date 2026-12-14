@@ -20,7 +20,7 @@ Les mémos, programmes, propositions et présentations sortent aujourd'hui de de
 - **La pile de repli des polices est Bricolage Grotesque, puis Schibsted Grotesk, puis JetBrains Mono**, sans aucune police système. Un caractère absent des trois bloque le rendu.
 - **Chaque Forme a un document d'exemple**, que la CI de katalyx-design rend et vérifie avant chaque release.
 
-Décidé au ticket [Chaîne de production des documents Éditoriaux](https://github.com/KatalyxOrg/katalyx-design/issues/16). Entrée : le rapport `docs/research/production-editoriale.md` de la branche `research/production-editoriale`.
+Décidé au ticket [Chaîne de production des documents Éditoriaux](https://github.com/KatalyxOrg/katalyx-design/issues/16). Entrée : le rapport [`docs/research/production-editoriale.md`](../research/production-editoriale.md).
 
 ## Pistes écartées
 
