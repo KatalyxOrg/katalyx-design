@@ -324,6 +324,50 @@ describe('katalyx-design verifier : le Cliquet', () => {
     expect(r.sortie).toContain('src/a.tsx couleur-en-dur : 1 au Cliquet pour 0 à la base')
   })
 
+  it('refuse de déplacer une infraction tolérée vers un autre fichier', () => {
+    const racine = support({
+      'src/a.tsx': CARTE(['bg-blue-500']),
+      'src/b.tsx': CARTE(['bg-fond']),
+    })
+    commiter(racine)
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(lancer(racine, ['verifier', '--absorber=couleur-en-dur']).code).toBe(0)
+    commiter(racine)
+    git(racine, 'checkout', '-q', '-b', 'travail')
+    // a.tsx se corrige, b.tsx prend une infraction, et le Cliquet est réécrit à la main.
+    ecrire(racine, 'src/a.tsx', CARTE(['bg-fond']))
+    ecrire(racine, 'src/b.tsx', CARTE(['bg-red-500']))
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({
+        ...configuration(racine),
+        cliquet: { 'src/b.tsx': { 'couleur-en-dur': 1 } },
+      }),
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('src/b.tsx couleur-en-dur : 1 au Cliquet pour 0 à la base')
+  })
+
+  it('laisse un fichier renommé emporter ses entrées', () => {
+    const racine = support({ 'src/a.tsx': CARTE(['bg-blue-500', 'bg-fond']) })
+    commiter(racine)
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(lancer(racine, ['verifier', '--absorber=couleur-en-dur']).code).toBe(0)
+    commiter(racine)
+    git(racine, 'checkout', '-q', '-b', 'travail')
+    git(racine, 'mv', 'src/a.tsx', 'src/c.tsx')
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({
+        ...configuration(racine),
+        cliquet: { 'src/c.tsx': { 'couleur-en-dur': 1 } },
+      }),
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(0)
+  })
+
   it('demande de relancer init quand les règles du paquet ont changé', () => {
     const racine = supportInitialise('produit')
     writeFileSync(

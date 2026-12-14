@@ -38,7 +38,7 @@ const REGLES = 'doc/socle/regles.md et doc/<déclinaison>/regles.md du skill des
 /** La configuration à la base de la branche, pour refuser une entrée du Cliquet écrite à la main. */
 function configurationDeLaBase(
   racine: string,
-): { configuration: Configuration; ref: string } | undefined {
+): { configuration: Configuration; ref: string; renommages: Map<string, string> } | undefined {
   const base = baseDeLaBranche(racine)
   if (!base) return undefined
   try {
@@ -47,6 +47,7 @@ function configurationDeLaBase(
     ) as Partial<Configuration>
     return {
       ref: base.ref,
+      renommages: renommagesDepuis(racine, base.sha),
       configuration: {
         declinaison: brute.declinaison ?? 'produit',
         regles: brute.regles ?? [],
@@ -57,6 +58,21 @@ function configurationDeLaBase(
     // Pas encore de configuration à la base : la branche installe les garde-fous.
     return undefined
   }
+}
+
+/** Les fichiers renommés depuis la base (nouveau chemin → ancien), d'après Git. */
+function renommagesDepuis(racine: string, sha: string): Map<string, string> {
+  const renommages = new Map<string, string>()
+  try {
+    const sortie = gitDans(racine)('diff', '--name-status', '-M', '--diff-filter=R', sha)
+    for (const ligne of sortie.split('\n')) {
+      const [, ancien, nouveau] = ligne.split('\t')
+      if (ancien && nouveau) renommages.set(nouveau, ancien)
+    }
+  } catch {
+    // Sans Git lisible, aucun renommage n'est reconnu : le Cliquet reste au plus strict.
+  }
+  return renommages
 }
 
 function lireSources(racine: string, fichiers: string[]): Map<string, string> {
@@ -149,7 +165,12 @@ export function verifier(
 
   const base = configurationDeLaBase(racine)
   const ajoutees = base
-    ? entreesAjoutees(base.configuration.cliquet, verdict.cliquet, base.configuration.regles)
+    ? entreesAjoutees(
+        base.configuration.cliquet,
+        verdict.cliquet,
+        base.configuration.regles,
+        base.renommages,
+      )
     : []
   if (ajoutees.length > 0) {
     ok = false
