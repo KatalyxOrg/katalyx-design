@@ -12,7 +12,7 @@ lies: [Mention de diffusion, Métadonnées, Chiffres clés]
 
 ## Usage
 
-Ouvrir un document long (mémo d'analyse, proposition, rapport) par un aplat d'encre qui porte son titre : c'est la première chose que voit le lecteur, et la Signature de la direction « Aplats » (ADR 0004). Elle se reconnaît encore imprimée en noir et blanc.
+Ouvrir un document long (mémo d'analyse, proposition, rapport) par un aplat d'encre qui porte son titre : c'est la première chose que voit le lecteur, et la forme la plus visible, dans Éditorial, de la Signature « noir en aplats entiers » du Socle (ADR 0001, 0004). Elle se reconnaît encore imprimée en noir et blanc.
 
 - La Couverture est la partie haute de la [Première page](../modeles/premiere-page.md) ; les [Métadonnées](metadonnees.md), les [Chiffres clés](chiffres-cles.md) et la [Phrase-clé](phrase-cle.md) suivent dessous.
 - Le X géant est le seul Temps fort du document : aucune autre page n'en porte (`temps-fort-unique`).

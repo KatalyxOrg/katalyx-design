@@ -12,7 +12,7 @@ lies: [Couverture, Phrase-clé, Chiffres clés, Encadré]
 
 ## Usage
 
-Faire ressortir un bloc entier par l'encre plutôt que par une couleur ou une ombre : une synthèse, une promesse, un bandeau de chiffres, le panneau gauche d'une diapositive. C'est la Signature de la direction « Aplats » (ADR 0004) : la hiérarchie vient d'aplats noirs entiers, et elle se lit encore imprimée en noir et blanc.
+Faire ressortir un bloc entier par l'encre plutôt que par une couleur ou une ombre : une synthèse, une promesse, un bandeau de chiffres, le panneau gauche d'une diapositive. C'est la forme que prend dans Éditorial la Signature « noir en aplats entiers » du Socle (ADR 0001, 0004) : la hiérarchie vient d'aplats noirs entiers, et elle se lit encore imprimée en noir et blanc.
 
 - Prendre un Aplat pour un bloc qui doit se voir avant le reste de la page, une ou deux fois par page au plus.
 - Une remarque à part, qui ne doit pas dominer, est un [Encadré](encadre.md), sur le fond discret.
