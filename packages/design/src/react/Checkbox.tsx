@@ -69,10 +69,7 @@ export function Checkbox({
             aria-hidden="true"
             className={cn(SIGNE, 'peer-checked:block peer-indeterminate:hidden')}
           />
-          <Minus
-            aria-hidden="true"
-            className={cn(SIGNE, 'peer-indeterminate:block')}
-          />
+          <Minus aria-hidden="true" className={cn(SIGNE, 'peer-indeterminate:block')} />
         </span>
         <label
           htmlFor={champ.id}
