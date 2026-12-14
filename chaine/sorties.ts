@@ -229,9 +229,10 @@ const ROTATION = [
 ]
 
 /**
- * Le pont `@theme inline` vers les variables `--k-*` de `produit.css` : le sombre passe par les
- * variables, jamais par `@variant dark`. Le `@source` est porté par la feuille, dont il suit le
- * chemin (ADR 0014).
+ * La feuille unique d'un Support Produit (récit 68, ADR 0014) : elle importe Tailwind et
+ * `produit.css`, puis pose le pont `@theme inline` vers les variables `--k-*`. Le sombre passe par
+ * les variables, jamais par `@variant dark`. Le `@source` est porté par la feuille, dont il suit le
+ * chemin.
  */
 export function tailwindCss(source: Source): string {
   const clair = source.appliquer({ declinaison: 'produit', theme: 'clair' })
@@ -248,7 +249,9 @@ export function tailwindCss(source: Source): string {
       return [`${nom}: ${valeur};`]
     })
   return assembler([
-    `/* ${ENTETE} À importer après produit.css. */`,
+    `/* ${ENTETE} La seule feuille qu'un Support Produit importe : elle porte Tailwind et produit.css. */`,
+    '@import "tailwindcss";',
+    '@import "./produit.css";',
     '@source "./dist/react";',
     regle('@theme inline', [
       '--spacing: initial;',

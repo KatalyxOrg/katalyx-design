@@ -12,7 +12,7 @@ lies: [Sommaire, Surtitre]
 
 ## Usage
 
-Découper un document en parties qu'on cite par leur numéro (« voir la section 03 ») : le mémo, la proposition, le rapport. Le numéro dans un carré noir est une Signature de la direction « Aplats » (ADR 0004) : il se reconnaît encore imprimé en noir et blanc.
+Découper un document en parties qu'on cite par leur numéro (« voir la section 03 ») : le mémo, la proposition, le rapport. Le numéro dans un carré noir est un trait d'Éditorial, tiré de la Signature « noir en aplats entiers » du Socle (ADR 0001, 0004) : il se reconnaît encore imprimé en noir et blanc.
 
 - Prendre une Section pour chaque partie listée dans le [Sommaire](sommaire.md) ; son `id` est la cible du lien.
 - Un intertitre sans numéro reste un simple `h3` dans la Section.

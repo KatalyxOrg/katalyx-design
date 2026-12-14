@@ -141,6 +141,18 @@ describe('Menu de l’utilisateur', () => {
     expect(screen.queryByRole('radiogroup')).toBeNull()
   })
 
+  it('rouvert, il garde le thème choisi, pas celui lu par le serveur', async () => {
+    render(<UserMenu name="Compte de démonstration" theme="systeme" onSignOut={() => {}} />)
+    const bouton = screen.getByRole('button', { name: /Compte de démonstration/ })
+    await userEvent.click(bouton)
+    await userEvent.click(screen.getByRole('radio', { name: 'Sombre' }))
+    await userEvent.click(bouton)
+    await userEvent.click(bouton)
+    expect(screen.getByRole('radio', { name: 'Sombre' }).getAttribute('aria-checked')).toBe('true')
+    document.documentElement.removeAttribute('data-theme')
+    document.cookie = 'katalyx-theme=; path=/; max-age=0'
+  })
+
   it('n’a aucune violation axe, ouvert', async () => {
     render(menu())
     await userEvent.click(screen.getByRole('button', { name: /Compte de démonstration/ }))

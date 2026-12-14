@@ -36,11 +36,11 @@ Les tons sont ceux du [Statut](statut.md) : `strong`, `neutral`, `info`, `succes
 | État | Rendu |
 |---|---|
 | Repos | `surface`, trait indicateur transparent |
-| Survol | `surface-relevee` |
+| Survol | contour `trait-controle`, fond `surface` inchangé |
 | Pressé (le filtre) | `selection`, trait indicateur `accent` |
 | Focus | anneau `focus`, instantané |
 
-En sombre, le carré prend la couleur d'état sombre, posé sur `surface` ou `selection`, jamais sur `surface-relevee`.
+Le carré prend la couleur d'état du thème, posé sur `surface` ou `selection`, jamais sur `surface-relevee` : les couleurs d'état sombres n'y tiennent pas leur contraste. C'est pourquoi le survol renforce le contour au lieu d'éclaircir le fond.
 
 ## Comportement
 
@@ -80,7 +80,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | Jeton | Clair | Sombre | Emploi |
 |---|---|---|---|
 | `surface` | `#fdfcfc` | `#38312f` | le fond d'un compteur |
-| `surface-relevee` | `#f0edec` | `#524b49` | le survol |
+| `trait-controle` | `#888280` | `#a9a3a2` | le contour au survol |
 | `selection` | `#fcebe6` | `#3a221b` | le compteur pressé |
 | `trait` | `#e3dedd` | `#524b49` | le cadre |
 | `accent` | `#e85431` | `#e85431` | le trait indicateur du compteur pressé |
