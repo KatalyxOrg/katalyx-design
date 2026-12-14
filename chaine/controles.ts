@@ -7,6 +7,7 @@ import {
   EXTENSION,
   estPrimitif,
   type Jeton,
+  jetonsDe,
   PERMUTATIONS_EXCLUES,
   type Permutation,
   type Source,
@@ -57,15 +58,6 @@ export function verifierSource(source: Source): string[] {
           fautes.add(`${j.nom} : ${champ} absent de l’extension ${EXTENSION} (source-des-jetons)`)
     }
   return [...fautes]
-}
-
-/** Les chemins des jetons (les nœuds qui portent un `$value`) d'un groupe DTCG tel qu'écrit. */
-function jetonsDe(noeud: unknown, chemin: string[] = []): string[] {
-  if (!noeud || typeof noeud !== 'object') return []
-  if ('$value' in noeud) return [chemin.join('.')]
-  return Object.entries(noeud)
-    .filter(([cle]) => !cle.startsWith('$'))
-    .flatMap(([cle, enfant]) => jetonsDe(enfant, [...chemin, cle]))
 }
 
 /**

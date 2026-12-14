@@ -36,10 +36,17 @@ function policesServies(editorial: string, police: SourceDePolice): string {
   })
 }
 
-const PAGES: Record<Format, (titre: string | undefined, couleur: string) => string> = {
-  a4: (titre, couleur) => `@page {
+interface Page {
+  titre: string | undefined
+  couleur: string
+  /** La marge latérale de la page A4, le rôle `marge-page` (68 px, arbitré en #26). */
+  marge: string
+}
+
+const PAGES: Record<Format, (page: Page) => string> = {
+  a4: ({ titre, couleur, marge }) => `@page {
   size: A4;
-  margin: 16mm 16mm 18mm;${
+  margin: 16mm ${marge} 18mm;${
     titre === undefined
       ? ''
       : `
@@ -89,6 +96,8 @@ export function feuille({
   logo,
 }: Options): string {
   const couleur = /--k-texte-secondaire:\s*([^;]+);/.exec(editorial)?.[1] ?? 'currentColor'
+  // `@page` ne lit pas les variables : la valeur du rôle est recopiée depuis la feuille Éditoriale.
+  const marge = /--k-marge-page:\s*([^;]+);/.exec(editorial)?.[1]?.trim() ?? '18mm'
   return `/* Injectée par katalyx-doc (ADR 0010) : réécrite à chaque rendu, ne pas modifier. */
 ${policesServies(editorial, police).trim()}
 
@@ -105,7 +114,7 @@ code, pre, kbd, samp { font-family: var(--k-police-code); }
 button, input, select, textarea { font: inherit; }
 
 /* Les pages (ADR 0010) ; .k-page est une page de taille fixe : diapositive, couverture. */
-${PAGES[format](titre, couleur.trim())}
+${PAGES[format]({ titre, couleur: couleur.trim(), marge })}
 .k-page {
   box-sizing: border-box;
   overflow: hidden;

@@ -6,12 +6,12 @@
 // Deux passages dans Chrome, piloté par Playwright :
 // 1. le document, polices servies par le routage, donne son titre, son format et les polices qu'il
 //    emploie (à l'écran comme à l'impression) : seules celles-là sont embarquées dans le HTML livré ;
-// 2. le HTML livré, sans aucun accès au réseau, est vérifié en média `print`, puis imprimé dans un
-//    fichier temporaire que poppler vérifie avant qu'il remplace le livrable.
+// 2. le HTML livré, sans aucun accès au réseau, est vérifié à l'écran puis en média `print`, puis
+//    imprimé dans un fichier temporaire que poppler vérifie avant qu'il remplace le livrable.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { type Browser, chromium, type Page } from 'playwright-core'
+import { type Browser, type CDPSession, chromium, type Page } from 'playwright-core'
 import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
@@ -125,6 +125,26 @@ async function lireLeDocument(
   return { ...lu, employees }
 }
 
+/** Les vérifications dans la page et les polices employées, dans le média courant. */
+async function jugerLeMedia(page: Page, cdp: CDPSession) {
+  await attendreLesPolices(page)
+  const dansLaPage = await page.evaluate(verifierLaPage, {
+    familles: FAMILLES,
+    couverture: lireCouverture(POLICES),
+    mots: MOTS_INTERDITS,
+  })
+  const employees = await policesEmployees(
+    cdp,
+    new Set(dansLaPage.cheminsDesGlyphesAbsents),
+    famillesEmployables(POLICES),
+  )
+  return { dansLaPage, employees }
+}
+
+const sansDoublon = (fautes: Faute[]) => [
+  ...new Map(fautes.map((f) => [`${f.regle}\0${f.message}`, f])).values(),
+]
+
 export async function rendre(source: string, options: Options = {}): Promise<Rendu> {
   const chemin = resolve(source)
   if (!existsSync(chemin)) return echec(`le fichier ${source} n'existe pas`)
@@ -181,7 +201,7 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
     })
     const livre = injecter(html, css, composants.js) as string
 
-    // Second passage : les vérifications dans la page, en média `print`, sans réseau.
+    // Second passage : les vérifications dans la page, à l'écran puis en média `print`, sans réseau.
     const page = await navigateur.newPage({ viewport: VIEWPORTS[format] })
     page.setDefaultTimeout(DELAI_MS)
     const requetes: string[] = []
@@ -192,7 +212,8 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
       requetes.push(url)
       return route.abort('blockedbyclient')
     })
-    await page.emulateMedia({ media: 'print' })
+    // Le HTML livré se lit à l'écran comme à l'impression : le document est jugé dans les deux
+    // médias. Les requêtes s'accumulent ; les polices employées dans l'un ou l'autre comptent.
     await page.goto(DOCUMENT, { waitUntil: 'load' })
     await page.evaluate(async () => {
       const images = [...document.images]
@@ -201,23 +222,23 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
       // La police du pied, que le texte n'emploie peut-être pas ; une source illisible relève de la 1.
       await document.fonts.load('400 8pt "Schibsted Grotesk"').catch(() => undefined)
     })
-    await attendreLesPolices(page)
-
-    const dansLaPage = await page.evaluate(verifierLaPage, {
-      familles: FAMILLES,
-      couverture: lireCouverture(POLICES),
-      mots: MOTS_INTERDITS,
-    })
     const cdp = await page.context().newCDPSession(page)
-    const employees = await policesEmployees(
-      cdp,
-      new Set(dansLaPage.cheminsDesGlyphesAbsents),
-      famillesEmployables(POLICES),
-    )
+    const ecran = await jugerLeMedia(page, cdp)
+    await page.emulateMedia({ media: 'print' })
+    const impression = await jugerLeMedia(page, cdp)
+
     const fautes = new Map<number, Faute[]>(
-      Object.entries(dansLaPage.fautes).map(([n, f]) => [Number(n), f]),
+      Object.entries(impression.dansLaPage.fautes).map(([n, f]) => [Number(n), f]),
     )
-    fautes.get(1)?.push(...employees)
+    fautes.set(
+      1,
+      sansDoublon([
+        ...(impression.dansLaPage.fautes[1] ?? []),
+        ...impression.employees,
+        ...(ecran.dansLaPage.fautes[1] ?? []),
+        ...ecran.employees,
+      ]),
+    )
     fautes.set(
       5,
       [...new Set(requetes)].map((url) => ({

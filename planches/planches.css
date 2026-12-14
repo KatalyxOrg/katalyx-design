@@ -1,7 +1,5 @@
-/* La feuille des Planches : celle d'un Support Produit (Tailwind, produit.css puis le pont), et le
-   code des Composants et des Planches comme sources. */
-@import "tailwindcss";
-@import "../packages/design/produit.css";
+/* La feuille des Planches : celle d'un Support Produit (le pont, qui porte Tailwind et produit.css),
+   et le code des Composants et des Planches comme sources. */
 @import "../packages/design/tailwind.css";
 @source "../packages/design/src/react";
 @source "./";

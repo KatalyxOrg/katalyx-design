@@ -2,7 +2,7 @@
 .k-statut {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  gap: var(--k-espace-2);
   font-weight: var(--k-graisse-grasse);
   white-space: nowrap;
   color: var(--k-texte);

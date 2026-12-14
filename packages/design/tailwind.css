@@ -1,4 +1,8 @@
-/* Généré par `pnpm design:tokens` depuis tokens/ (ADR 0009) : ne pas modifier à la main. À importer après produit.css. */
+/* Généré par `pnpm design:tokens` depuis tokens/ (ADR 0009) : ne pas modifier à la main. La seule feuille qu'un Support Produit importe : elle porte Tailwind et produit.css. */
+
+@import "tailwindcss";
+
+@import "./produit.css";
 
 @source "./dist/react";
 

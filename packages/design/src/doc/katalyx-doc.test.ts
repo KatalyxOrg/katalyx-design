@@ -318,6 +318,40 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
   )
 
   it(
+    '1. une police du système employée à l’écran seulement',
+    async () => {
+      // Le HTML livré se lit aussi à l'écran : un texte masqué à l'impression est jugé quand même.
+      const { chemin, sortie } = documentDEssai({
+        tete: '<style>.ecran { font-family: "Comic Sans MS", serif; } @media print { .ecran { display: none; } }</style>',
+        corps: '<main><p>Juste.</p><p class="ecran">À l’écran seulement.</p></main>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 1)).toContainEqual({
+        regle: 'police-hors-design-system',
+        message: expect.stringMatching(
+          /^police du système « .+ » employée : body > main > p:nth-of-type\(2\)$/,
+        ),
+      })
+    },
+    DELAI,
+  )
+
+  it(
+    '5. une requête vers le réseau faite à l’écran seulement',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        tete: '<style>@media screen { main { background-image: url("https://exemple.invalid/fond.png"); } }</style>',
+        corps: '<main><p>Un fond chargé à l’écran.</p></main>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 5).map((f) => f.message)).toEqual([
+        expect.stringContaining('requête vers https://exemple.invalid/fond.png'),
+      ])
+    },
+    DELAI,
+  )
+
+  it(
     '6. un marqueur [À compléter], dans le texte ou dans un attribut',
     async () => {
       const { chemin, sortie } = documentDEssai({
@@ -486,6 +520,38 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
             '« Découvrez » est dans la liste des mots interdits : body > p:nth-of-type(1), « Découvrez notre offre. »',
         },
       ])
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les vérifications ne se laissent pas tromper par le balisage', () => {
+  it(
+    '12. une expression interdite coupée par un élément en ligne',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps: '<p>Commandez en <em>toute</em> simplicité.</p>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 12)).toEqual([
+        {
+          regle: 'mots-creux',
+          message:
+            '« en toute simplicité » est dans la liste des mots interdits : body > p, « Commandez en toute simplicité. »',
+        },
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    '9. une image role="img" qui a son alt',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps: `<img role="img" alt="Le schéma" src="${PIXEL}">`,
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 9)).toEqual([])
     },
     DELAI,
   )

@@ -2,7 +2,7 @@
 // Supports factices (des dépôts Git d'essai) : fichiers écrits et idempotence, infractions
 // détectées pour chaque règle du premier lot (une fixture qui échoue et une qui passe par règle,
 // dans `fixtures/<règle>/`), Cliquet, Levées, accord du skill et du paquet, et les deux hooks.
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import {
   cpSync,
   mkdirSync,
@@ -110,6 +110,26 @@ function lancer(racine: string, args: string[], entree?: string): Resultat {
   return { code: r.status, sortie: `${r.stdout}${r.stderr}`, stdout: r.stdout }
 }
 
+/** Comme `lancer`, sans bloquer le fil : plusieurs commandes peuvent tourner ensemble. */
+function lancerEnFond(racine: string, args: string[]): Promise<Resultat> {
+  return new Promise((resoudre, rejeter) => {
+    const enfant = spawn(process.execPath, [BIN, ...args], {
+      cwd: racine,
+      env: { ...process.env, CLAUDE_PROJECT_DIR: racine, KATALYX_DESIGN_BASE: '' },
+    })
+    let stdout = ''
+    let stderr = ''
+    enfant.stdout.setEncoding('utf8').on('data', (d: string) => {
+      stdout += d
+    })
+    enfant.stderr.setEncoding('utf8').on('data', (d: string) => {
+      stderr += d
+    })
+    enfant.on('error', rejeter)
+    enfant.on('close', (code) => resoudre({ code, sortie: `${stdout}${stderr}`, stdout }))
+  })
+}
+
 /** Un Support initialisé, avec ses fichiers commités sur `main`. */
 function supportInitialise(declinaison: string, fichiers: Record<string, string> = {}): string {
   const racine = support(fichiers)
@@ -211,16 +231,20 @@ describe('katalyx-design verifier : le premier lot de règles', () => {
   let editorial = new Map<string, string[]>()
   let sortie = ''
 
-  beforeAll(() => {
-    const racine = support()
-    cpSync(FIXTURES, join(racine, 'fixtures'), { recursive: true })
-    lancer(racine, ['init', '--declinaison', 'produit'])
-    const r = lancer(racine, ['verifier'])
-    sortie = r.sortie
-    parFichier = infractions(r.sortie)
-    lancer(racine, ['init', '--declinaison', 'editorial'])
-    editorial = infractions(lancer(racine, ['verifier']).sortie)
-  }, 60_000)
+  // Deux Supports jugés en parallèle, sans bloquer le fil de Vitest : sous une machine chargée, les
+  // deux Biome à la suite ont déjà dépassé 60 s. Le délai garde une large marge.
+  beforeAll(async () => {
+    const juger = async (declinaison: string) => {
+      const racine = support()
+      cpSync(FIXTURES, join(racine, 'fixtures'), { recursive: true })
+      expect((await lancerEnFond(racine, ['init', '--declinaison', declinaison])).code).toBe(0)
+      return lancerEnFond(racine, ['verifier'])
+    }
+    const [produit, deLEditorial] = await Promise.all([juger('produit'), juger('editorial')])
+    sortie = produit.sortie
+    parFichier = infractions(produit.sortie)
+    editorial = infractions(deLEditorial.sortie)
+  }, 240_000)
 
   it('lance Biome sans autre diagnostic que ceux des règles', () => {
     expect(sortie).not.toContain('Biome, hors règles du design system')
@@ -322,6 +346,50 @@ describe('katalyx-design verifier : le Cliquet', () => {
     const r = lancer(racine, ['verifier'])
     expect(r.code).toBe(1)
     expect(r.sortie).toContain('src/a.tsx couleur-en-dur : 1 au Cliquet pour 0 à la base')
+  })
+
+  it('refuse de déplacer une infraction tolérée vers un autre fichier', () => {
+    const racine = support({
+      'src/a.tsx': CARTE(['bg-blue-500']),
+      'src/b.tsx': CARTE(['bg-fond']),
+    })
+    commiter(racine)
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(lancer(racine, ['verifier', '--absorber=couleur-en-dur']).code).toBe(0)
+    commiter(racine)
+    git(racine, 'checkout', '-q', '-b', 'travail')
+    // a.tsx se corrige, b.tsx prend une infraction, et le Cliquet est réécrit à la main.
+    ecrire(racine, 'src/a.tsx', CARTE(['bg-fond']))
+    ecrire(racine, 'src/b.tsx', CARTE(['bg-red-500']))
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({
+        ...configuration(racine),
+        cliquet: { 'src/b.tsx': { 'couleur-en-dur': 1 } },
+      }),
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('src/b.tsx couleur-en-dur : 1 au Cliquet pour 0 à la base')
+  })
+
+  it('laisse un fichier renommé emporter ses entrées', () => {
+    const racine = support({ 'src/a.tsx': CARTE(['bg-blue-500', 'bg-fond']) })
+    commiter(racine)
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(lancer(racine, ['verifier', '--absorber=couleur-en-dur']).code).toBe(0)
+    commiter(racine)
+    git(racine, 'checkout', '-q', '-b', 'travail')
+    git(racine, 'mv', 'src/a.tsx', 'src/c.tsx')
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({
+        ...configuration(racine),
+        cliquet: { 'src/c.tsx': { 'couleur-en-dur': 1 } },
+      }),
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(0)
   })
 
   it('demande de relancer init quand les règles du paquet ont changé', () => {

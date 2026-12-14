@@ -43,6 +43,9 @@ export function UserMenu({
 }: UserMenuProps) {
   const id = useId()
   const [ouvert, setOuvert] = useState(defaultOpen)
+  // Le panneau se démonte à la fermeture : le choix fait sur la page survit ici, sans quoi le
+  // Choix du thème remonterait avec la valeur lue par le serveur au chargement.
+  const [choix, setChoix] = useState<Theme>(theme ?? 'systeme')
   const racine = useRef<HTMLDivElement>(null)
   const bouton = useRef<HTMLButtonElement>(null)
 
@@ -102,7 +105,7 @@ export function UserMenu({
             appearance === 'surface' && 'right-0 left-auto',
           )}
         >
-          <ThemeChoice defaultValue={theme} />
+          <ThemeChoice defaultValue={choix} onValueChange={setChoix} />
           {children && (
             <div className="flex flex-col gap-1 font-texte text-corps leading-corps">
               {children}
