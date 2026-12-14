@@ -5,7 +5,7 @@ Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit
 - `@katalyx/design/produit.css` : les variables `--k-*` de Produit, en clair puis en sombre (attribut `data-theme="sombre"` sur `<html>`, ou réglage du système en l'absence d'attribut), avec les polices ;
 - `@katalyx/design/tailwind.css` : le pont Tailwind v4, à importer après `produit.css` ;
 - `@katalyx/design/editorial.css` : la feuille autonome des documents Éditoriaux ;
-- `@katalyx/design/react` : les Composants de Produit, publiés par rang d'inventaire (aujourd'hui le Bouton, le Champ, la Zone de texte, la Liste de choix, la Case à cocher, le Statut, l'Étiquette, la Fenêtre, le Panneau, la Confirmation, le Menu et l'Infobulle). Ils demandent `react`, `react-dom` et `lucide-react` (et `sonner` pour l'Annonce, à venir) ; leur style est en classes Tailwind, que la ligne `@source` de `tailwind.css` fait générer. `className` ne sert qu'à la mise en page, les variantes passent par les props, et un lien passe par `render` (`<Button render={<Link href="/leads" />}>`) ;
+- `@katalyx/design/react` : les Composants de Produit, publiés par rang d'inventaire (les 28 Composants P1 de l'inventaire, du Bouton à la Carte, et la mécanique du Choix du thème : `themeFromCookies`, `themeAttributes`, `THEME_SCRIPT`). Ils demandent `react`, `react-dom`, `lucide-react` et `sonner` (pour l'Annonce, dont `toast` est réexporté) ; leur style est en classes Tailwind, que la ligne `@source` de `tailwind.css` fait générer. `className` ne sert qu'à la mise en page, les variantes passent par les props, et un lien passe par `render` (`<Button render={<Link href="/leads" />}>`) ;
 - `@katalyx/design/polices/*` et `@katalyx/design/logos/*` : les fichiers bruts ;
 - `@katalyx/design/email` : la fonction `email({ objet, titre, paragraphes, bouton?, pied, logo? })`, sans dépendance, qui renvoie le HTML (tableaux, toujours en clair, polices du système, un seul bouton orange) et le texte d'un e-mail transactionnel ; le logo est servi par jsDelivr à la version du paquet, et `logo` remplace son URL ;
 - la commande `katalyx-design` : les garde-fous d'un Support (voir plus bas) ;
@@ -22,7 +22,20 @@ Tout est généré depuis la source des jetons du dépôt [KatalyxOrg/katalyx-de
 @import "@katalyx/design/tailwind.css";
 ```
 
-Le pont vide les palettes de Tailwind : seules existent les classes des rôles (`bg-surface`, `text-texte-secondaire`, `border-trait-controle`, `text-corps`, `font-demi-grasse`, `rounded-k`, `shadow-flottant`). L'espacement est l'échelle du Socle par son cran : `p-4` vaut 16 px, `gap-9` 64 px, et rien n'existe au-delà ; `h-controle` (32 px), `h-ligne` (36 px) et `min-h-cible` (24 px) nomment les trois hauteurs.
+Le pont vide les palettes de Tailwind : seules existent les classes des rôles (`bg-surface`, `text-texte-secondaire`, `border-trait-controle`, `text-corps`, `font-demi-grasse`, `rounded-k`, `shadow-flottant`). L'espacement est l'échelle du Socle par son cran : `p-4` vaut 16 px, `gap-9` 64 px, et rien n'existe au-delà ; `h-controle` (32 px), `h-ligne` (36 px) et `min-h-cible` (24 px) nomment les trois hauteurs ; `m-0`, `p-0` et `inset-0` gardent leur cran zéro.
+
+## Le thème d'un Support Produit
+
+Le Choix du thème (Système, Clair, Sombre) est mémorisé sur l'appareil dans le cookie `katalyx-theme` (ADR 0011). Le serveur le lit et pose l'attribut sur `<html>` dès le premier rendu, sans flash et sans Next :
+
+```tsx
+import { themeAttributes, themeFromCookies, UserMenu } from '@katalyx/design/react'
+
+const theme = themeFromCookies(requete.headers.get('cookie'))
+// <html lang="fr" {...themeAttributes(theme)}> … <UserMenu name={nom} theme={theme} onSignOut={sortir} />
+```
+
+Sans serveur, `THEME_SCRIPT` se pose dans un `<script>` en tête de `<head>`. Système ne pose aucun attribut : `produit.css` suit alors `prefers-color-scheme` ; l'impression reste en clair.
 
 ## Les garde-fous d'un Support
 

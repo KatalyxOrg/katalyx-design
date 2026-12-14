@@ -10,27 +10,7 @@
 export const FICHES_A_VENIR: Record<'editorial' | 'produit', string[]> = {
   editorial: [],
   // Les rangs 5 à 8 de l'inventaire, livrés par #32.
-  produit: [
-    'Onglets',
-    'Choix segmenté',
-    'Compteurs de statut',
-    'Table',
-    'Pagination',
-    'Liste de définitions',
-    'Barre latérale',
-    "Menu de l'utilisateur",
-    'En-tête de page',
-    'Choix du thème',
-    'Annonce',
-    'Avis',
-    'État vide',
-    'Squelette',
-    'Barre de progression',
-    'Carte',
-    'Enveloppe',
-    'Liste et sa fiche',
-    "Écran d'accès",
-  ],
+  produit: [],
 }
 
 /**

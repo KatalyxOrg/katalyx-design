@@ -1,5 +1,6 @@
 ---
 nom: Nom du Modèle
+orange: —
 statut: Brouillon
 resume: Une phrase qui dit quel problème le Modèle résout.
 ---

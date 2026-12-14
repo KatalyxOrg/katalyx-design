@@ -8,7 +8,7 @@ Les règles propres à la Déclinaison Produit : les SaaS internes et les apps F
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `ombre-hors-flottant` | Floor | relecture | Produit n'a qu'une ombre, `ombre.flottant`, réservée à ce qui flotte au-dessus de l'écran : Menu, Infobulle, Fenêtre, Panneau modal. Le Panneau non modal et la Carte n'ont qu'un bord. En sombre, aucune ombre : la surface relevée et le trait la remplacent. Voir [Élévation](../socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0013 |
+| `ombre-hors-flottant` | Floor | relecture | Produit n'a qu'une ombre, `ombre.flottant`, réservée à ce qui flotte au-dessus de l'écran : Menu, Infobulle, Fenêtre, Panneau modal, Annonce, panneau du Menu de l'utilisateur. Le Panneau non modal et la Carte n'ont qu'un bord. En sombre, aucune ombre : la surface relevée et le trait la remplacent. Voir [Élévation](../socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0013 |
 
 ### Composants du paquet
 
