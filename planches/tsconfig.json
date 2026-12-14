@@ -4,7 +4,9 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    // La démonstration importe le paquet comme un Support ; le typage lit ses sources.
+    "paths": { "@katalyx/design/react": ["../packages/design/src/react/index.ts"] }
   },
   "include": ["."]
 }

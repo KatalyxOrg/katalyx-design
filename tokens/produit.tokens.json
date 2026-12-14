@@ -677,6 +677,17 @@
       }
     }
   },
+  "epaisseur-indicateur": {
+    "$type": "dimension",
+    "$value": "{dimension.trait-indicateur}",
+    "$description": "Le trait orange qui marque l’élément actif (3 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "lien courant de la Barre latérale, Compteur de statut choisi, ligne active de la Table",
+        "eviter": "un filet de séparation, qui reste à 1 px"
+      }
+    }
+  },
   "taille-legende": {
     "$type": "dimension",
     "$value": "{dimension.taille-texte-3}",
@@ -841,24 +852,22 @@
   "crenage-titre": {
     "$type": "number",
     "$value": "{crenage.titre}",
-    "$description": "Le crénage des titres, en em.",
+    "$description": "Le crénage des titres, sans unité (em au pont).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "titres de niveau 1 et 2",
-        "eviter": "le texte courant, qui garde son crénage",
-        "unite": "em"
+        "eviter": "le texte courant, qui garde son crénage"
       }
     }
   },
   "crenage-code": {
     "$type": "number",
     "$value": "{crenage.code}",
-    "$description": "Le crénage des identifiants en mono, en em.",
+    "$description": "Le crénage des identifiants en mono, sans unité (em au pont).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "identifiants en JetBrains Mono",
-        "eviter": "les chiffres d’une cellule, en Schibsted tabulaire",
-        "unite": "em"
+        "eviter": "les chiffres d’une cellule, en Schibsted tabulaire"
       }
     }
   }

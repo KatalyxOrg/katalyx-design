@@ -19,6 +19,7 @@
   --blur-*: initial;
   --ease-*: initial;
   --animate-*: initial;
+  --spacing-0: 0px;
   --color-fond: var(--k-fond);
   --color-surface: var(--k-surface);
   --color-surface-relevee: var(--k-surface-relevee);
@@ -73,8 +74,8 @@
   --font-weight-normale: var(--k-graisse-normale);
   --font-weight-demi-grasse: var(--k-graisse-demi-grasse);
   --font-weight-grasse: var(--k-graisse-grasse);
-  --tracking-titre: var(--k-crenage-titre);
-  --tracking-code: var(--k-crenage-code);
+  --tracking-titre: calc(var(--k-crenage-titre) * 1em);
+  --tracking-code: calc(var(--k-crenage-code) * 1em);
   --animate-tourner: tourner 1s linear infinite;
   @keyframes tourner {
     to {
