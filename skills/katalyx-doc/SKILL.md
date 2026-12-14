@@ -2,7 +2,7 @@
 name: katalyx-doc
 description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
-version: 0.0.0
+version: 0.2.0
 ---
 
 <!--
@@ -72,7 +72,7 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 ## 4. Rendre et vérifier
 
 ```bash
-npx --yes --package @katalyx/design@0.0.0 katalyx-doc <document.html> [--sortie <dossier>]
+npx --yes --package @katalyx/design@0.2.0 katalyx-doc <document.html> [--sortie <dossier>]
 ```
 
 Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; la source n'est jamais modifiée, et le livrable précédent est gardé si le rendu est refusé. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
