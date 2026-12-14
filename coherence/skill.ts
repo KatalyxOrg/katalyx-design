@@ -3,6 +3,7 @@
 // que `katalyx-design verifier` compare dans un Support. Le skill `katalyx-doc` appelle en plus la
 // commande du paquet à cette version, et ne garde que ses instructions, ses Formes et leurs exemples :
 // aucun asset ni aucune chaîne de rendu n'y est recopié (les anciennes chaînes Python disparaissent).
+import { parse } from 'yaml'
 import { type Doc, frontMatter, texte } from './doc.ts'
 import { SKILL_DESIGN_SYSTEM, SKILL_KATALYX_DOC } from './floor.ts'
 
@@ -12,8 +13,18 @@ const FICHIERS_D_UNE_FORME = ['exemple.html', 'forme.md']
 
 /** Le nom, la description et la version d'un skill ; sa version, si elle est lisible. */
 function verifierEntete(doc: Doc, chemin: string, nomAttendu: string, attendue?: string) {
-  const champs = frontMatter(doc.lire(chemin) ?? '')?.champs ?? {}
+  const contenu = doc.lire(chemin) ?? ''
+  const champs = frontMatter(contenu)?.champs ?? {}
   const fautes: string[] = []
+  // L'outil d'installation (`npx skills`) lit l'en-tête en YAML et ignore un skill illisible.
+  const entete = /^---\n([\s\S]*?)\n---\n/.exec(contenu)?.[1]
+  if (entete !== undefined)
+    try {
+      parse(entete)
+    } catch (erreur) {
+      const message = erreur instanceof Error ? erreur.message.split('\n')[0] : String(erreur)
+      return [`${chemin} : en-tête YAML illisible (${message}) : npx skills ignorerait le skill`]
+    }
   const nom = texte(champs, 'name') ?? ''
   if (nom !== nomAttendu) fautes.push(`${chemin} : name « ${nom} » au lieu de « ${nomAttendu} »`)
   if (!texte(champs, 'description')) fautes.push(`${chemin} : description absente`)

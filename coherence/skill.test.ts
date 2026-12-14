@@ -43,6 +43,21 @@ describe('skill : l’en-tête du skill design-system', () => {
     ])
   })
 
+  it('refuse un en-tête que YAML ne lit pas, que l’outil d’installation des skills ignorerait', () => {
+    const doc = docDe(
+      {},
+      {
+        'skills/design-system/SKILL.md': skill(
+          'name: design-system\ndescription: Applique le design system (logo) : quoi charger.\nversion: 0.3.0',
+        ),
+        'packages/design/package.json': paquet('0.3.0'),
+      },
+    )
+    const fautes = verifierSkill(doc)
+    expect(fautes).toHaveLength(1)
+    expect(fautes[0]).toMatch(/^skills\/design-system\/SKILL\.md : en-tête YAML illisible/)
+  })
+
   it('exige le skill dès que la doc existe', () => {
     expect(verifierSkill(docDe({ 'socle/regles.md': '# R\n' }))).toEqual([
       'skills/design-system/SKILL.md : skill absent',
