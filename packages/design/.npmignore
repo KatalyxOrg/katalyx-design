@@ -1,0 +1,9 @@
+# Ce qui ne part pas sur npm. Ce fichier remplace .gitignore pour npm : `dist/` (non versionné) part.
+*.test.ts
+*.test.tsx
+# Les aides des tests des Composants.
+src/react/essai.tsx
+tsconfig*.json
+.npmignore
+# Les fixtures des plugins GritQL : elles servent aux tests du dépôt.
+src/garde-fous/fixtures/

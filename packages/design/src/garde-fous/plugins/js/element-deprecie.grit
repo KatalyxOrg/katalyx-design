@@ -1,0 +1,12 @@
+// element-deprecie (Floor, Produit) : aucun emploi d'un élément que l'inventaire de Produit retire
+// (ADR 0013) : `Badge`, `Sheet` et ses parties, `FilterBar`, `InfoBlock`, `StatusMessage`,
+// `DropdownMenu` et ses parties. Leurs remplaçants sont dans `@katalyx/design/react`.
+language js
+
+or {
+  JsxOpeningElement(name=$tag) as $e,
+  JsxSelfClosingElement(name=$tag) as $e
+} where {
+  $tag <: r"(?:Badge|Sheet(?:Content|Header|Title|Description|Body|Footer|Close|Trigger)?|FilterBar|InfoBlock|StatusMessage|DropdownMenu(?:Item|Separator|Trigger|Content)?)",
+  register_diagnostic(span=$e, message="element-deprecie : cet élément est retiré par l'inventaire de Produit ; prendre son remplaçant de @katalyx/design/react (Statut ou Étiquette, Panneau, Compteurs de statut, Liste de définitions, Avis, Menu)", severity="error")
+}

@@ -1,0 +1,11 @@
+/* La feuille d'un Support Produit, et rien d'autre (récit 68) : un seul import, le pont, qui porte
+   Tailwind, les variables de Produit et son `@source` vers les Composants compilés. Les sources du
+   Support (ici, les exemples) sont trouvées par Tailwind seul, sans `@source` écrit. */
+@import "../../packages/design/tailwind.css";
+
+body {
+  margin: 0;
+  background: var(--k-fond);
+  color: var(--k-texte);
+  font-family: var(--k-police-texte);
+}

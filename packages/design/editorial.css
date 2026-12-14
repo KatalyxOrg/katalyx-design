@@ -1,0 +1,236 @@
+/* Généré par `pnpm design:tokens` depuis tokens/ (ADR 0009) : ne pas modifier à la main. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./polices/bricolage-grotesque-400.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./polices/bricolage-grotesque-500.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./polices/bricolage-grotesque-600.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./polices/bricolage-grotesque-700.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./polices/bricolage-grotesque-800.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-400.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-500.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-600.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-700.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-800.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-italique-400.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-italique-500.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-italique-600.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-italique-700.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-italique-800.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 800;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./polices/jetbrains-mono-400.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./polices/jetbrains-mono-500.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./polices/jetbrains-mono-600.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./polices/jetbrains-mono-700.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./polices/jetbrains-mono-800.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+}
+
+:root {
+  color-scheme: light;
+  --k-fond: #fdfcfc;
+  --k-aplat: #161110;
+  --k-sur-aplat: #fdfcfc;
+  --k-texte: #161110;
+  --k-texte-secondaire: #6b6463;
+  --k-trait: #cbc6c5;
+  --k-accent: #e85431;
+  --k-sur-accent: #161110;
+  --k-accent-texte: #b53a1c;
+  --k-erreur: #b1243b;
+  --k-succes: #2f6b3a;
+  --k-attention: #92600b;
+  --k-info: #1e4ea0;
+  --k-police-titre: "Bricolage Grotesque";
+  --k-police-texte: "Schibsted Grotesk";
+  --k-police-code: "JetBrains Mono";
+  --k-rayon: 0;
+  --k-fond-discret: #f0edec;
+  --k-sur-aplat-secondaire: #cbc6c5;
+  --k-focus: #e85431;
+  --k-taille-texte-a4: 13px;
+  --k-taille-texte-diapo: 16px;
+  --k-taille-texte-ecran: 16px;
+  --k-taille-legende-a4: 10px;
+  --k-taille-legende-diapo: 12px;
+  --k-taille-legende-ecran: 13px;
+  --k-taille-cellule-a4: 11px;
+  --k-taille-cellule-diapo: 15px;
+  --k-taille-cellule-ecran: 15px;
+  --k-taille-chapo-a4: 15px;
+  --k-taille-chapo-diapo: 20px;
+  --k-taille-chapo-ecran: 20px;
+  --k-taille-titre-3-a4: 15px;
+  --k-taille-titre-3-diapo: 24px;
+  --k-taille-titre-3-ecran: 20px;
+  --k-taille-titre-2-a4: 28px;
+  --k-taille-titre-2-diapo: 28px;
+  --k-taille-titre-2-ecran: 28px;
+  --k-taille-titre-1-a4: 44px;
+  --k-taille-titre-1-diapo: 56px;
+  --k-taille-titre-1-ecran: 44px;
+  --k-taille-chiffre-a4: 32px;
+  --k-taille-chiffre-diapo: 44px;
+  --k-taille-chiffre-ecran: 32px;
+  --k-taille-couverture-a4: 56px;
+  --k-taille-couverture-ecran: 44px;
+  --k-interligne-serre: 1;
+  --k-interligne-titre: 1.15;
+  --k-interligne-corps: 1.45;
+  --k-interligne-ample: 1.5;
+  --k-graisse-normale: 400;
+  --k-graisse-grasse: 700;
+  --k-graisse-extra-grasse: 800;
+  --k-crenage-titre: -0.02;
+  --k-crenage-affiche: -0.025;
+  --k-espace-1: 4px;
+  --k-espace-2: 8px;
+  --k-espace-3: 12px;
+  --k-espace-4: 16px;
+  --k-espace-5: 24px;
+  --k-espace-6: 32px;
+  --k-espace-7: 40px;
+  --k-espace-8: 48px;
+  --k-espace-9: 64px;
+  --k-marge-page: 68px;
+  --k-epaisseur-trait: 1px;
+  --k-epaisseur-indicateur: 3px;
+  --k-cible-minimale: 24px;
+  --k-logo-largeur: 140px;
+  --k-focus-epaisseur: 2px;
+  --k-focus-decalage: 2px;
+}

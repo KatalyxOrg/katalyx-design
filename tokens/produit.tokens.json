@@ -1,0 +1,874 @@
+{
+  "fond": {
+    "$type": "color",
+    "$value": "{couleur.neutre.50}",
+    "$description": "Le fond de l’écran.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond de l’écran, derrière les surfaces",
+        "eviter": "une Carte ou un panneau posés sur l’écran : surface",
+        "contraste": []
+      }
+    }
+  },
+  "surface": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "La surface des panneaux, tables et Cartes.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "tables, Cartes, panneaux, champs",
+        "eviter": "le fond de l’écran : fond",
+        "contraste": []
+      }
+    }
+  },
+  "surface-relevee": {
+    "$type": "color",
+    "$value": "{couleur.neutre.100}",
+    "$description": "La surface relevée, qui remplace l’ombre en sombre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "zone secondaire d’une surface, en-tête de table, ce qui flotte en sombre",
+        "eviter": "une ombre en sombre",
+        "contraste": []
+      }
+    }
+  },
+  "surface-flottante": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "La surface de ce qui flotte : Menu, Infobulle (#31).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Menu, Infobulle, avec trait-flottant et ombre-flottant",
+        "eviter": "une Fenêtre ou un Panneau, qui portent des formulaires et des Statuts : surface ; une Carte",
+        "contraste": []
+      }
+    }
+  },
+  "aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "L’aplat d’encre, qui porte la hiérarchie (Signature).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "barre latérale, bandeaux",
+        "eviter": "un fond gris ou dégradé à la place de l’encre",
+        "contraste": []
+      }
+    }
+  },
+  "sur-aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.50}",
+    "$description": "Le texte posé sur l’aplat.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’aplat",
+        "eviter": "le texte sur le fond : texte",
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte courant, à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, titres",
+        "eviter": "le texte sur l’aplat : sur-aplat",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          },
+          {
+            "sur": "surface-flottante",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte-secondaire": {
+    "$type": "color",
+    "$value": "{couleur.neutre.600}",
+    "$description": "Le texte secondaire.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "légendes, aides, métadonnées",
+        "eviter": "le texte courant ; #888280 ne tient pas l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          },
+          {
+            "sur": "surface-flottante",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "trait": {
+    "$type": "color",
+    "$value": "{couleur.neutre.200}",
+    "$description": "Le filet qui sépare.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "filets de table, bords de Carte et de champ",
+        "eviter": "un filet gauche coloré, un encadré",
+        "contraste": []
+      }
+    }
+  },
+  "trait-controle": {
+    "$type": "color",
+    "$value": "{couleur.neutre.500}",
+    "$description": "Le contour d’un contrôle : champ, case à cocher, bouton secondaire (#31, WCAG 1.4.11).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bord d’un Champ, d’une Zone de texte, d’une Liste de choix, d’une Case à cocher, d’un Bouton secondaire",
+        "eviter": "un filet de table ou le bord d’une Carte : trait, décoratif",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 3
+          },
+          {
+            "sur": "surface",
+            "min": 3
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "trait-flottant": {
+    "$type": "color",
+    "$value": "{couleur.neutre.200}",
+    "$description": "Le bord de ce qui flotte : Menu, Infobulle, Fenêtre, Panneau modal (#26, DOS-6).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bord d’un Menu, d’une Infobulle, d’une Fenêtre ou d’un Panneau modal, d’épaisseur dimension.trait",
+        "eviter": "le bord d’une Carte ou d’un champ : trait ; en sombre, trait sur la surface relevée, invisible (1:1)",
+        "contraste": []
+      }
+    }
+  },
+  "voile": {
+    "$type": "color",
+    "$value": "{couleur.voile}",
+    "$description": "Le voile derrière une Fenêtre ou un Panneau modal, le même dans les deux thèmes (#31).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond (backdrop) d’une Fenêtre, d’une Confirmation, d’un Panneau modal",
+        "eviter": "un Panneau non modal, un Menu ; un flou (backdrop-blur)",
+        "contraste": []
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{couleur.orange.aplat}",
+    "$description": "L’orange de l’action principale, de la sélection et du focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bouton principal, sélection, anneau de focus",
+        "eviter": "un statut, un texte orange sur le papier",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 3
+          },
+          {
+            "sur": "surface",
+            "min": 3
+          },
+          {
+            "sur": "selection",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "sur-accent": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte posé sur l’orange, toujours à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’orange",
+        "eviter": "le texte blanc sur l’orange (3,7:1)",
+        "contraste": [
+          {
+            "sur": "accent",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "accent-texte": {
+    "$type": "color",
+    "$value": "{couleur.orange.texte-clair}",
+    "$description": "Le texte orange.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "lien, mot mis en avant en orange",
+        "eviter": "l’orange des aplats en texte ; la surface relevée en sombre (3,8:1)",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "selection": {
+    "$type": "color",
+    "$value": "{couleur.selection.clair}",
+    "$description": "Le fond de l’élément sélectionné : ligne ouverte, ligne active (#26, COU-1).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "ligne ouverte ou active d’une table, élément choisi d’une liste, avec le trait indicateur orange",
+        "eviter": "la surface relevée en sombre pour une ligne ouverte : ses libellés d’état et le trait orange y tombent sous l’AA",
+        "contraste": []
+      }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "$value": "{couleur.orange.aplat}",
+    "$description": "L’anneau de focus, orange dans les deux thèmes (#26, ACC-1).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "anneau de focus de tout élément interactif, instantané",
+        "eviter": "l’accent en sombre pour le focus : 2,33:1 sur la surface relevée",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 3
+          },
+          {
+            "sur": "surface",
+            "min": 3
+          },
+          {
+            "sur": "surface-relevee",
+            "min": 3
+          },
+          {
+            "sur": "surface-flottante",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "erreur": {
+    "$type": "color",
+    "$value": "{couleur.erreur.clair}",
+    "$description": "L’erreur.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’erreur",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "succes": {
+    "$type": "color",
+    "$value": "{couleur.succes.clair}",
+    "$description": "Le succès.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message de succès",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "attention": {
+    "$type": "color",
+    "$value": "{couleur.attention.clair}",
+    "$description": "L’attention.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’attention",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "$type": "color",
+    "$value": "{couleur.info.clair}",
+    "$description": "L’information.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’information",
+        "eviter": "l’orange, qui n’est jamais un statut ; la surface relevée en sombre, sous l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "surface",
+            "min": 4.5
+          },
+          {
+            "sur": "selection",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "police-titre": {
+    "$type": "fontFamily",
+    "$value": "{police.titre}",
+    "$description": "La police des titres.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres",
+        "eviter": "le texte courant"
+      }
+    }
+  },
+  "police-texte": {
+    "$type": "fontFamily",
+    "$value": "{police.texte}",
+    "$description": "La police du texte.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, interface",
+        "eviter": "le code"
+      }
+    }
+  },
+  "police-code": {
+    "$type": "fontFamily",
+    "$value": "{police.code}",
+    "$description": "La police du code.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "code, identifiants",
+        "eviter": "les chiffres d’une table : police-texte tabulaire"
+      }
+    }
+  },
+  "rayon": {
+    "$type": "dimension",
+    "$value": "{dimension.rayon-petit}",
+    "$description": "Le rayon des contrôles, champs et conteneurs (ADR 0005).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "boutons, champs, Cartes",
+        "eviter": "les aplats, qui n’ont pas de rayon"
+      }
+    }
+  },
+  "focus-epaisseur": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-epaisseur}",
+    "$description": "L’épaisseur de l’anneau de focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "outline-width de l’anneau de focus",
+        "eviter": "une épaisseur en dur, ou le trait indicateur de 3 px"
+      }
+    }
+  },
+  "focus-decalage": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-decalage}",
+    "$description": "Le décalage de l’anneau de focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "outline-offset de l’anneau de focus",
+        "eviter": "un anneau collé au contrôle"
+      }
+    }
+  },
+  "ombre-flottant": {
+    "$type": "shadow",
+    "$value": "{ombre.flottant}",
+    "$description": "La seule ombre de Produit, en clair ; aucune en sombre (#26, ELE-1).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Menu, Infobulle, Fenêtre, Panneau modal, avec leur trait-flottant",
+        "eviter": "une Carte, un Panneau non modal, un bouton ; une ombre en sombre"
+      }
+    }
+  },
+  "duree-rapide": {
+    "$type": "duration",
+    "$value": "{duree.rapide}",
+    "$description": "La durée rapide d’une transition.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "survol, Infobulle",
+        "eviter": "le focus, toujours instantané ; une durée en dur"
+      }
+    }
+  },
+  "duree-moyenne": {
+    "$type": "duration",
+    "$value": "{duree.moyenne}",
+    "$description": "La durée moyenne d’une transition.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Menu, liste déroulante, Onglets",
+        "eviter": "le focus, toujours instantané ; une durée en dur",
+        "mouvement-reduit": true
+      }
+    }
+  },
+  "duree-lente": {
+    "$type": "duration",
+    "$value": "{duree.lente}",
+    "$description": "La durée lente d’une transition.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Fenêtre, Panneau",
+        "eviter": "le focus, toujours instantané ; une durée en dur",
+        "mouvement-reduit": true
+      }
+    }
+  },
+  "courbe-entree": {
+    "$type": "cubicBezier",
+    "$value": "{courbe.entree}",
+    "$description": "La courbe de ce qui arrive : elle décélère.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "ouverture d’un Menu, d’une Fenêtre, d’un Panneau",
+        "eviter": "un rebond, un dépassement"
+      }
+    }
+  },
+  "courbe-sortie": {
+    "$type": "cubicBezier",
+    "$value": "{courbe.sortie}",
+    "$description": "La courbe de ce qui part : elle accélère.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fermeture d’un Menu, d’une Fenêtre, d’un Panneau",
+        "eviter": "un rebond, un dépassement"
+      }
+    }
+  },
+  "espace-1": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-1}",
+    "$description": "Le cran 1 de l’espacement (4 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart entre une icône et son libellé",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-2": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-2}",
+    "$description": "Le cran 2 de l’espacement (8 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart entre deux contrôles, marge d’un Statut",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-3": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-3}",
+    "$description": "Le cran 3 de l’espacement (12 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marge intérieure d’un contrôle",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-4": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-4}",
+    "$description": "Le cran 4 de l’espacement (16 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marge intérieure d’une Fenêtre, écart entre deux champs",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-5": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-5}",
+    "$description": "Le cran 5 de l’espacement (24 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marge d’une page, d’un Panneau",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-6": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-6}",
+    "$description": "Le cran 6 de l’espacement (32 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart entre deux sections",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-7": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-7}",
+    "$description": "Le cran 7 de l’espacement (40 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bas d’une fiche",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-8": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-8}",
+    "$description": "Le cran 8 de l’espacement (48 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "grand écart de mise en page",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "espace-9": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-9}",
+    "$description": "Le cran 9 de l’espacement (64 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "écart d’une page vide",
+        "eviter": "une valeur hors de l’échelle ; un demi-cran"
+      }
+    }
+  },
+  "hauteur-controle": {
+    "$type": "dimension",
+    "$value": "{dimension.hauteur-controle}",
+    "$description": "La hauteur d’un contrôle : Bouton, Champ, Liste de choix (32 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "hauteur d’un Bouton md, d’un Champ, d’une Liste de choix, d’une ligne de Menu",
+        "eviter": "une hauteur en dur ; la hauteur d’une ligne de table : hauteur-ligne"
+      }
+    }
+  },
+  "hauteur-ligne": {
+    "$type": "dimension",
+    "$value": "{dimension.hauteur-ligne}",
+    "$description": "La hauteur minimale d’une ligne de table (36 px), qui grandit avec son texte.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "ligne de Table",
+        "eviter": "une hauteur fixe qui coupe le texte agrandi (WCAG 1.4.12)"
+      }
+    }
+  },
+  "cible-minimale": {
+    "$type": "dimension",
+    "$value": "{dimension.cible-minimale}",
+    "$description": "La cible minimale d’un élément interactif (24 px, WCAG 2.5.8).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Bouton sm, Case à cocher et son libellé, bouton Fermer",
+        "eviter": "une cible plus petite"
+      }
+    }
+  },
+  "epaisseur-indicateur": {
+    "$type": "dimension",
+    "$value": "{dimension.trait-indicateur}",
+    "$description": "Le trait orange qui marque l’élément actif (3 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "lien courant de la Barre latérale, Compteur de statut choisi, ligne active de la Table",
+        "eviter": "un filet de séparation, qui reste à 1 px"
+      }
+    }
+  },
+  "taille-legende": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-3}",
+    "$description": "La légende, le texte secondaire, l’aide d’un Champ, le Statut (12 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "aide et erreur d’un Champ, Statut, Étiquette, Infobulle",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-corps": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-4}",
+    "$description": "Le texte courant de l’interface dense, la cellule, le bouton (13 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, cellule, Bouton, Champ, ligne de Menu",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-chapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "Le chapo, la description d’une Fenêtre (15 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "description sous un titre de page",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-titre-3": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "Le titre de niveau 3 (15 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre d’une section de fiche, d’une Fenêtre",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-titre-2": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "Le titre de niveau 2 (24 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre d’un Panneau, d’une fiche",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-titre-1": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-9}",
+    "$description": "Le titre de niveau 1 (28 px).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre de page",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-chiffre": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "Le chiffre d’un compteur (24 px), tabulaire.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "chiffre clé, compteur",
+        "eviter": "une taille hors des rôles ; une taille en px qui ne suit pas l’agrandissement du texte",
+        "unite": "rem"
+      }
+    }
+  },
+  "interligne-serre": {
+    "$type": "number",
+    "$value": "{interligne.serre}",
+    "$description": "L’interligne serre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "chiffre, compteur",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "interligne-titre": {
+    "$type": "number",
+    "$value": "{interligne.titre}",
+    "$description": "L’interligne titre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de niveau 1 et 2",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "interligne-sous-titre": {
+    "$type": "number",
+    "$value": "{interligne.sous-titre}",
+    "$description": "L’interligne sous titre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre de niveau 3",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "interligne-corps": {
+    "$type": "number",
+    "$value": "{interligne.corps}",
+    "$description": "L’interligne corps.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, cellule, aide",
+        "eviter": "un interligne en dur"
+      }
+    }
+  },
+  "graisse-normale": {
+    "$type": "fontWeight",
+    "$value": "{graisse.normale}",
+    "$description": "La graisse normale.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, cellule, aide",
+        "eviter": "une quatrième graisse dans Produit (500, 800)"
+      }
+    }
+  },
+  "graisse-demi-grasse": {
+    "$type": "fontWeight",
+    "$value": "{graisse.demi-grasse}",
+    "$description": "La graisse demi grasse.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bouton, libellé de champ, en-tête de table, titre de niveau 3, chiffre",
+        "eviter": "une quatrième graisse dans Produit (500, 800)"
+      }
+    }
+  },
+  "graisse-grasse": {
+    "$type": "fontWeight",
+    "$value": "{graisse.grasse}",
+    "$description": "La graisse grasse.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de niveau 1 et 2",
+        "eviter": "une quatrième graisse dans Produit (500, 800)"
+      }
+    }
+  },
+  "crenage-titre": {
+    "$type": "number",
+    "$value": "{crenage.titre}",
+    "$description": "Le crénage des titres, sans unité (em au pont).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de niveau 1 et 2",
+        "eviter": "le texte courant, qui garde son crénage"
+      }
+    }
+  },
+  "crenage-code": {
+    "$type": "number",
+    "$value": "{crenage.code}",
+    "$description": "Le crénage des identifiants en mono, sans unité (em au pont).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "identifiants en JetBrains Mono",
+        "eviter": "les chiffres d’une cellule, en Schibsted tabulaire"
+      }
+    }
+  }
+}

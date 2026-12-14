@@ -1,0 +1,55 @@
+# Le workflow `publier` (récit 6, ADR 0006 et 0014), déclenché par un tag vX.Y.Z posé par
+# `pnpm release` : il relance `verifier`, contrôle que le tag est la version du paquet, publie
+# @katalyx/design sur npmjs en trusted publishing (OIDC, avec provenance, sans aucun jeton npm),
+# sous `next` en 0.x et `latest` à partir de la v1, puis crée la Release.
+# La première 0.0.x est publiée à la main ; le paquet est ensuite relié à ce workflow sur npmjs.
+name: publier
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    uses: ./.github/workflows/verifier.yml
+
+  publier:
+    needs: verifier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Le tag est la version du paquet
+        id: version
+        run: |
+          version=$(node -p "require('./packages/design/package.json').version")
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "Le tag ${GITHUB_REF_NAME} ne correspond pas à la version du paquet (${version})." >&2
+            exit 1
+          fi
+          case "$version" in
+            0.*) echo "dist-tag=next" >> "$GITHUB_OUTPUT" ;;
+            *) echo "dist-tag=latest" >> "$GITHUB_OUTPUT" ;;
+          esac
+      # Le trusted publishing demande npm 11.5.1 ou plus récent.
+      - run: npm install --global npm@11.6.2
+      - name: Publier sur npmjs
+        working-directory: packages/design
+        run: npm publish --provenance --access public --tag ${{ steps.version.outputs.dist-tag }}
+      - name: Créer la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" --verify-tag --generate-notes ${{ steps.version.outputs.dist-tag == 'next' && '--prerelease' || '' }}
