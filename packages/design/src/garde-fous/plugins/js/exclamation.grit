@@ -30,7 +30,11 @@ or {
 } where {
   or {
     and { not $t <: JsTemplateExpression(), $t <: r"(?s).*!.*" },
-    $t <: contains JsTemplateChunkElement() as $morceau where { $morceau <: r"(?s).*!.*" }
+    // Les parties texte directes du gabarit, jamais celles d'un gabarit imbriqué dans un `${…}`.
+    and {
+      $t <: JsTemplateExpression(elements=$morceaux),
+      $morceaux <: some JsTemplateChunkElement() as $morceau where { $morceau <: r"(?s).*!.*" }
+    }
   },
   register_diagnostic(span=$t, message="exclamation : pas de point d'exclamation dans un texte d'interface, voir doc/socle/fondations/redaction.md", severity="error")
 }

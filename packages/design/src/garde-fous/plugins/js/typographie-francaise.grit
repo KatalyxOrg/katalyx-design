@@ -37,28 +37,24 @@ or {
   }
 } where {
   or {
-    and {
-      $t <: JsxText(),
-      or {
-        $t <: faute_de_ponctuation(),
-        $t <: r"(?s).*\x22.*"
-      }
-    },
+    and { $t <: JsxText(), or { $t <: faute_de_ponctuation(), $t <: r"(?s).*\x22.*" } },
     and {
       $t <: or {
         JsxString(),
         JsStringLiteralExpression()
       },
-      or {
-        $t <: faute_de_ponctuation(),
-        $t <: r"(?s).+\x22.+"
-      }
+      or { $t <: faute_de_ponctuation(), $t <: r"(?s).+\x22.+" }
     },
     and {
       $t <: JsTemplateExpression(),
-      $t <: contains JsTemplateChunkElement() as $morceau where {
+      // Les parties texte directes du gabarit, jamais celles d'un gabarit imbriqué dans un `${…}`.
+      $t <: JsTemplateExpression(elements=$morceaux),
+      $morceaux <: some JsTemplateChunkElement() as $morceau where {
         or {
           $morceau <: faute_de_ponctuation(),
+          // Collé à une interpolation : `${nom}?` s'affiche « Durand? ».
+          $morceau <: r"(?s)[!?].*",
+          $morceau <: r"(?s);(?:[\s'\x22\x60].*)?",
           $morceau <: r"(?s).*\x22.*"
         }
       }

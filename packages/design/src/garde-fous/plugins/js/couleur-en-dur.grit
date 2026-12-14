@@ -1,8 +1,9 @@
 // couleur-en-dur (Floor) : aucune chaîne qui écrit une couleur (#hex, rgb(), hsl(), oklch(), white,
 // black), ni une classe de la palette par défaut de Tailwind (bg-blue-500, text-white), que le pont
 // du paquet ne définit pas, ni une valeur arbitraire (bg-[#e85431]).
-// Passe ce qui est dans un `<mask>` ou un `<clipPath>` SVG : `fill="#fff"` y dit quelle partie du
-// dessin est visible (luminance), pas quelle couleur s'affiche.
+// Passe la valeur d'un `fill` ou d'un `stroke` dans un `<mask>` ou un `<clipPath>` SVG : `fill="#fff"`
+// y dit quelle partie du dessin est visible (luminance), pas quelle couleur s'affiche. Le reste
+// (un style, une classe) reste jugé.
 language js
 
 or {
@@ -16,6 +17,9 @@ or {
     $c <: r"(?is).*\b(?:rgba?|hsla?|hwb|oklab|oklch)\(.*",
     $c <: r"(?s).*(?:^|[\s`'\x22:!])-?(?:bg|text|border(?:-[trblxyse])?|ring(?:-offset)?|fill|stroke|from|via|to|divide|outline|decoration|shadow|accent|caret|placeholder)-(?:(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)|white|black)(?:/[0-9]+)?(?:[\s`'\x22]|$).*"
   },
-  not $c <: within JsxElement(opening_element=JsxOpeningElement(name=r"mask|clipPath")),
+  or {
+    not $c <: within JsxAttribute(name=r"fill|stroke"),
+    not $c <: within JsxElement(opening_element=JsxOpeningElement(name=r"mask|clipPath"))
+  },
   register_diagnostic(span=$c, message="couleur-en-dur : pas de couleur hors des jetons ; prendre une classe de rôle du pont (bg-fond, text-texte, border-trait) ou var(--k-…), voir doc/socle/fondations/couleur.md", severity="error")
 }
