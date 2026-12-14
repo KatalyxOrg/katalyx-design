@@ -52,7 +52,7 @@ Fichiers : `analyses/Katalyx_*.html`.
 
 - Chaque mémo est un fichier HTML autonome, avec un seul `<style>` en ligne et les mêmes jetons que le site.
 - Contrairement au site, ils ont un thème sombre (`prefers-color-scheme` et une bascule `data-theme`).
-- Les mémos NauticWay v2, v3 et pré-estimation ont un style identique à l'octet près. Seul le mémo Delaunay a une règle `@page` pour l'A4.
+- Trois mémos d'un même client ont un style identique à l'octet près. Seul le mémo d'un autre client a une règle `@page` pour l'A4.
 - Ils sont produits par le skill `katalyx-doc` (`~/.claude/skills/katalyx-doc/`), qui embarque son propre `assets/katalyx.css`, les polices en woff2 et les logos. Ce skill désigne le site comme source de vérité.
 
 ## Formations
@@ -64,7 +64,7 @@ Fichiers : `formations/`, avec une charte à part dans `formations/commun/assets
 - **Typographie** : Archivo, Inter et JetBrains Mono.
 - **Formes** : rayons exprimés en mm.
 - **Production des PDF** : Chrome headless, via `commun/build.py` et `dev_ia_avance/render.sh`.
-- Programmes en PDF : `formations/delaunay/`, et `katalyx-site/public/programmes/`.
+- Programmes en PDF : le dossier d'un client dans `formations/`, et `katalyx-site/public/programmes/`.
 
 ## Autres Supports
 
