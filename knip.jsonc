@@ -24,11 +24,14 @@
   "workspaces": {
     ".": {
       // Les commandes de l’usine (`pnpm verifier`, `pnpm release`), lancées par le package.json ;
-      // les Planches, lues sur le disque par leur construction et par la suite des captures.
+      // les Planches et la page de démonstration des Modèles, lues sur le disque par leur
+      // construction et par la suite des captures.
       "entry": [
         "scripts/*.ts",
         "planches/*.planche.tsx",
         "planches/montage.tsx",
+        "planches/demonstration/montage.tsx",
+        "planches/demonstration/demonstration.css",
         "planches/planches.css",
         "planches/captures/*.captures.ts",
         "planches/captures/playwright.config.ts"

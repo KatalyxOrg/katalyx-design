@@ -253,6 +253,8 @@ export function tailwindCss(source: Source): string {
     regle('@theme inline', [
       '--spacing: initial;',
       ...NAMESPACES_VIDES.map((n) => `--${n}-*: initial;`),
+      // Le cran zéro, hors de l'échelle : sans lui, `m-0`, `p-0` et `inset-0` ne produisent rien.
+      '--spacing-0: 0px;',
       ...alias,
       ...ROTATION,
     ]),

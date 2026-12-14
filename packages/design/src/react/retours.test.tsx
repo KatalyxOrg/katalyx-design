@@ -102,7 +102,9 @@ describe('État vide', () => {
         action={<Button variant="primary">Importer des leads</Button>}
       />,
     )
-    expect(screen.getByRole('heading', { level: 2, name: 'Aucun lead pour l’instant' })).toBeTruthy()
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Aucun lead pour l’instant' }),
+    ).toBeTruthy()
     const icone = document.querySelector('svg')
     expect(icone?.getAttribute('aria-hidden')).toBe('true')
     expect(icone?.parentElement?.className ?? '').not.toMatch(/bg-|rounded-full/)
@@ -155,7 +157,7 @@ describe('Barre de progression', () => {
     expect(barre.getAttribute('aria-valuenow')).toBe('40')
     expect(barre.getAttribute('aria-valuetext')).toBe('45 appels sur 40')
     const remplissage = barre.firstElementChild as HTMLElement
-    expect(remplissage.style.width).toBe('100%')
+    expect(remplissage.style.transform).toBe('scaleX(1)')
     expect(remplissage.className).not.toMatch(/accent/)
   })
 

@@ -75,8 +75,13 @@ export function Table<T>({
       direction: sort?.key === key && sort.direction === 'ascending' ? 'descending' : 'ascending',
     })
   return (
-    <div className={cn('overflow-auto rounded-k border border-solid border-trait bg-surface', className)}>
-      <table className="w-full border-separate border-spacing-0 font-texte text-corps leading-corps text-texte">
+    <div
+      className={cn(
+        'overflow-auto rounded-k border border-solid border-trait bg-surface',
+        className,
+      )}
+    >
+      <table className="w-full border-separate [border-spacing:0] font-texte text-corps leading-corps text-texte">
         <caption
           className={cn(
             'px-3 py-2 text-left font-titre text-titre-3 leading-sous-titre font-demi-grasse',
@@ -87,7 +92,7 @@ export function Table<T>({
         </caption>
         <thead>
           <tr>
-            {columns.map((colonne) => {
+            {columns.map((colonne, i) => {
               const trie = sort?.key === colonne.key ? sort.direction : undefined
               return (
                 <th
@@ -98,6 +103,8 @@ export function Table<T>({
                     'sticky top-0 z-10 h-ligne border-0 border-b border-solid border-trait bg-surface px-3 align-middle',
                     'font-demi-grasse text-legende text-texte-secondaire whitespace-nowrap',
                     colonne.numeric ? 'text-right' : 'text-left',
+                    // Aligné sur les cellules, qui gardent la place du trait indicateur.
+                    i === 0 && 'border-l-(length:--k-epaisseur-indicateur) border-l-transparent',
                     colonne.className,
                   )}
                 >
@@ -106,7 +113,7 @@ export function Table<T>({
                       type="button"
                       onClick={() => trier(colonne.key)}
                       className={cn(
-                        '-mx-1 inline-flex cursor-pointer items-center gap-1 rounded-k border-0 bg-transparent px-1',
+                        '-mx-1 inline-flex min-h-cible cursor-pointer items-center gap-1 rounded-k border-0 bg-transparent px-1',
                         'font-texte text-legende leading-corps font-demi-grasse',
                         trie ? 'text-texte' : 'text-texte-secondaire hover:text-texte',
                         colonne.numeric && 'flex-row-reverse',
@@ -166,7 +173,7 @@ export function Table<T>({
                           type="button"
                           data-k-ligne=""
                           className={cn(
-                            'cursor-pointer rounded-k border-0 bg-transparent p-0 text-left font-texte text-corps leading-corps text-texte',
+                            'inline-flex min-h-cible cursor-pointer items-center rounded-k border-0 bg-transparent p-0 text-left font-texte text-corps leading-corps text-texte',
                             active ? 'font-demi-grasse' : 'font-normale',
                             FOCUS,
                           )}

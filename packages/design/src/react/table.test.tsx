@@ -69,12 +69,11 @@ describe('Table', () => {
   it('est une vraie table, légendée, aux en-têtes de colonne', () => {
     render(<Liste />)
     const table = screen.getByRole('table', { name: 'Leads de la campagne' })
-    expect(within(table).getAllByRole('columnheader').map((c) => c.textContent)).toEqual([
-      'Société',
-      'Ville',
-      'Appels',
-      'Statut',
-    ])
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((c) => c.textContent),
+    ).toEqual(['Société', 'Ville', 'Appels', 'Statut'])
   })
 
   it('trie par un bouton d’en-tête, au clavier, et le dit par aria-sort', async () => {
@@ -152,7 +151,13 @@ describe('Table', () => {
   })
 })
 
-function Pages({ changer = () => {}, total = 12 }: { changer?: (p: number) => void; total?: number }) {
+function Pages({
+  changer = () => {},
+  total = 12,
+}: {
+  changer?: (p: number) => void
+  total?: number
+}) {
   const [page, setPage] = useState(1)
   return (
     <Pagination

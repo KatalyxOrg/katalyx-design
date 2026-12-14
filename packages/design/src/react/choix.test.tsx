@@ -188,7 +188,7 @@ describe('Compteurs de statut', () => {
     await userEvent.click(signe)
     expect(changer).toHaveBeenLastCalledWith('signe')
     expect(signe.getAttribute('aria-pressed')).toBe('true')
-    expect(signe.className).toContain('border-b-accent')
+    expect(signe.className).toContain('after:bg-accent')
     await userEvent.keyboard('{Enter}')
     expect(changer).toHaveBeenLastCalledWith(null)
     expect(signe.getAttribute('aria-pressed')).toBe('false')

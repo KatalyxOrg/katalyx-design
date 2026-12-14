@@ -13,6 +13,7 @@ export {
 } from './DefinitionList.tsx'
 export { Dialog, type DialogProps, type DialogSize } from './Dialog.tsx'
 export { EmptyState, type EmptyStateProps } from './EmptyState.tsx'
+export type { LinkProps, RenderLink } from './lien.ts'
 export {
   Menu,
   type MenuActionItem,
@@ -23,16 +24,15 @@ export {
   type MenuSeparatorItem,
 } from './Menu.tsx'
 export { Notice, type NoticeProps, type NoticeTone } from './Notice.tsx'
-export type { LinkProps, RenderLink } from './lien.ts'
 export { type BreadcrumbItem, PageHeader, type PageHeaderProps } from './PageHeader.tsx'
 export { Pagination, type PaginationProps } from './Pagination.tsx'
 export { Panel, type PanelProps } from './Panel.tsx'
+export { ProgressBar, type ProgressBarProps } from './ProgressBar.tsx'
 export {
   SegmentedControl,
   type SegmentedControlProps,
   type SegmentedOption,
 } from './SegmentedControl.tsx'
-export { ProgressBar, type ProgressBarProps } from './ProgressBar.tsx'
 export { Select, type SelectOption, type SelectProps } from './Select.tsx'
 export {
   Sidebar,
@@ -55,6 +55,11 @@ export {
 } from './Table.tsx'
 export { type TabItem, Tabs, type TabsProps } from './Tabs.tsx'
 export { Tag, type TagProps } from './Tag.tsx'
+export { TextArea, type TextAreaProps } from './TextArea.tsx'
+export { TextField, type TextFieldProps, type TextFieldType } from './TextField.tsx'
+export { ThemeChoice, type ThemeChoiceProps } from './ThemeChoice.tsx'
+export { Toaster, type ToasterProps, toast } from './Toaster.tsx'
+export { Tooltip, type TooltipProps } from './Tooltip.tsx'
 export {
   applyTheme,
   THEME_COOKIE,
@@ -64,9 +69,4 @@ export {
   themeAttributes,
   themeFromCookies,
 } from './theme.ts'
-export { ThemeChoice, type ThemeChoiceProps } from './ThemeChoice.tsx'
-export { TextArea, type TextAreaProps } from './TextArea.tsx'
-export { TextField, type TextFieldProps, type TextFieldType } from './TextField.tsx'
-export { Toaster, type ToasterProps, toast } from './Toaster.tsx'
-export { Tooltip, type TooltipProps } from './Tooltip.tsx'
 export { UserMenu, type UserMenuProps } from './UserMenu.tsx'

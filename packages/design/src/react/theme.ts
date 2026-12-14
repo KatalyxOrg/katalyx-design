@@ -9,13 +9,12 @@ export type Theme = 'systeme' | 'clair' | 'sombre'
 export const THEMES: readonly Theme[] = ['systeme', 'clair', 'sombre']
 
 /** Le nom du cookie qui mémorise le choix sur l'appareil. */
-export const THEME_COOKIE = 'k-theme'
+export const THEME_COOKIE = 'katalyx-theme'
 
 /** Un an : le choix vaut pour l'appareil, pas pour la session. */
 const DUREE = 60 * 60 * 24 * 365
 
-const estTheme = (valeur: string | undefined): valeur is Theme =>
-  THEMES.includes(valeur as Theme)
+const estTheme = (valeur: string | undefined): valeur is Theme => THEMES.includes(valeur as Theme)
 
 /**
  * Le choix lu dans un en-tête `Cookie` (ou `document.cookie`) ; Système sans cookie ou si la valeur
@@ -44,7 +43,6 @@ export const THEME_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|;
 
 /** Applique un choix sur l'appareil : le cookie, puis l'attribut de `<html>`. */
 export function applyTheme(theme: Theme): void {
-  // biome-ignore lint/suspicious/noDocumentCookie: le cookie est lu par le serveur, au premier rendu.
   document.cookie = `${THEME_COOKIE}=${theme}; path=/; max-age=${DUREE}; samesite=lax`
   const html = document.documentElement
   if (theme === 'systeme') html.removeAttribute('data-theme')

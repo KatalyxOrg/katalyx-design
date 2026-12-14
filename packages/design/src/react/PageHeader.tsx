@@ -46,7 +46,7 @@ export function PageHeader({
                     renderLink({
                       href: item.href,
                       className: cn(
-                        'rounded-k text-texte-secondaire underline-offset-2 hover:text-texte hover:underline',
+                        'inline-flex min-h-cible items-center rounded-k text-texte-secondaire underline-offset-2 hover:text-texte hover:underline',
                         FOCUS,
                       ),
                       children: item.label,

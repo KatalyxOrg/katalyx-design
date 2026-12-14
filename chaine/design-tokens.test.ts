@@ -189,6 +189,8 @@ describe('pnpm design:tokens : les sorties', () => {
     )
     const css = compilateur.build([
       'p-4',
+      'm-0',
+      'inset-y-0',
       'gap-9',
       'p-10',
       'h-controle',
@@ -211,6 +213,9 @@ describe('pnpm design:tokens : les sorties', () => {
     expect(css).toMatch(/\.p-4 \{\s*padding: var\(--k-espace-4\)/)
     expect(css).toMatch(/\.gap-9 \{\s*gap: var\(--k-espace-9\)/)
     expect(css).not.toMatch(/\.p-10/)
+    // Le cran zéro existe : sans lui, `m-0`, `p-0`, `inset-0` ne produiraient rien.
+    expect(css).toMatch(/\.m-0 \{\s*margin: 0px/)
+    expect(css).toMatch(/\.inset-y-0 \{\s*inset-block: 0px/)
     expect(css).toMatch(/\.h-controle \{\s*height: var\(--k-hauteur-controle\)/)
     expect(css).toMatch(/\.h-ligne \{\s*height: var\(--k-hauteur-ligne\)/)
     expect(css).toMatch(/\.min-h-cible \{\s*min-height: var\(--k-cible-minimale\)/)
@@ -220,7 +225,9 @@ describe('pnpm design:tokens : les sorties', () => {
     expect(css).toMatch(/\.leading-corps \{[^}]*line-height: var\(--k-interligne-corps\)/)
     expect(css).toMatch(/\.font-demi-grasse \{[^}]*font-weight: var\(--k-graisse-demi-grasse\)/)
     // Le crénage sort sans unité, comme dans la source et dans Éditorial : le pont le multiplie par 1em.
-    expect(css).toMatch(/\.tracking-titre \{[^}]*letter-spacing: calc\(var\(--k-crenage-titre\) \* 1em\)/)
+    expect(css).toMatch(
+      /\.tracking-titre \{[^}]*letter-spacing: calc\(var\(--k-crenage-titre\) \* 1em\)/,
+    )
     expect(css).toMatch(/\.bg-voile \{\s*background-color: var\(--k-voile\)/)
     expect(css).toMatch(/\.border-trait-controle \{\s*border-color: var\(--k-trait-controle\)/)
     expect(css).toMatch(/\.bg-surface-flottante \{/)

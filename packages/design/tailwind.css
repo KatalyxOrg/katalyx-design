@@ -19,6 +19,7 @@
   --blur-*: initial;
   --ease-*: initial;
   --animate-*: initial;
+  --spacing-0: 0px;
   --color-fond: var(--k-fond);
   --color-surface: var(--k-surface);
   --color-surface-relevee: var(--k-surface-relevee);

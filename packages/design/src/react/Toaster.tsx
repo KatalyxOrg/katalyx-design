@@ -14,6 +14,8 @@ export interface ToasterProps {
   position?: ComponentProps<typeof Sonner>['position']
   /** Le nom de la zone d'annonces, lu par le lecteur d'écran. */
   label?: string
+  /** Les annonces empilées restent dépliées. */
+  expand?: boolean
 }
 
 const carre = (couleur: string) => (
@@ -22,10 +24,15 @@ const carre = (couleur: string) => (
   </span>
 )
 
-export function Toaster({ position = 'bottom-right', label = 'Annonces' }: ToasterProps) {
+export function Toaster({
+  position = 'bottom-right',
+  label = 'Annonces',
+  expand = false,
+}: ToasterProps) {
   return (
     <Sonner
       position={position}
+      expand={expand}
       containerAriaLabel={label}
       // Le thème suit les variables `--k-*` : rien à passer à sonner.
       theme="light"
