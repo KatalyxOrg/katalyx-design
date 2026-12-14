@@ -58,7 +58,7 @@ export function StatusCounters({
               'relative flex min-w-[120px] cursor-pointer flex-col items-start gap-1 overflow-hidden rounded-k border border-solid border-trait bg-surface px-3 py-2 text-left',
               // Le trait indicateur, dessiné en dedans du bord bas : il ne change pas la taille.
               "after:absolute after:inset-x-0 after:bottom-0 after:h-(--k-epaisseur-indicateur) after:content-['']",
-              presse ? 'bg-selection after:bg-accent' : 'hover:bg-surface-relevee',
+              presse ? 'bg-selection after:bg-accent' : 'hover:border-trait-controle',
               FOCUS,
             )}
           >
