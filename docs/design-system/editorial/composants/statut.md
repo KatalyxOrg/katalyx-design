@@ -21,7 +21,7 @@ Dire où en est un fait, une ligne, une étape : connu, hypothèse, à mesurer, 
 ## Anatomie
 
 - `k-statut` : un `<span>` en ligne, en grasse, sans retour à la ligne.
-- Son carré : un `::before` de 0,6 em, de la couleur du libellé (`currentColor`).
+- Son carré : un `::before` de 0,6 em, de la couleur du libellé (`currentColor`), à `espace-2` du libellé, comme le Statut de Produit.
 - Son libellé : le texte, qui dit l'état en un ou deux mots.
 
 ## Variantes
