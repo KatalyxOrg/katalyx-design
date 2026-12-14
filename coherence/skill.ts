@@ -45,6 +45,16 @@ function verifierKatalyxDoc(doc: Doc, attendue?: string): string[] {
       `${SKILL_KATALYX_DOC} : commande à « ${appel} » au lieu de « ${voulue} », la version du skill (pnpm release les aligne)`,
     )
 
+  // L'installation du skill, épinglée au tag de sa version.
+  const tagVoulu = `#v${attendue}`
+  const tags = [...contenu.matchAll(/KatalyxOrg\/katalyx-design(#v\d+\.\d+\.\d+)/g)].map(
+    (m) => m[1],
+  )
+  for (const tag of new Set(tags.filter((t) => t !== tagVoulu)))
+    fautes.push(
+      `${SKILL_KATALYX_DOC} : installation à « ${tag} » au lieu de « ${tagVoulu} », la version du skill (pnpm release les aligne)`,
+    )
+
   // Aucun asset : les instructions, et pour chaque Forme sa description et son exemple.
   for (const entree of doc
     .lister(DOSSIER_KATALYX_DOC)

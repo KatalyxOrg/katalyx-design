@@ -21,7 +21,7 @@ Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-
 Le skill `design-system`, installé avec lui au même tag, porte la doc : les Fiches des Composants (`../design-system/doc/editorial/composants/`), des Modèles et les règles. Les deux s'installent ensemble :
 
 ```bash
-npx skills add KatalyxOrg/katalyx-design#v0.0.0 --skill katalyx-doc --skill design-system
+npx skills add KatalyxOrg/katalyx-design#v0.2.0 --skill katalyx-doc --skill design-system
 ```
 
 La commande a besoin de poppler (`pdffonts`, `pdfinfo`, `pdftotext` : `sudo apt install poppler-utils`, `brew install poppler`) et du Chromium de Playwright, dont elle donne la ligne d'installation s'il manque.
