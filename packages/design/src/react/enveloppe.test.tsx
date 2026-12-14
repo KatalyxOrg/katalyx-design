@@ -34,6 +34,29 @@ function Barre({ pied }: { pied?: boolean }) {
 }
 
 describe('Barre latérale', () => {
+  it('un lien porte un compteur, en chiffres tabulaires, sans orange, lu avec le lien (#59)', () => {
+    render(
+      <Sidebar
+        brand={<span>Outil</span>}
+        sections={[
+          {
+            links: [
+              { label: 'Rappels', href: '/rappels', count: 3 },
+              { label: 'Leads', href: '/leads', count: 0 },
+            ],
+          },
+        ]}
+      />,
+    )
+    const nav = screen.getByRole('navigation', { name: 'Navigation principale' })
+    const rappels = within(nav).getByRole('link', { name: 'Rappels 3' })
+    const compteur = within(rappels).getByText('3')
+    expect(compteur.className).toContain('tabular-nums')
+    expect(compteur.className).not.toMatch(/accent|orange/)
+    // Zéro : rien n'attend, aucun compteur.
+    expect(within(nav).getByRole('link', { name: 'Leads' }).textContent).toBe('Leads')
+  })
+
   it('est une navigation nommée, en aplat, qui marque la page courante par aria-current', () => {
     render(<Barre />)
     const nav = screen.getByRole('navigation', { name: 'Navigation principale' })

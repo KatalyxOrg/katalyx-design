@@ -19,7 +19,7 @@ L'Accessibilité fixe l'engagement de Katalyx : **WCAG 2.2 AA, entièrement en F
 
 - **Règle** · Floor · test `contraste-des-paires` : chaque rôle de couleur déclare ses paires, calculées dans chaque permutation émise.
 - **Règle** · Floor · test `cible-trop-petite` : toute cible fait au moins 24 × 24 px.
-- **Règle** · Floor · relecture `anneau-de-focus` : un focus visible et instantané sur tout élément interactif, tracé par les jetons de focus ; aucune transition ne l'anime, pas même `duree.rapide`.
+- **Règle** · Floor · relecture `anneau-de-focus` : un focus visible et instantané sur tout élément interactif, tracé par les jetons de focus ; aucune transition ne l'anime, pas même `duree.rapide`. Dans un Support Produit, un élément interactif propre au Support prend `focusRing`, exporté par `@katalyx/design/react`, jamais l'anneau recopié.
 - **Règle** · Floor · relecture `sens-par-la-couleur-seule` : aucun sens porté par la couleur seule.
 - **Règle** · Floor · katalyx-doc, test `alt-manquant` : une image a un `alt`, un schéma un nom accessible.
 - **Règle** · Floor · katalyx-doc, test `lang-manquante` : la langue est déclarée.

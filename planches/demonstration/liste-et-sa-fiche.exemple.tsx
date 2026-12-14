@@ -211,9 +211,7 @@ export default function ExempleListeEtSaFiche({ variante }: { variante: Variante
             <Pagination page={page} pageCount={4} onPageChange={setPage} />
           </div>
         </div>
-        {fiche && toujoursOuverte && (
-          <Panel open {...fiche} className="sticky top-5 rounded-k border border-trait" />
-        )}
+        {fiche && toujoursOuverte && <Panel open framed {...fiche} className="sticky top-5" />}
       </div>
       {fiche && !toujoursOuverte && <Panel open modal {...fiche} />}
     </Enveloppe>

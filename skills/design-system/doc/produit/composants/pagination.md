@@ -16,7 +16,8 @@ La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](tabl
 
 - Elle se pose sous la Table, alignée à droite ; le nombre de lignes (« 1 284 leads ») s'écrit à gauche par l'appelant.
 - Une seule page : elle ne se rend pas.
-- Une liste qui se lit d'un trait (un fil d'activité) charge la suite par un Bouton « Afficher plus », pas par une Pagination.
+- Une liste qui se lit d'un trait, dans l'ordre et sans y revenir (un fil d'activité, une bibliothèque d'appels parcourue du plus récent au plus ancien), charge la suite par un Bouton « Afficher plus », pas par une Pagination.
+- Une liste paginée dont le serveur ne connaît pas le total (curseur, `hasMore`) prend la Pagination sans total : Précédente, la page courante, Suivante.
 
 ## Anatomie
 
@@ -27,7 +28,8 @@ La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](tabl
 
 ## Variantes
 
-Aucune. Le nombre de pages montrées est fixe, pour que la largeur ne saute pas d'une page à l'autre.
+- **Avec total** (`pageCount`) : la première et la dernière page, la courante et ses voisines, le reste élidé. Le nombre de pages montrées est fixe, pour que la largeur ne saute pas d'une page à l'autre.
+- **Sans total** (`hasMore`) : Précédente, la page courante seule, Suivante, désactivée quand `hasMore` vaut `false`. Elle ne se rend pas sur la première page s'il n'y en a pas d'autre.
 
 ## États
 
@@ -87,12 +89,14 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
 ```tsx
 <Pagination page={page} pageCount={26} onPageChange={setPage} />
+<Pagination page={page} hasMore={reponse.hasMore} onPageChange={setPage} />
 ```
 
 | Prop | Type | Défaut | Rôle |
 |---|---|---|---|
 | `page` | `number` | exigé | la page courante, à partir de 1 |
-| `pageCount` | `number` | exigé | le nombre de pages |
+| `pageCount` | `number` | exigé, sauf avec `hasMore` | le nombre de pages |
+| `hasMore` | `boolean` | à la place de `pageCount` | sans total : une page suit-elle la courante ? |
 | `onPageChange` | `(page: number) => void` | exigé | appelé avec la page demandée |
 | `label` | `string` | `'Pagination'` | le nom de la navigation, s'il y en a plusieurs |
 | `className` | `string` | — | la mise en page seulement |

@@ -7,7 +7,7 @@
 import { ChevronsUpDown, LogOut } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Button } from './Button.tsx'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 import { ThemeChoice } from './ThemeChoice.tsx'
 import type { Theme } from './theme.ts'
 
@@ -84,7 +84,7 @@ export function UserMenu({
           appearance === 'aplat'
             ? 'text-sur-aplat hover:bg-sur-aplat/10'
             : 'text-texte hover:bg-surface-relevee',
-          FOCUS,
+          focusRing,
         )}
       >
         <span className="flex min-w-0 flex-1 flex-col">

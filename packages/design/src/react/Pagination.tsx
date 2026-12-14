@@ -1,21 +1,36 @@
 'use client'
 // La Pagination (Fiche `produit/composants/pagination.md`) : une navigation nommée sous une Table,
 // la première et la dernière page, la courante et ses voisines, le reste élidé. La page courante
-// se dit par `aria-current="page"`. Elle remplace les paginations recodées dans les Supports.
+// se dit par `aria-current="page"`. Elle remplace les paginations recodées dans les Supports. Sans
+// total (le serveur ne dit que `hasMore`), elle ne montre que la page courante, entre Précédente et
+// Suivante (#61).
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from './Button.tsx'
 import { cn } from './cn.ts'
 
-export interface PaginationProps {
+interface PaginationBase {
   /** La page courante, à partir de 1. */
   page: number
-  pageCount: number
   onPageChange: (page: number) => void
   /** Le nom de la navigation, s'il y en a plusieurs sur l'écran. */
   label?: string
   /** La mise en page seulement. */
   className?: string
 }
+
+export type PaginationProps = PaginationBase &
+  (
+    | {
+        /** Le nombre de pages, quand le serveur le connaît. */
+        pageCount: number
+        hasMore?: never
+      }
+    | {
+        /** Sans total : y a-t-il une page après la courante ? */
+        hasMore: boolean
+        pageCount?: never
+      }
+  )
 
 /** Les pages montrées, dans l'ordre, et `null` là où des pages sont élidées. */
 export function pagesMontrees(page: number, total: number): (number | null)[] {
@@ -31,12 +46,15 @@ export function pagesMontrees(page: number, total: number): (number | null)[] {
 export function Pagination({
   page,
   pageCount,
+  hasMore,
   onPageChange,
   label = 'Pagination',
   className,
 }: PaginationProps) {
-  if (pageCount <= 1) return null
-  const pages = pagesMontrees(page, pageCount)
+  const sansTotal = pageCount === undefined
+  if (sansTotal ? page <= 1 && !hasMore : pageCount <= 1) return null
+  const pages = sansTotal ? [page] : pagesMontrees(page, pageCount)
+  const derniere = sansTotal ? !hasMore : page >= pageCount
   return (
     <nav aria-label={label} className={cn('flex items-center gap-1', className)}>
       <Button
@@ -78,7 +96,7 @@ export function Pagination({
         variant="ghost"
         icon={<ChevronRight />}
         aria-label="Page suivante"
-        disabled={page >= pageCount}
+        disabled={derniere}
         onClick={() => onPageChange(page + 1)}
       />
     </nav>

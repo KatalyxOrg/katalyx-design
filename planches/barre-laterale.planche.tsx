@@ -13,7 +13,7 @@ function Rendu() {
             links: [
               { label: 'Leads', href: '#leads', icon: <Users />, current: true },
               { label: 'Appels', href: '#appels', icon: <Phone /> },
-              { label: 'Rendez-vous', href: '#rendez-vous', icon: <CalendarDays /> },
+              { label: 'Rendez-vous', href: '#rendez-vous', icon: <CalendarDays />, count: 3 },
             ],
           },
           {

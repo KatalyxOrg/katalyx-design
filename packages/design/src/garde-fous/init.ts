@@ -92,9 +92,14 @@ export function init(
   }
   hooks(racine)
   const existante = existsSync(join(racine, CONFIGURATION)) ? lireConfiguration(racine) : undefined
-  const cliquet = existante && typeof existante !== 'string' ? existante.cliquet : {}
+  const lue = existante && typeof existante !== 'string' ? existante : undefined
   const regles = reglesActives(declinaison)
-  ecrireConfiguration(racine, { declinaison, regles, cliquet })
+  ecrireConfiguration(racine, {
+    declinaison,
+    hors: lue?.hors ?? [],
+    regles,
+    cliquet: lue?.cliquet ?? {},
+  })
   ecrire(
     `katalyx-design init : ${declinaison}, ${regles.length} règles actives ; script design:check, hooks de ${SETTINGS} et ${CONFIGURATION} à jour. Lancer « npm run design:check », et absorber l’existant d’une règle nouvelle par « npx katalyx-design verifier --absorber=<règle> ».`,
   )

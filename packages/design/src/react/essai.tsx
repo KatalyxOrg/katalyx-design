@@ -23,3 +23,13 @@ export async function violationsAxe(racine: Element = document.body): Promise<st
     v.nodes.map((n) => `${v.id} : ${n.target.join(' ')} : ${v.help}`),
   )
 }
+
+/** La description accessible d'un élément : le texte de ce que nomme son `aria-describedby`. */
+export function descriptionDe(element: Element): string {
+  return (element.getAttribute('aria-describedby') ?? '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((id) => document.getElementById(id)?.textContent ?? '')
+    .join(' ')
+    .trim()
+}

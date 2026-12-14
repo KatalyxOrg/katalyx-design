@@ -18,6 +18,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const BIN = join(import.meta.dirname, 'bin.ts')
 const FIXTURES = join(import.meta.dirname, 'fixtures')
+/** Les exemples des Modèles de Produit (`planches/demonstration/`), que les Supports recopient. */
+const DEMONSTRATION = join(import.meta.dirname, '../../../../planches/demonstration')
 const PAQUET = join(import.meta.dirname, '../../package.json')
 const VERSION = (JSON.parse(readFileSync(PAQUET, 'utf8')) as { version: string }).version
 
@@ -149,6 +151,7 @@ function infractions(sortie: string): Map<string, string[]> {
 const configuration = (racine: string) =>
   JSON.parse(readFileSync(join(racine, 'katalyx-design.json'), 'utf8')) as {
     declinaison: string
+    hors?: string[]
     regles: string[]
     cliquet: Record<string, Record<string, number>>
   }
@@ -276,6 +279,18 @@ describe('katalyx-design verifier : le premier lot de règles', () => {
           expect(parFichier.get(f) ?? []).toEqual([])
         })
     })
+
+  it('accepte les exemples des Modèles de Produit, que les Supports recopient (#62)', async () => {
+    const racine = support()
+    cpSync(DEMONSTRATION, join(racine, 'src'), {
+      recursive: true,
+      filter: (f) => !f.endsWith('.css'),
+    })
+    expect((await lancerEnFond(racine, ['init', '--declinaison', 'produit'])).code).toBe(0)
+    const r = await lancerEnFond(racine, ['verifier'])
+    expect(r.sortie).not.toContain('Biome, hors règles du design system')
+    expect([...infractions(r.sortie).entries()]).toEqual([])
+  }, 120_000)
 
   it('ne juge pas un Support Éditorial avec les règles de Produit', () => {
     expect(editorial.get('fixtures/classname-orange/echoue.tsx') ?? []).toEqual([])
@@ -411,6 +426,52 @@ describe('katalyx-design verifier : le Cliquet', () => {
 })
 
 const RAISON = 'la vignette du profil reste ronde, comme la photo importée'
+
+describe('katalyx-design verifier : les dossiers hors du Support', () => {
+  const avecHors = (racine: string, hors: unknown) =>
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({ ...configuration(racine), hors }),
+    )
+
+  it('ne juge pas un dossier listé dans « hors », ni par verifier ni par le hook', () => {
+    const racine = supportInitialise('produit', {
+      'src/a.tsx': CARTE(['bg-fond']),
+      'plugin/popup.tsx': CARTE(['bg-blue-500']),
+      'plugins/b.tsx': CARTE(['bg-blue-500']),
+    })
+    avecHors(racine, ['plugin'])
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(1)
+    expect([...infractions(r.sortie).keys()]).toEqual(['plugins/b.tsx'])
+    avecHors(racine, ['plugin/', 'plugins/b.tsx'])
+    const ok = lancer(racine, ['verifier'])
+    expect(ok.code, ok.sortie).toBe(0)
+    expect(ok.sortie).toContain('ok (1 fichiers, 0 infractions')
+    const hook = lancer(
+      racine,
+      ['hook', 'post-tool-use'],
+      JSON.stringify({ tool_input: { file_path: join(racine, 'plugin/popup.tsx') } }),
+    )
+    expect(hook.code, hook.sortie).toBe(0)
+    expect(lancer(racine, ['verifier', 'plugin/popup.tsx']).sortie).toContain('ok (0 fichiers')
+  })
+
+  it('garde « hors » quand init est relancé', () => {
+    const racine = supportInitialise('produit')
+    avecHors(racine, ['plugin/'])
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(configuration(racine)).toMatchObject({ hors: ['plugin/'] })
+  })
+
+  it('refuse un « hors » qui n’est pas une liste de chemins', () => {
+    const racine = supportInitialise('produit')
+    avecHors(racine, 'plugin/')
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('« hors » est une liste de chemins')
+  })
+})
 
 describe('katalyx-design verifier : les Levées', () => {
   it('accepte une Levée Reflex justifiée, qui lève vraiment l’infraction', () => {

@@ -149,6 +149,107 @@ describe('Table', () => {
     render(<Liste ouvrir={() => {}} active="a" />)
     expect(await violationsAxe()).toEqual([])
   })
+
+  it('son cadre défilant est positionné : un libellé masqué n’élargit pas la page (#63)', () => {
+    render(<Liste />)
+    const cadre = screen.getByRole('table').parentElement
+    expect(cadre?.className).toContain('overflow-auto')
+    expect(cadre?.className).toContain('relative')
+  })
+})
+
+function Selection({ ouvrir }: { ouvrir?: (lead: Lead) => void }) {
+  const [choisis, setChoisis] = useState<string[]>([])
+  return (
+    <>
+      <output>{choisis.join(',')}</output>
+      <Table
+        caption="Leads de la campagne"
+        columns={COLONNES}
+        rows={LEADS}
+        rowKey={(l) => l.id}
+        onRowClick={ouvrir}
+        selection={{
+          selected: choisis,
+          onChange: setChoisis,
+          rowLabel: (l) => `Sélectionner ${l.societe}`,
+        }}
+      />
+    </>
+  )
+}
+
+const choisis = () => document.querySelector('output')?.textContent
+
+describe('Table : sélection, chargement et vide (#58)', () => {
+  it('ajoute une première colonne de cases, nommées, hors du bouton de la ligne', async () => {
+    const ouvrir = vi.fn()
+    render(<Selection ouvrir={ouvrir} />)
+    const entetes = screen.getAllByRole('columnheader')
+    expect(entetes).toHaveLength(COLONNES.length + 1)
+    const tout = within(entetes[0] as HTMLElement).getByRole('checkbox', {
+      name: 'Sélectionner toutes les lignes',
+    })
+    const caseB = screen.getByRole('checkbox', { name: 'Sélectionner Cabinet comptable' })
+    expect(caseB.closest('button')).toBeNull()
+    await userEvent.click(caseB)
+    expect(choisis()).toBe('b')
+    expect(ouvrir).not.toHaveBeenCalled()
+    // Une partie choisie : la case d'en-tête est indéterminée ; un clic choisit tout.
+    expect((tout as HTMLInputElement).indeterminate).toBe(true)
+    await userEvent.click(tout)
+    expect(choisis()).toBe('a,b,c')
+    expect((tout as HTMLInputElement).checked).toBe(true)
+    await userEvent.click(tout)
+    expect(choisis()).toBe('')
+    // La ligne s'ouvre toujours par le bouton de sa première cellule de données.
+    await userEvent.click(screen.getByRole('button', { name: 'Atelier de menuiserie' }))
+    expect(ouvrir).toHaveBeenCalledWith(LEADS[0])
+  })
+
+  it('un clic dans la cellule de la case n’ouvre pas la ligne', async () => {
+    const ouvrir = vi.fn()
+    render(<Selection ouvrir={ouvrir} />)
+    const cellule = screen
+      .getByRole('checkbox', { name: 'Sélectionner Agence immobilière' })
+      .closest('td') as HTMLElement
+    await userEvent.click(cellule)
+    expect(ouvrir).not.toHaveBeenCalled()
+  })
+
+  it('pendant le chargement : l’en-tête reste, des lignes de squelette, la table occupée', () => {
+    render(<Table caption="Leads" columns={COLONNES} rows={[]} rowKey={(l) => l.id} loading />)
+    const table = screen.getByRole('table')
+    expect(table.getAttribute('aria-busy')).toBe('true')
+    expect(screen.getAllByRole('columnheader')).toHaveLength(COLONNES.length)
+    const lignes = screen.getAllByRole('row').slice(1)
+    expect(lignes.length).toBeGreaterThan(0)
+    expect(within(lignes[0] as HTMLElement).getAllByRole('cell')).toHaveLength(COLONNES.length)
+    expect(lignes[0]?.querySelector('[aria-hidden="true"]')).not.toBeNull()
+  })
+
+  it('sans ligne : l’état vide dans le cadre, sur toute la largeur', () => {
+    render(
+      <Table
+        caption="Leads"
+        columns={COLONNES}
+        rows={[]}
+        rowKey={(l) => l.id}
+        selection={{ selected: [], onChange: () => {}, rowLabel: (l) => l.societe }}
+        empty={<p>Aucun lead dans cette liste.</p>}
+      />,
+    )
+    const cellule = screen.getByRole('cell', { name: 'Aucun lead dans cette liste.' })
+    expect(cellule.getAttribute('colspan')).toBe(String(COLONNES.length + 1))
+    expect(
+      screen.queryByRole('checkbox', { name: 'Sélectionner toutes les lignes' }),
+    ).toHaveProperty('disabled', true)
+  })
+
+  it('n’a aucune violation axe, avec la sélection', async () => {
+    render(<Selection ouvrir={() => {}} />)
+    expect(await violationsAxe()).toEqual([])
+  })
 })
 
 function Pages({
@@ -211,6 +312,38 @@ describe('Pagination', () => {
   it('n’a aucune violation axe', async () => {
     render(<Pages />)
     expect(await violationsAxe()).toEqual([])
+  })
+
+  it('sans total (hasMore) : Précédente, la page courante, Suivante tant qu’il en reste (#61)', async () => {
+    const changer = vi.fn()
+    function SansTotal() {
+      const [page, setPage] = useState(1)
+      return (
+        <Pagination
+          page={page}
+          hasMore={page < 3}
+          onPageChange={(p) => {
+            setPage(p)
+            changer(p)
+          }}
+        />
+      )
+    }
+    render(<SansTotal />)
+    expect(pages()).toBe('1')
+    expect(screen.getByRole('button', { name: 'Page 1' }).getAttribute('aria-current')).toBe('page')
+    expect(screen.getByRole('button', { name: 'Page précédente' })).toHaveProperty('disabled', true)
+    await userEvent.click(screen.getByRole('button', { name: 'Page suivante' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Page suivante' }))
+    expect(changer).toHaveBeenLastCalledWith(3)
+    expect(pages()).toBe('3')
+    expect(screen.getByRole('button', { name: 'Page suivante' })).toHaveProperty('disabled', true)
+    expect(await violationsAxe()).toEqual([])
+  })
+
+  it('sans total, ne rend rien pour une seule page', () => {
+    const { container } = render(<Pagination page={1} hasMore={false} onPageChange={() => {}} />)
+    expect(container.innerHTML).toBe('')
   })
 })
 

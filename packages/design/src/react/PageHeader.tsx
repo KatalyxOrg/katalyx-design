@@ -3,7 +3,7 @@
 // actions à droite. Il remplace les en-têtes recodés dans chaque Support.
 import { ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 import { lienNatif, type RenderLink } from './lien.ts'
 
 export interface BreadcrumbItem {
@@ -47,7 +47,7 @@ export function PageHeader({
                       href: item.href,
                       className: cn(
                         'inline-flex min-h-cible items-center rounded-k text-texte-secondaire underline-offset-2 hover:text-texte hover:underline',
-                        FOCUS,
+                        focusRing,
                       ),
                       children: item.label,
                     })

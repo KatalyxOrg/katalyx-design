@@ -33,6 +33,9 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 - **Triable** (`sortable` par colonne) : l'en-tête porte un bouton ; le tri est fait par l'appelant (souvent côté serveur).
 - **Cliquable** (`onRowClick`) : toute la ligne s'ouvre à la souris ; sa première cellule devient un bouton pour le clavier.
 - **Avec ligne active** (`activeRowKey`) : la ligne de la fiche ouverte.
+- **Avec sélection** (`selection`) : une première colonne de [Cases à cocher](case-a-cocher.md), avant les données, pour les actions groupées. Chaque case est nommée par la ligne (« Sélectionner Cabinet comptable ») ; la case d'en-tête choisit tout ou rien, et passe à l'indéterminé quand une partie est choisie. La case reste hors du bouton de la ligne : une ligne cliquable s'ouvre toujours par sa première cellule de données, et un clic dans la cellule de la case ne l'ouvre pas. Le trait indicateur de la ligne active passe sur la cellule de la case.
+- **En chargement** (`loading`) : l'en-tête reste, des lignes de [Squelette](squelette.md) occupent le corps (`loadingRows`, 5 par défaut), la table se dit occupée (`aria-busy`).
+- **Vide** (`empty`) : sans ligne, ce qu'on passe (un [État vide](etat-vide.md)) s'affiche dans le cadre, sur toute la largeur, sous l'en-tête.
 
 ## États
 
@@ -41,6 +44,8 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 | Ligne au repos | `surface` |
 | Ligne survolée (cliquable) | `fond` |
 | Ligne active | `selection`, trait indicateur `accent`, première cellule en `graisse-demi-grasse` |
+| Ligne choisie (sélection) | sa case cochée ; la ligne garde son fond : choisir n'est pas ouvrir |
+| Chargement | lignes de Squelette en `surface-relevee`, case d'en-tête désactivée |
 | En-tête trié | libellé `texte`, flèche haut ou bas |
 | En-tête triable non trié | libellé `texte-secondaire`, double flèche |
 | Focus | anneau `focus` sur le bouton de tri ou de ligne |
@@ -82,6 +87,9 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À éviter** · Floor · relecture `kit-de-cartes` : une rangée de cartes égales à la place d'une Table.
 - **À faire** · Reflex · relecture : la ligne de la fiche ouverte en `activeRowKey`.
 - **À éviter** · Floor · lint `orange-en-statut` : une ligne ou une cellule orange pour dire un statut.
+- **À faire** · Reflex · relecture : la sélection multiple par `selection`, en première colonne, et la case « tout » dans l'en-tête.
+- **À éviter** · Floor · relecture : une case à cocher dans le bouton d'une ligne cliquable (élément interactif imbriqué).
+- **À faire** · Reflex · relecture : `loading` et `empty` plutôt que de remplacer toute la Table : l'en-tête et le cadre restent en place.
 
 ## Jetons consommés
 
@@ -131,4 +139,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `sort`, `onSortChange` | `{ key, direction }`, `(sort) => void` | — | le tri, tenu par l'appelant |
 | `activeRowKey` | `string \| null` | — | la ligne de la fiche ouverte |
 | `onRowClick` | `(row) => void` | — | rend les lignes cliquables |
+| `selection` | `{ selected, onChange, rowLabel, allLabel? }` | — | la colonne de cases : les clés choisies, l'appel avec les nouvelles, le nom de la case d'une ligne, celui de la case d'en-tête (« Sélectionner toutes les lignes ») |
+| `loading`, `loadingRows` | `boolean`, `number` | `false`, `5` | des lignes de squelette sous l'en-tête |
+| `empty` | `ReactNode` | — | ce qui s'affiche sur toute la largeur quand il n'y a aucune ligne |
 | `className` | `string` | — | la mise en page seulement (la hauteur qui défile) |

@@ -17,6 +17,8 @@ L'Infobulle précise un contrôle en quelques mots : le nom d'un Bouton à icôn
 - Elle ne porte jamais une information nécessaire : ce qui compte est écrit à l'écran.
 - Elle ne contient ni lien ni bouton : un contenu interactif attend la Carte flottante (P3).
 - Elle ne nomme pas son déclencheur : un Bouton à icône seule garde son `aria-label`.
+- **Sur ce qui n'est pas un contrôle** (un chiffre d'une tuile, un en-tête de groupe, un terme d'une Liste de définitions, un texte tronqué dans une Table) : elle se pose sur l'élément natif lui-même (`<span>`), qu'elle rend focalisable (`tabIndex={0}`) et qu'elle décrit (`aria-describedby`). Le texte tronqué garde sa valeur entière dans l'Infobulle.
+- **Jamais sur un Bouton désactivé** : il ne reçoit pas le focus, l'Infobulle n'y serait vue qu'à la souris. La raison d'un Bouton désactivé (« Un enregistrement est requis pour partager ») s'écrit en texte visible à côté, en `texte-secondaire`.
 
 ## Anatomie
 
@@ -68,6 +70,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Floor · lint `bouton-icone-sans-nom` : nommer un Bouton à icône seule par `aria-label`, l'Infobulle en plus.
 - **À éviter** · Reflex · relecture : un attribut `title` à la place de l'Infobulle.
 - **À faire** · Reflex · relecture : un texte court, qui précise sans répéter.
+- **À faire** · Reflex · relecture : l'aide d'un chiffre ou d'un texte tronqué sur l'élément natif lui-même, que l'Infobulle rend focalisable.
+- **À éviter** · Floor · relecture : une Infobulle sur un Bouton désactivé pour dire pourquoi il l'est ; la raison s'écrit à côté.
 - **À éviter** · Reflex · relecture : un lien ou un bouton dans une Infobulle.
 
 ## Jetons consommés
@@ -94,6 +98,6 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | Prop | Type | Défaut | Rôle |
 |---|---|---|---|
 | `content` | `string` | exigé | le texte |
-| `children` | `ReactElement` | exigé | le déclencheur |
+| `children` | `ReactElement` | exigé | le déclencheur : un contrôle, ou un élément natif qu'elle rend focalisable et décrit |
 | `side` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | le côté |
 | `open`, `defaultOpen`, `onOpenChange` | | — | l'état ouvert, s'il est tenu par l'appelant |

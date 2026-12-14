@@ -7,7 +7,7 @@
 import type { ReactNode, RefObject } from 'react'
 import { Fenetre } from './Fenetre.tsx'
 
-export type DialogSize = 'sm' | 'md' | 'lg'
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl'
 
 export interface DialogProps {
   open: boolean
@@ -25,12 +25,18 @@ export interface DialogProps {
   initialFocus?: RefObject<HTMLElement | null>
   /** Le nom du bouton Fermer. */
   closeLabel?: string
+  /**
+   * `false` : sans bouton Fermer, Échap et le voile sans effet ; seule une action du pied ferme la
+   * Fenêtre (la qualification obligatoire d'un appel). Défaut : `true`.
+   */
+  dismissible?: boolean
 }
 
 const TAILLES: Record<DialogSize, string> = {
   sm: 'max-w-[400px]',
   md: 'max-w-[560px]',
   lg: 'max-w-[720px]',
+  xl: 'max-w-[960px]',
 }
 
 export function Dialog({ open, size = 'md', ...props }: DialogProps) {

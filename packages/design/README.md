@@ -20,9 +20,23 @@ Tout est généré depuis la source des jetons du dépôt [KatalyxOrg/katalyx-de
 @import "@katalyx/design/tailwind.css";
 ```
 
-Cette ligne suffit : la feuille importe Tailwind (`tailwindcss`, à installer dans le Support, en v4) et `produit.css`, puis pose le pont. Ne pas importer `tailwindcss` une seconde fois.
+Cette ligne suffit : la feuille importe Tailwind (`tailwindcss`, à installer dans le Support, en v4) et `produit.css`, puis pose le pont. Ne pas importer `tailwindcss` une seconde fois. `produit.css` pose sur `body`, dans la couche `base`, le fond (`fond`), le texte (`texte`), la police (`police-texte`) et l'interligne du corps : les classes du Support les remplacent.
 
 Le pont vide les palettes de Tailwind : seules existent les classes des rôles (`bg-surface`, `text-texte-secondaire`, `border-trait-controle`, `text-corps`, `font-demi-grasse`, `rounded-k`, `shadow-flottant`). L'espacement est l'échelle du Socle par son cran : `p-4` vaut 16 px, `gap-9` 64 px, et rien n'existe au-delà ; `h-controle` (32 px), `h-ligne` (36 px) et `min-h-cible` (24 px) nomment les trois hauteurs ; `m-0`, `p-0` et `inset-0` gardent leur cran zéro.
+
+Chaque taille de texte pose aussi l'interligne de son rôle : `text-corps`, `text-legende` et `text-chapo` celui du corps, `text-titre-3` celui du sous-titre, `text-titre-2` et `text-titre-1` celui du titre, `text-chiffre` le serré. Un `leading-*` à côté l'emporte. Attention : `leading-6` existe encore dans Tailwind, mais il prend le 6e cran d'espacement, soit 32 px ; un interligne s'écrit `leading-corps`, `leading-titre`, `leading-sous-titre` ou `leading-serre`.
+
+Un bloc qui doit garder son thème au milieu de l'autre, l'aperçu d'un e-mail par exemple, porte l'attribut : `<div data-theme="clair" className="bg-surface">`. Les rôles y reprennent leurs valeurs claires, même dans une page sombre.
+
+## Les éléments propres à un Support Produit
+
+Un élément que le paquet n'a pas (un kanban, un lecteur audio) fusionne ses classes avec le `cn` de `@katalyx/design/react`, réglé sur les rôles du pont : le `cn` par défaut de tailwind-merge prend `text-corps` pour une couleur et le retire à côté de `text-texte`. S'il est interactif, il prend `focusRing`, l'anneau de focus de Produit.
+
+```tsx
+import { cn, focusRing } from '@katalyx/design/react'
+
+<button className={cn('rounded-k text-corps text-texte', focusRing, className)}>…</button>
+```
 
 ## Le thème d'un Support Produit
 
@@ -48,6 +62,8 @@ npx katalyx-design init --declinaison <editorial|produit>
 ```
 
 `init` écrit le script `"design:check": "katalyx-design verifier"`, les hooks PostToolUse et Stop de Claude Code dans `.claude/settings.json` (fusionnés avec ceux du Support), et `katalyx-design.json` (la Déclinaison, les règles actives, le Cliquet). On le relance à chaque montée du paquet : il ne touche qu'à ces trois entrées.
+
+Un dossier du dépôt qui n'est pas le Support (une extension de navigateur, un autre build) se déclare à la main dans `katalyx-design.json`, par une liste de chemins depuis la racine : `"hors": ["plugin/"]`. Un chemin désigne un dossier ou un fichier, jamais un motif. `verifier` et les hooks ne jugent plus ce qui est dessous, et le Cliquet y baisse à zéro. La liste se relit dans le diff comme le Cliquet : elle n'écarte jamais une partie du Support qu'on ne veut pas corriger. `init` la garde.
 
 `npm run design:check` lance le lint des règles Floor et Reflex de la Déclinaison avec le Biome du paquet, à côté de l'ESLint du Support, passé par le Cliquet ; il contrôle les Levées, et l'accord du skill (`skills-lock.json`) et du paquet. La PR qui installe les garde-fous, ou qui monte le paquet avec une règle nouvelle, absorbe l'existant : `npx katalyx-design verifier --absorber=<règle>[,<règle>…]`. Le Cliquet ne fait ensuite que baisser.
 

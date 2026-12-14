@@ -7,7 +7,7 @@
 // l'Enveloppe (`<header>`, repère `banner`) : le nom du Support et la navigation y sont rangés.
 import { Menu as IconeMenu, X } from 'lucide-react'
 import { cloneElement, type ReactElement, type ReactNode, useId, useRef, useState } from 'react'
-import { cn, FOCUS } from './cn.ts'
+import { cn, focusRing } from './cn.ts'
 import { lienNatif, type RenderLink } from './lien.ts'
 import { annulationFerme, echapFerme, useOuverture } from './ouverture.ts'
 
@@ -18,6 +18,8 @@ export interface SidebarLink {
   icon?: ReactElement
   /** La page courante. */
   current?: boolean
+  /** Ce qui attend la personne (les rappels du jour) : un nombre à droite du libellé, lu avec lui. */
+  count?: number
 }
 
 export interface SidebarSection {
@@ -41,9 +43,11 @@ export interface SidebarProps {
   closeLabel?: string
 }
 
+const nombre = new Intl.NumberFormat('fr-FR')
+
 const BOUTON_SUR_APLAT = cn(
   'inline-flex size-controle shrink-0 cursor-pointer items-center justify-center rounded-k border-0 bg-transparent text-sur-aplat hover:bg-sur-aplat/10 [&_svg]:size-5',
-  FOCUS,
+  focusRing,
 )
 
 function Navigation({
@@ -87,7 +91,7 @@ function Navigation({
                     lien.current
                       ? 'border-l-accent bg-sur-aplat/10 font-demi-grasse'
                       : 'border-l-transparent font-normale hover:bg-sur-aplat/10',
-                    FOCUS,
+                    focusRing,
                   ),
                   children: (
                     <>
@@ -96,6 +100,11 @@ function Navigation({
                           'aria-hidden': 'true',
                         })}
                       {lien.label}
+                      {lien.count ? (
+                        <span className="ml-auto min-w-5 rounded-full bg-sur-aplat/10 px-1 text-center font-texte text-legende leading-corps font-demi-grasse text-sur-aplat tabular-nums">
+                          {` ${nombre.format(lien.count)}`}
+                        </span>
+                      ) : null}
                     </>
                   ),
                 })}

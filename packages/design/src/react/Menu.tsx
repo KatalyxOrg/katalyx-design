@@ -18,6 +18,8 @@ export interface MenuActionItem {
   /** Une action destructrice : son icône prend la couleur de l'erreur. */
   danger?: boolean
   disabled?: boolean
+  /** Un texte secondaire, aligné à droite : un compte (« 12 ») ou une condition courte. */
+  detail?: string
 }
 
 export interface MenuCheckboxItem {
@@ -112,6 +114,17 @@ function Ligne({ item }: { item: MenuItem }) {
               })}
           </Repere>
           {item.label}
+          {item.detail && (
+            <span
+              className={cn(
+                'ml-auto pl-4 text-legende leading-corps text-texte-secondaire',
+                // Un compte s'aligne en chiffres tabulaires ; une phrase garde ses chiffres.
+                /^[\d\s\u202f.,]+$/.test(item.detail) && 'tabular-nums',
+              )}
+            >
+              {` ${item.detail}`}
+            </span>
+          )}
         </Base.Item>
       )
   }

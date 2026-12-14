@@ -6,6 +6,7 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from '.
 export { Card, type CardProps } from './Card.tsx'
 export { Checkbox, type CheckboxProps } from './Checkbox.tsx'
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog.tsx'
+export { cn, focusRing } from './cn.ts'
 export {
   type DefinitionItem,
   DefinitionList,
@@ -26,7 +27,7 @@ export {
 export { Notice, type NoticeProps, type NoticeTone } from './Notice.tsx'
 export { type BreadcrumbItem, PageHeader, type PageHeaderProps } from './PageHeader.tsx'
 export { Pagination, type PaginationProps } from './Pagination.tsx'
-export { Panel, type PanelProps } from './Panel.tsx'
+export { Panel, type PanelProps, type PanelSize } from './Panel.tsx'
 export { ProgressBar, type ProgressBarProps } from './ProgressBar.tsx'
 export {
   SegmentedControl,
@@ -51,6 +52,7 @@ export {
   Table,
   type TableColumn,
   type TableProps,
+  type TableSelection,
   type TableSort,
 } from './Table.tsx'
 export { type TabItem, Tabs, type TabsProps } from './Tabs.tsx'

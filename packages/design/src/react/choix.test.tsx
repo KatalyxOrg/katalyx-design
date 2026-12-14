@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { violationsAxe } from './essai.tsx'
+import { descriptionDe, violationsAxe } from './essai.tsx'
 import { SegmentedControl, StatusCounters, Tabs } from './index.ts'
 
 function OngletsDuLead() {
@@ -23,6 +23,19 @@ function OngletsDuLead() {
 }
 
 describe('Onglets', () => {
+  it('dans un corps qui défile : la liste garde sa hauteur et ne défile qu’à l’horizontale (#64)', () => {
+    render(<OngletsDuLead />)
+    const liste = screen.getByRole('tablist')
+    expect(liste.className).toContain('shrink-0')
+    expect(liste.className).toContain('overflow-x-auto')
+    expect(liste.className).toContain('overflow-y-hidden')
+    // La racine prend la hauteur de son contenu : le corps du Panneau défile, pas elle.
+    expect(liste.parentElement?.className).not.toContain('min-h-0')
+    // Le trait de la liste est une ombre intérieure, sous le soulignement de l'onglet choisi : rien
+    // ne déborde de la liste.
+    expect(screen.getByRole('tab', { name: 'Informations' }).className).not.toContain('-mb-px')
+  })
+
   it('lie chaque onglet à son panneau, et ne montre que le panneau choisi', () => {
     render(<OngletsDuLead />)
     expect(screen.getByRole('tablist', { name: 'Fiche du lead' })).toBeTruthy()
@@ -173,6 +186,37 @@ function Compteurs({ changer = () => {} }: { changer?: (v: string | null) => voi
 }
 
 describe('Compteurs de statut', () => {
+  it('une aide par compteur : en Infobulle, et en description du bouton (#60)', async () => {
+    render(
+      <StatusCounters
+        label="Filtrer par statut"
+        value={null}
+        onValueChange={() => {}}
+        items={[
+          {
+            value: 'ne-plus-appeler',
+            label: 'Ne plus appeler',
+            count: 4,
+            tone: 'error',
+            hint: 'Le lead a demandé à ne plus être appelé.',
+          },
+          { value: 'signe', label: 'Signé', count: 12, tone: 'success' },
+        ]}
+      />,
+    )
+    const compteur = screen.getByRole('button', { name: /Ne plus appeler/ })
+    expect(descriptionDe(compteur)).toBe('Le lead a demandé à ne plus être appelé.')
+    expect(screen.getByRole('button', { name: /Signé/ }).hasAttribute('aria-describedby')).toBe(
+      false,
+    )
+    await userEvent.hover(compteur)
+    // La description cachée, puis l'Infobulle ouverte.
+    await waitFor(() =>
+      expect(screen.getAllByText('Le lead a demandé à ne plus être appelé.')).toHaveLength(2),
+    )
+    expect(await violationsAxe()).toEqual([])
+  })
+
   it('chaque compteur dit son statut et son nombre, écrit à la française', () => {
     render(<Compteurs />)
     expect(screen.getByRole('group', { name: 'Filtrer par statut' })).toBeTruthy()

@@ -28,6 +28,7 @@ La mécanique :
 3. **Sans serveur** (une page statique) : le script `THEME_SCRIPT`, posé en tête de `<head>`, pose l'attribut avant le premier rendu.
 4. **Repli** : sans attribut, `produit.css` suit `prefers-color-scheme`. Avec l'attribut, il l'emporte.
 5. **Impression** : `produit.css` repasse en clair sous `@media print`, quel que soit le choix.
+6. **Bloc à thème fixe** : le même attribut posé sur un bloc (`<div data-theme="clair">`) y force son thème, quel que soit celui de la page. Il sert à l'aperçu d'un contenu écrit pour un autre support, qui garde ses propres couleurs : un e-mail, un document, une signature. Le bloc repose la couleur du texte ; il prend son fond par une classe de rôle (`bg-surface`).
 
 ## Variantes
 
@@ -67,6 +68,9 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Reflex · relecture : livrer les deux thèmes dans tout Support Produit.
 - **À éviter** · Reflex · relecture : `next-themes` ou une mécanique recodée dans le Support.
 - **À éviter** · Reflex · relecture : un `@variant dark` ou une classe `dark:` : le thème passe par les variables.
+- **À faire** · Reflex · relecture : un aperçu d'e-mail ou de document en `data-theme="clair"`, avec `bg-surface`, pour qu'il reste lisible dans une page sombre.
+- **À éviter** · Floor · lint `couleur-en-dur` : un fond blanc écrit en dur pour garder un aperçu en clair.
+- **À éviter** · Reflex · relecture : `data-theme` sur un bloc de l'interface elle-même : seul un aperçu d'un autre support garde son thème.
 
 ## Jetons consommés
 
