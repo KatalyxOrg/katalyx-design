@@ -67,19 +67,20 @@ export interface Source {
   contextes: Map<string, string[]>
 }
 
-/** L'ordre des jetons dans les fichiers de la source, parcourus en profondeur. */
-function ordre(fichiers: unknown[]): string[] {
-  const noms: string[] = []
-  const parcourir = (noeud: unknown, chemin: string[]) => {
-    if (typeof noeud !== 'object' || noeud === null) return
-    if ('$value' in noeud) noms.push(chemin.join('.'))
-    else
-      for (const [cle, enfant] of Object.entries(noeud))
-        if (!cle.startsWith('$')) parcourir(enfant, [...chemin, cle])
-  }
-  for (const f of fichiers) parcourir(f, [])
-  return [...new Set(noms)]
+/**
+ * Les chemins des jetons (les nœuds qui portent un `$value`) d'un groupe DTCG tel qu'écrit, en
+ * profondeur et dans l'ordre du fichier. Le seul parcours de la source brute de la chaîne.
+ */
+export function jetonsDe(noeud: unknown, chemin: string[] = []): string[] {
+  if (!noeud || typeof noeud !== 'object') return []
+  if ('$value' in noeud) return [chemin.join('.')]
+  return Object.entries(noeud)
+    .filter(([cle]) => !cle.startsWith('$'))
+    .flatMap(([cle, enfant]) => jetonsDe(enfant, [...chemin, cle]))
 }
+
+/** L'ordre des jetons dans les fichiers de la source, parcourus en profondeur. */
+const ordre = (fichiers: unknown[]): string[] => [...new Set(fichiers.flatMap((f) => jetonsDe(f)))]
 
 export async function lireSource(dossier: string): Promise<Source> {
   const chemin = join(dossier, RESOLVER)
