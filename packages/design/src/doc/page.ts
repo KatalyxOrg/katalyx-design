@@ -183,6 +183,9 @@ export async function verifierLaPage({
   }
   for (const schema of document.querySelectorAll('svg, [role="img"]')) {
     if (schema.parentElement?.closest('svg')) continue
+    // Une image `role="img"` est nommée par son `alt` ; sans `alt`, la boucle des images l'a relevée.
+    const alt = schema.getAttribute('alt')
+    if (schema.localName === 'img' && (alt === null || alt.trim() !== '')) continue
     if (schema.closest('[aria-hidden="true"]')) continue
     if (['presentation', 'none'].includes(schema.getAttribute('role') ?? '')) continue
     if (!nomAccessible(schema))
