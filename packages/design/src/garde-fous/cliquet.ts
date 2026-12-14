@@ -107,22 +107,23 @@ export function appliquerCliquet(
 /**
  * Les entrées qui montent par rapport à la base de la branche pour une règle déjà active à la base :
  * une entrée écrite à la main pour faire passer du code. Seule une règle que la branche active (une
- * montée du paquet) peut faire entrer son existant. Un fichier renommé emporte ses entrées : seul un
- * total qui monte trahit une entrée ajoutée.
+ * montée du paquet) peut faire entrer son existant. La comparaison se fait par paire (fichier,
+ * règle) : une infraction corrigée dans un fichier n'en paie pas une nouvelle dans un autre. Seul un
+ * fichier renommé (`renommages` : nouveau chemin → chemin à la base) emporte ses entrées.
  */
 export function entreesAjoutees(
   base: Cliquet,
   actuel: Cliquet,
   activesALaBase: string[],
+  renommages: ReadonlyMap<string, string> = new Map(),
 ): string[] {
   const actives = new Set(activesALaBase)
-  const total = (cliquet: Cliquet, regle: string) =>
-    Object.values(cliquet).reduce((n, regles) => n + (regles[regle] ?? 0), 0)
   const refus: string[] = []
   for (const [fichier, regles] of Object.entries(trierCliquet(actuel)))
     for (const [regle, compte] of Object.entries(regles)) {
-      const avant = base[fichier]?.[regle] ?? 0
-      if (actives.has(regle) && compte > avant && total(actuel, regle) > total(base, regle))
+      const ancien = renommages.get(fichier)
+      const avant = base[fichier]?.[regle] ?? (ancien ? base[ancien]?.[regle] : undefined) ?? 0
+      if (actives.has(regle) && compte > avant)
         refus.push(`${fichier} ${regle} : ${compte} au Cliquet pour ${avant} à la base`)
     }
   return refus
