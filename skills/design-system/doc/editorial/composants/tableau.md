@@ -12,7 +12,7 @@ lies: [Statut, Barre des statuts]
 
 ## Usage
 
-Montrer des faits comparables : ce que l'on sait et son statut, un budget, un planning détaillé, une comparaison de formats. L'en-tête en aplat est une Signature de la direction « Aplats » (ADR 0004).
+Montrer des faits comparables : ce que l'on sait et son statut, un budget, un planning détaillé, une comparaison de formats. L'en-tête en aplat est un trait d'Éditorial, tiré de la Signature « noir en aplats entiers » du Socle (ADR 0001, 0004).
 
 - Deux ou trois options à comparer en prose, avec une recommandation, sont une [Comparaison](comparaison.md).
 - Des paires libellé et valeur (auteur, date, version) sont des [Métadonnées](metadonnees.md).

@@ -13,7 +13,7 @@ Les douze vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des
 | `ombre-editorial` | Floor | test, relecture | Aucune ombre dans Éditorial, ni portée ni intérieure : la hiérarchie passe par l'Aplat, le filet et le blanc. Voir [Élévation](../socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0004 |
 | `rayon-editorial` | Floor | test, relecture | Aucun coin arrondi dans Éditorial : le rôle `rayon` vaut 0, pour un Aplat, une image, un Billet comme pour un bouton. Un aplat arrondi se lit comme une carte. | ADR 0004 |
 
-### Signatures d'Éditorial
+### Traits d'Éditorial
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
