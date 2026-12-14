@@ -1,0 +1,18 @@
+// degrade-ou-halo (Floor) : ni dégradé (classes `bg-gradient-*`, `bg-linear-*`, `from-*`, `via-*`,
+// ou `linear-gradient()` en ligne), ni halo (`shadow-[0_0_…]`, ombre floue sans décalage), ni orbe
+// floue (`blur-xl` et plus). Seule exception, nommée par l'ADR 0001 : le footer de katalyx.fr.
+language js
+
+or {
+  JsStringLiteralExpression() as $c,
+  JsTemplateExpression() as $c,
+  JsxString() as $c
+} where {
+  or {
+    $c <: r"(?is).*(?:linear|radial|conic)-gradient\(.*",
+    $c <: r"(?s).*(?:^|[\s`'\x22:!])(?:bg-(?:gradient-to-[trbl]{1,2}|linear-|radial|conic)|(?:from|via)-[a-z]+(?:-[0-9]{2,3})?(?:/[0-9]+)?(?:[\s`'\x22]|$)|(?:drop-)?shadow-\[0_0_|blur-(?:xl|2xl|3xl)\b|blur-\[).*",
+    $c <: r"(?is)[`'\x22]\s*(?:inset\s+)?0(?:px)?\s+0(?:px)?\s+(?:[4-9]|[1-9][0-9]+)px.*"
+  },
+  not $filename <: r".*/components/layout/site-footer\.[a-z]+$",
+  register_diagnostic(span=$c, message="degrade-ou-halo : ni dégradé, ni halo, ni néon ; un fond est un rôle plein (bg-fond, bg-aplat), voir doc/socle/regles.md", severity="error")
+}

@@ -1,0 +1,351 @@
+// Les vérifications faites dans la page, avant l'impression, sur le DOM tel que Chrome l'a mis en
+// page : 1 (polices déclarées), 2, 3, 4, 6, 9, 10, 11 et 12. `rendre.ts` l'appelle à l'écran puis
+// pour l'impression ; seule la 1 garde les fautes des deux médias, les autres ne dépendent pas du
+// média ou ne valent que pour l'impression (la 3). La 5 (réseau) est relevée par le routage de
+// Playwright, et la part de la 1 qui lit les polices réellement employées passe par le protocole de
+// Chrome (`polices.ts`).
+//
+// `verifierLaPage` est envoyée telle quelle dans la page par `page.evaluate` : elle ne doit rien
+// référencer hors de son corps.
+import type { Faute } from './verifications.ts'
+
+export interface EntreeDeLaPage {
+  /** Les familles du design system. */
+  familles: string[]
+  /** Les plages de points de code couvertes par au moins une police de la pile, triées. */
+  couverture: [number, number][]
+  /** La liste fermée des mots interdits, en minuscules, apostrophe droite. */
+  mots: string[]
+}
+
+export interface SortieDeLaPage {
+  /** Les fautes par numéro de vérification. */
+  fautes: Record<number, Faute[]>
+  /** Les éléments qui contiennent un caractère hors de la pile (sa police système en découle). */
+  cheminsDesGlyphesAbsents: string[]
+}
+
+export async function verifierLaPage({
+  familles,
+  couverture,
+  mots,
+}: EntreeDeLaPage): Promise<SortieDeLaPage> {
+  const fautes: Record<number, Faute[]> = {
+    1: [],
+    2: [],
+    3: [],
+    4: [],
+    6: [],
+    9: [],
+    10: [],
+    11: [],
+    12: [],
+  }
+  const faute = (numero: number, regle: string, message: string) =>
+    fautes[numero]?.push({ regle, message })
+
+  /** Un chemin lisible jusqu'à l'élément : `body > main > p:nth-of-type(2)`, ou `#id > …`. */
+  const chemin = (element: Element | null): string => {
+    const parties: string[] = []
+    let courant = element
+    while (courant && courant !== document.documentElement) {
+      const nom = courant.localName
+      if (courant.id) {
+        parties.unshift(`${nom}#${courant.id}`)
+        break
+      }
+      const parent: Element | null = courant.parentElement
+      const freres = parent ? [...parent.children].filter((e) => e.localName === nom) : []
+      parties.unshift(
+        freres.length > 1 ? `${nom}:nth-of-type(${freres.indexOf(courant) + 1})` : nom,
+      )
+      courant = parent
+    }
+    return parties.join(' > ') || 'html'
+  }
+  const extrait = (texte: string, index: number) => {
+    const debut = Math.max(0, index - 25)
+    const fin = Math.min(texte.length, index + 25)
+    const brut = texte.slice(debut, fin).replace(/\s+/g, ' ').trim()
+    return `« ${debut > 0 ? '…' : ''}${brut}${fin < texte.length ? '…' : ''} »`
+  }
+  const point = (c: string) =>
+    `U+${(c.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')}`
+
+  // Les nœuds de texte du document, titre compris, hors script, style et gabarits.
+  const textes: Text[] = []
+  const marcheur = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT)
+  for (let n = marcheur.nextNode(); n; n = marcheur.nextNode()) {
+    if (!n.parentElement?.closest('script, style, noscript, template')) textes.push(n as Text)
+  }
+
+  // 1. Polices déclarées : une famille hors design system, ou une police qui n'a pas pu charger.
+  const autorisees = new Set(familles)
+  for (const police of document.fonts) {
+    const famille = police.family.replace(/^["']|["']$/g, '')
+    const description = `${famille} ${police.weight} ${police.style}`
+    if (!autorisees.has(famille))
+      faute(
+        1,
+        'police-hors-design-system',
+        `@font-face « ${famille} » déclarée : seules ${familles.join(', ')} sont permises`,
+      )
+    else if (police.status === 'error')
+      faute(
+        1,
+        'police-non-chargee',
+        `la police ${description} n'a pas pu être chargée (source illisible)`,
+      )
+  }
+
+  // 2. Caractère absent des trois polices de la pile de repli, d'après leur couverture publiée.
+  const invisibles = /[\u0000-\u001f\u007f-\u009f­​-‍⁠﻿]/
+  const couvert = (code: number) => {
+    let bas = 0
+    let haut = couverture.length - 1
+    while (bas <= haut) {
+      const milieu = (bas + haut) >> 1
+      const [debut, fin] = couverture[milieu] as [number, number]
+      if (code < debut) haut = milieu - 1
+      else if (code > fin) bas = milieu + 1
+      else return true
+    }
+    return false
+  }
+  const cheminsDesGlyphesAbsents = new Set<string>()
+  for (const texte of textes) {
+    const valeur = texte.data
+    let index = 0
+    for (const c of valeur) {
+      if (!invisibles.test(c) && !couvert(c.codePointAt(0) ?? 0)) {
+        const ou = chemin(texte.parentElement)
+        cheminsDesGlyphesAbsents.add(ou)
+        faute(
+          2,
+          'glyphe-absent',
+          `« ${c} » (${point(c)}) n'existe ni dans Bricolage Grotesque, ni dans Schibsted Grotesk, ni dans JetBrains Mono : ${ou}, ${extrait(valeur, index)}`,
+        )
+      }
+      index += c.length
+    }
+  }
+
+  // 3. Page de taille fixe (diapositive, couverture) qui déborde.
+  const pages = [...document.querySelectorAll('.k-page')]
+  pages.forEach((page, i) => {
+    const cadre = page.getBoundingClientRect()
+    const debords: string[] = []
+    if (page.scrollHeight > page.clientHeight + 1)
+      debords.push(`${page.scrollHeight - page.clientHeight} px en bas`)
+    if (page.scrollWidth > page.clientWidth + 1)
+      debords.push(`${page.scrollWidth - page.clientWidth} px à droite`)
+    let fautif: Element | undefined
+    for (const enfant of page.querySelectorAll('*')) {
+      const r = enfant.getBoundingClientRect()
+      if (r.width === 0 && r.height === 0) continue
+      if (
+        r.right > cadre.right + 1 ||
+        r.bottom > cadre.bottom + 1 ||
+        r.left < cadre.left - 1 ||
+        r.top < cadre.top - 1
+      ) {
+        fautif = enfant
+        break
+      }
+    }
+    if (debords.length > 0 || fautif)
+      faute(
+        3,
+        'page-fixe-debordee',
+        `la page fixe n° ${i + 1} (${chemin(page)}) déborde${debords.length > 0 ? ` de ${debords.join(' et ')}` : ''}${fautif ? ` : ${chemin(fautif)} sort de la page` : ''}`,
+      )
+  })
+
+  // 4 et 9. Images : cassées, ou sans `alt`. Une image servie par le réseau relève de la 5.
+  for (const image of document.images) {
+    const source = image.getAttribute('src') ?? ''
+    const ou = chemin(image)
+    if (!image.hasAttribute('alt'))
+      faute(9, 'alt-manquant', `image sans attribut alt : ${ou} (alt="" si elle est décorative)`)
+    const locale = source === '' || /^(data|blob):/i.test(source)
+    if (locale && (image.naturalWidth === 0 || source === ''))
+      faute(4, 'image-cassee', `image cassée${source === '' ? ' (sans source)' : ''} : ${ou}`)
+  }
+
+  // 9. Schéma sans nom accessible : un SVG ou un `role="img"` qui n'est pas masqué.
+  const nomAccessible = (element: Element) => {
+    if ((element.getAttribute('aria-label') ?? '').trim() !== '') return true
+    const ids = (element.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)
+    if (ids.some((id) => (document.getElementById(id)?.textContent ?? '').trim() !== ''))
+      return true
+    const titre = [...element.children].find((e) => e.localName === 'title')
+    return (titre?.textContent ?? '').trim() !== ''
+  }
+  for (const schema of document.querySelectorAll('svg, [role="img"]')) {
+    if (schema.parentElement?.closest('svg')) continue
+    // Une image `role="img"` est nommée par son `alt` ; sans `alt`, la boucle des images l'a relevée.
+    const alt = schema.getAttribute('alt')
+    if (schema.localName === 'img' && (alt === null || alt.trim() !== '')) continue
+    if (schema.closest('[aria-hidden="true"]')) continue
+    if (['presentation', 'none'].includes(schema.getAttribute('role') ?? '')) continue
+    if (!nomAccessible(schema))
+      faute(
+        9,
+        'alt-manquant',
+        `schéma sans nom accessible : ${chemin(schema)} (role="img" et aria-label, ou aria-hidden="true" s'il est décoratif)`,
+      )
+  }
+
+  // 10. La langue du document.
+  if ((document.documentElement.getAttribute('lang') ?? '').trim() === '')
+    faute(10, 'lang-manquante', 'la balise <html> n’a pas d’attribut lang (lang="fr")')
+
+  // 6. Marqueur `[À compléter]`, dans le texte ou dans un attribut.
+  const marqueur = /\[\s*[àa]\s+compl[ée]ter[^\]]*\]/giu
+  for (const texte of textes) {
+    for (const m of texte.data.matchAll(marqueur))
+      faute(
+        6,
+        'a-completer-restant',
+        `marqueur ${m[0]} : ${chemin(texte.parentElement)}, ${extrait(texte.data, m.index ?? 0)}`,
+      )
+  }
+  for (const element of document.querySelectorAll('*')) {
+    if (element.closest('script, style, template')) continue
+    for (const attribut of element.attributes) {
+      for (const m of attribut.value.matchAll(marqueur))
+        faute(
+          6,
+          'a-completer-restant',
+          `marqueur ${m[0]} dans l’attribut ${attribut.name} : ${chemin(element)}`,
+        )
+    }
+  }
+
+  // 11. La Rédaction, sur le texte français hors code (amendement ADR 0015).
+  const francais = (texte: Text) => {
+    const parent = texte.parentElement
+    if (!parent || parent.closest('code, pre, kbd, samp')) return false
+    const lang = parent.closest('[lang]')?.getAttribute('lang') ?? ''
+    return /^fr\b/i.test(lang)
+  }
+  const insecables = '\u00a0\u202f'
+  const ordinaires = /[ \t\n\r]/
+  let precedent = ''
+  let guillemetOuvert: { ou: string; texte: string; index: number } | undefined
+  for (const texte of textes) {
+    const valeur = texte.data
+    const verifie = francais(texte)
+    const ou = chemin(texte.parentElement)
+    if (verifie) {
+      if (guillemetOuvert && valeur.length > 0) {
+        if (!insecables.includes(valeur[0] ?? ''))
+          faute(
+            11,
+            'typographie-francaise',
+            `espace insécable manquante après « : ${guillemetOuvert.ou}, ${extrait(guillemetOuvert.texte, guillemetOuvert.index)}`,
+          )
+        guillemetOuvert = undefined
+      }
+      for (let i = 0; i < valeur.length; i++) {
+        const c = valeur[i] as string
+        const avant = i > 0 ? (valeur[i - 1] as string) : precedent
+        const apres = valeur[i + 1] ?? ''
+        if (';:!?'.includes(c)) {
+          const mot =
+            (valeur.slice(0, i).match(/\S*$/)?.[0] ?? '') +
+            (valeur.slice(i).match(/^\S*/)?.[0] ?? '')
+          const url = /:\/\/|^www\./i.test(mot)
+          const heure = c === ':' && /\d/.test(avant) && /\d/.test(apres)
+          if (url || heure || avant === '' || insecables.includes(avant) || ';:!?'.includes(avant))
+            continue
+          faute(
+            11,
+            'typographie-francaise',
+            ordinaires.test(avant)
+              ? `espace ordinaire avant « ${c} », à remplacer par une espace insécable (U+00A0) : ${ou}, ${extrait(valeur, i)}`
+              : `espace insécable manquante avant « ${c} » : ${ou}, ${extrait(valeur, i)}`,
+          )
+        } else if ('"“”'.includes(c)) {
+          faute(
+            11,
+            'typographie-francaise',
+            `guillemet ${c} : les guillemets français sont « », avec des espaces insécables : ${ou}, ${extrait(valeur, i)}`,
+          )
+        } else if (c === '«') {
+          if (apres === '') guillemetOuvert = { ou, texte: valeur, index: i }
+          else if (!insecables.includes(apres))
+            faute(
+              11,
+              'typographie-francaise',
+              `espace insécable manquante après « : ${ou}, ${extrait(valeur, i)}`,
+            )
+        } else if (c === '»') {
+          if (!insecables.includes(avant))
+            faute(
+              11,
+              'typographie-francaise',
+              `espace insécable manquante avant » : ${ou}, ${extrait(valeur, i)}`,
+            )
+        } else if (c === '·') {
+          faute(
+            11,
+            'point-median',
+            `point médian : ni écriture inclusive ni séparateur de gabarit : ${ou}, ${extrait(valeur, i)}`,
+          )
+        }
+      }
+    } else {
+      guillemetOuvert = undefined
+    }
+    if (valeur.length > 0) precedent = valeur[valeur.length - 1] as string
+  }
+
+  // 12. Les mots interdits, sur le texte de chaque bloc : une expression coupée par un élément en
+  // ligne (`en <em>toute</em> simplicité`) reste une expression. Un texte exclu (code, autre
+  // langue) ou un bloc imbriqué sépare le texte, pour ne pas souder deux morceaux.
+  const SEPARATEUR = ' … '
+  const blocDe = (texte: Text) => {
+    let element = texte.parentElement
+    while (element && element !== document.body) {
+      if (!getComputedStyle(element).display.startsWith('inline')) return element
+      element = element.parentElement
+    }
+    return element ?? document.documentElement
+  }
+  const blocs = new Map<Element, { texte: string; francais: boolean; coupe: boolean }>()
+  let blocPrecedent: { coupe: boolean } | undefined
+  for (const texte of textes) {
+    const bloc = blocDe(texte)
+    const entree = blocs.get(bloc) ?? { texte: '', francais: false, coupe: false }
+    blocs.set(bloc, entree)
+    if (blocPrecedent && blocPrecedent !== entree) blocPrecedent.coupe = true
+    if (!francais(texte)) entree.coupe = true
+    else {
+      // Le séparateur n'est posé qu'entre deux morceaux, jamais en fin de bloc.
+      if (entree.coupe && entree.texte !== '') entree.texte += SEPARATEUR
+      entree.texte += texte.data
+      entree.francais = true
+      entree.coupe = false
+    }
+    blocPrecedent = entree
+  }
+  for (const [bloc, { texte: valeur, francais: verifie }] of blocs) {
+    if (!verifie) continue
+    const minuscule = valeur.toLowerCase().replace(/[’ʼ]/g, "'")
+    for (const expression of mots) {
+      const motif = new RegExp(
+        `(?<![\\p{L}\\p{N}])${expression.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`,
+        'gu',
+      )
+      for (const m of minuscule.matchAll(motif))
+        faute(
+          12,
+          'mots-creux',
+          `« ${valeur.slice(m.index, (m.index ?? 0) + m[0].length)} » est dans la liste des mots interdits : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
+        )
+    }
+  }
+
+  return { fautes, cheminsDesGlyphesAbsents: [...cheminsDesGlyphesAbsents] }
+}

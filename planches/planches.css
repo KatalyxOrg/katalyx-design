@@ -1,0 +1,12 @@
+/* La feuille des Planches : celle d'un Support Produit (le pont, qui porte Tailwind et produit.css),
+   et le code des Composants et des Planches comme sources. */
+@import "../packages/design/tailwind.css";
+@source "../packages/design/src/react";
+@source "./";
+
+body {
+  margin: 0;
+  background: var(--k-fond);
+  color: var(--k-texte);
+  font-family: var(--k-police-texte);
+}

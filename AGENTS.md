@@ -12,6 +12,17 @@ Docs, tickets et ADR en français.
 
 Messages de commit au format [gitmoji](https://gitmoji.dev) : un emoji Unicode en tête, puis un résumé court (ex. `✨ Ajoute les jetons de couleur`). Utiliser l'emoji Unicode, pas le shortcode.
 
+## L'usine
+
+Un workspace pnpm (ADR 0014) : la racine, privée, est l'usine (`tokens/`, `chaine/`, `docs/`, `skills/`, `assets/`) ; `packages/design/` ne contient que ce qui part sur npm (`@katalyx/design`). Node 24 (`.nvmrc`), pnpm épinglé par `packageManager`.
+
+- `pnpm verifier` : tout ce que la CI lance (Biome, typecheck, Vitest dont le test de dérive, knip). Un ticket n'est fini que si elle est verte. Une étape nouvelle s'ajoute dans `scripts/verifier.ts`.
+- `pnpm design:tokens` : après toute modification de `tokens/`, d'une Fiche de `docs/design-system/` ou de `assets/logos/`. Régénère les feuilles et les logos du paquet, les colonnes de valeurs des Fiches et `skills/design-system/doc/`. N'écrit rien si un contrôle échoue.
+- `pnpm polices` : seulement quand une police de `assets/polices/` ou `chaine/polices/polices.py` change (demande `uv`).
+- `pnpm release <x.y.z>` : aligne la version, régénère, vérifie, commite `🔖 vX.Y.Z` et pose le tag, sans rien pousser.
+
+Les sorties générées (`packages/design/*.css`, `polices/`, `logos/`, la copie de la doc) ne se modifient jamais à la main : le test de dérive les refuse.
+
 ## Agent skills
 
 ### Issue tracker

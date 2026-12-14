@@ -1,0 +1,34 @@
+// mots-creux (Floor) : aucun mot de la liste fermée des mots creux et du registre IA, en mot entier,
+// sans égard à la casse, l'apostrophe droite ou courbe. La liste est la copie de celle de la Fiche
+// Rédaction (doc/socle/fondations/redaction.md) : un test du dépôt katalyx-design échoue si elles
+// divergent. Les expressions sont dans l'alternative ci-dessous, une par branche.
+// Le texte d'interface : le texte JSX, les props de texte (`title`, `aria-label`, `placeholder`,
+// `alt`, `label`) et le premier argument de `toast()`, et nulle part ailleurs (ADR 0015).
+language js
+
+or {
+  JsxText() as $t,
+  JsxAttribute(name=$n, initializer=JsxAttributeInitializerClause(value=$v)) where {
+    $n <: r"title|aria-label|placeholder|alt|label",
+    $v <: or {
+      JsxString() as $t,
+      JsxExpressionAttributeValue(expression=$t)
+    },
+    $t <: or {
+      JsxString(),
+      JsStringLiteralExpression(),
+      JsTemplateExpression()
+    }
+  },
+  JsCallExpression(callee=$f, arguments=JsCallArguments(args=$args)) where {
+    $f <: r"toast(?:\.[a-z]+)?",
+    $args <: [$t, ...],
+    $t <: or {
+      JsStringLiteralExpression(),
+      JsTemplateExpression()
+    }
+  }
+} where {
+  $t <: r"(?is).*\b(?:découvrez|découvre|en\s+toute\s+simplicité|puissant|puissante|puissants|puissantes|sans\s+couture|de\s+nouvelle\s+génération|révolutionner|révolutionnaire|booster|propulser|libérer\s+le\s+potentiel|n['’]hésitez\s+pas|il\s+convient\s+de|dans\s+un\s+contexte\s+de|dans\s+le\s+paysage\s+actuel|il\s+est\s+important\s+de\s+noter|il\s+est\s+essentiel\s+de\s+noter|plongeons|à\s+l['’]ère\s+du\s+numérique|en\s+constante\s+évolution|en\s+conclusion)\b.*",
+  register_diagnostic(span=$t, message="mots-creux : mot de la liste fermée des mots creux et du registre IA ; dire le fait concret, voir doc/socle/fondations/redaction.md", severity="error")
+}

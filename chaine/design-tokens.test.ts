@@ -1,0 +1,499 @@
+// Seam 1 de la spec #23 : `pnpm design:tokens`. À partir d'une source DTCG copiée dans un dossier
+// d'essai (la vraie, puis faussée exprès), on juge les fichiers produits et les contrôles qui
+// refusent d'écrire. Le test de dérive, sur le dépôt lui-même, est dans `derive.test.ts`.
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { designTokens } from './usine.ts'
+
+const DEPOT = join(import.meta.dirname, '..')
+
+/** Un dépôt d'essai : la vraie source des jetons, sans doc, sans logos, sans polices. */
+function essai(): string {
+  const racine = mkdtempSync(join(tmpdir(), 'katalyx-usine-'))
+  cpSync(join(DEPOT, 'tokens'), join(racine, 'tokens'), { recursive: true })
+  return racine
+}
+
+const lire = (racine: string, chemin: string) => readFileSync(join(racine, chemin), 'utf8')
+const ecrireFichier = (racine: string, chemin: string, contenu: string) => {
+  mkdirSync(dirname(join(racine, chemin)), { recursive: true })
+  writeFileSync(join(racine, chemin), contenu)
+}
+
+/** Modifie un fichier JSON de la source d'essai. */
+function fausser(racine: string, fichier: string, modifier: (json: any) => void) {
+  const chemin = join(racine, 'tokens', fichier)
+  const json = JSON.parse(readFileSync(chemin, 'utf8'))
+  modifier(json)
+  writeFileSync(chemin, JSON.stringify(json))
+}
+
+const SORTIES = ['produit.css', 'tailwind.css', 'editorial.css'].map((f) => `packages/design/${f}`)
+
+/**
+ * Compile `tailwind.css` tel quel, comme la feuille unique d'un Support (récit 68) : `tailwindcss`
+ * se résout vers le paquet installé, un chemin relatif vers le dossier de la feuille. Le `@source`
+ * est retiré : les classes à produire sont données à `build`.
+ */
+async function compilerLePont(racine: string) {
+  const { compile } = await import('tailwindcss')
+  const tailwind = join(DEPOT, 'node_modules/tailwindcss')
+  const dossier = join(racine, 'packages/design')
+  const feuille = lire(racine, 'packages/design/tailwind.css').replace(/@source[^;]*;/, '')
+  return compile(feuille, {
+    base: dossier,
+    loadStylesheet: async (id: string, depuis: string) => {
+      const chemin = id.startsWith('tailwindcss')
+        ? join(
+            tailwind,
+            id === 'tailwindcss' ? 'index.css' : `${id.slice('tailwindcss/'.length)}.css`,
+          )
+        : join(depuis, id)
+      return { path: chemin, base: dirname(chemin), content: readFileSync(chemin, 'utf8') }
+    },
+  })
+}
+
+describe('pnpm design:tokens : les sorties', () => {
+  it('écrit produit.css, tailwind.css et editorial.css dans le paquet', async () => {
+    const racine = essai()
+    const resultat = await designTokens(racine)
+    expect(resultat.fautes).toEqual([])
+    for (const chemin of SORTIES) expect(existsSync(join(racine, chemin))).toBe(true)
+  })
+
+  it('produit.css : les rôles en clair sous :root, en hex, jamais un primitif', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const racineClaire = /:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(racineClaire).toContain('--k-fond: #f8f5f4;')
+    expect(racineClaire).toContain('--k-texte: #161110;')
+    expect(racineClaire).toContain('--k-accent: #e85431;')
+    expect(racineClaire).toContain('--k-sur-accent: #161110;')
+    expect(racineClaire).toContain('--k-accent-texte: #b53a1c;')
+    expect(racineClaire).toContain('--k-rayon: 4px;')
+    expect(racineClaire).toContain('--k-police-texte: "Schibsted Grotesk";')
+    expect(css).not.toMatch(/--k-couleur|--k-police\.|--k-dimension|oklch/)
+  })
+
+  it('produit.css : le sombre ne reprend que ce qui change, sous l’attribut et sous Système', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const attribut = /:root\[data-theme="sombre"\] \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(attribut).toContain('color-scheme: dark;')
+    expect(attribut).toContain('--k-fond: #251f1d;')
+    expect(attribut).toContain('--k-surface-relevee: #524b49;')
+    expect(attribut).toContain('--k-accent-texte: #fb906a;')
+    expect(attribut).toContain('--k-erreur: #e7809b;')
+    // L'orange et l'aplat ne changent pas en sombre : ils ne sont pas réécrits.
+    expect(attribut).not.toContain('--k-accent:')
+    expect(attribut).not.toContain('--k-aplat:')
+    const systeme =
+      /@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="clair"\]\) \{([^}]*)\}/.exec(
+        css,
+      )?.[1] ?? ''
+    const net = (t: string) => t.replace(/\s+/g, ' ').trim()
+    expect(net(systeme)).toBe(net(attribut))
+  })
+
+  it('produit.css : l’impression reste en clair quel que soit le thème', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const impression = /@media print \{([\s\S]*)\}\s*$/.exec(css)?.[1] ?? ''
+    expect(impression).toContain('color-scheme: light;')
+    expect(impression).toContain('--k-fond: #f8f5f4;')
+    expect(impression).toContain('--k-accent-texte: #b53a1c;')
+  })
+
+  it('produit.css : l’ombre du flottant en clair, aucune en sombre (#26, ELE-1)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const racineClaire = /:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(racineClaire).toContain('--k-ombre-flottant: 0 2px 8px 0 rgba(22, 17, 16, 0.16);')
+    const attribut = /:root\[data-theme="sombre"\] \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(attribut).toContain('--k-ombre-flottant: none;')
+    expect(attribut).toContain('--k-focus: #fb906a;')
+    expect(attribut).toContain('--k-selection: #3a221b;')
+    expect(attribut).toContain('--k-trait-flottant: #6b6463;')
+  })
+
+  it('produit.css : en mouvement réduit, les durées moyenne et lente tombent à 0 (#26, MOU-3)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const racineClaire = /:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(racineClaire).toContain('--k-duree-rapide: 100ms;')
+    expect(racineClaire).toContain('--k-duree-lente: 280ms;')
+    expect(racineClaire).toContain('--k-courbe-entree: cubic-bezier(0.2, 0, 0, 1);')
+    const reduit =
+      /@media \(prefers-reduced-motion: reduce\) \{\s*:root \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(reduit).toContain('--k-duree-moyenne: 0s;')
+    expect(reduit).toContain('--k-duree-lente: 0s;')
+    // Le fondu d'opacité de `duree.rapide` reste permis.
+    expect(reduit).not.toContain('--k-duree-rapide')
+  })
+
+  it('editorial.css : les rôles d’Éditorial en clair seulement, sans mise en page', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/editorial.css')
+    expect(css).toContain('--k-fond: #fdfcfc;')
+    expect(css).toContain('--k-rayon: 0;')
+    expect(css).not.toMatch(/sombre|dark|@page|--k-surface/)
+  })
+
+  it('tailwind.css : un pont @theme inline qui vide les namespaces par défaut et porte son @source', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/tailwind.css')
+    expect(css).toContain('@source "./dist/react";')
+    expect(css).toContain('@theme inline {')
+    expect(css).toContain('--color-*: initial;')
+    expect(css).toContain('--color-fond: var(--k-fond);')
+    expect(css).toContain('--font-titre: var(--k-police-titre);')
+    expect(css).not.toMatch(/@variant dark|#[0-9a-f]{6}/)
+  })
+
+  it('tailwind.css seul suffit : il importe Tailwind et les variables de Produit (récit 68)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = (await compilerLePont(racine)).build(['bg-fond', 'p-4'])
+    // Le preflight de Tailwind, les variables de produit.css, en clair et en sombre, et le pont.
+    expect(css).toContain('box-sizing: border-box')
+    expect(css).toMatch(/:root \{[^}]*--k-fond: #f8f5f4;/)
+    expect(css).toContain(':root[data-theme="sombre"]')
+    expect(css).toMatch(/\.bg-fond \{\s*background-color: var\(--k-fond\)/)
+    expect(css).toMatch(/\.p-4 \{\s*padding: var\(--k-espace-4\)/)
+  })
+
+  it('tailwind.css, compilé par Tailwind : bg-blue-500 ne produit rien, bg-fond suit la variable', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const compilateur = await compilerLePont(racine)
+    const css = compilateur.build([
+      'bg-blue-500',
+      'text-white',
+      'bg-fond',
+      'font-titre',
+      'rounded-k',
+      'shadow-flottant',
+      'ease-entree',
+      'shadow-lg',
+    ])
+    expect(css).not.toMatch(/\.bg-blue-500|\.text-white/)
+    expect(css).toMatch(/\.bg-fond \{\s*background-color: var\(--k-fond\)/)
+    expect(css).toMatch(/\.font-titre \{\s*font-family: var\(--k-police-titre\)/)
+    expect(css).toMatch(/\.rounded-k \{\s*border-radius: var\(--k-rayon\)/)
+    expect(css).toMatch(/\.shadow-flottant \{[^}]*var\(--k-ombre-flottant\)/)
+    expect(css).toMatch(/\.ease-entree \{[^}]*var\(--k-courbe-entree\)/)
+    expect(css).not.toMatch(/\.shadow-lg/)
+  })
+
+  it('tailwind.css, compilé : l’espacement, la typographie et la rotation de Produit (#31)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const compilateur = await compilerLePont(racine)
+    const css = compilateur.build([
+      'p-4',
+      'm-0',
+      'inset-y-0',
+      'gap-9',
+      'p-10',
+      'h-controle',
+      'h-ligne',
+      'min-h-cible',
+      'text-corps',
+      'text-titre-1',
+      'text-lg',
+      'leading-corps',
+      'font-demi-grasse',
+      'font-medium',
+      'tracking-titre',
+      'bg-voile',
+      'border-trait-controle',
+      'bg-surface-flottante',
+      'animate-tourner',
+      'animate-spin',
+    ])
+    // L'échelle du Socle par son cran : `p-4` vaut 16 px, et rien n'existe au-delà du 9e cran.
+    expect(css).toMatch(/\.p-4 \{\s*padding: var\(--k-espace-4\)/)
+    expect(css).toMatch(/\.gap-9 \{\s*gap: var\(--k-espace-9\)/)
+    expect(css).not.toMatch(/\.p-10/)
+    // Le cran zéro existe : sans lui, `m-0`, `p-0`, `inset-0` ne produiraient rien.
+    expect(css).toMatch(/\.m-0 \{\s*margin: 0px/)
+    expect(css).toMatch(/\.inset-y-0 \{\s*inset-block: 0px/)
+    expect(css).toMatch(/\.h-controle \{\s*height: var\(--k-hauteur-controle\)/)
+    expect(css).toMatch(/\.h-ligne \{\s*height: var\(--k-hauteur-ligne\)/)
+    expect(css).toMatch(/\.min-h-cible \{\s*min-height: var\(--k-cible-minimale\)/)
+    expect(css).toMatch(/\.text-corps \{\s*font-size: var\(--k-taille-corps\)/)
+    expect(css).toMatch(/\.text-titre-1 \{\s*font-size: var\(--k-taille-titre-1\)/)
+    expect(css).not.toMatch(/\.text-lg|\.font-medium|\.animate-spin/)
+    expect(css).toMatch(/\.leading-corps \{[^}]*line-height: var\(--k-interligne-corps\)/)
+    expect(css).toMatch(/\.font-demi-grasse \{[^}]*font-weight: var\(--k-graisse-demi-grasse\)/)
+    // Le crénage sort sans unité, comme dans la source et dans Éditorial : le pont le multiplie par 1em.
+    expect(css).toMatch(
+      /\.tracking-titre \{[^}]*letter-spacing: calc\(var\(--k-crenage-titre\) \* 1em\)/,
+    )
+    expect(css).toMatch(/\.bg-voile \{\s*background-color: var\(--k-voile\)/)
+    expect(css).toMatch(/\.border-trait-controle \{\s*border-color: var\(--k-trait-controle\)/)
+    expect(css).toMatch(/\.bg-surface-flottante \{/)
+    expect(css).toMatch(/\.animate-tourner \{[^}]*animation:/)
+    expect(css).toMatch(/@keyframes tourner/)
+
+    // Les tailles de texte sortent en rem (WCAG 1.4.4), le crénage sans unité, l'espacement en px.
+    const produit = lire(racine, 'packages/design/produit.css')
+    expect(produit).toContain('--k-taille-corps: 0.8125rem;')
+    expect(produit).toContain('--k-crenage-titre: -0.02;')
+    expect(produit).toContain('--k-espace-4: 16px;')
+    expect(produit).toContain('--k-interligne-corps: 1.45;')
+    expect(produit).toContain('--k-graisse-demi-grasse: 600;')
+  })
+
+  it('n’émet jamais la permutation (Éditorial, sombre)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    // Les valeurs sombres de Produit n'atteignent jamais la feuille d'Éditorial.
+    const editorial = lire(racine, 'packages/design/editorial.css')
+    for (const sombre of ['#251f1d', '#38312f', '#fb906a', '#e7809b', '#79c685'])
+      expect(editorial).not.toContain(sombre)
+  })
+})
+
+describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
+  async function refuse(racine: string, faute: RegExp) {
+    const resultat = await designTokens(racine)
+    expect(resultat.fautes.join('\n')).toMatch(faute)
+    expect(resultat.ecrits).toEqual([])
+    for (const chemin of SORTIES) expect(existsSync(join(racine, chemin))).toBe(false)
+  }
+
+  it('un nom hors du français ASCII en kebab-case', async () => {
+    const racine = essai()
+    fausser(racine, 'produit.tokens.json', (j) => {
+      j.texteFort = j.texte
+    })
+    await refuse(racine, /texteFort : nom hors du français ASCII en kebab-case/)
+  })
+
+  it('un rôle sans $description, sans usage ou sans eviter', async () => {
+    const racine = essai()
+    fausser(racine, 'editorial.tokens.json', (j) => {
+      delete j.fond.$description
+      delete j.texte.$extensions['fr.katalyx.design'].eviter
+    })
+    await refuse(racine, /fond : \$description absente[\s\S]*texte : eviter absent/)
+  })
+
+  it('une couleur hors sRGB ou sans hex', async () => {
+    const racine = essai()
+    fausser(racine, 'socle.tokens.json', (j) => {
+      delete j.couleur.orange.aplat.$value.hex
+    })
+    await refuse(racine, /couleur\.orange\.aplat : couleur hors sRGB ou sans hex/)
+  })
+
+  it('un rôle de couleur de Produit sans valeur sombre écrite à la main', async () => {
+    const racine = essai()
+    fausser(racine, 'produit-sombre.tokens.json', (j) => {
+      delete j.surface
+    })
+    await refuse(racine, /surface : sans valeur sombre dans produit-sombre\.tokens\.json/)
+  })
+
+  it('une paire de contraste sous son seuil, dans le thème fautif', async () => {
+    const racine = essai()
+    fausser(racine, 'produit-sombre.tokens.json', (j) => {
+      j['texte-secondaire'].$value = '{couleur.neutre.600}'
+    })
+    await refuse(racine, /texte-secondaire sur surface \(sombre, produit\) : [\d.]+:1 sous 4\.5:1/)
+  })
+
+  it('un rôle de couleur sans paires de contraste déclarées', async () => {
+    const racine = essai()
+    fausser(racine, 'editorial.tokens.json', (j) => {
+      delete j.trait.$extensions['fr.katalyx.design'].contraste
+    })
+    await refuse(racine, /trait : paires de contraste non déclarées/)
+  })
+
+  it('une valeur sombre pour un jeton d’Éditorial : la permutation est exclue', async () => {
+    const racine = essai()
+    fausser(racine, 'editorial.tokens.json', (j) => {
+      j['texte-editorial'] = j.texte
+    })
+    fausser(racine, 'produit-sombre.tokens.json', (j) => {
+      j['texte-editorial'] = { $value: '{couleur.neutre.50}' }
+    })
+    await refuse(
+      racine,
+      /texte-editorial : valeur sombre d’un jeton d’Éditorial, permutation exclue/,
+    )
+  })
+
+  it('un primitif noir ou blanc pur dans la source', async () => {
+    const racine = essai()
+    fausser(racine, 'socle.tokens.json', (j) => {
+      j.couleur.neutre['0'].$value = {
+        colorSpace: 'srgb',
+        components: [1, 1, 1],
+        alpha: 1,
+        hex: '#ffffff',
+      }
+    })
+    await refuse(racine, /couleur\.neutre\.0 : noir ou blanc purs \(noir-ou-blanc-purs\)/)
+  })
+
+  it('une Fiche qui nomme un jeton absent de la source', async () => {
+    const racine = essai()
+    ecrireFichier(
+      racine,
+      'docs/design-system/socle/fondations/couleur.md',
+      '<!-- jetons:debut neutres -->\n| Jeton | Valeur |\n|---|---|\n| `couleur.neutre.25` | ? |\n<!-- jetons:fin -->\n',
+    )
+    await refuse(
+      racine,
+      /couleur\.md : neutres : `couleur\.neutre\.25` n’est pas un jeton de la source/,
+    )
+  })
+})
+
+describe('pnpm design:tokens : la doc', () => {
+  it('réécrit les colonnes de valeurs entre les balises, sans toucher au texte rédigé', async () => {
+    const racine = essai()
+    const fiche = [
+      '# Couleur',
+      '',
+      'Valeur hors balises : `#000000`.',
+      '',
+      '<!-- jetons:debut roles -->',
+      '| Jeton | Clair | Sombre | Usage |',
+      '|---|---|---|---|',
+      '| `texte` | ? | ? | texte courant, rédigé |',
+      '<!-- jetons:fin -->',
+      '',
+    ].join('\n')
+    ecrireFichier(racine, 'docs/design-system/produit/fondations/couleur.md', fiche)
+    ecrireFichier(
+      racine,
+      'docs/design-system/socle/fondations/rayon.md',
+      '<!-- jetons:debut rayons -->\n| Jeton | Valeur |\n|---|---|\n| `dimension.rayon-petit` | ? |\n<!-- jetons:fin -->\n',
+    )
+    await designTokens(racine)
+    expect(lire(racine, 'docs/design-system/produit/fondations/couleur.md')).toBe(
+      fiche.replace('| `texte` | ? | ? |', '| `texte` | `#161110` | `#f8f5f4` |'),
+    )
+    expect(lire(racine, 'docs/design-system/socle/fondations/rayon.md')).toContain(
+      '| `dimension.rayon-petit` | 4 px |',
+    )
+  })
+
+  it('une Fiche du Socle nomme les primitifs de toutes les Fondations, qui ne sortent jamais en variable', async () => {
+    const racine = essai()
+    const lignes = [
+      'duree.rapide',
+      'courbe.entree',
+      'graisse.normale',
+      'interligne.corps',
+      'ombre.flottant',
+    ]
+    ecrireFichier(
+      racine,
+      'docs/design-system/socle/fondations/mouvement.md',
+      `<!-- jetons:debut divers -->\n| Jeton | Valeur |\n|---|---|\n${lignes.map((n) => `| \`${n}\` | ? |`).join('\n')}\n<!-- jetons:fin -->\n`,
+    )
+    expect((await designTokens(racine)).fautes).toEqual([])
+    const fiche = lire(racine, 'docs/design-system/socle/fondations/mouvement.md')
+    expect(fiche).toContain('| `duree.rapide` | 100 ms |')
+    expect(fiche).toContain('| `courbe.entree` | `cubic-bezier(0.2, 0, 0, 1)` |')
+    expect(fiche).toContain('| `graisse.normale` | 400 |')
+    expect(fiche).toContain('| `interligne.corps` | 1.45 |')
+    expect(fiche).toContain('| `ombre.flottant` | `0 2px 8px 0 rgba(22, 17, 16, 0.16)` |')
+    for (const sortie of SORTIES)
+      expect(lire(racine, sortie)).not.toMatch(/--k-(duree|courbe|graisse|interligne|ombre)\./)
+  })
+
+  it('calcule les ratios d’un tableau de paires de contraste, et dit si la paire tient son seuil', async () => {
+    const racine = essai()
+    const fiche = [
+      '<!-- jetons:debut contraste -->',
+      '| Jeton | Sur | Seuil | Ratio | Tient | Emploi |',
+      '|---|---|---|---|---|---|',
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.900` | 4,5:1 | ? | ? | texte orange sur le fond sombre |',
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.700` | 4,5:1 | ? | ? | rédigé |',
+      '| `couleur.orange.aplat` | `couleur.neutre.0` | 3:1 | ? | ? | rédigé |',
+      '<!-- jetons:fin -->',
+      '',
+    ].join('\n')
+    ecrireFichier(racine, 'docs/design-system/socle/fondations/couleur.md', fiche)
+    expect((await designTokens(racine)).fautes).toEqual([])
+    const ecrite = lire(racine, 'docs/design-system/socle/fondations/couleur.md')
+    // Ratios calculés à part (WCAG 2), tronqués au centième : jamais arrondis vers le haut.
+    expect(ecrite).toContain(
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.900` | 4,5:1 | 7,19:1 | oui | texte orange sur le fond sombre |',
+    )
+    expect(ecrite).toContain(
+      '| `couleur.orange.texte-sombre` | `couleur.neutre.700` | 4,5:1 | 3,77:1 | non | rédigé |',
+    )
+    expect(ecrite).toContain(
+      '| `couleur.orange.aplat` | `couleur.neutre.0` | 3:1 | 3,57:1 | oui | rédigé |',
+    )
+  })
+
+  it('une paire de contraste sur un jeton inconnu, ou sans seuil lisible', async () => {
+    const racine = essai()
+    ecrireFichier(
+      racine,
+      'docs/design-system/socle/fondations/couleur.md',
+      '<!-- jetons:debut contraste -->\n| Jeton | Sur | Seuil | Ratio | Tient |\n|---|---|---|---|---|\n| `couleur.neutre.950` | `couleur.neutre.25` | 4,5:1 | ? | ? |\n| `couleur.neutre.950` | `couleur.neutre.0` | beaucoup | ? | ? |\n<!-- jetons:fin -->\n',
+    )
+    const { fautes, ecrits } = await designTokens(racine)
+    expect(fautes.join('\n')).toMatch(
+      /contraste : `couleur\.neutre\.25` n’est pas un jeton de la source/,
+    )
+    expect(fautes.join('\n')).toMatch(/contraste : seuil « beaucoup » illisible/)
+    expect(ecrits).toEqual([])
+  })
+
+  it('copie la doc dans le skill design-system, et retire ce qui n’y est plus', async () => {
+    const racine = essai()
+    ecrireFichier(racine, 'docs/design-system/socle/regles.md', '# Règles du Socle\n')
+    ecrireFichier(racine, 'skills/design-system/doc/ancienne.md', 'retirée\n')
+    ecrireFichier(racine, 'skills/design-system/SKILL.md', '---\nname: design-system\n---\n')
+    await designTokens(racine)
+    expect(lire(racine, 'skills/design-system/doc/socle/regles.md')).toBe('# Règles du Socle\n')
+    expect(existsSync(join(racine, 'skills/design-system/doc/ancienne.md'))).toBe(false)
+    expect(lire(racine, 'skills/design-system/SKILL.md')).toContain('name: design-system')
+  })
+
+  it('ne plante pas sans doc ni skill', async () => {
+    const racine = essai()
+    const resultat = await designTokens(racine)
+    expect(resultat.fautes).toEqual([])
+    expect(existsSync(join(racine, 'skills'))).toBe(false)
+  })
+})
+
+describe('pnpm design:tokens : les logos déclinés', () => {
+  it('écrit les SVG déclinés, aux identifiants internes uniques, et le PNG des e-mails sur papier', async () => {
+    const racine = essai()
+    cpSync(join(DEPOT, 'assets/logos'), join(racine, 'assets/logos'), { recursive: true })
+    await designTokens(racine)
+    const noir = lire(racine, 'packages/design/logos/symbole-noir.svg')
+    const blanc = lire(racine, 'packages/design/logos/symbole-blanc.svg')
+    const ids = (svg: string) => [...svg.matchAll(/id="([^"]+)"/g)].map((m) => m[1])
+    expect(ids(noir)).not.toEqual([])
+    expect(ids(noir).filter((id) => ids(blanc).includes(id))).toEqual([])
+    for (const id of ids(noir)) expect(noir).toContain(`url(#${id})`)
+    const png = readFileSync(join(racine, 'packages/design/logos/logo-email.png'))
+    expect(png.subarray(1, 4).toString()).toBe('PNG')
+    // Largeur 320 px (affiché à 160 px, au-dessus du minimum de 140 px), sans transparence.
+    expect(png.readUInt32BE(16)).toBe(320)
+    expect(png[25]).toBe(2)
+  })
+})

@@ -1,0 +1,12 @@
+{
+  // Les Planches et leur suite de captures : du TSX pour le navigateur, lu par esbuild et par
+  // Playwright. Elles typent aussi les sources des Composants qu'elles importent.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    // La démonstration importe le paquet comme un Support ; le typage lit ses sources.
+    "paths": { "@katalyx/design/react": ["../packages/design/src/react/index.ts"] }
+  },
+  "include": ["."]
+}

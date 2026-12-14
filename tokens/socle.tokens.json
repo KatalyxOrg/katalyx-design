@@ -1,0 +1,635 @@
+{
+  "couleur": {
+    "$type": "color",
+    "$description": "Les couleurs primitives du Socle (ADR 0002 et ses amendements). Une Déclinaison les choisit par un rôle, elle n’en crée aucune.",
+    "neutre": {
+      "0": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9922, 0.9882, 0.9882],
+          "alpha": 1,
+          "hex": "#fdfcfc"
+        }
+      },
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.9608, 0.9569],
+          "alpha": 1,
+          "hex": "#f8f5f4"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9412, 0.9294, 0.9255],
+          "alpha": 1,
+          "hex": "#f0edec"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8902, 0.8706, 0.8667],
+          "alpha": 1,
+          "hex": "#e3dedd"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7961, 0.7765, 0.7725],
+          "alpha": 1,
+          "hex": "#cbc6c5"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6627, 0.6392, 0.6353],
+          "alpha": 1,
+          "hex": "#a9a3a2"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5333, 0.5098, 0.502],
+          "alpha": 1,
+          "hex": "#888280"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4196, 0.3922, 0.3882],
+          "alpha": 1,
+          "hex": "#6b6463"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3216, 0.2941, 0.2863],
+          "alpha": 1,
+          "hex": "#524b49"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2196, 0.1922, 0.1843],
+          "alpha": 1,
+          "hex": "#38312f"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1451, 0.1216, 0.1137],
+          "alpha": 1,
+          "hex": "#251f1d"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0863, 0.0667, 0.0627],
+          "alpha": 1,
+          "hex": "#161110"
+        }
+      },
+      "$description": "La rampe des neutres, du papier (0) à l’encre (950) : douze pas en OKLCH à la teinte de l’orange (34,5°)."
+    },
+    "orange": {
+      "$description": "L’orange de Katalyx (ADR 0002, 0005).",
+      "aplat": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9098, 0.3294, 0.1922],
+          "alpha": 1,
+          "hex": "#e85431"
+        },
+        "$description": "L’orange des aplats et des actions ; jamais en texte sur le papier (3,6:1)."
+      },
+      "texte-clair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7098, 0.2275, 0.1098],
+          "alpha": 1,
+          "hex": "#b53a1c"
+        },
+        "$description": "Le texte orange sur un fond clair."
+      },
+      "texte-sombre": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.5647, 0.4157],
+          "alpha": 1,
+          "hex": "#fb906a"
+        },
+        "$description": "Le texte orange sur un fond sombre (40°)."
+      }
+    },
+    "erreur": {
+      "clair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6941, 0.1412, 0.2314],
+          "alpha": 1,
+          "hex": "#b1243b"
+        }
+      },
+      "sombre": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9059, 0.502, 0.6078],
+          "alpha": 1,
+          "hex": "#e7809b"
+        }
+      }
+    },
+    "succes": {
+      "clair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1843, 0.4196, 0.2275],
+          "alpha": 1,
+          "hex": "#2f6b3a"
+        }
+      },
+      "sombre": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4745, 0.7765, 0.5216],
+          "alpha": 1,
+          "hex": "#79c685"
+        }
+      }
+    },
+    "attention": {
+      "clair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5725, 0.3765, 0.0431],
+          "alpha": 1,
+          "hex": "#92600b"
+        }
+      },
+      "sombre": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9412, 0.7059, 0.3922],
+          "alpha": 1,
+          "hex": "#f0b464"
+        }
+      }
+    },
+    "info": {
+      "clair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.3059, 0.6275],
+          "alpha": 1,
+          "hex": "#1e4ea0"
+        }
+      },
+      "sombre": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5216, 0.6863, 0.9569],
+          "alpha": 1,
+          "hex": "#85aff4"
+        }
+      }
+    },
+    "selection": {
+      "$description": "Le fond de l’élément sélectionné de Produit (ligne ouverte, ligne active), avec le trait indicateur orange (#26, COU-1).",
+      "clair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9882, 0.9216, 0.902],
+          "alpha": 1,
+          "hex": "#fcebe6"
+        }
+      },
+      "sombre": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2275, 0.1333, 0.1059],
+          "alpha": 1,
+          "hex": "#3a221b"
+        }
+      }
+    },
+    "voile": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0863, 0.0667, 0.0627],
+        "hex": "#161110",
+        "alpha": 0.35
+      },
+      "$description": "Le voile derrière une Fenêtre ou un Panneau modal : l’encre à 35 % (relevé, PR:l.149)."
+    }
+  },
+  "police": {
+    "$type": "fontFamily",
+    "$description": "Les trois polices du Socle (ADR 0002), libres (OFL), livrées par le paquet, et la pile du système des e-mails.",
+    "titre": {
+      "$value": ["Bricolage Grotesque"],
+      "$description": "Les titres."
+    },
+    "texte": {
+      "$value": ["Schibsted Grotesk"],
+      "$description": "Le texte, et les chiffres tabulaires de Produit."
+    },
+    "code": {
+      "$value": ["JetBrains Mono"],
+      "$description": "Le code et les identifiants seulement."
+    },
+    "systeme": {
+      "$value": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "La pile des polices du système, réservée aux e-mails : l’exception nommée à la Signature typographique (ADR 0001, 0012). Proposition à arbitrer (EML-1)."
+    }
+  },
+  "dimension": {
+    "$type": "dimension",
+    "$description": "Les mesures primitives du Socle, en px (DTCG ne type une dimension qu’en px ou en rem ; 1 mm = 3,78 px, 1 pt = 1,33 px). Les valeurs hors ADR ont été arbitrées en #26.",
+    "rayon-aucun": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Aucun rayon : les aplats, et toute Éditorial (ADR 0004)."
+    },
+    "rayon-petit": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Le rayon des contrôles, champs et conteneurs de Produit (ADR 0005)."
+    },
+    "espace-1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Écart entre une icône et son libellé."
+    },
+    "espace-2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Écart entre deux contrôles ; retrait d’une cellule."
+    },
+    "espace-3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Retrait horizontal d’un contrôle ou d’une cellule."
+    },
+    "espace-4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Retrait d’un bloc ; écart entre deux groupes."
+    },
+    "espace-5": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Écart entre deux sections d’un écran ; retrait d’une fiche."
+    },
+    "espace-6": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Écart entre deux sections d’un document."
+    },
+    "espace-7": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Respiration d’une page ; écart d’une diapositive."
+    },
+    "espace-8": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Haut d’une bande de document."
+    },
+    "espace-9": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Grand retrait : couverture, colonne d’une diapositive."
+    },
+    "marge-page": {
+      "$value": {
+        "value": 68,
+        "unit": "px"
+      },
+      "$description": "La marge latérale d’une page A4 et d’une diapositive (18 mm relevés)."
+    },
+    "hauteur-controle": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "La hauteur d’un bouton, d’un champ, d’une liste de choix."
+    },
+    "hauteur-ligne": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "La hauteur d’une ligne de table dense."
+    },
+    "cible-minimale": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Le côté minimal d’une cible (WCAG 2.2, 2.5.8)."
+    },
+    "trait": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Le filet : bordure, séparation de table."
+    },
+    "trait-indicateur": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Le trait qui marque l’élément actif (navigation, compteur, ligne ouverte)."
+    },
+    "focus-epaisseur": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "L’épaisseur de l’anneau de focus."
+    },
+    "focus-decalage": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Le décalage de l’anneau de focus."
+    },
+    "taille-texte-1": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-2": {
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-4": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-5": {
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-6": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-7": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-8": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-9": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-10": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-11": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "taille-texte-12": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique."
+    },
+    "icone-petite": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Une icône dans un texte ou un contrôle dense (ADR 0012)."
+    },
+    "icone-moyenne": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Une icône de contrôle (ADR 0012)."
+    },
+    "icone-grande": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Une icône isolée (ADR 0012)."
+    },
+    "logo-largeur-minimale": {
+      "$value": {
+        "value": 140,
+        "unit": "px"
+      },
+      "$description": "La largeur minimale du logotype (charte, ADR 0002)."
+    },
+    "symbole-largeur-minimale": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "La largeur minimale du symbole (charte, ADR 0002)."
+    },
+    "email-colonne": {
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$description": "La largeur de la colonne d’un e-mail (ADR 0012)."
+    }
+  },
+  "graisse": {
+    "$type": "fontWeight",
+    "$description": "Les graisses employées, prises dans les instances statiques livrées : 400, 600 et 700 pour Produit, 400, 700 et 800 pour Éditorial (#26). Les 650 et 750 des prototypes sont ramenées à 700 et 800.",
+    "normale": {
+      "$value": 400
+    },
+    "demi-grasse": {
+      "$value": 600
+    },
+    "grasse": {
+      "$value": 700
+    },
+    "extra-grasse": {
+      "$value": 800
+    }
+  },
+  "interligne": {
+    "$type": "number",
+    "$description": "Les interlignes, en multiple de la taille (#26).",
+    "serre": {
+      "$value": 1
+    },
+    "titre": {
+      "$value": 1.15
+    },
+    "sous-titre": {
+      "$value": 1.3
+    },
+    "corps": {
+      "$value": 1.45
+    },
+    "ample": {
+      "$value": 1.5
+    }
+  },
+  "crenage": {
+    "$type": "number",
+    "$description": "Le crénage (letter-spacing), en em (#26).",
+    "code": {
+      "$value": -0.01
+    },
+    "titre": {
+      "$value": -0.02
+    },
+    "affiche": {
+      "$value": -0.025
+    }
+  },
+  "ombre": {
+    "$type": "shadow",
+    "$description": "La seule ombre du design system : ce qui flotte dans Produit, en clair, accompagné de son trait (#26).",
+    "flottant": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0.0863, 0.0667, 0.0627],
+          "hex": "#161110",
+          "alpha": 0.16
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 8,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "duree": {
+    "$type": "duration",
+    "$description": "Les durées de transition (#26). En mouvement réduit, `moyenne` et `lente` tombent à 0 ; `rapide` reste permise pour un fondu d’opacité.",
+    "rapide": {
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      }
+    },
+    "moyenne": {
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      }
+    },
+    "lente": {
+      "$value": {
+        "value": 280,
+        "unit": "ms"
+      }
+    }
+  },
+  "courbe": {
+    "$type": "cubicBezier",
+    "$description": "Les courbes d’accélération (#26) : l’entrée décélère, la sortie accélère, sans rebond.",
+    "entree": {
+      "$value": [0.2, 0, 0, 1]
+    },
+    "sortie": {
+      "$value": [0.4, 0, 1, 1]
+    }
+  }
+}

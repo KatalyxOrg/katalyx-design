@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « guide stagiaire » (ADR 0016). Contenu réel : le guide complet de la
+  Formation IA Dirigeants, couche commune du dossier des formations (ia_dirigeants/guide), sans les
+  variables d'un stagiaire ni l'entreprise fictive de ses exemples : son mode d'emploi, sa méthode et
+  ses annexes de confidentialité et de plan d'usage. Aucun client, aucun stagiaire nommé. Rendu et
+  vérifié en CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide complet : Formation IA Dirigeants</title>
+<style>
+/* La disposition du Modèle « Première page » : le bas de la page, sous la Couverture. */
+.premiere-page__bas {
+  padding: var(--k-espace-6) var(--k-marge-page) 0;
+}
+</style>
+</head>
+<body>
+
+<div class="k-page" data-k-modele="premiere-page">
+  <header class="k-couverture">
+    <div class="k-couverture__haut">
+      <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+      <p class="k-diffusion">Remis à l'issue de la formation</p>
+    </div>
+    <h1 class="k-couverture__titre">Formation IA Dirigeants, pour refaire seul</h1>
+    <p class="k-couverture__chapo">Ce guide reprend tout ce que nous avons vu ensemble : les outils et leurs réglages, la méthode pour bien parler à l'IA et vérifier ses réponses, et votre plan d'usage. Il est fait pour être utilisé, pas lu d'une traite.</p>
+  </header>
+  <div class="premiere-page__bas">
+    <dl class="k-meta">
+      <div class="k-meta__entree"><dt>Formation</dt><dd>Formation IA Dirigeants en individuel</dd></div>
+      <div class="k-meta__entree"><dt>Séance 1</dt><dd>Les bases</dd></div>
+      <div class="k-meta__entree"><dt>Séance 2</dt><dd>Les usages et la vérification</dd></div>
+      <div class="k-meta__entree"><dt>Séance 3</dt><dd>Mesurer et ancrer</dd></div>
+    </dl>
+    <h2>Mode d'emploi</h2>
+    <div class="k-grille k-grille--2">
+      <div class="k-grille__cellule">
+        <h3>La première semaine</h3>
+        <ol class="k-etapes">
+          <li>Vérifiez vos réglages de confidentialité (10 minutes).</li>
+          <li>Relisez la règle des trois questions, et gardez-la en tête à chaque réponse.</li>
+          <li>Choisissez une demande par jour et utilisez-la sur un vrai dossier.</li>
+        </ol>
+      </div>
+      <div class="k-grille__cellule">
+        <h3>Ensuite</h3>
+        <ol class="k-etapes">
+          <li>Suivez votre plan d'usage et notez le temps mesuré.</li>
+          <li>Quand une demande marche bien, gardez-la dans votre bibliothèque personnelle.</li>
+          <li>Pour un usage d'équipe, partagez le feu tricolore de l'annexe A1.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#methode"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">La méthode : bien parler à l'IA et vérifier</span></a></li>
+    <li><a class="k-sommaire__lien" href="#confidentialite"><span class="k-sommaire__numero">A1</span><span class="k-sommaire__intitule">La confidentialité en un coup d'œil</span></a></li>
+    <li><a class="k-sommaire__lien" href="#plan-usage"><span class="k-sommaire__numero">A2</span><span class="k-sommaire__intitule">Votre plan d'usage pour les quatre semaines suivantes</span></a></li>
+  </ol>
+</nav>
+
+<section class="k-section" id="methode">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> La méthode : bien parler à l'IA et vérifier</h2>
+  <p>Une bonne réponse dépend surtout de la demande. Et une bonne réponse se vérifie toujours avant usage. Cette partie vous donne les deux outils de la formation : les quatre ingrédients d'une demande et la règle des trois questions.</p>
+  <h3>Comment un modèle de langage produit une réponse</h3>
+  <p>Claude, ChatGPT et les autres reposent sur un modèle de langage : un programme qui a lu une quantité immense de textes et qui a appris quels mots ont tendance à venir après quels autres. Il ne cherche pas la réponse dans une base de données : il écrit la suite la plus plausible de votre texte, mot après mot.</p>
+  <figure class="k-figure">
+    <svg viewBox="0 0 640 110" role="img" aria-label="Ce que vous donnez, votre demande et vos documents, entre dans le modèle, qui choisit le mot suivant le plus plausible ; il en sort une réponse plausible, pas forcément vraie.">
+      <rect x="0" y="20" width="180" height="70" style="fill: var(--k-fond-discret)"/>
+      <text x="90" y="50" text-anchor="middle" style="fill: var(--k-texte); font-size: 15px; font-weight: 700">Ce que vous donnez</text>
+      <text x="90" y="72" text-anchor="middle" style="fill: var(--k-texte-secondaire); font-size: 13px">demande, documents</text>
+      <rect x="230" y="20" width="180" height="70" style="fill: var(--k-aplat)"/>
+      <text x="320" y="50" text-anchor="middle" style="fill: var(--k-sur-aplat); font-size: 15px; font-weight: 700">Le modèle</text>
+      <text x="320" y="72" text-anchor="middle" style="fill: var(--k-sur-aplat-secondaire); font-size: 13px">le mot plausible suivant</text>
+      <rect x="460" y="20" width="180" height="70" style="fill: var(--k-fond-discret)"/>
+      <text x="550" y="50" text-anchor="middle" style="fill: var(--k-texte); font-size: 15px; font-weight: 700">La réponse</text>
+      <text x="550" y="72" text-anchor="middle" style="fill: var(--k-texte-secondaire); font-size: 13px">pas forcément vraie</text>
+      <path d="M180 55 H230 M410 55 H460" style="stroke: var(--k-texte-secondaire); stroke-width: 2"/>
+    </svg>
+    <figcaption class="k-figure__legende">Le modèle écrit la suite plausible de ce que vous lui donnez.</figcaption>
+  </figure>
+  <h3>Les quatre ingrédients d'une bonne demande</h3>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Ingrédient</th><th scope="col">La question à vous poser</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Contexte</th><td>Qu'est-ce qu'un nouveau collaborateur devrait savoir pour bien faire ce travail ?</td></tr>
+      <tr><th scope="row">Consigne</th><td>Quel est le verbe ? Rédiger, résumer, comparer, lister, critiquer.</td></tr>
+      <tr><th scope="row">Format</th><td>Pour qui, quelle longueur, quelle forme, quel ton ?</td></tr>
+      <tr><th scope="row">Exemples ou matière</th><td>Sur quoi doit-il travailler ? Avez-vous un modèle de ce que vous attendez ?</td></tr>
+    </tbody>
+  </table>
+  <div class="k-phrase">
+    <p class="k-phrase__intitule">Vérifier : la règle des trois questions</p>
+    <p class="k-phrase__texte">D'où vient l'information ? Les chiffres tombent-ils juste ? Est-ce que je signerais ?</p>
+  </div>
+  <p>C'est la règle la plus importante du guide : posez-vous ces trois questions avant d'utiliser toute réponse, avant d'envoyer, de commander, de publier, de décider. Trois phrases à ajouter à une demande pour faciliter la vérification :</p>
+  <div class="k-code k-code--texte">
+    <div class="k-code__entete"><p class="k-code__titre">Phrases de vérification</p></div>
+    <div class="k-code__contenu">Pour chaque affirmation, indique si elle vient du document ou de tes connaissances générales.
+Montre ton calcul, étape par étape.
+Si une information manque dans le document, écris « non précisé » au lieu de compléter.</div>
+  </div>
+  <h3>Les limites à connaître</h3>
+  <div class="k-grille k-grille--4">
+    <div class="k-grille__cellule"><h3>L'invention</h3><p>Quand il ne sait pas, le modèle peut produire une réponse inventée mais crédible : un chiffre, une référence de loi, une citation.</p></div>
+    <div class="k-grille__cellule"><h3>Les connaissances datées</h3><p>Il peut ignorer un changement récent de réglementation, de prix ou de taux.</p></div>
+    <div class="k-grille__cellule"><h3>Les calculs</h3><p>Un modèle de langage écrit des mots ; il n'est pas une calculatrice.</p></div>
+    <div class="k-grille__cellule"><h3>La complaisance</h3><p>Il a tendance à aller dans votre sens : posez la question de façon neutre.</p></div>
+  </div>
+</section>
+
+<section class="k-section k-section--saut" id="confidentialite">
+  <h2 class="k-section__titre"><span class="k-section__numero">A1</span> La confidentialité en un coup d'œil</h2>
+  <p>Avant de coller un texte ou de joindre un fichier, posez-vous une seule question : de quelle couleur sont ces données ?</p>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Couleur</th><th scope="col">Ce que c'est</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="k-statut k-statut--erreur">Rouge : jamais</span></th><td>Données de santé ; numéros de sécurité sociale ; mots de passe et codes d'accès ; informations couvertes par le secret professionnel ; données personnelles sensibles de salariés.</td></tr>
+      <tr><th scope="row"><span class="k-statut k-statut--attention">Orange : nettoyer d'abord</span></th><td>Noms de fournisseurs ou de clients associés à leurs conditions commerciales ; coordonnées de personnes ; chiffres sensibles de l'entreprise.</td></tr>
+      <tr><th scope="row"><span class="k-statut k-statut--succes">Vert : possible</span></th><td>Textes publics ; e-mails sans données personnelles sensibles ; données agrégées ; offres d'emploi ; publications.</td></tr>
+    </tbody>
+  </table>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Une donnée rouge ne devient jamais verte</p>
+    <p>Le nettoyage d'une donnée orange se fait avant l'envoi et hors de l'outil : les noms deviennent des fonctions, les coordonnées disparaissent. C'est une pseudonymisation, pas une anonymisation garantie. Une donnée rouge se remplace par un exemple fictif.</p>
+  </aside>
+  <h3>En cas d'incident</h3>
+  <ol class="k-etapes">
+    <li>Arrêter la conversation.</li>
+    <li>La supprimer : la suppression n'annule pas la divulgation.</li>
+    <li>Noter l'incident (date, donnée, outil) et le signaler au responsable des données de l'entreprise.</li>
+    <li>Selon le risque pour les personnes, une notification à la CNIL peut être due sous 72 heures.</li>
+  </ol>
+</section>
+
+<section class="k-section k-section--saut" id="plan-usage">
+  <h2 class="k-section__titre"><span class="k-section__numero">A2</span> Votre plan d'usage pour les quatre semaines suivantes</h2>
+  <p>Trois usages, pas plus. Un usage qui devient une habitude vaut mieux que dix essais sans suite.</p>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">N°</th><th scope="col">L'usage</th><th scope="col">Quand</th><th scope="col">Demande ou Projet utilisé</th><th scope="col">Temps mesuré</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">2</th><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">3</th><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Les rendez-vous avec vous-même.</caption>
+    <thead><tr><th scope="col">Quand</th><th scope="col">Ce que je fais</th><th scope="col">Mes notes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Fin de semaine 1</th><td>Les trois usages ont-ils été essayés au moins une fois ? Lequel coince ?</td><td></td></tr>
+      <tr><th scope="row">Fin de semaine 2</th><td>Améliorer la demande qui marche le moins bien : un ingrédient manque-t-il ?</td><td></td></tr>
+      <tr><th scope="row">Fin de semaine 3</th><td>Enregistrer les demandes qui marchent dans votre bibliothèque personnelle.</td><td></td></tr>
+      <tr><th scope="row">Fin de semaine 4</th><td>Faire le bilan du temps mesuré. Garder, changer ou ajouter un usage.</td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, formations IA en entreprise. contact@katalyx.fr, 04 84 49 69 80</p>
+</footer>
+
+</body>
+</html>

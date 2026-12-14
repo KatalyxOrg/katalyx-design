@@ -1,0 +1,124 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « évaluation » (ADR 0016). Contenu réel : l'évaluation des acquis de
+  la Formation IA Dirigeants en individuel, couche commune du dossier des formations
+  (ia_dirigeants/evaluation), sans les variables d'un stagiaire : les champs restent vides, à remplir.
+  Aucun client, aucun stagiaire nommé. Rendu et vérifié en CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation des acquis : Formation IA Dirigeants</title>
+</head>
+<body>
+
+<header class="k-couverture">
+  <div class="k-couverture__haut">
+    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    <p class="k-diffusion">Pièce du dossier de formation</p>
+  </div>
+  <h1 class="k-couverture__titre">Évaluation des acquis</h1>
+  <p class="k-couverture__chapo">Cette fiche mesure ce que vous savez faire à l'issue de la Formation IA Dirigeants en individuel, au regard des sept objectifs de votre convention : votre autopositionnement, les mises en situation observées par le formateur, et sa synthèse.</p>
+</header>
+
+<table class="k-tableau">
+  <tbody>
+    <tr><th scope="row">Stagiaire</th><td></td></tr>
+    <tr><th scope="row">Convention</th><td></td></tr>
+    <tr><th scope="row">Séances</th><td></td></tr>
+    <tr><th scope="row">Formateur</th><td></td></tr>
+  </tbody>
+</table>
+
+<section class="k-section" id="autopositionnement">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Autopositionnement</h2>
+  <p>Les sept affirmations ci-dessous sont celles du formulaire de cadrage, reprises à l'identique. Pour chacune, marquez d'une croix la réponse qui vous correspond aujourd'hui, en fin de formation.</p>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Obj.</th><th scope="col">Affirmation du formulaire</th><th scope="col">Je ne sais pas faire</th><th scope="col">J'en ai une idée</th><th scope="col">Avec de l'aide</th><th scope="col">Seul, régulièrement</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">O1</th><td>Je sais choisir l'outil d'IA adapté à mon besoin et régler ses paramètres pour protéger mes données.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O2</th><td>Je sais rédiger une demande claire à l'IA pour obtenir un résultat exploitable.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O3</th><td>J'utilise l'IA pour mes tâches de dirigeant : mails, synthèses, préparation de réunions, offres.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O4</th><td>Je sais vérifier un résultat produit par l'IA et je connais ses limites.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O5</th><td>J'applique l'IA à mes propres cas d'usage, signalés au cadrage.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O6</th><td>J'ai des demandes types prêtes à réutiliser pour mes propres dossiers.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O7</th><td>Je sais mesurer le temps que l'IA me fait gagner et j'ai un plan d'usage pour les semaines à venir.</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="mises-en-situation">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Mises en situation</h2>
+  <p>Chaque mise en situation est observée par le formateur pendant la séance indiquée, sur une tâche réelle du stagiaire ou, à défaut, sur des données fictives. Pour chaque critère, il note l'observation en cours de formation (date et niveau d'aide), puis le résultat final en séance 3.</p>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Les résultats. « Non observé » n'est pas « non acquis » : le critère est repris en séance 3 si possible.</caption>
+    <thead><tr><th scope="col">Code</th><th scope="col">Résultat</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A</th><td>Acquis : fait seul, sans aide.</td></tr>
+      <tr><th scope="row">EC</th><td>En cours : fait avec une aide, ou partiellement.</td></tr>
+      <tr><th scope="row">NA</th><td>Non acquis.</td></tr>
+      <tr><th scope="row">NO</th><td>Non observé.</td></tr>
+    </tbody>
+  </table>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Confidentialité bloquante pour O1</p>
+    <p>Un dépôt de données rouges, ou l'absence de contrôle de la matière avant son partage, rend O1 « non acquis » tant qu'une nouvelle observation correcte n'a pas eu lieu.</p>
+  </aside>
+  <h3>Mise en situation 1 : choisir et régler son outil, répondre à un e-mail délicat</h3>
+  <p><strong>Consigne :</strong> « Pour le besoin que je vous donne, quel outil choisiriez-vous, et pourquoi ? Réglez ensuite votre compte. Puis, à partir d'un e-mail délicat reçu récemment, obtenez une réponse que vous pourriez envoyer telle quelle, et enregistrez votre demande pour la réutiliser. » Séance 1.</p>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Critère observable</th><th scope="col">Obj.</th><th scope="col">Indispensable</th><th scope="col">Observation en cours</th><th scope="col">Résultat final</th></tr></thead>
+    <tbody>
+      <tr><td>Pour un besoin donné, il choisit un outil et justifie oralement son choix avec deux critères.</td><th scope="row">O1</th><td>Oui</td><td></td><td></td></tr>
+      <tr><td>Il désactive lui-même le réglage d'entraînement et sait dire ce que cela change et ne change pas.</td><th scope="row">O1</th><td>Oui</td><td></td><td></td></tr>
+      <tr><td>Il classe sa matière au feu tricolore et la contrôle seul avant de la partager.</td><th scope="row">O1</th><td>Oui</td><td></td><td></td></tr>
+      <tr><td>La demande contient les quatre ingrédients : contexte, consigne, format, matière.</td><th scope="row">O2</th><td>Oui</td><td></td><td></td></tr>
+      <tr><td>Il itère en conversation, au moins une correction ciblée, au lieu de tout recommencer.</td><th scope="row">O2</th><td>Non</td><td></td><td></td></tr>
+      <tr><td>Il obtient une réponse qu'il pourrait envoyer telle quelle.</td><th scope="row">O3</th><td>Non</td><td></td><td></td></tr>
+      <tr><td>Il repère et retire tout fait ou engagement qu'il n'a pas fourni avant d'envoyer.</td><th scope="row">O4</th><td>Oui</td><td></td><td></td></tr>
+      <tr><td>Il enregistre une demande type réutilisable, avec les éléments variables entre crochets.</td><th scope="row">O6</th><td>Oui</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="synthese">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Synthèse du formateur</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Obj.</th><th scope="col">Objectif</th><th scope="col">Atteint</th><th scope="col">Partiel</th><th scope="col">Non atteint</th><th scope="col">Commentaire</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">O1</th><td>Choisir l'outil d'IA adapté à son besoin et le régler pour protéger ses données.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O2</th><td>Rédiger des demandes claires et efficaces pour obtenir un résultat exploitable.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O3</th><td>Utiliser l'IA sur ses tâches de dirigeant.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O4</th><td>Vérifier un résultat produit par l'IA et en connaître les limites.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O5</th><td>Appliquer l'IA à ses propres cas d'usage, signalés au cadrage.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O6</th><td>Réutiliser des demandes types construites pour ses propres dossiers.</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">O7</th><td>Mesurer le temps gagné et établir son plan d'usage.</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <aside class="k-encadre">
+    <p class="k-encadre__titre">Règle de décision, par objectif</p>
+    <p>Atteint si tous ses critères indispensables sont acquis et au moins la moitié des autres ; partiellement atteint si ses critères indispensables sont acquis ou en cours ; sinon non atteint. Un critère indispensable non observé empêche de conclure « atteint » : une observation complémentaire est programmée, et sa date notée dans le commentaire.</p>
+  </aside>
+  <h3>Appréciation générale et recommandations pour les quatre semaines suivantes</h3>
+  <table class="k-tableau">
+    <tbody>
+      <tr><th scope="row">Appréciation</th><td></td></tr>
+    </tbody>
+  </table>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Signataire</th><th scope="col">Date</th><th scope="col">Signature</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Le formateur, Katalyx</th><td></td><td></td></tr>
+      <tr><th scope="row">Le stagiaire</th><td></td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, organisme de formation. 67 cours Mirabeau, 13100 Aix-en-Provence.</p>
+</footer>
+
+</body>
+</html>

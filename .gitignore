@@ -1,1 +1,5 @@
-.claude/worktrees/
+/.claude/worktrees/
+node_modules/
+dist/
+*.tgz
+__pycache__/

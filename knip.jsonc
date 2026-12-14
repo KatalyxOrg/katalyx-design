@@ -1,0 +1,52 @@
+// Le garde-fou du code mort, repris de Kather : il ne bloque que sur les fichiers et les
+// dépendances inutilisés. Les exports trop larges ne sont pas suivis.
+{
+  "$schema": "https://unpkg.com/knip@6.45.1/schema.json",
+  "rules": {
+    "files": "error",
+    "dependencies": "error",
+    "devDependencies": "error",
+    "optionalPeerDependencies": "error",
+    "unlisted": "warn",
+    "unresolved": "warn",
+    "binaries": "warn",
+    "catalog": "off",
+    "exports": "off",
+    "nsExports": "off",
+    "types": "off",
+    "nsTypes": "off",
+    "enumMembers": "off",
+    "namespaceMembers": "off",
+    "duplicates": "off"
+  },
+  // Des outils du système, pas des paquets.
+  "ignoreBinaries": ["uv", "pdffonts", "pdfinfo", "pdftotext"],
+  "workspaces": {
+    ".": {
+      // Les commandes de l’usine (`pnpm verifier`, `pnpm release`), lancées par le package.json ;
+      // les Planches et la page de démonstration des Modèles, lues sur le disque par leur
+      // construction et par la suite des captures.
+      "entry": [
+        "scripts/*.ts",
+        "planches/*.planche.tsx",
+        "planches/montage.tsx",
+        "planches/demonstration/montage.tsx",
+        "planches/demonstration/demonstration.css",
+        "planches/planches.css",
+        "planches/captures/*.captures.ts",
+        "planches/captures/playwright.config.ts"
+      ],
+      // Tailwind est lancé par son binaire (`planches/construire.ts`) ; Playwright, dans l’image
+      // Docker, par `node_modules/@playwright/test/cli.js`.
+      "ignoreDependencies": ["@tailwindcss/cli"]
+    },
+    "packages/design": {
+      // Les fixtures des plugins GritQL imitent le code d’un Support, que Biome lit. Le JavaScript
+      // des Composants Éditoriaux est lu comme du texte par `katalyx-doc`, qui l’injecte.
+      "ignore": ["src/garde-fous/fixtures/**", "doc/interactivite.js"],
+      // Biome est lancé par son binaire, résolu par `require.resolve` dans `src/garde-fous/biome.ts` ;
+      // happy-dom est l’environnement du projet Vitest `react`, déclaré à la racine.
+      "ignoreDependencies": ["@biomejs/biome", "happy-dom"]
+    }
+  }
+}

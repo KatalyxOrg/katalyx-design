@@ -1,0 +1,14 @@
+// emoji-comme-icone (Floor) : aucun émoji employé comme icône dans le JSX, ni glyphe qui en tient
+// lieu (✓ ✔ ✎ ✏ ✉ ☕ ✋). Une icône vient de Lucide (doc/socle/fondations/icones.md).
+language js
+
+or {
+  JsxText() as $t,
+  JsxExpressionChild() as $t where { $t <: r"(?s)\{\s*['\x22`].*" },
+  JsxAttribute(name=$n, initializer=JsxAttributeInitializerClause(value=$t)) where {
+    $n <: r"icon|icone|icon[A-Z][A-Za-z]*|prefix|suffix"
+  }
+} where {
+  $t <: r"(?s).*(?:\p{Extended_Pictographic}|[✓✔✎✏✉☕✋]).*",
+  register_diagnostic(span=$t, message="emoji-comme-icone : pas d'émoji comme icône ; une icône de Lucide, décorative (aria-hidden), voir doc/socle/fondations/icones.md", severity="error")
+}

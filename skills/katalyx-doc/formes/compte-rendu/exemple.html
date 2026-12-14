@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « compte-rendu » (ADR 0016). Contenu réel, sur Katalyx elle-même :
+  l'arbitrage des valeurs du Socle du design system (ticket #26), tranché par un conseil de trois
+  modèles d'IA en décembre 2026, tel que son dépouillement et le journal de la spec #23 le
+  consignent. Aucun client. Rendu et vérifié en CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compte-rendu de l'arbitrage des valeurs du Socle</title>
+<style>
+/* La disposition du Modèle « Première page » : le bas de la page, sous la Couverture. */
+.premiere-page__bas {
+  padding: var(--k-espace-6) var(--k-marge-page) 0;
+}
+</style>
+</head>
+<body>
+
+<div class="k-page" data-k-modele="premiere-page">
+  <header class="k-couverture">
+    <div class="k-couverture__haut">
+      <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+      <p class="k-diffusion">Interne, diffusion libre</p>
+    </div>
+    <h1 class="k-couverture__titre">Les valeurs du Socle sont tranchées</h1>
+    <p class="k-couverture__chapo">Les onze Fiches des Fondations posaient des questions ouvertes sur l'espacement, la typographie, l'élévation, le mouvement et la rédaction. Un conseil de trois modèles d'IA les a tranchées ; les Fiches passent en Spécifiée.</p>
+  </header>
+  <div class="premiere-page__bas">
+    <dl class="k-meta">
+      <div class="k-meta__entree"><dt>Rédigé par</dt><dd>L'équipe Katalyx</dd></div>
+      <div class="k-meta__entree"><dt>Séance</dt><dd>Arbitrage du ticket 26</dd></div>
+      <div class="k-meta__entree"><dt>Date</dt><dd>Décembre 2026</dd></div>
+      <div class="k-meta__entree"><dt>Arbitres</dt><dd>GPT 6.1 Sol, Opus 5.5, Gemini 4 Neon</dd></div>
+    </dl>
+    <div class="k-chiffres">
+      <div class="k-chiffres__chiffre k-chiffres__chiffre--decisif">
+        <p class="k-chiffres__valeur">11</p>
+        <p class="k-chiffres__libelle">Fiches en Spécifiée</p>
+        <p class="k-chiffres__note">toutes les Fondations du Socle</p>
+      </div>
+      <div class="k-chiffres__chiffre">
+        <p class="k-chiffres__valeur">25</p>
+        <p class="k-chiffres__libelle">questions tranchées</p>
+        <p class="k-chiffres__note">de COU-1 à ACC-2</p>
+      </div>
+      <div class="k-chiffres__chiffre">
+        <p class="k-chiffres__valeur">3</p>
+        <p class="k-chiffres__libelle">arbitres</p>
+        <p class="k-chiffres__note">majorité, second tour, médiane</p>
+      </div>
+    </div>
+    <div class="k-phrase">
+      <p class="k-phrase__intitule">Le compte-rendu en une phrase</p>
+      <p class="k-phrase__texte">Chaque valeur proposée a reçu une décision, reportée dans la source des jetons ; les remarques d'un seul arbitre sont gardées pour les tickets suivants.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#en-bref"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">En bref</span></a></li>
+    <li><a class="k-sommaire__lien" href="#fait"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Ce qui a été fait</span></a></li>
+    <li><a class="k-sommaire__lien" href="#decisions"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Décisions</span></a></li>
+    <li><a class="k-sommaire__lien" href="#actions"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Actions</span></a></li>
+    <li><a class="k-sommaire__lien" href="#suite"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">La suite</span></a></li>
+  </ol>
+</nav>
+
+<section class="k-section" id="en-bref">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> En bref</h2>
+  <ul class="k-puces">
+    <li>L'espacement suit neuf crans, de 4 à 64 px, sans demi-cran.</li>
+    <li>Le corps d'un document A4 est à 13 px ; la graisse moyenne disparaît.</li>
+    <li>Une seule ombre, pour ce qui flotte, et trois durées de mouvement.</li>
+    <li>La liste des mots creux compte 24 expressions, tenues dans la Fiche Rédaction.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="fait">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Ce qui a été fait</h2>
+  <ol class="k-etapes">
+    <li><strong class="k-etapes__titre">Les questions</strong> Chaque Fiche des Fondations a listé ses questions ouvertes, numérotées, avec la valeur proposée, l'autre option et la provenance de chaque relevé.</li>
+    <li><strong class="k-etapes__titre">Le vote</strong> Les trois arbitres ont répondu à chaque question ; la majorité tranche, un second tour départage, la médiane fixe une valeur chiffrée.</li>
+    <li><strong class="k-etapes__titre">Le report</strong> Les décisions sont écrites dans la source des jetons, et chaque « À trancher » des Fiches devient « Tranché ».</li>
+  </ol>
+</section>
+
+<section class="k-section" id="decisions">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Décisions</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Sujet</th><th scope="col">Ce qui est retenu</th><th scope="col">État</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Espacement</th><td>Neuf crans : 4, 8, 12, 16, 24, 32, 40, 48 et 64 px. Ligne de table à 36 px, contrôle à 32 px.</td><td><span class="k-statut k-statut--succes">Décidé</span></td></tr>
+      <tr><th scope="row">Typographie</th><td>Douze tailles de 10 à 56 px, la cinquième passe à 15 px. Quatre graisses : 400, 600, 700 et 800.</td><td><span class="k-statut k-statut--succes">Décidé</span></td></tr>
+      <tr><th scope="row">Élévation</th><td>Une ombre pour le flottant, qui garde son trait.</td><td><span class="k-statut k-statut--succes">Décidé</span></td></tr>
+      <tr><th scope="row">Mouvement</th><td>Trois durées : 100, 180 et 280 ms ; le focus est instantané.</td><td><span class="k-statut k-statut--succes">Décidé</span></td></tr>
+      <tr><th scope="row">Rédaction</th><td>24 mots creux, et une règle de relecture pour la cadence creuse.</td><td><span class="k-statut k-statut--succes">Décidé</span></td></tr>
+      <tr><th scope="row">Instance 500 des polices</th><td>Un arbitre propose de la retirer, inutilisée ; elle est gardée à deux voix contre une.</td><td><span class="k-statut k-statut--neutre">Écarté</span></td></tr>
+      <tr><th scope="row">Apostrophe des mots creux</th><td>Normaliser l'apostrophe typographique avant la recherche dans la commande katalyx-doc.</td><td><span class="k-statut k-statut--attention">À trancher</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="actions">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Actions</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Action</th><th scope="col">Qui</th><th scope="col">Quand</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Émettre les rôles typographiques et d'espacement d'Éditorial</th><td>Ticket 28</td><td>Avec les Composants Éditoriaux</td></tr>
+      <tr><th scope="row">Employer les rôles de sélection, de focus et d'ombre de Produit</th><td>Ticket 31</td><td>Avec les Composants Produit</td></tr>
+      <tr><th scope="row">Retirer les deux mots écartés du plugin GritQL</th><td>Ticket 26</td><td>Fait dans la même branche</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="suite">
+  <h2 class="k-section__titre"><span class="k-section__numero">05</span> La suite</h2>
+  <p>Les remarques d'un seul arbitre ne sont pas appliquées : elles sont confiées aux tickets qu'elles concernent.</p>
+  <ul class="k-puces">
+    <li>Une hauteur de ligne de table qui grandit avec le texte, pour l'espacement du texte de WCAG.</li>
+    <li>Un trait de contour à 3:1 pour les champs et les cases à cocher, à distinguer du filet décoratif.</li>
+    <li>Un bloc de police de repli pour Outlook dans le gabarit des e-mails.</li>
+  </ul>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, 67 cours Mirabeau, 13100 Aix-en-Provence. contact@katalyx.fr</p>
+</footer>
+
+</body>
+</html>

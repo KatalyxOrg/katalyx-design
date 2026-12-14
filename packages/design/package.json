@@ -1,0 +1,71 @@
+{
+  "name": "@katalyx/design",
+  "version": "0.0.0",
+  "description": "Le design system Katalyx : jetons, polices, logos et feuilles des Déclinaisons Éditorial et Produit.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KatalyxOrg/katalyx-design.git",
+    "directory": "packages/design"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./produit.css": "./produit.css",
+    "./tailwind.css": "./tailwind.css",
+    "./editorial.css": "./editorial.css",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./email": {
+      "types": "./dist/email/index.d.ts",
+      "default": "./dist/email/index.js"
+    },
+    "./polices/*": "./polices/*",
+    "./logos/*": "./logos/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "katalyx-doc": "./dist/doc/bin.js",
+    "katalyx-design": "./dist/garde-fous/bin.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@biomejs/biome": "2.6.7",
+    "playwright-core": "1.66.0",
+    "tailwind-merge": "3.7.3"
+  },
+  "peerDependencies": {
+    "lucide-react": "^1.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sonner": "^2.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "happy-dom": "21.0.4",
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sonner": "2.0.8",
+    "typescript": "6.0.3"
+  }
+}

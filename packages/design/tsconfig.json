@@ -1,0 +1,25 @@
+{
+  // Le typage du paquet, tests compris (`pnpm typecheck`). Le build publié est `tsconfig.build.json`.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // Les sources importent en `.ts` (Node les exécute dans le workspace) ; `tsc` réécrit en `.js`.
+    "rewriteRelativeImportExtensions": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": true
+  },
+  "include": ["src"],
+  // Les fixtures des plugins GritQL imitent le code d’un Support : elles ne se compilent pas ici.
+  "exclude": ["src/garde-fous/fixtures"]
+}

@@ -1,0 +1,882 @@
+{
+  "fond": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "Le papier de la page.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond de page, à l’écran comme à l’impression",
+        "eviter": "un encadré pastel : la hiérarchie passe par l’aplat",
+        "contraste": []
+      }
+    }
+  },
+  "aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "L’aplat d’encre, qui porte la hiérarchie (Signature).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "couverture, bandeaux, en-têtes de table, numéros de section",
+        "eviter": "un fond gris ou dégradé à la place de l’encre",
+        "contraste": []
+      }
+    }
+  },
+  "sur-aplat": {
+    "$type": "color",
+    "$value": "{couleur.neutre.0}",
+    "$description": "Le texte posé sur l’aplat.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’aplat",
+        "eviter": "le texte sur le fond : texte",
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte courant, à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, titres",
+        "eviter": "le texte sur l’aplat : sur-aplat",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-discret",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "texte-secondaire": {
+    "$type": "color",
+    "$value": "{couleur.neutre.600}",
+    "$description": "Le texte secondaire.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "légendes, aides, métadonnées",
+        "eviter": "le texte courant ; #888280 ne tient pas l’AA",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-discret",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "trait": {
+    "$type": "color",
+    "$value": "{couleur.neutre.300}",
+    "$description": "Le filet qui sépare.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "filets de table, bords de Carte et de champ",
+        "eviter": "un filet gauche coloré, un encadré",
+        "contraste": []
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "{couleur.orange.aplat}",
+    "$description": "L’orange du chiffre décisif et des puces.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "chiffre décisif en aplat, puces carrées, billet du prix",
+        "eviter": "un texte orange sur le papier, un aplat de diapositive",
+        "contraste": []
+      }
+    }
+  },
+  "sur-accent": {
+    "$type": "color",
+    "$value": "{couleur.neutre.950}",
+    "$description": "Le texte posé sur l’orange, toujours à l’encre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte et icônes sur l’orange",
+        "eviter": "le texte blanc sur l’orange (3,7:1)",
+        "contraste": [
+          {
+            "sur": "accent",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "accent-texte": {
+    "$type": "color",
+    "$value": "{couleur.orange.texte-clair}",
+    "$description": "Le texte orange.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "lien, mot mis en avant en orange",
+        "eviter": "l’orange des aplats en texte",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "erreur": {
+    "$type": "color",
+    "$value": "{couleur.erreur.clair}",
+    "$description": "L’erreur.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’erreur",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-discret",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "succes": {
+    "$type": "color",
+    "$value": "{couleur.succes.clair}",
+    "$description": "Le succès.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message de succès",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-discret",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "attention": {
+    "$type": "color",
+    "$value": "{couleur.attention.clair}",
+    "$description": "L’attention.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’attention",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-discret",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "$type": "color",
+    "$value": "{couleur.info.clair}",
+    "$description": "L’information.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "statut, message d’information",
+        "eviter": "l’orange, qui n’est jamais un statut",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-discret",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "police-titre": {
+    "$type": "fontFamily",
+    "$value": "{police.titre}",
+    "$description": "La police des titres.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres",
+        "eviter": "le texte courant"
+      }
+    }
+  },
+  "police-texte": {
+    "$type": "fontFamily",
+    "$value": "{police.texte}",
+    "$description": "La police du texte.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, interface",
+        "eviter": "le code"
+      }
+    }
+  },
+  "police-code": {
+    "$type": "fontFamily",
+    "$value": "{police.code}",
+    "$description": "La police du code.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "code, identifiants",
+        "eviter": "les chiffres décoratifs"
+      }
+    }
+  },
+  "rayon": {
+    "$type": "dimension",
+    "$value": "{dimension.rayon-aucun}",
+    "$description": "Aucun rayon dans Éditorial (ADR 0004).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "tout",
+        "eviter": "un coin arrondi"
+      }
+    }
+  },
+  "fond-discret": {
+    "$type": "color",
+    "$value": "{couleur.neutre.100}",
+    "$description": "Le fond neutre d’un Encadré.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Encadré, pause d’une Frise, emplacement d’une Figure",
+        "eviter": "un fond pastel ou coloré, un fond derrière un texte courant",
+        "contraste": []
+      }
+    }
+  },
+  "sur-aplat-secondaire": {
+    "$type": "color",
+    "$value": "{couleur.neutre.300}",
+    "$description": "Le texte secondaire posé sur l’aplat.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "mention de diffusion, chapo, note sur l’aplat",
+        "eviter": "le texte principal sur l’aplat : sur-aplat",
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "$value": "{couleur.orange.aplat}",
+    "$description": "L’anneau de focus, à l’écran seulement.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "focus d’un lien, d’un bouton de copie, d’un détail",
+        "eviter": "un texte, un fond, une bordure de repos",
+        "contraste": [
+          {
+            "sur": "fond",
+            "min": 3
+          },
+          {
+            "sur": "fond-discret",
+            "min": 3
+          }
+        ]
+      }
+    }
+  },
+  "taille-texte-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-4}",
+    "$description": "La taille du texte courant en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte courant, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-texte-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-6}",
+    "$description": "La taille du texte courant sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte courant, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-texte-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-6}",
+    "$description": "La taille du texte courant à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte courant, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-legende-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-1}",
+    "$description": "La taille du texte secondaire et la légende en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte secondaire et la légende, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-legende-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-3}",
+    "$description": "La taille du texte secondaire et la légende sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte secondaire et la légende, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-legende-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-4}",
+    "$description": "La taille du texte secondaire et la légende à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte secondaire et la légende, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-cellule-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-2}",
+    "$description": "La taille de la cellule de Tableau en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la cellule de Tableau, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-cellule-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "La taille de la cellule de Tableau sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la cellule de Tableau, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-cellule-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "La taille de la cellule de Tableau à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la cellule de Tableau, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-chapo-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "La taille du chapo en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chapo, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-chapo-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du chapo sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chapo, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-chapo-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du chapo à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chapo, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-3-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "La taille du titre de niveau 3 en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 3, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-3-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "La taille du titre de niveau 3 sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 3, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-3-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du titre de niveau 3 à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 3, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-2-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-9}",
+    "$description": "La taille du titre de niveau 2 en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 2, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-2-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-9}",
+    "$description": "La taille du titre de niveau 2 sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 2, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-2-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-9}",
+    "$description": "La taille du titre de niveau 2 à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 2, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-1-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-11}",
+    "$description": "La taille du titre de niveau 1 en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 1, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-1-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-12}",
+    "$description": "La taille du titre de niveau 1 sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 1, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-1-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-11}",
+    "$description": "La taille du titre de niveau 1 à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 1, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-chiffre-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-10}",
+    "$description": "La taille du chiffre clé en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chiffre clé, en A4",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-chiffre-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-11}",
+    "$description": "La taille du chiffre clé sur la diapositive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chiffre clé, en diapositive",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-chiffre-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-10}",
+    "$description": "La taille du chiffre clé à l’écran continu.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chiffre clé, à l’écran continu",
+        "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-couverture-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-12}",
+    "$description": "La taille du titre de Couverture en A4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre de la Couverture, imprimée",
+        "eviter": "un titre courant : taille-titre-1-a4"
+      }
+    }
+  },
+  "taille-couverture-ecran": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-11}",
+    "$description": "La taille du titre de Couverture à l’écran.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre de la Couverture, à l’écran",
+        "eviter": "un titre courant : taille-titre-1-ecran"
+      }
+    }
+  },
+  "interligne-serre": {
+    "$type": "number",
+    "$value": "{interligne.serre}",
+    "$description": "L’interligne serré.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres d’affiche, chiffres clés, titres de section",
+        "eviter": "un interligne écrit à la main"
+      }
+    }
+  },
+  "interligne-titre": {
+    "$type": "number",
+    "$value": "{interligne.titre}",
+    "$description": "L’interligne des titres.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de niveau 3, titres de diapositive",
+        "eviter": "un interligne écrit à la main"
+      }
+    }
+  },
+  "interligne-corps": {
+    "$type": "number",
+    "$value": "{interligne.corps}",
+    "$description": "L’interligne du corps.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, cellules, légendes",
+        "eviter": "un interligne écrit à la main"
+      }
+    }
+  },
+  "interligne-ample": {
+    "$type": "number",
+    "$value": "{interligne.ample}",
+    "$description": "L’interligne ample.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Phrase-clé",
+        "eviter": "un interligne écrit à la main"
+      }
+    }
+  },
+  "graisse-normale": {
+    "$type": "fontWeight",
+    "$value": "{graisse.normale}",
+    "$description": "La graisse normale.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "texte courant, légendes",
+        "eviter": "une quatrième graisse (500, 600)"
+      }
+    }
+  },
+  "graisse-grasse": {
+    "$type": "fontWeight",
+    "$value": "{graisse.grasse}",
+    "$description": "La graisse grasse.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres, gras dans le texte, en-têtes de cellule",
+        "eviter": "une quatrième graisse (500, 600)"
+      }
+    }
+  },
+  "graisse-extra-grasse": {
+    "$type": "fontWeight",
+    "$value": "{graisse.extra-grasse}",
+    "$description": "La graisse extra-grasse.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titre de Couverture, chiffres clés",
+        "eviter": "une quatrième graisse (500, 600)"
+      }
+    }
+  },
+  "crenage-titre": {
+    "$type": "number",
+    "$value": "{crenage.titre}",
+    "$description": "Le crénage des titres, en em.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de 20 px et plus",
+        "eviter": "un titre de moins de 20 px, un texte courant"
+      }
+    }
+  },
+  "crenage-affiche": {
+    "$type": "number",
+    "$value": "{crenage.affiche}",
+    "$description": "Le crénage des titres d’affiche, en em.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "titres de 40 px et plus : Couverture, titre de diapositive",
+        "eviter": "un titre courant : crenage-titre"
+      }
+    }
+  },
+  "espace-1": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-1}",
+    "$description": "Le cran d’espacement 1.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-2": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-2}",
+    "$description": "Le cran d’espacement 2.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-3": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-3}",
+    "$description": "Le cran d’espacement 3.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-4": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-4}",
+    "$description": "Le cran d’espacement 4.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-5": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-5}",
+    "$description": "Le cran d’espacement 5.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-6": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-6}",
+    "$description": "Le cran d’espacement 6.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-7": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-7}",
+    "$description": "Le cran d’espacement 7.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-8": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-8}",
+    "$description": "Le cran d’espacement 8.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "espace-9": {
+    "$type": "dimension",
+    "$value": "{dimension.espace-9}",
+    "$description": "Le cran d’espacement 9.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "marges, écarts et retraits des Composants",
+        "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "marge-page": {
+    "$type": "dimension",
+    "$value": "{dimension.marge-page}",
+    "$description": "La marge intérieure d’une page fixe.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Couverture, Première page, diapositive",
+        "eviter": "les marges du @page, écrites par katalyx-doc"
+      }
+    }
+  },
+  "epaisseur-trait": {
+    "$type": "dimension",
+    "$value": "{dimension.trait}",
+    "$description": "L’épaisseur d’un filet.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "filets de Tableau, de Métadonnées, de Grille",
+        "eviter": "un filet gauche coloré"
+      }
+    }
+  },
+  "epaisseur-indicateur": {
+    "$type": "dimension",
+    "$value": "{dimension.trait-indicateur}",
+    "$description": "L’épaisseur d’un trait qui marque.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "trait sous un en-tête, bord du Billet",
+        "eviter": "un filet de séparation : epaisseur-trait"
+      }
+    }
+  },
+  "cible-minimale": {
+    "$type": "dimension",
+    "$value": "{dimension.cible-minimale}",
+    "$description": "La taille minimale d’une cible interactive.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "bouton de copie, résumé d’un détail",
+        "eviter": "un élément qui ne se clique pas"
+      }
+    }
+  },
+  "logo-largeur": {
+    "$type": "dimension",
+    "$value": "{dimension.logo-largeur-minimale}",
+    "$description": "La largeur du logotype dans un document.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "Couverture, Pied de page",
+        "eviter": "un logo plus petit, illisible à l’impression"
+      }
+    }
+  },
+  "focus-epaisseur": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-epaisseur}",
+    "$description": "L’épaisseur de l’anneau de focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "focus, à l’écran",
+        "eviter": "un anneau fin ou absent"
+      }
+    }
+  },
+  "focus-decalage": {
+    "$type": "dimension",
+    "$value": "{dimension.focus-decalage}",
+    "$description": "Le décalage de l’anneau de focus.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "focus, à l’écran",
+        "eviter": "un anneau collé au texte"
+      }
+    }
+  }
+}

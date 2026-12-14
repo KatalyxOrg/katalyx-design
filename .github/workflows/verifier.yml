@@ -1,0 +1,36 @@
+# La CI `verifier` (récit 3, ADR 0014) : sur chaque PR et sur main, elle lance `pnpm verifier`, la
+# même commande qu'en local. Une étape nouvelle s'ajoute dans `scripts/verifier.ts`, pas ici ; seul
+# un outil système (pdffonts, Docker…) s'installe dans ce fichier. Le workflow `publier` la relance.
+name: verifier
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      # La version de pnpm vient du champ packageManager du package.json.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Les outils de `katalyx-doc` (ADR 0014) : poppler (pdffonts, pdfinfo, pdftotext), et le
+      # Chromium de la version de Playwright épinglée par le paquet.
+      - run: sudo apt-get update && sudo apt-get install --yes poppler-utils
+      - run: pnpm --filter @katalyx/design exec playwright-core install --with-deps chromium-headless-shell
+      - run: pnpm verifier

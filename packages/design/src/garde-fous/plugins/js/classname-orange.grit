@@ -1,0 +1,16 @@
+// classname-orange (Floor, Produit) : un `className` posé sur un Composant importé de
+// `@katalyx/design/react` ne touche jamais à l'orange (`accent`, `orange`) : l'orange d'un Composant
+// est décidé par ses props (ADR 0008).
+language js
+
+or {
+  JsxOpeningElement(name=$tag) as $e,
+  JsxSelfClosingElement(name=$tag) as $e
+} where {
+  $e <: r"(?s).*\bclassName\s*=.*(?:[\s`'\x22:\-])(?:accent|orange)\b.*",
+  $program <: contains JsImport() as $i where {
+    $i <: r"(?s).*['\x22]@katalyx/design/react['\x22].*",
+    $i <: contains $tag
+  },
+  register_diagnostic(span=$e, message="classname-orange : un className ne touche pas à l'orange d'un Composant du paquet ; l'orange se décide par ses props", severity="error")
+}
