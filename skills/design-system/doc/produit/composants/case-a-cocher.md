@@ -22,7 +22,7 @@ La Case à cocher dit oui ou non à une option (« Recevoir le compte rendu »),
 
 1. **Cible** : un `<input type="checkbox">` natif, transparent, qui couvre 24 × 24 px (`cible-minimale`).
 2. **Case** : un carré de 16 px dessiné à côté, contour `trait-controle`, rayon `rayon`, sur `surface`.
-3. **Coche** ou **trait** : une icône Lucide de 12 px à l'encre (`sur-accent`), sur la case pleine d'orange.
+3. **Coche** ou **trait** : une icône Lucide de 16 px (`icone-petite`, trait d'origine) à l'encre (`sur-accent`), sur la case pleine d'orange ; le dessin de Lucide garde sa marge dans la case.
 4. **Libellé** : un `<label>` à droite, `taille-corps`, relié.
 5. **Aide** et **erreur** : sous le libellé, alignées sur lui.
 

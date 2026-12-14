@@ -62,7 +62,7 @@ export function StatusCounters({
               FOCUS,
             )}
           >
-            <span className="font-titre text-titre-3 leading-serre font-grasse text-texte tabular-nums">
+            <span className="font-texte text-titre-3 leading-serre font-grasse text-texte tabular-nums">
               {nombre.format(item.count)}
             </span>
             <span className="inline-flex items-center gap-2 font-texte text-legende leading-corps font-demi-grasse text-texte-secondaire">
