@@ -50,6 +50,7 @@ function configurationDeLaBase(
       renommages: renommagesDepuis(racine, base.sha),
       configuration: {
         declinaison: brute.declinaison ?? 'produit',
+        hors: brute.hors ?? [],
         regles: brute.regles ?? [],
         cliquet: brute.cliquet ?? {},
       },
@@ -105,16 +106,22 @@ export function verifier(
     .filter(Boolean)
   const floor = args.includes('--floor')
   const modifies = args.includes('--modifies')
-  const nommes = args
-    .filter((a) => !a.startsWith('--'))
+  // Des fichiers nommés que rien ne juge (hors du Support, `hors`, ni source) : aucun fichier à
+  // juger, jamais tout le Support.
+  const demandes = args.filter((a) => !a.startsWith('--'))
+  const nommes = demandes
     .map((a) => depuisLaRacine(racine, a))
-    .filter((f): f is string => f !== undefined && estJugeable(f))
-  const partiel = modifies ? fichiersModifies(racine) : nommes.length > 0 ? nommes : undefined
+    .filter((f): f is string => f !== undefined && estJugeable(f, configuration.hors))
+  const partiel = modifies
+    ? fichiersModifies(racine, configuration.hors)
+    : demandes.length > 0
+      ? nommes
+      : undefined
   if ((floor || modifies) && (partiel ?? []).length === 0) {
     ecrire('katalyx-design verifier : ok (aucun fichier à juger)')
     return true
   }
-  const fichiers = partiel ?? sourcesDuSupport(racine)
+  const fichiers = partiel ?? sourcesDuSupport(racine, configuration.hors)
   const sortie = lancerBiome(racine, fichiers, plugins)
 
   if (floor) {

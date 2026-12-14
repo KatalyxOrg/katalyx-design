@@ -49,6 +49,8 @@ npx katalyx-design init --declinaison <editorial|produit>
 
 `init` écrit le script `"design:check": "katalyx-design verifier"`, les hooks PostToolUse et Stop de Claude Code dans `.claude/settings.json` (fusionnés avec ceux du Support), et `katalyx-design.json` (la Déclinaison, les règles actives, le Cliquet). On le relance à chaque montée du paquet : il ne touche qu'à ces trois entrées.
 
+Un dossier du dépôt qui n'est pas le Support (une extension de navigateur, un autre build) se déclare à la main dans `katalyx-design.json`, par une liste de chemins depuis la racine : `"hors": ["plugin/"]`. Un chemin désigne un dossier ou un fichier, jamais un motif. `verifier` et les hooks ne jugent plus ce qui est dessous, et le Cliquet y baisse à zéro. La liste se relit dans le diff comme le Cliquet : elle n'écarte jamais une partie du Support qu'on ne veut pas corriger. `init` la garde.
+
 `npm run design:check` lance le lint des règles Floor et Reflex de la Déclinaison avec le Biome du paquet, à côté de l'ESLint du Support, passé par le Cliquet ; il contrôle les Levées, et l'accord du skill (`skills-lock.json`) et du paquet. La PR qui installe les garde-fous, ou qui monte le paquet avec une règle nouvelle, absorbe l'existant : `npx katalyx-design verifier --absorber=<règle>[,<règle>…]`. Le Cliquet ne fait ensuite que baisser.
 
 ### L'étape du workflow de déploiement

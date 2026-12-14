@@ -149,6 +149,7 @@ function infractions(sortie: string): Map<string, string[]> {
 const configuration = (racine: string) =>
   JSON.parse(readFileSync(join(racine, 'katalyx-design.json'), 'utf8')) as {
     declinaison: string
+    hors?: string[]
     regles: string[]
     cliquet: Record<string, Record<string, number>>
   }
@@ -411,6 +412,52 @@ describe('katalyx-design verifier : le Cliquet', () => {
 })
 
 const RAISON = 'la vignette du profil reste ronde, comme la photo importée'
+
+describe('katalyx-design verifier : les dossiers hors du Support', () => {
+  const avecHors = (racine: string, hors: unknown) =>
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({ ...configuration(racine), hors }),
+    )
+
+  it('ne juge pas un dossier listé dans « hors », ni par verifier ni par le hook', () => {
+    const racine = supportInitialise('produit', {
+      'src/a.tsx': CARTE(['bg-fond']),
+      'plugin/popup.tsx': CARTE(['bg-blue-500']),
+      'plugins/b.tsx': CARTE(['bg-blue-500']),
+    })
+    avecHors(racine, ['plugin'])
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(1)
+    expect([...infractions(r.sortie).keys()]).toEqual(['plugins/b.tsx'])
+    avecHors(racine, ['plugin/', 'plugins/b.tsx'])
+    const ok = lancer(racine, ['verifier'])
+    expect(ok.code, ok.sortie).toBe(0)
+    expect(ok.sortie).toContain('ok (1 fichiers, 0 infractions')
+    const hook = lancer(
+      racine,
+      ['hook', 'post-tool-use'],
+      JSON.stringify({ tool_input: { file_path: join(racine, 'plugin/popup.tsx') } }),
+    )
+    expect(hook.code, hook.sortie).toBe(0)
+    expect(lancer(racine, ['verifier', 'plugin/popup.tsx']).sortie).toContain('ok (0 fichiers')
+  })
+
+  it('garde « hors » quand init est relancé', () => {
+    const racine = supportInitialise('produit')
+    avecHors(racine, ['plugin/'])
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(configuration(racine)).toMatchObject({ hors: ['plugin/'] })
+  })
+
+  it('refuse un « hors » qui n’est pas une liste de chemins', () => {
+    const racine = supportInitialise('produit')
+    avecHors(racine, 'plugin/')
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('« hors » est une liste de chemins')
+  })
+})
 
 describe('katalyx-design verifier : les Levées', () => {
   it('accepte une Levée Reflex justifiée, qui lève vraiment l’infraction', () => {
