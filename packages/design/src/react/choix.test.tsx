@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { violationsAxe } from './essai.tsx'
+import { descriptionDe, violationsAxe } from './essai.tsx'
 import { SegmentedControl, StatusCounters, Tabs } from './index.ts'
 
 function OngletsDuLead() {
@@ -186,6 +186,37 @@ function Compteurs({ changer = () => {} }: { changer?: (v: string | null) => voi
 }
 
 describe('Compteurs de statut', () => {
+  it('une aide par compteur : en Infobulle, et en description du bouton (#60)', async () => {
+    render(
+      <StatusCounters
+        label="Filtrer par statut"
+        value={null}
+        onValueChange={() => {}}
+        items={[
+          {
+            value: 'ne-plus-appeler',
+            label: 'Ne plus appeler',
+            count: 4,
+            tone: 'error',
+            hint: 'Le lead a demandé à ne plus être appelé.',
+          },
+          { value: 'signe', label: 'Signé', count: 12, tone: 'success' },
+        ]}
+      />,
+    )
+    const compteur = screen.getByRole('button', { name: /Ne plus appeler/ })
+    expect(descriptionDe(compteur)).toBe('Le lead a demandé à ne plus être appelé.')
+    expect(screen.getByRole('button', { name: /Signé/ }).hasAttribute('aria-describedby')).toBe(
+      false,
+    )
+    await userEvent.hover(compteur)
+    // La description cachée, puis l'Infobulle ouverte.
+    await waitFor(() =>
+      expect(screen.getAllByText('Le lead a demandé à ne plus être appelé.')).toHaveLength(2),
+    )
+    expect(await violationsAxe()).toEqual([])
+  })
+
   it('chaque compteur dit son statut et son nombre, écrit à la française', () => {
     render(<Compteurs />)
     expect(screen.getByRole('group', { name: 'Filtrer par statut' })).toBeTruthy()

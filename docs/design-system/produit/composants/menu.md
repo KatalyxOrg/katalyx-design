@@ -33,6 +33,7 @@ Le Menu regroupe des actions secondaires derrière un Bouton (« Actions » d'un
 |---|---|---|
 | action (défaut) | `menuitem` | une action, qui ferme le Menu |
 | `danger: true` | `menuitem` | une action destructrice : son icône prend `erreur`, son libellé reste `texte` |
+| `detail` | `menuitem` | un texte secondaire, aligné à droite en `texte-secondaire` : un compte (« 12 ») ou une condition courte (« après enrichissement IA »), lu avec le libellé |
 | `type: 'checkbox'` | `menuitemcheckbox` | une option qu'on bascule, le Menu reste ouvert |
 | `type: 'radio-group'` | `menuitemradio` | un filtre à choix unique, le Menu se ferme au choix |
 | `type: 'separator'` | `separator` | sépare deux groupes |
@@ -87,6 +88,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : garder l'action principale hors du Menu, en Bouton visible.
+- **À faire** · Reflex · relecture : un compte ou une condition dans `detail`, plutôt que plié dans le libellé (« Enrichir les téléphones (12) »).
 - **À éviter** · Floor · lint `element-deprecie` : un `DropdownMenu` recopié, sans flèches.
 - **À faire** · Floor · relecture `ombre-hors-flottant` : l'ombre et le trait du flottant pour le Menu, aucune ombre en sombre.
 - **À éviter** · Floor · lint `orange-en-statut` : un filtre de statut dont les lignes sont colorées d'orange.
@@ -126,7 +128,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | Prop | Type | Défaut | Rôle |
 |---|---|---|---|
 | `trigger` | `ReactElement` | exigé | le Bouton qui ouvre le Menu |
-| `items` | `MenuItem[]` | exigé | les lignes (action, case, groupe à choix unique, séparateur) |
+| `items` | `MenuItem[]` | exigé | les lignes (action, case, groupe à choix unique, séparateur) ; une action prend `label`, `onSelect`, `icon?`, `danger?`, `disabled?`, `detail?` |
 | `align` | `'start' \| 'end'` | `'start'` | le bord du déclencheur auquel il s'aligne |
 | `open`, `defaultOpen`, `onOpenChange` | | — | l'état ouvert, s'il est tenu par l'appelant |
 

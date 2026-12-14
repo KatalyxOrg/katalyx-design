@@ -4,8 +4,10 @@
 // carré du Statut, jamais orange ; le compteur pressé est marqué du trait indicateur orange (la
 // sélection), et pressé de nouveau il retire le filtre. Ils remplacent la part statut de
 // `FilterBar` et les barres de compteurs.
+import { useId } from 'react'
 import { cn, focusRing } from './cn.ts'
 import { type StatusTone, TONS } from './Status.tsx'
+import { Tooltip } from './Tooltip.tsx'
 
 export interface StatusCounter {
   value: string
@@ -13,6 +15,8 @@ export interface StatusCounter {
   label: string
   count: number
   tone: StatusTone
+  /** Ce que veut dire le statut, en une phrase : en Infobulle, et en description du compteur. */
+  hint?: string
 }
 
 export interface StatusCountersProps {
@@ -35,15 +39,18 @@ export function StatusCounters({
   onValueChange,
   className,
 }: StatusCountersProps) {
+  const id = useId()
   return (
     <div role="group" aria-label={label} className={cn('flex flex-wrap gap-2', className)}>
-      {items.map((item) => {
+      {items.map((item, i) => {
         const presse = item.value === value
-        return (
+        const aide = item.hint ? `${id}-aide-${i}` : undefined
+        const compteur = (
           <button
             key={item.value}
             type="button"
             aria-pressed={presse}
+            aria-describedby={aide}
             onClick={() => onValueChange(presse ? null : item.value)}
             className={cn(
               'relative flex min-w-[120px] cursor-pointer flex-col items-start gap-1 overflow-hidden rounded-k border border-solid border-trait bg-surface px-3 py-2 text-left',
@@ -61,6 +68,15 @@ export function StatusCounters({
               {item.label}
             </span>
           </button>
+        )
+        if (!item.hint) return compteur
+        return (
+          <span key={item.value} className="contents">
+            <Tooltip content={item.hint}>{compteur}</Tooltip>
+            <span id={aide} hidden>
+              {item.hint}
+            </span>
+          </span>
         )
       })}
     </div>

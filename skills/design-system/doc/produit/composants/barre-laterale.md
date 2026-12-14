@@ -17,6 +17,7 @@ La Barre latérale porte la navigation principale d'un Support : ses grandes pag
 - Une seule par Support, toujours à gauche ; le [Menu de l'utilisateur](menu-de-l-utilisateur.md) se pose à son pied.
 - Elle mène à des pages ; une vue dans une page passe par les [Onglets](onglets.md).
 - C'est l'Aplat de Produit : la seule grande surface sombre de l'écran, dans les deux thèmes (ADR 0005).
+- Ce qui attend la personne (les rappels du jour) se montre par le **compteur** du lien (`count`) : un nombre à droite du libellé, en chiffres tabulaires, sur une pastille ronde en `sur-aplat` à 10 %, jamais orange. Zéro n'affiche rien. Le compteur dit ce qui attend, pas un total : « Rappels » compte les rappels du jour, pas tous les leads.
 
 ## Anatomie
 
@@ -71,6 +72,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : la page courante marquée par `aria-current`, d'après la route.
+- **À faire** · Reflex · relecture : ce qui attend la personne dans le `count` du lien, plutôt qu'écrit dans le libellé (« Rappels (3) »).
+- **À éviter** · Floor · lint `orange-en-statut` : un compteur de lien orange pour attirer l'œil.
 - **À éviter** · Floor · relecture `sens-par-la-couleur-seule` : un lien courant marqué par la seule couleur de son texte.
 - **À faire** · Floor · relecture `icone-decorative` : des icônes décoratives à côté d'un libellé toujours écrit.
 - **À éviter** · Reflex · relecture `orange-plafond` : une Barre latérale orange, ou des icônes orange.
@@ -110,7 +113,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | Prop | Type | Défaut | Rôle |
 |---|---|---|---|
 | `brand` | `ReactNode` | exigé | le nom ou le logo du Support |
-| `sections` | `{ label?, links: { label, href, icon?, current? }[] }[]` | exigé | la navigation |
+| `sections` | `{ label?, links: { label, href, icon?, current?, count? }[] }[]` | exigé | la navigation ; `count` montre ce qui attend, rien à zéro |
 | `footer` | `ReactNode` | — | le Menu de l'utilisateur |
 | `label` | `string` | `'Navigation principale'` | le nom de la navigation |
 | `renderLink` | `(props) => ReactElement` | un `<a>` | le lien du framework |

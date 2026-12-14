@@ -3,7 +3,7 @@ import { userEvent } from '@testing-library/user-event'
 import { Archive, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { violationsAxe } from './essai.tsx'
+import { descriptionDe, violationsAxe } from './essai.tsx'
 import { Button, Menu, type MenuItem, Tooltip } from './index.ts'
 
 const declencheur = () => screen.getByRole('button', { name: 'Actions' })
@@ -145,7 +145,57 @@ describe('Menu', () => {
   })
 })
 
+describe('Menu : le détail d’une ligne (#56)', () => {
+  it('montre un texte secondaire à droite du libellé, lu avec lui', async () => {
+    const enrichir = vi.fn()
+    render(
+      <Menu
+        trigger={<Button>Actions</Button>}
+        items={[
+          { label: 'Enrichir les téléphones', detail: '12', onSelect: enrichir },
+          { label: 'Qualifier', detail: 'après enrichissement IA', onSelect: () => {} },
+        ]}
+      />,
+    )
+    await userEvent.click(declencheur())
+    const ligne = await screen.findByRole('menuitem', { name: 'Enrichir les téléphones 12' })
+    const detail = screen.getByText('12')
+    expect(detail.className).toContain('text-texte-secondaire')
+    expect(detail.className).toContain('ml-auto')
+    await userEvent.click(ligne)
+    expect(enrichir).toHaveBeenCalled()
+  })
+})
+
 describe('Infobulle', () => {
+  it('sur ce qui n’est pas un contrôle : le rend focalisable et s’y relie en description (#56)', async () => {
+    render(
+      <Tooltip content="Leads appelés au moins une fois cette semaine">
+        <span>1 284</span>
+      </Tooltip>,
+    )
+    const chiffre = screen.getByText('1 284')
+    expect(chiffre.getAttribute('tabindex')).toBe('0')
+    expect(descriptionDe(chiffre)).toBe('Leads appelés au moins une fois cette semaine')
+    await userEvent.tab()
+    expect(document.activeElement).toBe(chiffre)
+    // La description cachée, puis l'Infobulle ouverte.
+    await waitFor(() =>
+      expect(screen.getAllByText('Leads appelés au moins une fois cette semaine')).toHaveLength(2),
+    )
+  })
+
+  it('sur un contrôle : ne touche ni à son ordre de Tab ni à sa description', () => {
+    render(
+      <Tooltip content="Appeler le lead">
+        <Button aria-label="Appeler" icon={<Pencil />} />
+      </Tooltip>,
+    )
+    const bouton = screen.getByRole('button', { name: 'Appeler' })
+    expect(bouton.hasAttribute('tabindex')).toBe(false)
+    expect(bouton.hasAttribute('aria-describedby')).toBe(false)
+  })
+
   it('s’ouvre au focus du clavier comme au survol, et Échap la ferme', async () => {
     render(
       <Tooltip content="Appeler le lead">

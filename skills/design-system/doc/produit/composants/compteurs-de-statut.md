@@ -18,6 +18,8 @@ Les Compteurs de statut disent combien de fiches sont dans chaque statut, et fil
 - Un seul statut filtre à la fois ; le compteur pressé de nouveau retire le filtre.
 - Un chiffre isolé qu'on ne filtre pas (un chiffre d'accueil) n'est pas un compteur : c'est le Chiffre clé (P2).
 - Une bascule sans nombre prend le [Choix segmenté](choix-segmente.md).
+- Un filtre qui n'est pas un statut (« File d'appel » : les leads à appeler maintenant, quel que soit leur statut) n'est pas un compteur : c'est une vue, en [Choix segmenté](choix-segmente.md) posé à côté des compteurs (« File d'appel », « Tous les leads »). Les compteurs filtrent ensuite dans la vue choisie.
+- Ce que veut dire un statut (« Ne plus appeler ») tient en une phrase d'aide par compteur (`hint`), en Infobulle et en description du compteur.
 
 ## Anatomie
 
@@ -69,6 +71,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : le même ton et le même libellé que le Statut des lignes filtrées.
+- **À faire** · Reflex · relecture : une vue qui n'est pas un statut en Choix segmenté à côté des compteurs.
+- **À éviter** · Reflex · relecture : un compteur au ton d'un statut pour une vue qui n'en est pas un.
 - **À éviter** · Floor · lint `orange-en-statut` : un compteur orange pour « Nouveau » ou « À traiter ».
 - **À faire** · Reflex · relecture : un nombre exact, mis à jour avec la liste.
 - **À éviter** · Floor · lint `element-deprecie` : une `FilterBar` recopiée pour filtrer par statut.
@@ -109,7 +113,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | Prop | Type | Défaut | Rôle |
 |---|---|---|---|
 | `label` | `string` | exigé | le nom du groupe |
-| `items` | `{ value, label, count, tone }[]` | exigé | un compteur par statut |
+| `items` | `{ value, label, count, tone, hint? }[]` | exigé | un compteur par statut ; `hint` dit ce que veut dire le statut |
 | `value` | `string \| null` | exigé | le statut qui filtre, ou `null` |
 | `onValueChange` | `(value: string \| null) => void` | exigé | appelé au clic ; `null` retire le filtre |
 | `className` | `string` | — | la mise en page seulement |
