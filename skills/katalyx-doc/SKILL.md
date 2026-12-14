@@ -1,0 +1,192 @@
+---
+name: katalyx-doc
+description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
+argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
+version: 0.0.0
+---
+
+<!--
+Les deux sections Floor en fin de fichier sont la copie exacte des sections « ## Floor » de
+docs/design-system/socle/regles.md et docs/design-system/editorial/regles.md, leurs liens écrits
+vers la doc du skill design-system, installé à côté de celui-ci : un test du dépôt katalyx-design
+(coherence/floor.ts) échoue si elles divergent. Ne jamais les éditer ici : éditer les regles.md,
+puis recopier. La version ci-dessus, et celle de chaque commande npx, sont celles de
+@katalyx/design, que `pnpm release` aligne.
+-->
+
+# Document Katalyx
+
+Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-` de la Déclinaison Éditorial, puis rendu par la commande `katalyx-doc` du paquet `@katalyx/design`. La commande injecte la feuille, les polices, les logos et le JavaScript du paquet, fait douze vérifications, et n'écrit le HTML livré et son PDF que si toutes passent. Ce skill ne garde que ses instructions, ses Formes et leurs exemples : aucun asset, aucune chaîne de rendu. Il vit au même tag que le paquet, et appelle la commande à cette version.
+
+Le skill `design-system`, installé avec lui au même tag, porte la doc : les Fiches des Composants (`../design-system/doc/editorial/composants/`), des Modèles et les règles. Les deux s'installent ensemble :
+
+```bash
+npx skills add KatalyxOrg/katalyx-design#v0.0.0 --skill katalyx-doc --skill design-system
+```
+
+La commande a besoin de poppler (`pdffonts`, `pdfinfo`, `pdftotext` : `sudo apt install poppler-utils`, `brew install poppler`) et du Chromium de Playwright, dont elle donne la ligne d'installation s'il manque.
+
+## 1. Choisir la Forme
+
+Une Forme est un type de document : son lecteur, son registre, son format de page, l'ordre de ses sections. Chacune a sa description (`formes/<forme>/forme.md`) et son document d'exemple (`formes/<forme>/exemple.html`), rendu et vérifié en CI.
+
+| Forme | Pour | Registre | Format |
+|---|---|---|---|
+| `memo-d-analyse` | faire l'état d'une situation et recommander une décision | vous | A4 |
+| `proposition` | proposer une prestation, son prix et comment l'accepter | vous | A4 |
+| `memoire-technique` | répondre à un cahier des charges, exigence par exigence, sans prix | vous | A4 |
+| `rapport` | rendre un audit, un diagnostic, une étude | vous | A4 |
+| `compte-rendu` | restituer une séance ou un lot de travail : décisions et actions | vous | A4 |
+| `programme-de-formation` | publier le programme d'une formation : objectifs, déroulé, tarifs | vous | A4 |
+| `presentation` | projeter des diapositives de 960 × 540 pt | vous | diapo |
+| `atelier` | animer une séance minutée (document interne) | tu | A4 |
+| `preparation` | mener seul un bloc de travail pas à pas (document interne) | tu | A4 |
+| `guide-equipe` | faire installer ou régler un outil par un membre de l'équipe | vous | A4 |
+| `fiche` | laisser un pense-bête de trois à cinq sections utilisables seules | vous | A4 |
+| `plan-formateur` | dérouler une séance de formation, minute par minute, pour le formateur | vous | A4 |
+| `guide-stagiaire` | remettre au stagiaire de quoi tout refaire seul | vous | A4 |
+| `evaluation` | mesurer les acquis d'un stagiaire au regard des objectifs | vous | A4 |
+| `aide-memoire` | tenir l'essentiel d'une formation sur une ou deux pages | vous | A4 |
+
+Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tutoiement n'est permis que dans les Formes internes, atelier et préparation (règle `registre`) : partout ailleurs on vouvoie, et Katalyx écrit « nous ». Les rendus des skills internes (note de recherche, revue d'architecture, spec, diagnostic, carte de route, revue de code) ne sont pas des Formes de ce skill.
+
+## 2. Rassembler la matière
+
+- Les faits viennent des sources (notes, issues, programme publié, code), jamais de la mémoire ni de l'invention (règle `rien-d-invente`).
+- Un fait qui change le document (date, durée, montant, périmètre) et qui manque : le demander. Sinon, écrire `[À compléter : …]` à sa place ; la commande refuse alors de livrer, et la liste des marqueurs se donne à la fin.
+- Un document remis à un client ne nomme que ce client ; un exemple ou un document public n'en nomme aucun.
+
+## 3. Écrire le document
+
+1. Lire `formes/<forme>/forme.md` (lecteur, registre, ordre des sections, Composants), puis partir de `formes/<forme>/exemple.html` : garder la structure, remplacer tout le contenu, supprimer les sections sans objet.
+2. Respecter le contrat d'un document :
+   - un seul fichier HTML, `<html lang="fr">`, un `<title>` (il donne le pied « titre · n / N » et le titre du PDF) ;
+   - `data-k-format="presentation"` sur `<html>` pour des diapositives, rien (ou `a4`) sinon ;
+   - `class="k-page"` sur ce qui a une taille fixe : une diapositive, une première page ; la chaîne lui donne sa taille et refuse qu'il déborde ;
+   - les logos par `<img data-k-logo="logo-blanc|logo-noir|symbole-blanc|symbole-noir" alt="Katalyx">`, sans `src` : la chaîne le pose ;
+   - aucune ressource externe : une image s'écrit en `data:` URI ou en SVG en ligne, avec un `alt` ou un `aria-label`.
+3. Assembler le document avec les **seuls Composants `k-` du paquet**, tels que leurs Fiches les balisent. Le CSS écrit dans le document se limite à la disposition d'un Modèle (grille, position), avec des rôles `var(--k-…)` : jamais une couleur, une police, une taille, une ombre ou un rayon (règle `composant-hors-paquet`). Un besoin que nul Composant ne couvre se signale, il ne se code pas dans le document.
+4. Écrire en français, avec la typographie de la Fiche Rédaction : insécable avant `: ; ? !`, guillemets « » avec insécables, aucun point médian, aucun mot de la liste des mots creux. Les titres de section donnent leur conclusion quand l'ordre le permet.
+5. L'interactivité est permise à l'écran si l'impression se dégrade : un Bloc à copier reçoit un bouton « Copier », un Encadré repliable s'imprime déplié, une Frise en direct marque l'étape de l'heure à l'écran seulement.
+
+## 4. Rendre et vérifier
+
+```bash
+npx --yes --package @katalyx/design@0.0.0 katalyx-doc <document.html> [--sortie <dossier>]
+```
+
+Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; la source n'est jamais modifiée, et le livrable précédent est gardé si le rendu est refusé. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
+
+Les douze vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
+
+Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, aucun texte de l'exemple ne reste, aucun bloc n'est coupé en deux. Terminer par les chemins du HTML et du PDF, la Forme choisie et le nombre de pages.
+
+## 5. Relire
+
+Les règles jugées à la relecture ne sont pas vues par la commande : Temps fort unique, un chiffre décisif au plus par rangée de Chiffres clés, un Billet pour le seul prix d'une proposition, pas de sens porté par la couleur seule, registre. Les relire dans le Floor ci-dessous avant de rendre la main.
+
+## Floor du Socle
+
+Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloque, s'arrêter et le signaler.
+
+### Accessibilité
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `contraste-des-paires` | Floor | test | Chaque rôle de couleur déclare ses paires de contraste, aplats compris, calculées en WCAG 2 dans chaque permutation émise : 4,5:1 pour un texte, 3:1 pour un élément non textuel. Une paire sous son seuil fait échouer `pnpm design:tokens`. Une paire non déclarée ne se pose pas (voir [Couleur](../design-system/doc/socle/fondations/couleur.md#accessibilité)). | ADR 0012 ; hallmark 40 |
+| `cible-trop-petite` | Floor | test | Tout élément interactif fait au moins 24 × 24 px, par son dessin ou par une zone élargie. WCAG 2.5.8. | ADR 0012 ; [Accessibilité](../design-system/doc/socle/fondations/accessibilite.md) |
+| `anneau-de-focus` | Floor | relecture | Tout élément interactif a un focus visible, instantané (jamais en fondu), tracé par les jetons de focus : jamais `outline: none` sans remplacement. WCAG 2.4.7, 2.4.11. | ADR 0012 ; hallmark 6, 15 |
+| `bouton-icone-sans-nom` | Floor | lint | Un bouton fait d'une seule icône porte un nom accessible, verbe et objet (« Fermer la fiche »). | ADR 0012, 0015 |
+| `icone-decorative` | Floor | relecture | Une icône est décorative (`aria-hidden`) : le nom accessible est porté par le contrôle qui la contient, jamais par l'icône. | ADR 0012 |
+| `sens-par-la-couleur-seule` | Floor | relecture | Aucun sens n'est porté par la couleur seule : une forme ou un texte le double (le Statut est un carré suivi d'un libellé). WCAG 1.4.1. | ADR 0005, 0012 |
+| `alt-manquant` | Floor | katalyx-doc, test | Une image porte un `alt` (vide si elle est décorative), un schéma un nom accessible. WCAG 1.1.1. | ADR 0010 (vérification 9), 0012 |
+| `lang-manquante` | Floor | katalyx-doc, test | Un document ou une page déclare sa langue (`lang="fr"`), et un passage dans une autre langue la sienne. WCAG 3.1.1, 3.1.2. | ADR 0010 (vérification 10), 0012 |
+| `mouvement-reduit-ignore` | Floor | relecture | Toute animation suit le réglage du mouvement réduit : transition instantanée, ou fondu d'opacité de durée `rapide` au plus. WCAG 2.3.3. | ADR 0012 ; hallmark 7 |
+| `defilement-automatique` | Floor | relecture | Rien ne défile, ne clignote ni ne change seul sans pause possible. WCAG 2.2.2. | ADR 0012 ; hallmark 18 |
+| `contenu-cache-sans-js` | Floor | relecture | Le contenu est visible sans JavaScript : un détail replié, un onglet ou une frise en direct s'impriment dépliés. | ADR 0016 ; hallmark 7, 62 |
+
+### Honnêteté
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `rien-d-invente` | Floor | relecture | Rien d'inventé dans un Support publié ou remis à un client : ni chiffre, ni témoignage, ni logo de client, ni nombre de cas, ni photo de personne générée par IA. Un fait manquant est un emplacement visible (`[À compléter]`), jamais une valeur inventée. | ADR 0001 ; hallmark 8, 46a |
+| `envoi-simule` | Floor | relecture | Aucun état de succès sans l'action qui le justifie : un formulaire n'affiche « Envoyé » qu'après la réponse du serveur. | hallmark 70 |
+
+### Signatures
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `logo-deforme` | Floor | relecture | Le logo se pose tel que livré par le paquet : ni incliné, ni déformé, ni recoloré, ni détouré, ni rendu transparent, ni posé dans une boîte, ni réduit au mot seul, ni recomposé. Voir [Logo](../design-system/doc/socle/fondations/logo.md#règles). | ADR 0002 ; charte p. 9 |
+| `logo-trop-petit` | Floor | relecture | Le logotype fait au moins 140 px de large, le symbole 32 px. | ADR 0002 ; charte p. 8 |
+| `logo-sans-zone` | Floor | relecture | Le logo garde sa zone de protection (×1,618) libre de tout texte et de tout trait. | ADR 0002 ; charte p. 7 |
+| `orange-en-texte` | Floor | relecture | L'orange `#E85431` ne se pose jamais en texte sur un fond clair (3,6:1) : le texte orange prend `couleur.orange.texte-clair` (ou `texte-sombre` sur un fond sombre). | ADR 0002 |
+| `texte-sur-orange` | Floor | test | Le texte posé sur l'orange est l'encre `#161110` (5,1:1), jamais le blanc (3,7:1) : le rôle `sur-accent` le porte, et sa paire est calculée. | ADR 0005, 0013 |
+| `orange-en-statut` | Floor | lint | L'orange est réservé à l'action principale, à la sélection, au focus (Produit), au chiffre décisif et au repère (Éditorial) : il ne marque jamais un statut, une étape en cours ni un état. | ADR 0005, 0013, 0015, 0016 |
+| `temps-fort-unique` | Floor | relecture | Un Support Éditorial a un Temps fort au plus (footer du site, couverture d'un mémo ou dernière diapositive) ; Produit n'en a aucun. | ADR 0001, 0016 ; glossaire |
+| `noir-ou-blanc-purs` | Floor | test | La source des jetons ne contient ni `#000000` ni `#ffffff` : la rampe est teintée vers l'orange. Les fichiers du logo gardent leurs couleurs (voir [Logo](../design-system/doc/socle/fondations/logo.md#rôle)). | ADR 0002 ; hallmark 7a |
+| `police-hors-design-system` | Floor | lint, katalyx-doc | Aucune police hors des trois du Socle (Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono), qui viennent du paquet : ni `next/font/google`, ni `@fontsource`, ni `font-family` en dur, ni police système (sauf dans un e-mail). | ADR 0002, 0006, 0010, 0015 ; hallmark 1 |
+| `couleur-en-dur` | Floor | lint | Aucune couleur hors des jetons de rôle : ni hex, ni `rgb()`, ni valeur arbitraire `bg-[#…]`, ni classe de couleur que le pont ne définit pas (la palette par défaut d'un framework, indigo-500 ou Material, les couleurs secondaires de l'ancienne charte). | ADR 0002, 0015 ; hallmark 48, 74 |
+
+### Tics
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `degrade-ou-halo` | Floor | lint | Ni dégradé (violet-bleu, violet-rose, cyan sur sombre, texte en dégradé), ni halo, ni néon, ni orbe floue, ni lueur colorée. Seule exception nommée, écrite dans la règle elle-même : le halo et le grain du footer de katalyx.fr, son Temps fort. | ADR 0001, 0015 ; hallmark 2a, 29 |
+| `imagerie-ia` | Floor | relecture | Aucune imagerie de l'IA : ni cerveau, ni robot, ni étincelle, ni circuit. L'IA se montre par ses résultats. | ADR 0001 |
+| `look-creme-serif-orange` | Floor | relecture | Pas le « look » papier crème, serif à fort contraste et accent terracotta : le papier reste quasi neutre et le couple typographique est sans serif. | ADR 0002, 0004 ; hallmark 65 |
+| `titre-colore` | Floor | relecture | Aucun mot d'un titre mis en valeur par la couleur, l'italique, la graisse ou un surlignage. | hallmark 3, 38iii |
+| `mono-decorative` | Floor | relecture | JetBrains Mono ne sert qu'au code et aux identifiants : jamais pour un libellé, un surtitre ou des chiffres (ceux-ci sont en Schibsted Grotesk tabulaire). | ADR 0002, 0005 ; hallmark 64 |
+| `capitales-espacees` | Floor | relecture | Aucun libellé en capitales espacées ni en petites capitales. Un surtitre reste permis (le Composant Éditorial Surtitre), en casse normale. | hallmark 54, 67 |
+| `kit-de-cartes` | Floor | relecture | Ni carte dans une carte, ni rangée de cartes égales faites d'une icône au-dessus d'un titre : la hiérarchie passe par l'Aplat, la table et la grille sans cadre. | ADR 0004, 0013 ; hallmark 3, 4 |
+| `emoji-comme-icone` | Floor | lint | Aucun émoji en guise d'icône : une icône vient de Lucide. | ADR 0012, 0015 ; hallmark 30a |
+| `icone-sur-pastille` | Floor | lint | Aucune icône posée sur une pastille orange clair (ronde ou carrée). | ADR 0013, 0015 ; hallmark F (« icône dans une pastille colorée ») |
+| `fleche-de-gabarit` | Floor | relecture | Pas de flèche collée à un libellé (« Voir → ») ni de chaîne de métadonnées en séparateurs (`A / B / C`, et le point médian, que `point-median` refuse) : un lien se nomme par ce qu'il ouvre. | hallmark 10, 63 |
+| `fondu-d-apparition` | Floor | relecture | Aucun bloc qui apparaît en fondu ou en glissant à son entrée dans l'écran : le contenu est là. | hallmark 12 ; [Mouvement](../design-system/doc/socle/fondations/mouvement.md) |
+
+### Rédaction
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais. Hors code et hors texte dans une autre langue. Voir [Rédaction](../design-system/doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
+| `point-median` | Floor | katalyx-doc | Aucun point médian (U+00B7) : ni écriture inclusive abrégée, ni séparateur de gabarit. Hors code et hors texte dans une autre langue. | ADR 0012 ; hallmark 63 |
+| `mots-creux` | Floor | lint, katalyx-doc | Aucun mot de la liste fermée des mots creux et du registre IA, tenue dans [Rédaction](../design-system/doc/socle/fondations/redaction.md#mots-creux-et-registre-ia). Hors code et hors texte dans une autre langue. | ADR 0010, 0012, 0015 ; hallmark 19 |
+
+### E-mails
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `pixel-de-suivi` | Floor | test | Un e-mail transactionnel n'a aucun pixel de suivi ni lien traqué. | ADR 0012 |
+| `email-police-web` | Floor | test | Un e-mail n'emploie que les polices du système, jamais une police web : c'est l'exception nommée à la Signature typographique. | ADR 0001, 0012 |
+
+## Floor de la Déclinaison Éditorial
+
+### Élévation et rayon
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `ombre-editorial` | Floor | test, relecture | Aucune ombre dans Éditorial, ni portée ni intérieure : la hiérarchie passe par l'Aplat, le filet et le blanc. Voir [Élévation](../design-system/doc/socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0004 |
+| `rayon-editorial` | Floor | test, relecture | Aucun coin arrondi dans Éditorial : le rôle `rayon` vaut 0, pour un Aplat, une image, un Billet comme pour un bouton. Un aplat arrondi se lit comme une carte. | ADR 0004 |
+
+### Signatures d'Éditorial
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `puces-rondes` | Floor | test, relecture | La seule puce est le carré orange des [Puces](../design-system/doc/editorial/composants/puces.md) : ni puce ronde, ni tiret, ni icône en guise de puce. | ADR 0004, 0012, 0016 |
+| `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](../design-system/doc/editorial/composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
+| `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](../design-system/doc/editorial/composants/billet.md), et un carré pour les repères. | ADR 0016 |
+| `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](../design-system/doc/editorial/composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
+| `billet-hors-prix` | Floor | relecture | Le [Billet](../design-system/doc/editorial/composants/billet.md) ne porte qu'un prix, celui d'une proposition ou d'un devis, une fois par document. | ADR 0004, 0016 |
+
+### Vérifications de `katalyx-doc`
+
+| Identifiant | Niveau | Vérificateur | Énoncé | Source |
+|---|---|---|---|---|
+| `police-non-chargee` | Floor | katalyx-doc | Toute police déclarée est chargée depuis le document lui-même ; aucune n'est remplacée en silence par Chrome. | ADR 0010 (vérification 1) |
+| `glyphe-absent` | Floor | katalyx-doc | Tout caractère du texte existe dans la pile Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono : aucun ne tombe dans une police système. | ADR 0010 (vérification 2) |
+| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. | ADR 0010 (vérification 3) |
+| `image-cassee` | Floor | katalyx-doc | Toute image du document se charge. | ADR 0010 (vérification 4) |
+| `document-non-autonome` | Floor | katalyx-doc | Le document ne fait aucune requête réseau : polices, images et scripts sont dans le fichier. | ADR 0006, 0010 (vérification 5) |
+| `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
+| `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
+| `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
+

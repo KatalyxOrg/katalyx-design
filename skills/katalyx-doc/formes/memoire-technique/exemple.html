@@ -1,0 +1,212 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « mémoire technique » (ADR 0016). Contenu réel, sur Katalyx
+  elle-même : le cahier des charges est la spec #23 du design system (ses récits), la solution est
+  ce que les ADR 0006, 0009, 0010, 0014 et 0016 en décident. Aucun acheteur, aucun client, aucun
+  prix. Rendu et vérifié en CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémoire technique : le design system Katalyx</title>
+<style>
+/* La disposition du Modèle « Première page » : le bas de la page, sous la Couverture. */
+.premiere-page__bas {
+  padding: var(--k-espace-6) var(--k-marge-page) 0;
+}
+</style>
+</head>
+<body>
+
+<div class="k-page" data-k-modele="premiere-page">
+  <header class="k-couverture">
+    <div class="k-couverture__haut">
+      <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+      <p class="k-diffusion">Interne, diffusion libre</p>
+    </div>
+    <h1 class="k-couverture__titre">Un design system qui livre ses jetons, ses Composants et sa chaîne de documents</h1>
+    <p class="k-couverture__chapo">La réponse, exigence par exigence, au cahier des charges du design system Katalyx jusqu'à sa version 1.0.0 : ce qui est demandé, comment nous y répondons, et la preuve que la réponse tient.</p>
+  </header>
+  <div class="premiere-page__bas">
+    <dl class="k-meta">
+      <div class="k-meta__entree"><dt>Rédigé par</dt><dd>L'équipe Katalyx</dd></div>
+      <div class="k-meta__entree"><dt>Cahier des charges</dt><dd>Spec 23 du dépôt katalyx-design</dd></div>
+      <div class="k-meta__entree"><dt>Réponse</dt><dd>ADR 0001 à 0016</dd></div>
+      <div class="k-meta__entree"><dt>Version visée</dt><dd>1.0.0</dd></div>
+    </dl>
+    <div class="k-chiffres">
+      <div class="k-chiffres__chiffre k-chiffres__chiffre--decisif">
+        <p class="k-chiffres__valeur">1 paquet</p>
+        <p class="k-chiffres__libelle">à une seule version</p>
+        <p class="k-chiffres__note">jetons, Composants, commandes</p>
+      </div>
+      <div class="k-chiffres__chiffre">
+        <p class="k-chiffres__valeur">16</p>
+        <p class="k-chiffres__libelle">décisions consignées</p>
+        <p class="k-chiffres__note">en ADR</p>
+      </div>
+      <div class="k-chiffres__chiffre">
+        <p class="k-chiffres__valeur">12</p>
+        <p class="k-chiffres__libelle">vérifications de document</p>
+        <p class="k-chiffres__note">toutes bloquantes</p>
+      </div>
+    </div>
+    <div class="k-phrase">
+      <p class="k-phrase__intitule">Le mémoire en une phrase</p>
+      <p class="k-phrase__texte">Une source de jetons, une chaîne qui en sort tout le reste, et des garde-fous qui refusent ce qui s'en écarte, publiés ensemble sous un seul numéro de version.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#synthese"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Synthèse</span></a></li>
+    <li><a class="k-sommaire__lien" href="#katalyx"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Katalyx</span></a></li>
+    <li><a class="k-sommaire__lien" href="#besoin"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Compréhension du besoin</span></a></li>
+    <li><a class="k-sommaire__lien" href="#solution"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">La solution</span></a></li>
+    <li><a class="k-sommaire__lien" href="#methode"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Méthodologie et planning</span></a></li>
+    <li><a class="k-sommaire__lien" href="#securite"><span class="k-sommaire__numero">06</span><span class="k-sommaire__intitule">Sécurité et conformité</span></a></li>
+    <li><a class="k-sommaire__lien" href="#maintenance"><span class="k-sommaire__numero">07</span><span class="k-sommaire__intitule">Maintenance et réversibilité</span></a></li>
+    <li><a class="k-sommaire__lien" href="#correspondance"><span class="k-sommaire__numero">08</span><span class="k-sommaire__intitule">Correspondance des exigences</span></a></li>
+  </ol>
+</nav>
+
+<section class="k-section" id="synthese">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Synthèse</h2>
+  <p>Le cahier des charges demande un design system qui serve à la fois nos SaaS, notre site et nos documents, sans que chacun recopie les valeurs de l'autre. Nous y répondons par un Socle commun et deux Déclinaisons, Éditorial et Produit, livrés par un seul paquet, @katalyx/design, avec les skills qui apprennent aux agents à s'en servir.</p>
+  <div class="k-aplat">
+    <p class="k-surtitre">Notre réponse</p>
+    <h3>Tout sort d'une source, et rien ne part sans vérification</h3>
+    <ul class="k-puces">
+      <li>Une source de jetons au format DTCG, dont la chaîne produit les feuilles, les polices et les logos.</li>
+      <li>Des Composants documentés par des Fiches, vérifiés par les exemples ou par des Planches.</li>
+      <li>Des garde-fous et une commande de documents qui bloquent au lieu d'avertir.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="k-section" id="katalyx">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Katalyx</h2>
+  <p>Katalyx conçoit des agents IA et forme les dirigeants et les équipes des PME à l'IA, depuis Aix-en-Provence. Nos produits internes, notre site et nos documents de mission sont les premiers Supports du design system : nous l'éprouvons sur notre propre travail avant de le publier.</p>
+  <address class="k-contact">
+    <p class="k-contact__nom">Katalyx</p>
+    <p class="k-contact__role">Agents IA et formations IA en entreprise</p>
+    <p>contact@katalyx.fr, 04 84 49 69 80</p>
+    <p>67 cours Mirabeau, 13100 Aix-en-Provence</p>
+  </address>
+</section>
+
+<section class="k-section" id="besoin">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Compréhension du besoin</h2>
+  <p class="k-surtitre">Récits 7, 28 et 34</p>
+  <p>Dans les mots du cahier des charges, le besoin tient en trois exigences fortes.</p>
+  <div class="k-grille">
+    <div class="k-grille__cellule">
+      <h3>Une seule source</h3>
+      <p>Aucune valeur recopiée d'un Support à l'autre : la couleur, la police ou l'espacement viennent du paquet.</p>
+    </div>
+    <div class="k-grille__cellule">
+      <h3>Des agents qui savent</h3>
+      <p>Un agent qui écrit un écran ou un document charge la bonne doc et la bonne règle, sans tout lire.</p>
+    </div>
+    <div class="k-grille__cellule">
+      <h3>Aucun échec silencieux</h3>
+      <p>Une police de repli, un glyphe absent ou une page qui déborde arrêtent le rendu au lieu de passer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="solution">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> La solution</h2>
+  <p class="k-surtitre">Récits 31 à 48</p>
+  <p>Le dépôt katalyx-design contient la source des jetons, la chaîne qui la lit, la doc, le paquet et les skills. La chaîne écrit tout ce que le paquet livre ; un test de dérive refuse une sortie qui ne correspond plus à la source.</p>
+  <figure class="k-figure">
+    <svg viewBox="0 0 640 140" role="img" aria-label="La source des jetons entre dans la chaîne, qui produit le paquet @katalyx/design ; le paquet sert les SaaS, le site et les documents.">
+      <rect x="0" y="45" width="140" height="50" style="fill: var(--k-fond-discret)"/>
+      <text x="70" y="75" text-anchor="middle" style="fill: var(--k-texte); font-size: 15px">Source DTCG</text>
+      <rect x="200" y="45" width="140" height="50" style="fill: var(--k-aplat)"/>
+      <text x="270" y="75" text-anchor="middle" style="fill: var(--k-sur-aplat); font-size: 15px; font-weight: 700">La chaîne</text>
+      <rect x="400" y="45" width="100" height="50" style="fill: var(--k-fond-discret)"/>
+      <text x="450" y="75" text-anchor="middle" style="fill: var(--k-texte); font-size: 15px">Le paquet</text>
+      <rect x="540" y="0" width="100" height="36" style="fill: var(--k-fond-discret)"/>
+      <text x="590" y="23" text-anchor="middle" style="fill: var(--k-texte); font-size: 13px">SaaS</text>
+      <rect x="540" y="52" width="100" height="36" style="fill: var(--k-fond-discret)"/>
+      <text x="590" y="75" text-anchor="middle" style="fill: var(--k-texte); font-size: 13px">Site</text>
+      <rect x="540" y="104" width="100" height="36" style="fill: var(--k-fond-discret)"/>
+      <text x="590" y="127" text-anchor="middle" style="fill: var(--k-texte); font-size: 13px">Documents</text>
+      <path d="M140 70 H200 M340 70 H400 M500 70 H540 M520 70 V18 H540 M520 70 V122 H540" style="stroke: var(--k-texte-secondaire); stroke-width: 2; fill: none"/>
+    </svg>
+    <figcaption class="k-figure__legende">Une source, une chaîne, un paquet : chaque Support prend ses valeurs au paquet, à sa version.</figcaption>
+  </figure>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Exigence</th><th scope="col">Réponse</th><th scope="col">Preuve</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Un document produit par une seule chaîne</th><td>La commande katalyx-doc du paquet, qui rend un HTML autonome et son PDF.</td><td>Le rendu de chaque exemple de Forme en intégration continue.</td></tr>
+      <tr><th scope="row">Des diapositives de 960 × 540 pt</th><td>La Forme présentation, faite de pages fixes.</td><td>La vérification du format des pages du PDF.</td></tr>
+      <tr><th scope="row">Le tutoiement dans les documents internes</th><td>Permis dans l'atelier et la préparation, et nulle part ailleurs.</td><td>Un test du registre de chaque Forme.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="methode">
+  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Méthodologie et planning</h2>
+  <p class="k-surtitre">Récits 3 et 5</p>
+  <p>Le cahier des charges est découpé en tickets, chacun construit test d'abord, et fini seulement quand la vérification complète du dépôt est verte.</p>
+  <ol class="k-frise" data-total="4">
+    <li class="k-frise__etape" data-debut="0" data-duree="1"><span class="k-frise__quand">Étape 1</span><span class="k-frise__contenu"><span class="k-frise__intitule">L'usine.</span> La chaîne des jetons, les polices, les logos, la vérification du dépôt.</span></li>
+    <li class="k-frise__etape" data-debut="1" data-duree="1"><span class="k-frise__quand">Étape 2</span><span class="k-frise__contenu"><span class="k-frise__intitule">Le Socle.</span> Les Fiches des Fondations et leur arbitrage.</span></li>
+    <li class="k-frise__etape" data-debut="2" data-duree="2"><span class="k-frise__quand">Étape 3</span><span class="k-frise__contenu"><span class="k-frise__intitule">Les Déclinaisons.</span> Les Composants d'Éditorial et de Produit, les Formes, les garde-fous.</span></li>
+  </ol>
+</section>
+
+<section class="k-section" id="securite">
+  <h2 class="k-section__titre"><span class="k-section__numero">06</span> Sécurité et conformité</h2>
+  <p class="k-surtitre">Récits 37, 55 et 58</p>
+  <ul class="k-puces">
+    <li>Un document livré ne fait aucune requête réseau : polices, images et scripts sont dans le fichier.</li>
+    <li>Le PDF est balisé, et son ordre de lecture suit celui du document.</li>
+    <li>Le dépôt devient public : aucun exemple ne porte le nom d'un client ni un contenu confidentiel.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="maintenance">
+  <h2 class="k-section__titre"><span class="k-section__numero">07</span> Maintenance et réversibilité</h2>
+  <p class="k-surtitre">Récits 5 et 62</p>
+  <p>Chaque version publiée porte un tag ; un Support monte le paquet et ses skills ensemble, au même tag. Le code est sous licence MIT : un Support peut garder une version aussi longtemps qu'il le souhaite.</p>
+  <aside class="k-encadre">
+    <p class="k-encadre__titre">L'ancienne chaîne reste en place</p>
+    <p>Le skill de documents installé sur nos postes ne bascule qu'après la première version publiée du paquet : nous ne restons jamais sans chaîne de documents.</p>
+  </aside>
+</section>
+
+<section class="k-section" id="correspondance">
+  <h2 class="k-section__titre"><span class="k-section__numero">08</span> Correspondance des exigences</h2>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Chaque exigence citée du cahier des charges, et la section qui y répond.</caption>
+    <thead><tr><th scope="col">Exigence</th><th scope="col">Récits</th><th scope="col">Section</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Une seule source pour chaque valeur</th><td>7</td><td>03, 04</td></tr>
+      <tr><th scope="row">Un agent qui ne charge que sa Déclinaison</th><td>28</td><td>03</td></tr>
+      <tr><th scope="row">Une police étrangère qui bloque le rendu</th><td>34</td><td>03</td></tr>
+      <tr><th scope="row">La commande à la version du skill</th><td>32</td><td>07</td></tr>
+      <tr><th scope="row">Un skill de documents sans asset recopié</th><td>31</td><td>04</td></tr>
+      <tr><th scope="row">Toutes les Formes, avec leur exemple</th><td>43, 44</td><td>04</td></tr>
+      <tr><th scope="row">Des diapositives de 960 × 540 pt</th><td>45</td><td>04</td></tr>
+      <tr><th scope="row">Le tutoiement des documents internes</th><td>48</td><td>04</td></tr>
+      <tr><th scope="row">Aucune requête réseau</th><td>37</td><td>06</td></tr>
+      <tr><th scope="row">Un PDF balisé</th><td>55</td><td>06</td></tr>
+      <tr><th scope="row">Des exemples sans client</th><td>58</td><td>06</td></tr>
+      <tr><th scope="row">L'ancien skill gardé jusqu'à la publication</th><td>62</td><td>07</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, 67 cours Mirabeau, 13100 Aix-en-Provence. contact@katalyx.fr</p>
+</footer>
+
+</body>
+</html>
