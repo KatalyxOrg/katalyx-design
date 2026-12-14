@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « aide-mémoire » (ADR 0016). Contenu réel : l'aide-mémoire stagiaire
+  de la formation « Développer avec l'IA, Avancé » de Katalyx (dossier des formations,
+  dev_ia_avance/aide_memoire.html), remis en séance 1. Aucun client, aucun stagiaire nommé. Rendu et
+  vérifié en CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide-mémoire : Développer avec l'IA, Avancé</title>
+</head>
+<body>
+
+<header class="k-couverture">
+  <div class="k-couverture__haut">
+    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    <p class="k-diffusion">Aide-mémoire stagiaire, remis en séance 1</p>
+  </div>
+  <p class="k-surtitre">Développer avec l'IA, Avancé</p>
+  <h1 class="k-couverture__titre">L'aide-mémoire du développement piloté</h1>
+</header>
+
+<section class="k-section" id="conversations">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Les trois conversations</h2>
+  <ol class="k-etapes k-etapes--colonnes">
+    <li><strong class="k-etapes__titre">Poser le projet</strong> Une fois par projet : dossier, dépôt GitHub, <code>$setup-matt-pocock-skills</code>.</li>
+    <li><strong class="k-etapes__titre">Cadrer la fonctionnalité</strong> Interrogatoire, spec, tickets, prompt d'implémentation. Un seul fil, jamais coupé.</li>
+    <li><strong class="k-etapes__titre">Implémenter</strong> Nouvelle conversation : le prompt <code>$implement-spec</code>, la PR, la recette, le merge.</li>
+  </ol>
+  <p>Le parcours court tient dans une seule conversation. Toujours Opus 5.5 medium pour les conversations que vous lancez.</p>
+</section>
+
+<section class="k-section" id="parcours">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Quel parcours ?</h2>
+  <table class="k-tableau">
+    <tbody>
+      <tr><th scope="row">Bug</th><td>Quelque chose qui marchait est cassé.</td></tr>
+      <tr><th scope="row">Court</th><td>Un champ, un filtre, un texte : peu d'écrans, aucun geste humain, aucune décision à faire relire.</td></tr>
+      <tr><th scope="row">Complet</th><td>Tout le reste : plusieurs écrans, un compte ou une clé à créer, un nouveau concept. Dans le doute : complet.</td></tr>
+    </tbody>
+  </table>
+  <div class="k-code k-code--texte">
+    <div class="k-code__entete"><p class="k-code__titre">Le premier message, puis $grill-with-docs</p></div>
+    <div class="k-code__contenu">Contexte et objectif : …
+Utilisateurs : qui s'en sert, et pour quoi faire
+Critères de réussite : comment je saurai que c'est fini
+Hors périmètre : ce qu'on ne fait pas cette fois</div>
+  </div>
+</section>
+
+<section class="k-section" id="pas-a-pas">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Les deux parcours, pas à pas</h2>
+  <div class="k-grille k-grille--2">
+    <div class="k-grille__cellule">
+      <h3>Le parcours court</h3>
+      <ol class="k-etapes">
+        <li>Nouvelle conversation, premier message, <code>$grill-with-docs</code>.</li>
+        <li>Répondre par numéro : « 1 oui, 2 oui, 3 je ne sais pas, que recommandes-tu ? ».</li>
+        <li>Quand l'agent a fait le tour : coller le prompt du parcours court.</li>
+        <li>Lire la description de la PR, faire lancer l'application, tester.</li>
+        <li>Un écart ? Le dire dans la même conversation. Sinon : merger.</li>
+      </ol>
+    </div>
+    <div class="k-grille__cellule">
+      <h3>Le parcours complet, en bref</h3>
+      <ol class="k-etapes">
+        <li><code>$grill-with-docs</code>, jusqu'au bout.</li>
+        <li><code>$to-spec</code>, puis relire la spec sur GitHub.</li>
+        <li><code>$to-tickets</code> avec le prompt de découpage du guide.</li>
+        <li><code>$ask-matt</code> : le prompt pour <code>$implement-spec</code>.</li>
+        <li>Nouvelle conversation : coller le prompt, faire votre part.</li>
+        <li>Recette déléguée au navigateur, puis merge.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="coince">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Quand ça coince</h2>
+  <table class="k-tableau">
+    <thead><tr><th scope="col">Situation</th><th scope="col">Que faire</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Commande inconnue</th><td>Vérifier le <code>$</code> (pas <code>/</code>), puis réinstaller les skills.</td></tr>
+      <tr><th scope="row">L'interrogatoire propose de créer les tickets</th><td>« Non, exécute <code>$to-spec</code> ».</td></tr>
+      <tr><th scope="row">Conversation trop longue</th><td><code>/compact</code> entre deux étapes, jamais au milieu.</td></tr>
+      <tr><th scope="row">Deux corrections sans résultat</th><td>Recommencer dans une nouvelle conversation, avec ce que vous avez appris.</td></tr>
+    </tbody>
+  </table>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Une clé, un mot de passe</p>
+    <p>Jamais dans le chat. Toujours la saisie sécurisée de T3 Code. Bloqué ? Une capture et deux lignes à votre formateur.</p>
+  </aside>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, Développer avec l'IA, Avancé. contact@katalyx.fr, 04 84 49 69 80</p>
+</footer>
+
+</body>
+</html>

@@ -2,7 +2,8 @@
 // 42 et 59, ADR 0016). Chaque Composant P1 de `editorial/inventaire.md` a sa feuille dans le paquet
 // (`packages/design/doc/composants/<identifiant>.css`), et le paquet ne livre rien d'autre ; une
 // feuille ne nomme que les classes de son Composant, ou celles d'un autre Composant P1 qu'elle
-// accompagne ; le Balisage d'une Fiche n'emploie que des classes que le paquet définit ; et chaque
+// accompagne ; le Balisage d'une Fiche et l'exemple d'une Forme n'emploient que des classes que le
+// paquet définit (une Forme se fait avec les seuls Composants P1, récit 44) ; et chaque
 // Composant et chaque Modèle P1 figure dans le document d'exemple d'au moins une Forme. Un Modèle
 // se repère dans un exemple par `data-k-modele="<nom de sa Fiche>"` sur ce qui le compose.
 import { type Doc, fiches, frontMatter, liste, nomDeFichier } from './doc.ts'
@@ -120,11 +121,24 @@ export function verifierComposantsEditoriaux(doc: Doc): string[] {
         )
   }
 
-  // Chaque Composant et chaque Modèle P1 figure dans un exemple de Forme.
-  const exemples = doc
+  // Un exemple de Forme n'emploie que les classes du paquet : les seuls Composants P1 (récit 44).
+  const parForme = doc
     .lister(FORMES)
-    .map((forme) => doc.lire(`${FORMES}/${forme}/exemple.html`) ?? '')
-    .join('\n')
+    .map((forme) => ({
+      chemin: `${FORMES}/${forme}/exemple.html`,
+      html: doc.lire(`${FORMES}/${forme}/exemple.html`),
+    }))
+    .filter((e): e is { chemin: string; html: string } => e.html !== undefined)
+  // Un Composant P1 sans feuille est déjà signalé par l'inventaire.
+  const sansFeuille = (classe: string) =>
+    identifiants.has(bloc(classe)) && !feuilles.includes(`${bloc(classe)}.css`)
+  for (const { chemin, html } of parForme)
+    for (const classe of [...classesEmployees(html)].sort())
+      if (!definies.has(classe) && !HORS_COMPOSANTS.includes(classe) && !sansFeuille(classe))
+        fautes.push(`${chemin} : « ${classe} » n’est pas une classe des Composants du paquet`)
+
+  // Chaque Composant et chaque Modèle P1 figure dans un exemple de Forme.
+  const exemples = parForme.map((e) => e.html).join('\n')
   const employees = classesEmployees(exemples)
   for (const e of composants)
     for (const id of e.identifiants.filter((id) => !employees.has(id)))

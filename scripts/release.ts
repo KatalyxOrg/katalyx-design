@@ -25,7 +25,8 @@ const tag = `v${version}`
 if (lire('git', ['status', '--porcelain']) !== '') arreter('l’arbre de travail n’est pas propre')
 if (lire('git', ['tag', '--list', tag]) !== '') arreter(`le tag ${tag} existe déjà`)
 
-// 1. La version unique : le paquet, et la ligne `version:` de l'en-tête de chaque skill qui en a une.
+// 1. La version unique : le paquet, et la ligne `version:` de l'en-tête de chaque skill qui en a une,
+// avec chaque appel de la commande du paquet à sa version (`@katalyx/design@x.y.z`, skill katalyx-doc).
 const paquet = JSON.parse(readFileSync(PAQUET, 'utf8')) as { version: string }
 paquet.version = version
 writeFileSync(PAQUET, `${JSON.stringify(paquet, null, 2)}\n`)
@@ -38,7 +39,9 @@ for (const skill of existsSync(skills) ? readdirSync(skills) : []) {
   if (!entete || !/^\s*version:/m.test(entete)) continue
   writeFileSync(
     chemin,
-    texte.replace(entete, entete.replace(/^(\s*version:\s*).*$/m, `$1${version}`)),
+    texte
+      .replace(entete, entete.replace(/^(\s*version:\s*).*$/m, `$1${version}`))
+      .replace(/@katalyx\/design@\d+\.\d+\.\d+/g, `@katalyx/design@${version}`),
   )
 }
 
