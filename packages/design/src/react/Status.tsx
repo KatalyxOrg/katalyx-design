@@ -17,7 +17,11 @@ export interface StatusProps extends HTMLAttributes<HTMLSpanElement> {
   className?: string
 }
 
-const TONS: Record<StatusTone, { carre: string; libelle: string }> = {
+/**
+ * La couleur de chaque ton : le carré et le libellé. La seule table des tons, reprise par l'Avis,
+ * les Compteurs de statut et l'Annonce ; aucun n'est orange.
+ */
+export const TONS: Record<StatusTone, { carre: string; libelle: string }> = {
   neutral: { carre: 'bg-texte-secondaire', libelle: 'text-texte-secondaire' },
   strong: { carre: 'bg-texte', libelle: 'text-texte' },
   info: { carre: 'bg-info', libelle: 'text-info' },

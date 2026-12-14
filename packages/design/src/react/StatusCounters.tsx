@@ -5,7 +5,7 @@
 // sélection), et pressé de nouveau il retire le filtre. Ils remplacent la part statut de
 // `FilterBar` et les barres de compteurs.
 import { cn, FOCUS } from './cn.ts'
-import type { StatusTone } from './Status.tsx'
+import { type StatusTone, TONS } from './Status.tsx'
 
 export interface StatusCounter {
   value: string
@@ -24,15 +24,6 @@ export interface StatusCountersProps {
   onValueChange: (value: string | null) => void
   /** La mise en page seulement. */
   className?: string
-}
-
-const CARRES: Record<StatusTone, string> = {
-  neutral: 'bg-texte-secondaire',
-  strong: 'bg-texte',
-  info: 'bg-info',
-  success: 'bg-succes',
-  warning: 'bg-attention',
-  error: 'bg-erreur',
 }
 
 const nombre = new Intl.NumberFormat('fr-FR')
@@ -66,7 +57,7 @@ export function StatusCounters({
               {nombre.format(item.count)}
             </span>
             <span className="inline-flex items-center gap-2 font-texte text-legende leading-corps font-demi-grasse text-texte-secondaire">
-              <span aria-hidden="true" className={cn('size-2 shrink-0', CARRES[item.tone])} />
+              <span aria-hidden="true" className={cn('size-2 shrink-0', TONS[item.tone].carre)} />
               {item.label}
             </span>
           </button>
