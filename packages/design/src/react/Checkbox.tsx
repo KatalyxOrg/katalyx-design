@@ -2,7 +2,8 @@
 // La Case à cocher (Fiche `produit/composants/case-a-cocher.md`) : un `<input type="checkbox">`
 // natif, transparent, qui couvre la cible de 24 px (WCAG 2.5.8) ; la case visible de 16 px, sa coche
 // et son trait d'indéterminé sont dessinés à côté. Cochée, la case prend l'orange de la sélection,
-// avec la coche à l'encre.
+// avec la coche à l'encre : une icône Lucide de 16 px au trait d'origine (Fiche Icônes), dont le
+// dessin, sur sa grille de 24, laisse une marge dans la case.
 import { Check, Minus } from 'lucide-react'
 import { type InputHTMLAttributes, type Ref, useEffect, useRef } from 'react'
 import { cn } from './cn.ts'
@@ -19,7 +20,7 @@ export interface CheckboxProps
 }
 
 const SIGNE =
-  'pointer-events-none absolute top-1/2 left-1/2 hidden size-3 -translate-x-1/2 -translate-y-1/2 text-sur-accent'
+  'pointer-events-none absolute top-1/2 left-1/2 hidden size-4 -translate-x-1/2 -translate-y-1/2 text-sur-accent'
 
 export function Checkbox({
   label,
@@ -66,12 +67,10 @@ export function Checkbox({
           />
           <Check
             aria-hidden="true"
-            strokeWidth={3}
             className={cn(SIGNE, 'peer-checked:block peer-indeterminate:hidden')}
           />
           <Minus
             aria-hidden="true"
-            strokeWidth={3}
             className={cn(SIGNE, 'peer-indeterminate:block')}
           />
         </span>
