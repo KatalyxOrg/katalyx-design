@@ -120,9 +120,32 @@ function fontFaces(polices: PoliceLivree[], variable: boolean, affichage: string
 // --- produit.css -----------------------------------------------------------------------------------
 
 /**
+ * Ce que `produit.css` pose sur `body` (#44), dans la couche `base` de Tailwind : un Support qui
+ * n'importe que la feuille a déjà le fond, le texte, la police et l'interligne de Produit, et ses
+ * classes les remplacent. Un bloc sous `data-theme` (#52) repose la couleur du texte : le texte
+ * hérité est calculé dans le thème de la page.
+ */
+const BASE = [
+  '@layer base {',
+  '  body {',
+  '    background-color: var(--k-fond);',
+  '    color: var(--k-texte);',
+  '    font-family: var(--k-police-texte);',
+  '    line-height: var(--k-interligne-corps);',
+  '  }',
+  '',
+  '  [data-theme]:not(:root) {',
+  '    color: var(--k-texte);',
+  '  }',
+  '}',
+].join('\n')
+
+/**
  * Le sombre s'applique par l'attribut `data-theme="sombre"` posé sur `<html>` (Choix du thème,
  * ADR 0011), et par `prefers-color-scheme` quand le choix est Système (pas d'attribut) : aucun flash
- * sans JavaScript. L'impression reste en clair quel que soit le thème.
+ * sans JavaScript. L'attribut posé sur un bloc (#52) y force son thème, quel que soit celui de la
+ * page : un aperçu d'e-mail reste en clair (`data-theme="clair"`) dans une page sombre.
+ * L'impression reste en clair quel que soit le thème.
  */
 export function produitCss(source: Source, polices: PoliceLivree[]): string {
   const clair = source.appliquer({ declinaison: 'produit', theme: 'clair' })
@@ -141,10 +164,13 @@ export function produitCss(source: Source, polices: PoliceLivree[]): string {
     regle(':root', ['color-scheme: light;', ...declarations(clair)]),
     regle(':root[data-theme="sombre"]', ['color-scheme: dark;', ...change]),
     `@media (prefers-color-scheme: dark) {\n${regle(':root:not([data-theme="clair"])', ['color-scheme: dark;', ...change], '  ')}\n}`,
+    regle('[data-theme="clair"]:not(:root)', ['color-scheme: light;', ...retour]),
+    regle('[data-theme="sombre"]:not(:root)', ['color-scheme: dark;', ...change]),
+    BASE,
     reduites.length === 0
       ? ''
       : `@media (prefers-reduced-motion: reduce) {\n${regle(':root', reduites, '  ')}\n}`,
-    `@media print {\n${regle(':root[data-theme],\n  :root:not([data-theme])', ['color-scheme: light;', ...retour], '  ')}\n}`,
+    `@media print {\n${regle(':root[data-theme],\n  :root:not([data-theme]),\n  [data-theme="sombre"]:not(:root)', ['color-scheme: light;', ...retour], '  ')}\n}`,
   ])
 }
 
@@ -215,6 +241,21 @@ function nomTailwind(j: Jeton): string | undefined {
 }
 
 /**
+ * L'interligne de chaque taille de texte (#51), d'après la colonne « Interface dense » de la Fiche
+ * Typographie : `text-corps` pose aussi `line-height`, comme les tailles de Tailwind qu'il remplace.
+ * Un `leading-*` à côté l'emporte toujours.
+ */
+const INTERLIGNE_DE_LA_TAILLE: Record<string, string> = {
+  legende: 'corps',
+  corps: 'corps',
+  chapo: 'corps',
+  'titre-3': 'sous-titre',
+  'titre-2': 'titre',
+  'titre-1': 'titre',
+  chiffre: 'serre',
+}
+
+/**
  * La seule animation de Produit : la rotation de l'indicateur de chargement du Bouton (#31). Une
  * boucle n'est pas une transition : elle n'a pas de rôle de durée. Le Composant la coupe en
  * mouvement réduit (`motion-safe:`).
@@ -246,7 +287,15 @@ export function tailwindCss(source: Source): string {
       const valeur = nom.startsWith('--tracking-')
         ? `calc(var(--k-${j.nom}) * 1em)`
         : `var(--k-${j.nom})`
-      return [`${nom}: ${valeur};`]
+      const interligne = nom.startsWith('--text-')
+        ? INTERLIGNE_DE_LA_TAILLE[nom.slice('--text-'.length)]
+        : undefined
+      if (nom.startsWith('--text-') && !interligne)
+        throw new Error(`${j.nom} : aucun interligne dans INTERLIGNE_DE_LA_TAILLE (#51)`)
+      return [
+        `${nom}: ${valeur};`,
+        ...(interligne ? [`${nom}--line-height: var(--k-interligne-${interligne});`] : []),
+      ]
     })
   return assembler([
     `/* ${ENTETE} La seule feuille qu'un Support Produit importe : elle porte Tailwind et produit.css. */`,

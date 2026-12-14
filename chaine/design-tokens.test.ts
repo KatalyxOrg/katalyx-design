@@ -255,6 +255,69 @@ describe('pnpm design:tokens : les sorties', () => {
     expect(produit).toContain('--k-graisse-demi-grasse: 600;')
   })
 
+  it('tailwind.css, compilé : chaque taille de texte pose l’interligne de son rôle (#51)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = (await compilerLePont(racine)).build([
+      'text-legende',
+      'text-corps',
+      'text-chapo',
+      'text-titre-3',
+      'text-titre-2',
+      'text-titre-1',
+      'text-chiffre',
+    ])
+    // La colonne « Interface dense » de la Fiche Typographie : une taille, son interligne.
+    const attendus = {
+      legende: 'corps',
+      corps: 'corps',
+      chapo: 'corps',
+      'titre-3': 'sous-titre',
+      'titre-2': 'titre',
+      'titre-1': 'titre',
+      chiffre: 'serre',
+    }
+    for (const [taille, interligne] of Object.entries(attendus))
+      expect(css).toMatch(
+        new RegExp(
+          `\\.text-${taille} \\{[^}]*line-height: var\\(--tw-leading, var\\(--k-interligne-${interligne}\\)\\)`,
+        ),
+      )
+  })
+
+  it('produit.css : body prend le fond, le texte, la police et l’interligne de Produit (#44)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const base = /@layer base \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? ''
+    const body = /\bbody \{([^}]*)\}/.exec(base)?.[1] ?? ''
+    expect(body).toContain('background-color: var(--k-fond);')
+    expect(body).toContain('color: var(--k-texte);')
+    expect(body).toContain('font-family: var(--k-police-texte);')
+    expect(body).toContain('line-height: var(--k-interligne-corps);')
+  })
+
+  it('produit.css : un bloc sous data-theme reprend le thème demandé, au milieu de l’autre (#52)', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, 'packages/design/produit.css')
+    const net = (t: string) => t.replace(/\s+/g, ' ').trim()
+    const bloc = (selecteur: string) =>
+      net(new RegExp(`\\n${selecteur} \\{([^}]*)\\}`).exec(css)?.[1] ?? '')
+    const sombre = net(/:root\[data-theme="sombre"\] \{([^}]*)\}/.exec(css)?.[1] ?? '')
+    expect(bloc('\\[data-theme="sombre"\\]:not\\(:root\\)')).toBe(sombre)
+    const clair = bloc('\\[data-theme="clair"\\]:not\\(:root\\)')
+    expect(clair).toContain('color-scheme: light;')
+    expect(clair).toContain('--k-fond: #f8f5f4;')
+    expect(clair).toContain('--k-accent-texte: #b53a1c;')
+    // Le texte hérité est calculé dans le thème de la page : le bloc le repose dans le sien.
+    const base = /@layer base \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? ''
+    expect(net(base)).toContain('[data-theme]:not(:root) { color: var(--k-texte); }')
+    // À l'impression, un bloc sombre repasse en clair.
+    const impression = /@media print \{([\s\S]*)\}\s*$/.exec(css)?.[1] ?? ''
+    expect(impression).toContain('[data-theme="sombre"]:not(:root)')
+  })
+
   it('n’émet jamais la permutation (Éditorial, sombre)', async () => {
     const racine = essai()
     await designTokens(racine)
