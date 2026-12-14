@@ -8,6 +8,11 @@
 // `alt`, `label`) et le premier argument de `toast()`, et nulle part ailleurs (ADR 0015).
 language js
 
+// La ponctuation fautive, jugée sur un texte, une chaîne ou une partie texte d'un gabarit.
+pattern faute_de_ponctuation() {
+  r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|(?:[^\s\u{a0}\u{202f};a-zA-Z0-9#]|(?:^|[^&a-zA-Z0-9#])[a-zA-Z0-9#]+)[;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*"
+}
+
 or {
   JsxText() as $t,
   JsxAttribute(name=$n, initializer=JsxAttributeInitializerClause(value=$v)) where {
@@ -35,7 +40,7 @@ or {
     and {
       $t <: JsxText(),
       or {
-        $t <: r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|(?:[^\s\u{a0}\u{202f};a-zA-Z0-9#]|(?:^|[^&a-zA-Z0-9#])[a-zA-Z0-9#]+)[;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*",
+        $t <: faute_de_ponctuation(),
         $t <: r"(?s).*\x22.*"
       }
     },
@@ -45,7 +50,7 @@ or {
         JsStringLiteralExpression()
       },
       or {
-        $t <: r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|(?:[^\s\u{a0}\u{202f};a-zA-Z0-9#]|(?:^|[^&a-zA-Z0-9#])[a-zA-Z0-9#]+)[;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*",
+        $t <: faute_de_ponctuation(),
         $t <: r"(?s).+\x22.+"
       }
     },
@@ -53,7 +58,7 @@ or {
       $t <: JsTemplateExpression(),
       $t <: contains JsTemplateChunkElement() as $morceau where {
         or {
-          $morceau <: r"(?s).*(?:[^\s\u{a0}\u{202f}0-9;:!?/=&][!?]|(?:[^\s\u{a0}\u{202f};a-zA-Z0-9#]|(?:^|[^&a-zA-Z0-9#])[a-zA-Z0-9#]+)[;](?:[\s'\x22\x60]|$)|[^\s\u{a0}\u{202f}0-9;:!?/][:](?:[^/0-9]|$)|[ \t][;:!?]|[“”]|«[^\u{a0}\u{202f}]|[^\u{a0}\u{202f}]»).*",
+          $morceau <: faute_de_ponctuation(),
           $morceau <: r"(?s).*\x22.*"
         }
       }

@@ -7,6 +7,7 @@
 // s'ouvrirait qu'à la souris (#56).
 import { Tooltip as Base } from '@base-ui/react/tooltip'
 import { cloneElement, type ReactElement, useId } from 'react'
+import { cn, focusRing } from './cn.ts'
 
 /** Les éléments natifs qui reçoivent déjà le focus : l'Infobulle n'y touche pas. */
 const CONTROLES = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary'])
@@ -42,6 +43,8 @@ export function Tooltip({
   const declencheur = horsControle
     ? cloneElement(children, {
         tabIndex: 0,
+        // Devenu focalisable, il prend l'anneau de focus de Produit (`anneau-de-focus`).
+        className: cn(children.props.className as string | undefined, focusRing),
         'aria-describedby': [children.props['aria-describedby'], `${id}-aide`]
           .filter(Boolean)
           .join(' '),

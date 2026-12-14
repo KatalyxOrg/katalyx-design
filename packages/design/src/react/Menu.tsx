@@ -115,7 +115,13 @@ function Ligne({ item }: { item: MenuItem }) {
           </Repere>
           {item.label}
           {item.detail && (
-            <span className="ml-auto pl-4 text-legende leading-corps text-texte-secondaire tabular-nums">
+            <span
+              className={cn(
+                'ml-auto pl-4 text-legende leading-corps text-texte-secondaire',
+                // Un compte s'aligne en chiffres tabulaires ; une phrase garde ses chiffres.
+                /^[\d\s\u202f.,]+$/.test(item.detail) && 'tabular-nums',
+              )}
+            >
               {` ${item.detail}`}
             </span>
           )}
