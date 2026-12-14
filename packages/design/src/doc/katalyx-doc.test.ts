@@ -525,6 +525,38 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
   )
 })
 
+describe('katalyx-doc : les vérifications ne se laissent pas tromper par le balisage', () => {
+  it(
+    '12. une expression interdite coupée par un élément en ligne',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps: '<p>Commandez en <em>toute</em> simplicité.</p>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 12)).toEqual([
+        {
+          regle: 'mots-creux',
+          message:
+            '« en toute simplicité » est dans la liste des mots interdits : body > p, « Commandez en toute simplicité. »',
+        },
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    '9. une image role="img" qui a son alt',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps: `<img role="img" alt="Le schéma" src="${PIXEL}">`,
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 9)).toEqual([])
+    },
+    DELAI,
+  )
+})
+
 /** Les vérifications faites dans la page, avant l'impression. */
 const AVANT = [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
 

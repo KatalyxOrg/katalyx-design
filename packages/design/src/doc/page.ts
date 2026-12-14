@@ -222,7 +222,7 @@ export async function verifierLaPage({
     }
   }
 
-  // 11 et 12. La Rédaction, sur le texte français hors code (amendement ADR 0015).
+  // 11. La Rédaction, sur le texte français hors code (amendement ADR 0015).
   const francais = (texte: Text) => {
     const parent = texte.parentElement
     if (!parent || parent.closest('code, pre, kbd, samp')) return false
@@ -295,23 +295,56 @@ export async function verifierLaPage({
           )
         }
       }
-      const minuscule = valeur.toLowerCase().replace(/[’ʼ]/g, "'")
-      for (const expression of mots) {
-        const motif = new RegExp(
-          `(?<![\\p{L}\\p{N}])${expression.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`,
-          'gu',
-        )
-        for (const m of minuscule.matchAll(motif))
-          faute(
-            12,
-            'mots-creux',
-            `« ${valeur.slice(m.index, (m.index ?? 0) + m[0].length)} » est dans la liste des mots interdits : ${ou}, ${extrait(valeur, m.index ?? 0)}`,
-          )
-      }
     } else {
       guillemetOuvert = undefined
     }
     if (valeur.length > 0) precedent = valeur[valeur.length - 1] as string
+  }
+
+  // 12. Les mots interdits, sur le texte de chaque bloc : une expression coupée par un élément en
+  // ligne (`en <em>toute</em> simplicité`) reste une expression. Un texte exclu (code, autre
+  // langue) ou un bloc imbriqué sépare le texte, pour ne pas souder deux morceaux.
+  const SEPARATEUR = ' … '
+  const blocDe = (texte: Text) => {
+    let element = texte.parentElement
+    while (element && element !== document.body) {
+      if (!getComputedStyle(element).display.startsWith('inline')) return element
+      element = element.parentElement
+    }
+    return element ?? document.documentElement
+  }
+  const blocs = new Map<Element, { texte: string; francais: boolean; coupe: boolean }>()
+  let blocPrecedent: { coupe: boolean } | undefined
+  for (const texte of textes) {
+    const bloc = blocDe(texte)
+    const entree = blocs.get(bloc) ?? { texte: '', francais: false, coupe: false }
+    blocs.set(bloc, entree)
+    if (blocPrecedent && blocPrecedent !== entree) blocPrecedent.coupe = true
+    if (!francais(texte)) entree.coupe = true
+    else {
+      // Le séparateur n'est posé qu'entre deux morceaux, jamais en fin de bloc.
+      if (entree.coupe && entree.texte !== '') entree.texte += SEPARATEUR
+      entree.texte += texte.data
+      entree.francais = true
+      entree.coupe = false
+    }
+    blocPrecedent = entree
+  }
+  for (const [bloc, { texte: valeur, francais: verifie }] of blocs) {
+    if (!verifie) continue
+    const minuscule = valeur.toLowerCase().replace(/[’ʼ]/g, "'")
+    for (const expression of mots) {
+      const motif = new RegExp(
+        `(?<![\\p{L}\\p{N}])${expression.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`,
+        'gu',
+      )
+      for (const m of minuscule.matchAll(motif))
+        faute(
+          12,
+          'mots-creux',
+          `« ${valeur.slice(m.index, (m.index ?? 0) + m[0].length)} » est dans la liste des mots interdits : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
+        )
+    }
   }
 
   return { fautes, cheminsDesGlyphesAbsents: [...cheminsDesGlyphesAbsents] }
