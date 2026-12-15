@@ -34,7 +34,8 @@ export interface TableSort {
 export interface TableSelection<T> {
   /** Les clés (`rowKey`) des lignes choisies. */
   selected: readonly string[]
-  /** Appelé avec les clés choisies, dans l'ordre des lignes. */
+  /** Appelé avec les clés choisies : celles hors des lignes affichées d'abord, puis dans l'ordre
+   * des lignes. */
   onChange: (selected: string[]) => void
   /** Le nom de la case d'une ligne : « Sélectionner Cabinet comptable ». */
   rowLabel: (row: T) => string
@@ -117,23 +118,29 @@ export function Table<T>({
   const choisissables = new Set(
     selection?.isRowSelectable ? rows.filter(selection.isRowSelectable).map(rowKey) : cles,
   )
+  // Les clés choisies hors des lignes affichées (une autre page) restent choisies et comptent
+  // pour le plafond.
+  const affichees = new Set(cles)
+  const ailleurs = [...choisies].filter((c) => !affichees.has(c))
   const nombre = cles.filter((c) => choisies.has(c)).length
-  const plein = selection?.max != null && nombre >= selection.max
+  const plein = selection?.max != null && choisies.size >= selection.max
   const toutes =
-    choisissables.size > 0 && (plein || [...choisissables].every((c) => choisies.has(c)))
+    choisissables.size > 0 &&
+    ((plein && nombre > 0) || [...choisissables].every((c) => choisies.has(c)))
   const partie = !toutes && nombre > 0
-  /** Tout : les lignes choisies, puis les choisissables dans l'ordre jusqu'au plafond. Rien : les
-   * lignes choisies qu'on ne peut plus décocher restent. */
+  const changer = (lignes: string[]) => selection?.onChange([...ailleurs, ...lignes])
+  /** Tout : complète la sélection par les choisissables, dans l'ordre affiché, jusqu'au plafond ;
+   * ce qu'on a déjà coché reste. Rien : seules les lignes qu'on ne peut plus décocher restent. */
   const basculerTout = () => {
-    let reste = (selection?.max ?? Number.POSITIVE_INFINITY) - nombre
-    selection?.onChange(
+    let reste = (selection?.max ?? Number.POSITIVE_INFINITY) - choisies.size
+    changer(
       toutes
         ? cles.filter((c) => choisies.has(c) && !choisissables.has(c))
         : cles.filter((c) => choisies.has(c) || (choisissables.has(c) && reste-- > 0)),
     )
   }
   const basculer = (cle: string) =>
-    selection?.onChange(cles.filter((c) => (c === cle ? !choisies.has(c) : choisies.has(c))))
+    changer(cles.filter((c) => (c === cle ? !choisies.has(c) : choisies.has(c))))
   return (
     <div
       className={cn(
@@ -171,7 +178,7 @@ export function Table<T>({
                   label={selection.allLabel ?? 'Sélectionner toutes les lignes'}
                   checked={toutes}
                   indeterminate={partie}
-                  disabled={loading || choisissables.size === 0}
+                  disabled={loading || choisissables.size === 0 || (plein && nombre === 0)}
                   onChange={basculerTout}
                 />
               </th>

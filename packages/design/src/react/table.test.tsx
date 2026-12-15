@@ -263,6 +263,28 @@ describe('Table : sélection, chargement et vide (#58)', () => {
     expect(choisis()).toBe('')
   })
 
+  it('max : « tout » complète ce qui est déjà coché, sans le décocher (#66)', async () => {
+    render(<Selection initial={['c']} max={2} />)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('a,c')
+  })
+
+  it('les clés hors des lignes affichées restent choisies et comptent pour le plafond (#66)', async () => {
+    render(<Selection initial={['x']} max={2} />)
+    await userEvent.click(caseDe('Atelier de menuiserie'))
+    expect(choisis()).toBe('x,a')
+    expect(caseDe('Cabinet comptable').disabled).toBe(true)
+    expect(caseTout().checked).toBe(true)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('x')
+  })
+
+  it('plafond atteint ailleurs : la case d’en-tête et les cases sont désactivées (#66)', () => {
+    render(<Selection initial={['x']} max={1} />)
+    expect(caseTout().disabled).toBe(true)
+    expect(caseDe('Atelier de menuiserie').disabled).toBe(true)
+  })
+
   it('sans ligne choisissable : la case d’en-tête est désactivée (#66)', () => {
     render(<Selection isRowSelectable={() => false} />)
     expect(caseTout().disabled).toBe(true)
