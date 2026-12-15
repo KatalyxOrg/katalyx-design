@@ -127,6 +127,26 @@ function Rendu() {
           className="max-w-[760px]"
         />
       </Rangee>
+      <Rangee
+        titre="Sélection plafonnée"
+        note="une ligne non choisissable et un plafond de 2 atteint : leurs cases sont désactivées, « tout » est coché"
+      >
+        <Table
+          caption="Leads"
+          hideCaption
+          columns={COLONNES}
+          rows={LEADS}
+          rowKey={(l) => l.id}
+          selection={{
+            selected: ['b', 'c'],
+            onChange: rien,
+            rowLabel: (l) => `Sélectionner ${l.societe}`,
+            isRowSelectable: (l) => l.id !== 'a',
+            max: 2,
+          }}
+          className="max-w-[760px]"
+        />
+      </Rangee>
       <Rangee titre="En chargement" note="l'en-tête reste, des lignes de squelette">
         <Table
           caption="Leads"

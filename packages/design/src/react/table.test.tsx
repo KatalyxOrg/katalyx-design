@@ -158,8 +158,18 @@ describe('Table', () => {
   })
 })
 
-function Selection({ ouvrir }: { ouvrir?: (lead: Lead) => void }) {
-  const [choisis, setChoisis] = useState<string[]>([])
+function Selection({
+  ouvrir,
+  initial = [],
+  isRowSelectable,
+  max,
+}: {
+  ouvrir?: (lead: Lead) => void
+  initial?: string[]
+  isRowSelectable?: (lead: Lead) => boolean
+  max?: number
+}) {
+  const [choisis, setChoisis] = useState<string[]>(initial)
   return (
     <>
       <output>{choisis.join(',')}</output>
@@ -173,6 +183,8 @@ function Selection({ ouvrir }: { ouvrir?: (lead: Lead) => void }) {
           selected: choisis,
           onChange: setChoisis,
           rowLabel: (l) => `Sélectionner ${l.societe}`,
+          isRowSelectable,
+          max,
         }}
       />
     </>
@@ -180,6 +192,10 @@ function Selection({ ouvrir }: { ouvrir?: (lead: Lead) => void }) {
 }
 
 const choisis = () => document.querySelector('output')?.textContent
+const caseDe = (societe: string) =>
+  screen.getByRole('checkbox', { name: `Sélectionner ${societe}` }) as HTMLInputElement
+const caseTout = () =>
+  screen.getByRole('checkbox', { name: 'Sélectionner toutes les lignes' }) as HTMLInputElement
 
 describe('Table : sélection, chargement et vide (#58)', () => {
   it('ajoute une première colonne de cases, nommées, hors du bouton de la ligne', async () => {
@@ -205,6 +221,51 @@ describe('Table : sélection, chargement et vide (#58)', () => {
     // La ligne s'ouvre toujours par le bouton de sa première cellule de données.
     await userEvent.click(screen.getByRole('button', { name: 'Atelier de menuiserie' }))
     expect(ouvrir).toHaveBeenCalledWith(LEADS[0])
+  })
+
+  it('isRowSelectable : la case d’une ligne non choisissable est désactivée, « tout » la laisse (#66)', async () => {
+    render(<Selection isRowSelectable={(l) => l.appels > 1} />)
+    expect(caseDe('Agence immobilière').disabled).toBe(true)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('a,b')
+    expect(caseTout().checked).toBe(true)
+    expect(caseTout().indeterminate).toBe(false)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('')
+  })
+
+  it('isRowSelectable : une ligne déjà choisie mais plus choisissable reste cochée, et « rien » la garde (#66)', async () => {
+    render(<Selection initial={['c']} isRowSelectable={(l) => l.appels > 1} />)
+    const caseC = caseDe('Agence immobilière')
+    expect(caseC.checked).toBe(true)
+    expect(caseC.disabled).toBe(true)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('a,b,c')
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('c')
+  })
+
+  it('max : « tout » choisit les premières lignes, puis les autres cases se désactivent (#66)', async () => {
+    render(<Selection max={2} />)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('a,b')
+    expect(caseTout().checked).toBe(true)
+    expect(caseDe('Agence immobilière').disabled).toBe(true)
+    // Sous le plafond, les cases se rouvrent ; « tout » compte n’importe quelles lignes.
+    await userEvent.click(caseDe('Cabinet comptable'))
+    expect(caseDe('Agence immobilière').disabled).toBe(false)
+    expect(caseTout().indeterminate).toBe(true)
+    await userEvent.click(caseDe('Agence immobilière'))
+    expect(choisis()).toBe('a,c')
+    expect(caseTout().checked).toBe(true)
+    expect(caseDe('Cabinet comptable').disabled).toBe(true)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('')
+  })
+
+  it('sans ligne choisissable : la case d’en-tête est désactivée (#66)', () => {
+    render(<Selection isRowSelectable={() => false} />)
+    expect(caseTout().disabled).toBe(true)
   })
 
   it('un clic dans la cellule de la case n’ouvre pas la ligne', async () => {
