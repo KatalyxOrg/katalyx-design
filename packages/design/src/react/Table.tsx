@@ -5,7 +5,9 @@
 // `selection` et le trait indicateur orange. Une ligne cliquable s'ouvre à la souris partout, et
 // au clavier par le bouton de sa première cellule. Les données et le tri restent chez l'appelant.
 // La sélection multiple a sa colonne de cases, en premier, hors du bouton de la ligne ; le
-// chargement et l'état vide se posent dans le cadre, sous l'en-tête qui reste (#58).
+// chargement et l'état vide se posent dans le cadre, sous l'en-tête qui reste (#58). Une ligne non
+// choisissable garde une case désactivée, et un plafond désactive les cases restantes : « tout » se
+// juge parmi les lignes choisissables, dans la limite du plafond (#66).
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import type { MouseEvent, ReactNode } from 'react'
 import { Checkbox } from './Checkbox.tsx'
@@ -32,12 +34,17 @@ export interface TableSort {
 export interface TableSelection<T> {
   /** Les clés (`rowKey`) des lignes choisies. */
   selected: readonly string[]
-  /** Appelé avec les clés choisies, dans l'ordre des lignes. */
+  /** Appelé avec les clés choisies : celles hors des lignes affichées d'abord, puis dans l'ordre
+   * des lignes. */
   onChange: (selected: string[]) => void
   /** Le nom de la case d'une ligne : « Sélectionner Cabinet comptable ». */
   rowLabel: (row: T) => string
   /** Le nom de la case d'en-tête. Défaut : « Sélectionner toutes les lignes ». */
   allLabel?: string
+  /** La ligne peut-elle être choisie ? Sinon sa case est désactivée. Défaut : toutes. */
+  isRowSelectable?: (row: T) => boolean
+  /** Le nombre de lignes choisies au plus : au-delà, les cases restantes sont désactivées. */
+  max?: number
 }
 
 export interface TableProps<T> {
@@ -108,10 +115,32 @@ export function Table<T>({
   const largeur = columns.length + (selection ? 1 : 0)
   const cles = rows.map(rowKey)
   const choisies = new Set(selection?.selected)
-  const toutes = cles.length > 0 && cles.every((c) => choisies.has(c))
-  const partie = !toutes && cles.some((c) => choisies.has(c))
+  const choisissables = new Set(
+    selection?.isRowSelectable ? rows.filter(selection.isRowSelectable).map(rowKey) : cles,
+  )
+  // Les clés choisies hors des lignes affichées (une autre page) restent choisies et comptent
+  // pour le plafond.
+  const affichees = new Set(cles)
+  const ailleurs = [...choisies].filter((c) => !affichees.has(c))
+  const nombre = cles.filter((c) => choisies.has(c)).length
+  const plein = selection?.max != null && choisies.size >= selection.max
+  const toutes =
+    choisissables.size > 0 &&
+    ((plein && nombre > 0) || [...choisissables].every((c) => choisies.has(c)))
+  const partie = !toutes && nombre > 0
+  const changer = (lignes: string[]) => selection?.onChange([...ailleurs, ...lignes])
+  /** Tout : complète la sélection par les choisissables, dans l'ordre affiché, jusqu'au plafond ;
+   * ce qu'on a déjà coché reste. Rien : seules les lignes qu'on ne peut plus décocher restent. */
+  const basculerTout = () => {
+    let reste = (selection?.max ?? Number.POSITIVE_INFINITY) - choisies.size
+    changer(
+      toutes
+        ? cles.filter((c) => choisies.has(c) && !choisissables.has(c))
+        : cles.filter((c) => choisies.has(c) || (choisissables.has(c) && reste-- > 0)),
+    )
+  }
   const basculer = (cle: string) =>
-    selection?.onChange(cles.filter((c) => (c === cle ? !choisies.has(c) : choisies.has(c))))
+    changer(cles.filter((c) => (c === cle ? !choisies.has(c) : choisies.has(c))))
   return (
     <div
       className={cn(
@@ -149,8 +178,8 @@ export function Table<T>({
                   label={selection.allLabel ?? 'Sélectionner toutes les lignes'}
                   checked={toutes}
                   indeterminate={partie}
-                  disabled={loading || cles.length === 0}
-                  onChange={() => selection.onChange(toutes ? [] : cles)}
+                  disabled={loading || choisissables.size === 0 || (plein && nombre === 0)}
+                  onChange={basculerTout}
                 />
               </th>
             )}
@@ -255,6 +284,7 @@ export function Table<T>({
                         hideLabel
                         label={selection.rowLabel(row)}
                         checked={choisies.has(cle)}
+                        disabled={!choisissables.has(cle) || (plein && !choisies.has(cle))}
                         onChange={() => basculer(cle)}
                       />
                     </td>
