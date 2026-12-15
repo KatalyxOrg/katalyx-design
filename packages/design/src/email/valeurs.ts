@@ -2,7 +2,7 @@
 // Les valeurs du gabarit des e-mails, depuis les jetons nommés dans chaine/email.ts.
 
 /** La version du paquet : celle du logo servi par jsDelivr. */
-export const VERSION = '0.3.0'
+export const VERSION = '0.3.1'
 
 /** Le logo `logos/logo-email.png`, rendu en @2x, à sa taille d’affichage. */
 export const LOGO = { largeur: 160, hauteur: 35 }
