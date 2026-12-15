@@ -2,8 +2,10 @@
 // La Confirmation (Fiche `produit/composants/confirmation.md`) : une question avant une action
 // qu'on ne défait pas, qui remplace `window.confirm`. Un `alertdialog` nommé par sa question,
 // décrit par sa conséquence, sans Fermer : Annuler (le focus y va), puis le verbe du titre. Une
-// action asynchrone garde la Confirmation ouverte et le Bouton occupé jusqu'à sa fin ; si elle
-// échoue, la Confirmation reste ouverte et l'appelant dit pourquoi.
+// action asynchrone garde la Confirmation ouverte et le Bouton occupé jusqu'à sa fin : Annuler est
+// désactivé et Échap ne ferme pas, pour qu'on ne la rouvre pas sur une action qui court encore
+// (#67). Si elle échoue, la Confirmation reste ouverte, se ferme de nouveau, et l'appelant dit
+// pourquoi.
 import { useRef, useState } from 'react'
 import { Button } from './Button.tsx'
 import { Fenetre } from './Fenetre.tsx'
@@ -57,6 +59,7 @@ function ConfirmationOuverte({
   return (
     <Fenetre
       onOpenChange={onOpenChange}
+      dismissible={!enCours}
       role="alertdialog"
       title={title}
       description={description}
@@ -66,7 +69,7 @@ function ConfirmationOuverte({
       forme="m-auto w-[calc(100%-2*var(--k-espace-4))] max-w-[400px] rounded-k border"
       footer={
         <>
-          <Button ref={annuler} onClick={() => onOpenChange(false)}>
+          <Button ref={annuler} disabled={enCours} onClick={() => onOpenChange(false)}>
             {cancelLabel}
           </Button>
           <Button variant={variant} loading={enCours} onClick={confirmer}>

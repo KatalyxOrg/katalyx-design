@@ -334,6 +334,26 @@ describe('Confirmation', () => {
     expect(screen.getByRole('button', { name: 'Supprimer' }).hasAttribute('aria-busy')).toBe(false)
   })
 
+  it('pendant l’action, ni Annuler ni Échap ne la ferment ; après un échec, si (#67)', async () => {
+    let echouer = (_: Error) => {}
+    const action = vi.fn(() => new Promise<void>((_, r) => (echouer = r)))
+    const changer = vi.fn()
+    render(confirmation({ onConfirm: action }, changer))
+    await userEvent.click(screen.getByRole('button', { name: 'Supprimer' }))
+    const annuler = screen.getByRole('button', { name: 'Annuler' })
+    expect(annuler.hasAttribute('disabled')).toBe(true)
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(annuler)
+    expect(changer).not.toHaveBeenCalled()
+    await act(async () => echouer(new Error('réseau')))
+    expect(annuler.hasAttribute('disabled')).toBe(false)
+    await userEvent.click(annuler)
+    expect(changer).toHaveBeenCalledWith(false)
+    changer.mockClear()
+    await userEvent.keyboard('{Escape}')
+    expect(changer).toHaveBeenCalledWith(false)
+  })
+
   it('Échap annule et rend le focus au déclencheur', async () => {
     render(
       <Ouvrable>

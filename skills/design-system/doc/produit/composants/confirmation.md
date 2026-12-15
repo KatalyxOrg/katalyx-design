@@ -36,13 +36,14 @@ La Confirmation demande un accord avant une action qu'on ne défait pas : suppri
 | État | Rendu |
 |---|---|
 | Ouverte | le voile, la question, le focus sur Annuler |
-| En cours | l'action est un Bouton en chargement ; la Confirmation reste ouverte |
-| Échec | le Bouton redevient actif, la Confirmation reste ouverte : l'appelant dit pourquoi |
+| En cours | l'action est un Bouton en chargement ; Annuler est désactivé et Échap ne ferme pas : la Confirmation reste ouverte jusqu'à la fin de l'action |
+| Échec | le Bouton et Annuler redeviennent actifs, la Confirmation reste ouverte : l'appelant dit pourquoi |
 
 ## Comportement
 
 - `onConfirm` est appelé au clic sur l'action. S'il rend une promesse, la Confirmation attend sa fin avant de se fermer ; si elle échoue, elle reste ouverte.
 - Annuler et Échap appellent `onOpenChange(false)` ; un clic sur le voile ne ferme pas une Confirmation.
+- Pendant une action en cours, ni Annuler ni Échap ne ferment : fermée, la Confirmation laisserait courir une action qu'on pourrait relancer en la rouvrant.
 - Le focus va à Annuler à l'ouverture (le choix sans perte) et revient au déclencheur à la fermeture.
 
 ## Rédaction
@@ -62,7 +63,7 @@ La Confirmation demande un accord avant une action qu'on ne défait pas : suppri
 |---|---|
 | Tab | passe d'Annuler à l'action |
 | Entrée, Espace | active le Bouton qui a le focus |
-| Échap | annule et rend le focus |
+| Échap | annule et rend le focus ; sans effet pendant une action en cours |
 
 Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 
