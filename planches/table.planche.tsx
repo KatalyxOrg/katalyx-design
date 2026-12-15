@@ -129,7 +129,7 @@ function Rendu() {
       </Rangee>
       <Rangee
         titre="Sélection plafonnée"
-        note="une ligne non choisissable et un plafond de 2 atteint : leurs cases sont désactivées, « tout » est coché"
+        note="le numéro invalide, dit par son Statut, n'est pas choisissable ; le plafond de 2 atteint désactive les autres cases ; « tout » est coché"
       >
         <Table
           caption="Leads"
@@ -141,7 +141,7 @@ function Rendu() {
             selected: ['b', 'c'],
             onChange: rien,
             rowLabel: (l) => `Sélectionner ${l.societe}`,
-            isRowSelectable: (l) => l.id !== 'a',
+            isRowSelectable: (l) => l.statut[0] !== 'error',
             max: 2,
           }}
           className="max-w-[760px]"
