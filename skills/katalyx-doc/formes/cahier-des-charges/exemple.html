@@ -1,0 +1,361 @@
+<!doctype html>
+<!--
+  Document d'exemple de la Forme « cahier des charges » (#79). Le projet est fictif : un réseau de
+  tiers-lieux qui veut une plateforme de réservation de ses salles. Aucun client réel, aucun prix.
+  Les seuls faits réels sont les mentions légales de Katalyx et l'article du RGPD cité. Rendu et
+  vérifié en CI par `pnpm exemples` (katalyx-doc).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahier des charges : la réservation des salles d'un réseau de tiers-lieux</title>
+<style>
+/* La disposition du Modèle « Première page » : le bas de la page, sous la Couverture. */
+.premiere-page__bas {
+  padding: var(--k-espace-6) var(--k-marge-page) 0;
+}
+</style>
+</head>
+<body>
+
+<div class="k-page" data-k-modele="premiere-page">
+  <header class="k-couverture">
+    <div class="k-couverture__haut">
+      <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+      <p class="k-diffusion">Confidentiel, remis au porteur de projet</p>
+    </div>
+    <p class="k-surtitre">Cahier des charges technique et fonctionnel</p>
+    <h1 class="k-couverture__titre">Une plateforme pour réserver et facturer les salles de six tiers-lieux</h1>
+    <p class="k-couverture__chapo">Ce que la plateforme doit faire, pour qui, et à quoi chaque exigence sera reconnue comme tenue à la recette.</p>
+  </header>
+  <div class="premiere-page__bas">
+    <dl class="k-meta">
+      <div class="k-meta__entree"><dt>Version</dt><dd>1.0</dd></div>
+      <div class="k-meta__entree"><dt>Rédigé le</dt><dd>16 décembre 2026</dd></div>
+      <div class="k-meta__entree"><dt>Porteur de projet</dt><dd>Un réseau de six tiers-lieux (projet fictif)</dd></div>
+      <div class="k-meta__entree"><dt>Nature</dt><dd>Cahier des charges technique et fonctionnel</dd></div>
+      <div class="k-meta__entree"><dt>Statut</dt><dd>À valider par le porteur de projet</dd></div>
+      <div class="k-meta__entree"><dt>Rédigé par</dt><dd>Katalyx</dd></div>
+    </dl>
+    <div class="k-phrase">
+      <p class="k-phrase__intitule">Le projet en une phrase</p>
+      <p class="k-phrase__texte">Une seule plateforme où les membres des six lieux réservent une salle en trois clics, et où chaque lieu facture ses réservations sans ressaisie.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="k-sommaire" aria-labelledby="sommaire-titre">
+  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+  <ol class="k-sommaire__liste">
+    <li><a class="k-sommaire__lien" href="#contexte"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Contexte et objectifs</span></a></li>
+    <li><a class="k-sommaire__lien" href="#perimetre"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Périmètre</span></a></li>
+    <li><a class="k-sommaire__lien" href="#utilisateurs"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Utilisateurs</span></a></li>
+    <li>
+      <a class="k-sommaire__lien" href="#fonctionnelles"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Exigences fonctionnelles</span></a>
+      <ol class="k-sommaire__sous-liste">
+        <li><a class="k-sommaire__lien" href="#reservation"><span class="k-sommaire__numero">4.1</span><span class="k-sommaire__intitule">Réservation</span></a></li>
+        <li><a class="k-sommaire__lien" href="#facturation"><span class="k-sommaire__numero">4.2</span><span class="k-sommaire__intitule">Facturation</span></a></li>
+        <li><a class="k-sommaire__lien" href="#administration"><span class="k-sommaire__numero">4.3</span><span class="k-sommaire__intitule">Administration des lieux</span></a></li>
+      </ol>
+    </li>
+    <li>
+      <a class="k-sommaire__lien" href="#non-fonctionnelles"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Exigences non fonctionnelles</span></a>
+      <ol class="k-sommaire__sous-liste">
+        <li><a class="k-sommaire__lien" href="#donnees"><span class="k-sommaire__numero">5.1</span><span class="k-sommaire__intitule">Sécurité et données personnelles</span></a></li>
+        <li><a class="k-sommaire__lien" href="#performance"><span class="k-sommaire__numero">5.2</span><span class="k-sommaire__intitule">Performance et disponibilité</span></a></li>
+        <li><a class="k-sommaire__lien" href="#accessibilite"><span class="k-sommaire__numero">5.3</span><span class="k-sommaire__intitule">Accessibilité</span></a></li>
+      </ol>
+    </li>
+    <li><a class="k-sommaire__lien" href="#contraintes"><span class="k-sommaire__numero">06</span><span class="k-sommaire__intitule">Contraintes techniques et intégrations</span></a></li>
+    <li><a class="k-sommaire__lien" href="#planning"><span class="k-sommaire__numero">07</span><span class="k-sommaire__intitule">Planning et livrables</span></a></li>
+    <li><a class="k-sommaire__lien" href="#recette"><span class="k-sommaire__numero">08</span><span class="k-sommaire__intitule">Recette</span></a></li>
+    <li>
+      <a class="k-sommaire__lien" href="#annexes"><span class="k-sommaire__numero">09</span><span class="k-sommaire__intitule">Annexes</span></a>
+      <ol class="k-sommaire__sous-liste">
+        <li><a class="k-sommaire__lien" href="#glossaire"><span class="k-sommaire__numero">A.1</span><span class="k-sommaire__intitule">Glossaire</span></a></li>
+        <li><a class="k-sommaire__lien" href="#format"><span class="k-sommaire__numero">A.2</span><span class="k-sommaire__intitule">Format d'échange avec le contrôle d'accès</span></a></li>
+        <li><a class="k-sommaire__lien" href="#tracabilite"><span class="k-sommaire__numero">A.3</span><span class="k-sommaire__intitule">Matrice de traçabilité</span></a></li>
+        <li><a class="k-sommaire__lien" href="#entretiens"><span class="k-sommaire__numero">A.4</span><span class="k-sommaire__intitule">Extraits d'entretiens</span></a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+
+<section class="k-section" id="contexte">
+  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Contexte et objectifs</h2>
+  <p>Votre réseau compte six tiers-lieux, chacun avec ses salles de réunion, ses bureaux fermés et ses postes en espace partagé. Chaque lieu tient aujourd'hui ses réservations dans son propre tableur, et facture ses membres à la main en fin de mois. Un membre qui travaille dans deux lieux a deux comptes, deux factures et aucune vue d'ensemble.</p>
+  <figure class="k-citation">
+    <blockquote class="k-citation__texte">
+      <p>« Le premier lundi du mois, je passe la matinée à recopier le tableur dans le logiciel de facturation. Et il manque toujours une réservation prise par téléphone. »</p>
+    </blockquote>
+    <figcaption class="k-citation__source">La responsable d'un des six lieux, entretien du 2 décembre 2026</figcaption>
+  </figure>
+  <h3 id="objectifs">1.1 Objectifs</h3>
+  <ul class="k-puces">
+    <li>Un compte unique par membre, valable dans les six lieux.</li>
+    <li>Une réservation visible de tous les lieux à l'instant où elle est prise, sans double réservation possible.</li>
+    <li>Une facture mensuelle par membre, produite à partir des réservations, sans ressaisie.</li>
+    <li>Un tableau de bord par lieu : taux d'occupation, réservations à venir, factures impayées.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="perimetre">
+  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Périmètre</h2>
+  <h3>Dans le projet</h3>
+  <ul class="k-puces">
+    <li>Une application web pour les membres, utilisable sur un téléphone comme sur un ordinateur.</li>
+    <li>Un espace d'administration pour l'équipe de chaque lieu et pour la coordination du réseau.</li>
+    <li>La facturation mensuelle et l'envoi des factures par e-mail.</li>
+    <li>La reprise des réservations à venir et des membres des six tableurs actuels.</li>
+  </ul>
+  <h3>Hors du projet</h3>
+  <ul class="k-puces">
+    <li>Le paiement en ligne : les membres continuent de régler par virement ou prélèvement.</li>
+    <li>Une application mobile à installer depuis un magasin d'applications.</li>
+    <li>La gestion des contrats de bail des bureaux fermés à l'année.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="utilisateurs">
+  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Utilisateurs</h2>
+  <p>Quatre rôles se partagent la plateforme. Un même compte peut cumuler deux rôles, par exemple membre dans un lieu et gestionnaire dans un autre.</p>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Les rôles, ce que chacun fait et leur nombre estimé par le porteur de projet.</caption>
+    <thead><tr><th scope="col">Rôle</th><th scope="col">Ce qu'il fait</th><th scope="col" class="k-tableau__nombre">Comptes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Membre</th><td>Réserve une salle ou un poste, consulte et télécharge ses factures.</td><td class="k-tableau__nombre">850</td></tr>
+      <tr><th scope="row">Accueil</th><td>Réserve pour un membre qui appelle ou se présente, enregistre une arrivée.</td><td class="k-tableau__nombre">18</td></tr>
+      <tr><th scope="row">Gestionnaire de lieu</th><td>Règle les salles, les tarifs et les horaires de son lieu, valide la facturation du mois.</td><td class="k-tableau__nombre">6</td></tr>
+      <tr><th scope="row">Coordination du réseau</th><td>Voit les six lieux, crée les lieux et les gestionnaires, suit les indicateurs du réseau.</td><td class="k-tableau__nombre">2</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="fonctionnelles">
+  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Exigences fonctionnelles</h2>
+  <p>Chaque exigence porte un identifiant qui ne changera plus, une priorité et ses critères d'acceptation. Une exigence « Indispensable » non tenue bloque la recette ; une exigence « Souhaitable » peut être reportée à un lot suivant, d'un commun accord.</p>
+
+  <h3 id="reservation">4.1 Réservation</h3>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Exigences de la réservation, côté membre et côté accueil.</caption>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RES-01</th><td>Le membre voit les créneaux libres d'une salle, jour par jour.</td><td>Indispensable</td><td><ul class="k-puces"><li>Les créneaux sont affichés par pas de 30 minutes, aux horaires d'ouverture du lieu.</li><li>Un créneau pris par un autre membre apparaît occupé en moins de 5 secondes.</li></ul></td></tr>
+      <tr><th scope="row">RES-02</th><td>Le membre réserve un créneau libre.</td><td>Indispensable</td><td><ul class="k-puces"><li>Trois actions au plus depuis la page d'accueil : choisir le lieu, le créneau, confirmer.</li><li>Une confirmation part par e-mail dans la minute.</li></ul></td></tr>
+      <tr><th scope="row">RES-03</th><td>Deux membres ne peuvent pas réserver le même créneau de la même salle.</td><td>Indispensable</td><td><ul class="k-puces"><li>Deux confirmations simultanées sur le même créneau : une seule aboutit, l'autre reçoit un message qui propose le créneau libre suivant.</li></ul></td></tr>
+      <tr><th scope="row">RES-04</th><td>Le membre annule sa réservation.</td><td>Indispensable</td><td><ul class="k-puces"><li>Sans frais jusqu'à 24 heures avant le début du créneau.</li><li>Moins de 24 heures avant, l'annulation est facturée selon le tarif du lieu, et le membre en est prévenu avant de confirmer.</li></ul></td></tr>
+      <tr><th scope="row">RES-05</th><td>Le membre réserve dans n'importe lequel des six lieux avec le même compte.</td><td>Indispensable</td><td><ul class="k-puces"><li>Le choix du lieu est le premier écran de la réservation.</li><li>Les réservations des six lieux s'affichent dans une seule liste, triée par date.</li></ul></td></tr>
+      <tr><th scope="row">RES-06</th><td>L'accueil réserve pour le compte d'un membre.</td><td>Indispensable</td><td><ul class="k-puces"><li>La réservation est rattachée au membre et facturée comme s'il l'avait prise lui-même.</li><li>L'historique indique qu'elle a été prise par l'accueil, et par qui.</li></ul></td></tr>
+      <tr><th scope="row">RES-07</th><td>Le membre réserve un créneau qui se répète chaque semaine.</td><td>Souhaitable</td><td><ul class="k-puces"><li>Répétition hebdomadaire sur 12 semaines au plus.</li><li>Les occurrences déjà prises sont listées avant la confirmation, et seules les libres sont réservées.</li></ul></td></tr>
+      <tr><th scope="row">RES-08</th><td>Le membre ajoute la réservation à son agenda.</td><td>Souhaitable</td><td><ul class="k-puces"><li>Un fichier au format iCalendar est joint à l'e-mail de confirmation.</li></ul></td></tr>
+      <tr><th scope="row">RES-09</th><td>L'accueil enregistre l'arrivée d'un membre.</td><td>Souhaitable</td><td><ul class="k-puces"><li>Une réservation sans arrivée enregistrée 30 minutes après son début est marquée « absent ».</li><li>La salle d'une réservation absente redevient libre pour le reste du créneau.</li></ul></td></tr>
+      <tr><th scope="row">RES-10</th><td>Le membre rejoint une liste d'attente sur un créneau occupé.</td><td>Facultative</td><td><ul class="k-puces"><li>À l'annulation du créneau, le premier inscrit reçoit un e-mail et dispose de 30 minutes pour confirmer.</li></ul></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="facturation">4.2 Facturation</h3>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Exigences de la facturation mensuelle.</caption>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">FAC-01</th><td>La plateforme prépare une facture par membre et par lieu le premier jour ouvré du mois.</td><td>Indispensable</td><td><ul class="k-puces"><li>La facture reprend chaque réservation du mois précédent, avec sa date, sa salle, sa durée et son montant.</li><li>Les annulations tardives (RES-04) y figurent sur une ligne à part.</li></ul></td></tr>
+      <tr><th scope="row">FAC-02</th><td>Le gestionnaire de lieu valide les factures de son lieu avant leur envoi.</td><td>Indispensable</td><td><ul class="k-puces"><li>Aucune facture ne part sans validation.</li><li>Le gestionnaire peut corriger une ligne ; la correction est tracée avec son auteur et sa date.</li></ul></td></tr>
+      <tr><th scope="row">FAC-03</th><td>La facture respecte les mentions obligatoires d'une facture en France.</td><td>Indispensable</td><td><ul class="k-puces"><li>Numérotation chronologique continue, sans trou, propre à chaque lieu.</li><li>Une facture envoyée ne se modifie plus : une erreur se corrige par un avoir.</li></ul></td></tr>
+      <tr><th scope="row">FAC-04</th><td>Le membre reçoit sa facture par e-mail et la retrouve dans son espace.</td><td>Indispensable</td><td><ul class="k-puces"><li>La facture est jointe en PDF à l'e-mail.</li><li>Les factures des 24 derniers mois restent téléchargeables.</li></ul></td></tr>
+      <tr><th scope="row">FAC-05</th><td>Le gestionnaire exporte les factures du mois pour la comptabilité.</td><td>Indispensable</td><td><ul class="k-puces"><li>Un export au format CSV, une ligne par ligne de facture, avec le numéro de facture, le membre, le montant hors taxes, la TVA et le montant toutes taxes comprises.</li></ul></td></tr>
+      <tr><th scope="row">FAC-06</th><td>Le gestionnaire marque une facture comme payée.</td><td>Souhaitable</td><td><ul class="k-puces"><li>Le tableau de bord du lieu liste les factures impayées à plus de 30 jours.</li></ul></td></tr>
+      <tr><th scope="row">FAC-07</th><td>Un membre rattaché à une entreprise reçoit une seule facture pour l'entreprise.</td><td>Facultative</td><td><ul class="k-puces"><li>La facture de l'entreprise regroupe les réservations de tous ses membres, par membre.</li></ul></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="administration">4.3 Administration des lieux</h3>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Exigences de l'administration, par lieu et pour le réseau.</caption>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ADM-01</th><td>Le gestionnaire crée, modifie et ferme les salles de son lieu.</td><td>Indispensable</td><td><ul class="k-puces"><li>Une salle a un nom, une capacité, un tarif horaire et ses équipements.</li><li>Fermer une salle prévient par e-mail les membres qui y ont une réservation à venir.</li></ul></td></tr>
+      <tr><th scope="row">ADM-02</th><td>Le gestionnaire règle les horaires d'ouverture et les jours de fermeture.</td><td>Indispensable</td><td><ul class="k-puces"><li>Aucun créneau n'est proposé hors des horaires ni un jour de fermeture.</li></ul></td></tr>
+      <tr><th scope="row">ADM-03</th><td>Le gestionnaire consulte le taux d'occupation de son lieu.</td><td>Indispensable</td><td><ul class="k-puces"><li>Par salle et par semaine, sur les 12 derniers mois.</li><li>Les chiffres affichés sont ceux de l'export (FAC-05) pour la même période.</li></ul></td></tr>
+      <tr><th scope="row">ADM-04</th><td>La coordination crée un lieu et nomme son gestionnaire.</td><td>Indispensable</td><td><ul class="k-puces"><li>Le gestionnaire nommé reçoit une invitation par e-mail, valable 7 jours.</li></ul></td></tr>
+      <tr><th scope="row">ADM-05</th><td>La coordination compare les six lieux sur un même tableau de bord.</td><td>Souhaitable</td><td><ul class="k-puces"><li>Taux d'occupation, nombre de réservations et montant facturé, par lieu et par mois.</li></ul></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="non-fonctionnelles">
+  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Exigences non fonctionnelles</h2>
+  <p>Ces exigences valent pour toute la plateforme. Elles se vérifient à la recette comme les exigences fonctionnelles.</p>
+
+  <h3 id="donnees">5.1 Sécurité et données personnelles</h3>
+  <p>La plateforme traite les données personnelles de vos membres : nom, adresse e-mail, téléphone, historique de réservations. Elle ne collecte que ce dont la réservation et la facturation ont besoin, selon le principe de minimisation du RGPD.</p>
+  <figure class="k-citation">
+    <blockquote class="k-citation__texte">
+      <p>« Les données à caractère personnel doivent être […] adéquates, pertinentes et limitées à ce qui est nécessaire au regard des finalités pour lesquelles elles sont traitées (minimisation des données). »</p>
+    </blockquote>
+    <figcaption class="k-citation__source">Règlement (UE) 2016/679 (RGPD), article 5, paragraphe 1, point c</figcaption>
+  </figure>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Exigences de sécurité et de protection des données.</caption>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">SEC-01</th><td>Les données sont hébergées dans l'Union européenne.</td><td>Indispensable</td><td><ul class="k-puces"><li>Le contrat d'hébergement nomme le pays de chaque centre de données, sauvegardes comprises.</li></ul></td></tr>
+      <tr><th scope="row">SEC-02</th><td>Le membre se connecte sans mot de passe à retenir.</td><td>Indispensable</td><td><ul class="k-puces"><li>Connexion par un lien envoyé par e-mail, valable 15 minutes et à usage unique.</li></ul></td></tr>
+      <tr><th scope="row">SEC-03</th><td>Chaque rôle ne voit que ce que son rôle exige.</td><td>Indispensable</td><td><ul class="k-puces"><li>Un gestionnaire ne voit ni les membres ni les factures d'un autre lieu.</li><li>Un test automatisé le vérifie pour chacun des quatre rôles.</li></ul></td></tr>
+      <tr><th scope="row">SEC-04</th><td>Le membre supprime son compte.</td><td>Indispensable</td><td><ul class="k-puces"><li>Ses données personnelles sont effacées sous 30 jours, sauf les factures, gardées dix ans pour la comptabilité.</li></ul></td></tr>
+      <tr><th scope="row">SEC-05</th><td>Les données sont sauvegardées chaque jour.</td><td>Indispensable</td><td><ul class="k-puces"><li>Une restauration complète est testée avant la mise en service, puis chaque trimestre.</li></ul></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="performance">5.2 Performance et disponibilité</h3>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Exigences de performance et de disponibilité.</caption>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">PER-01</th><td>Les pages de réservation s'affichent vite sur un téléphone.</td><td>Indispensable</td><td><ul class="k-puces"><li>Moins de 2 secondes sur une connexion 4G simulée, mesuré sur la page des créneaux.</li></ul></td></tr>
+      <tr><th scope="row">PER-02</th><td>La plateforme est disponible aux horaires d'ouverture des lieux.</td><td>Indispensable</td><td><ul class="k-puces"><li>99,5 % du temps entre 7 h et 22 h, mesuré chaque mois.</li><li>Une maintenance prévue se fait hors de ces horaires, annoncée 48 heures avant.</li></ul></td></tr>
+      <tr><th scope="row">PER-03</th><td>La plateforme tient la charge du premier jour ouvré du mois.</td><td>Souhaitable</td><td><ul class="k-puces"><li>La préparation des factures des six lieux se termine en moins de 10 minutes.</li></ul></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="accessibilite">5.3 Accessibilité</h3>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Exigences d'accessibilité.</caption>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ACC-01</th><td>L'application des membres est utilisable au clavier et au lecteur d'écran.</td><td>Indispensable</td><td><ul class="k-puces"><li>Le parcours de réservation (RES-01 à RES-04) se fait en entier au clavier.</li><li>Un audit selon le RGAA ne relève aucune non-conformité sur ce parcours.</li></ul></td></tr>
+      <tr><th scope="row">ACC-02</th><td>Les textes restent lisibles agrandis à 200 %.</td><td>Indispensable</td><td><ul class="k-puces"><li>Aucun texte coupé ni superposé, aucun défilement horizontal sur un écran de 320 pixels de large.</li></ul></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="k-section" id="contraintes">
+  <h2 class="k-section__titre"><span class="k-section__numero">06</span> Contraintes techniques et intégrations</h2>
+  <ul class="k-puces">
+    <li><strong>Contrôle d'accès.</strong> Quatre des six lieux ouvrent leurs salles par badge. La plateforme envoie au système de contrôle d'accès chaque réservation confirmée ou annulée, au format décrit en annexe A.2.</li>
+    <li><strong>Logiciel de comptabilité.</strong> Il n'est pas relié : l'export CSV (FAC-05) suffit, et le cabinet comptable l'importe déjà sous cette forme.</li>
+  </ul>
+</section>
+
+<section class="k-section" id="planning">
+  <h2 class="k-section__titre"><span class="k-section__numero">07</span> Planning et livrables</h2>
+  <p>Le projet se livre en trois lots, chacun recetté avant le suivant.</p>
+  <ol class="k-frise" data-total="12">
+    <li class="k-frise__etape" data-debut="0" data-duree="5"><span class="k-frise__quand">Lot 1</span><span class="k-frise__contenu"><span class="k-frise__intitule">La réservation, semaines 1 à 5.</span> RES, SEC, ACC, PER-01, PER-02, ADM-01, ADM-02, la reprise des tableurs.</span></li>
+    <li class="k-frise__etape" data-debut="5" data-duree="4"><span class="k-frise__quand">Lot 2</span><span class="k-frise__contenu"><span class="k-frise__intitule">La facturation, semaines 6 à 9.</span> FAC-01 à FAC-06 et PER-03, une facturation en parallèle des tableurs.</span></li>
+    <li class="k-frise__etape" data-debut="9" data-duree="3"><span class="k-frise__quand">Lot 3</span><span class="k-frise__contenu"><span class="k-frise__intitule">L'administration et les six lieux, semaines 10 à 12.</span> ADM-03 à ADM-05, FAC-07 et le contrôle d'accès.</span></li>
+  </ol>
+</section>
+
+<section class="k-section" id="recette">
+  <h2 class="k-section__titre"><span class="k-section__numero">08</span> Recette</h2>
+  <p>Le porteur de projet recette chaque lot sur un environnement de test, à partir des critères d'acceptation : une exigence est tenue quand chacun de ses critères l'est.</p>
+  <aside class="k-encadre k-encadre--attention">
+    <p class="k-encadre__titre">Une condition à lever avant le lot 3</p>
+    <p>Le format d'échange avec le contrôle d'accès (annexe A.2) reste à confirmer par son éditeur. Sans cette confirmation, le lot 3 se livre sans l'ouverture par badge, qui passe à un lot suivant.</p>
+  </aside>
+</section>
+
+<section class="k-section k-section--saut" id="annexes">
+  <h2 class="k-section__titre"><span class="k-section__numero">09</span> Annexes</h2>
+
+  <h3 id="glossaire">A.1 Glossaire</h3>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Les mots de ce cahier des charges, au sens où il les emploie.</caption>
+    <thead><tr><th scope="col">Terme</th><th scope="col">Définition</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lieu</th><td>Un des six tiers-lieux du réseau, avec son adresse, ses horaires et son équipe.</td></tr>
+      <tr><th scope="row">Salle</th><td>Un espace réservable d'un lieu : salle de réunion, bureau fermé ou poste en espace partagé.</td></tr>
+      <tr><th scope="row">Créneau</th><td>Une période de 30 minutes dans les horaires d'ouverture d'un lieu, l'unité de réservation.</td></tr>
+      <tr><th scope="row">Réservation</th><td>Un ou plusieurs créneaux consécutifs d'une salle, au nom d'un membre.</td></tr>
+      <tr><th scope="row">Annulation tardive</th><td>Une annulation faite moins de 24 heures avant le début de la réservation, facturée selon le tarif du lieu.</td></tr>
+      <tr><th scope="row">Membre</th><td>Une personne inscrite au réseau, qui réserve et reçoit des factures.</td></tr>
+      <tr><th scope="row">Entreprise</th><td>Une structure à laquelle des membres sont rattachés, facturée pour eux (FAC-07).</td></tr>
+      <tr><th scope="row">Gestionnaire de lieu</th><td>La personne qui règle son lieu et valide sa facturation.</td></tr>
+      <tr><th scope="row">Coordination</th><td>L'équipe du réseau, qui voit les six lieux.</td></tr>
+      <tr><th scope="row">Avoir</th><td>Un document qui annule tout ou partie d'une facture déjà envoyée.</td></tr>
+      <tr><th scope="row">Recette</th><td>La vérification, par le porteur de projet, que chaque exigence d'un lot est tenue.</td></tr>
+      <tr><th scope="row">Lot</th><td>Un ensemble d'exigences livré et recetté en une fois.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="format">A.2 Format d'échange avec le contrôle d'accès</h3>
+  <p>À chaque réservation confirmée, modifiée ou annulée, la plateforme envoie un message au système de contrôle d'accès du lieu. Le format ci-dessous est celui que nous proposons à son éditeur.</p>
+  <div class="k-code">
+    <div class="k-code__entete"><p class="k-code__titre">Message envoyé à la confirmation d'une réservation</p></div>
+    <pre class="k-code__contenu"><code>{
+  "evenement": "reservation.confirmee",
+  "reservation": "R-2027-000418",
+  "lieu": "lieu-03",
+  "salle": "salle-reunion-2",
+  "badge": "B-0042-7731",
+  "debut": "2027-02-08T09:00:00+01:00",
+  "fin": "2027-02-08T11:00:00+01:00"
+}</code></pre>
+  </div>
+  <p>Une annulation envoie le même message, avec l'événement <code>reservation.annulee</code>. Le contrôle d'accès répond par un code 200 ; sans réponse, la plateforme renvoie le message toutes les 5 minutes pendant une heure, puis prévient l'accueil du lieu.</p>
+
+  <h3 id="tracabilite">A.3 Matrice de traçabilité</h3>
+  <p>Chaque exigence, son lot, et l'objectif de la section 01 qu'elle sert.</p>
+  <table class="k-tableau">
+    <caption class="k-tableau__legende">Les exigences par lot et par objectif.</caption>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Priorité</th><th scope="col">Lot</th><th scope="col">Objectif servi</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RES-01</th><td>Indispensable</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+      <tr><th scope="row">RES-02</th><td>Indispensable</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+      <tr><th scope="row">RES-03</th><td>Indispensable</td><td>1</td><td>Aucune double réservation</td></tr>
+      <tr><th scope="row">RES-04</th><td>Indispensable</td><td>1</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">RES-05</th><td>Indispensable</td><td>1</td><td>Compte unique</td></tr>
+      <tr><th scope="row">RES-06</th><td>Indispensable</td><td>1</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">RES-07</th><td>Souhaitable</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+      <tr><th scope="row">RES-08</th><td>Souhaitable</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+      <tr><th scope="row">RES-09</th><td>Souhaitable</td><td>1</td><td>Tableau de bord par lieu</td></tr>
+      <tr><th scope="row">RES-10</th><td>Facultative</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+      <tr><th scope="row">FAC-01</th><td>Indispensable</td><td>2</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">FAC-02</th><td>Indispensable</td><td>2</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">FAC-03</th><td>Indispensable</td><td>2</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">FAC-04</th><td>Indispensable</td><td>2</td><td>Compte unique</td></tr>
+      <tr><th scope="row">FAC-05</th><td>Indispensable</td><td>2</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">FAC-06</th><td>Souhaitable</td><td>2</td><td>Tableau de bord par lieu</td></tr>
+      <tr><th scope="row">FAC-07</th><td>Facultative</td><td>3</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">ADM-01</th><td>Indispensable</td><td>1</td><td>Tableau de bord par lieu</td></tr>
+      <tr><th scope="row">ADM-02</th><td>Indispensable</td><td>1</td><td>Aucune double réservation</td></tr>
+      <tr><th scope="row">ADM-03</th><td>Indispensable</td><td>3</td><td>Tableau de bord par lieu</td></tr>
+      <tr><th scope="row">ADM-04</th><td>Indispensable</td><td>3</td><td>Compte unique</td></tr>
+      <tr><th scope="row">ADM-05</th><td>Souhaitable</td><td>3</td><td>Tableau de bord par lieu</td></tr>
+      <tr><th scope="row">SEC-01</th><td>Indispensable</td><td>1</td><td>Toutes</td></tr>
+      <tr><th scope="row">SEC-02</th><td>Indispensable</td><td>1</td><td>Compte unique</td></tr>
+      <tr><th scope="row">SEC-03</th><td>Indispensable</td><td>1</td><td>Toutes</td></tr>
+      <tr><th scope="row">SEC-04</th><td>Indispensable</td><td>1</td><td>Compte unique</td></tr>
+      <tr><th scope="row">SEC-05</th><td>Indispensable</td><td>1</td><td>Toutes</td></tr>
+      <tr><th scope="row">PER-01</th><td>Indispensable</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+      <tr><th scope="row">PER-02</th><td>Indispensable</td><td>1</td><td>Toutes</td></tr>
+      <tr><th scope="row">PER-03</th><td>Souhaitable</td><td>2</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">ACC-01</th><td>Indispensable</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+      <tr><th scope="row">ACC-02</th><td>Indispensable</td><td>1</td><td>Réservation visible de tous les lieux</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="entretiens">A.4 Extraits d'entretiens</h3>
+  <p>Les besoins de ce cahier des charges viennent de six entretiens menés en décembre 2026 avec les équipes des lieux. Nous en citons ici les passages qui ont fixé une exigence.</p>
+  <figure class="k-citation">
+    <blockquote class="k-citation__texte">
+      <p>« La moitié de nos membres passent par deux lieux dans la semaine. Ils ne comprennent pas pourquoi ils reçoivent deux factures. »</p>
+    </blockquote>
+    <figcaption class="k-citation__source">Un membre de la coordination du réseau, entretien du 1er décembre 2026 (RES-05, FAC-07)</figcaption>
+  </figure>
+  <figure class="k-citation">
+    <blockquote class="k-citation__texte">
+      <p>« Le vendredi après-midi, une salle sur trois est réservée et personne ne vient. Si on pouvait la relâcher au bout d'une demi-heure, on la relouerait. »</p>
+    </blockquote>
+    <figcaption class="k-citation__source">Un agent d'accueil, entretien du 3 décembre 2026 (RES-09)</figcaption>
+  </figure>
+</section>
+
+<footer class="k-pied">
+  <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+  <p class="k-pied__mention">Katalyx, SAS au capital de 2 000 €, 67 cours Mirabeau, 13100 Aix-en-Provence. RCS Aix-en-Provence 941 614 927, SIRET 941 614 927 00015, TVA FR26941614927. contact@katalyx.fr, 04 84 49 69 80</p>
+</footer>
+
+</body>
+</html>

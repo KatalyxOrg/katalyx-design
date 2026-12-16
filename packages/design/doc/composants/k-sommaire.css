@@ -42,3 +42,27 @@
   font-variant-numeric: tabular-nums;
   color: var(--k-texte-secondaire);
 }
+
+/* Le second niveau, facultatif : les intertitres d'une Section, alignés sur l'intitulé de leur
+   Section, sans filet, le numéro en graisse normale. Une Section ne se sépare pas de ses
+   intertitres d'une page à l'autre. */
+.k-sommaire__liste > li:has(> .k-sommaire__sous-liste) {
+  break-inside: avoid;
+}
+
+.k-sommaire__sous-liste {
+  margin: 0 0 var(--k-espace-2);
+  padding: 0 0 0 calc(2.5em + var(--k-espace-3));
+  list-style: none;
+}
+
+.k-sommaire__sous-liste .k-sommaire__lien {
+  grid-template-columns: 2.5em 1fr;
+  padding: var(--k-espace-1) 0;
+}
+
+.k-sommaire__sous-liste .k-sommaire__numero {
+  font-weight: var(--k-graisse-normale);
+  /* « 4.1 » : le réglage tabulaire élargirait le point. */
+  font-variant-numeric: normal;
+}

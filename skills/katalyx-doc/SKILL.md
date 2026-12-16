@@ -1,6 +1,6 @@
 ---
 name: katalyx-doc
-description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
+description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
 version: 1.0.0
 ---
@@ -35,6 +35,7 @@ Une Forme est un type de document : son lecteur, son registre, son format de pag
 | `memo-d-analyse` | faire l'état d'une situation et recommander une décision | vous | A4 |
 | `proposition` | proposer une prestation, son prix et comment l'accepter | vous | A4 |
 | `memoire-technique` | répondre à un cahier des charges, exigence par exigence, sans prix | vous | A4 |
+| `cahier-des-charges` | écrire avec un porteur de projet ce que son logiciel doit faire, exigence par exigence, avec ses critères d'acceptation | vous | A4 |
 | `rapport` | rendre un audit, un diagnostic, une étude | vous | A4 |
 | `compte-rendu` | restituer une séance ou un lot de travail : décisions et actions | vous | A4 |
 | `programme-de-formation` | publier le programme d'une formation : objectifs, déroulé, tarifs | vous | A4 |

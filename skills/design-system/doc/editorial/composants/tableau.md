@@ -22,7 +22,7 @@ Montrer des faits comparables : ce que l'on sait et son statut, un budget, un pl
 
 - `k-tableau` : un vrai `<table>`, pleine largeur, au corps de la cellule du rendu.
 - `thead th` : l'en-tête, fond `aplat`, texte `sur-aplat`, en grasse.
-- `td`, `tbody th` : les cellules, séparées par un filet `trait` en bas ; un `th` de ligne est en grasse.
+- `td`, `tbody th` : les cellules, séparées par un filet `trait` en bas ; un `th` de ligne est en grasse. Une cellule peut porter des [Puces](puces.md) (les critères d'une exigence) ou plusieurs paragraphes : son dernier bloc n'a pas de marge basse.
 - `k-tableau__nombre` : une cellule chiffrée, alignée à droite, en chiffres tabulaires et sans retour à la ligne (« 3 000 à 5 000 € »). Les autres cellules gardent des chiffres proportionnels : le réglage tabulaire élargit aussi la ponctuation (ADR 0005).
 - `k-tableau__total` : la ligne de total (souvent dans `<tfoot>`), sous un trait d'encre, en grasse.
 - `k-tableau__legende` : la légende, un `<caption>` sous le tableau, au corps de la légende, `texte-secondaire`.
@@ -40,6 +40,7 @@ Aucune interactivité, ni tri ni filtre : un document se lit tel qu'il est impri
 - L'en-tête se répète en haut de chaque page (`thead` en `table-header-group`).
 - Une ligne ne se coupe jamais entre deux pages : `break-inside: avoid` sur `tr`.
 - Le tableau, lui, peut se couper entre deux lignes.
+- La légende, sous le tableau, reste avec sa dernière ligne (`break-before: avoid`) : elle ne commence jamais seule une page.
 
 ## Rédaction
 
