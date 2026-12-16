@@ -68,9 +68,39 @@ function Modal() {
   )
 }
 
+/** Modal, un appel en cours : la barre reste utilisable sous le pied, dans le Panneau. */
+function TacheEnCours() {
+  return (
+    <Ecran>
+      <FondDEcran />
+      <Panel
+        modal
+        open
+        onOpenChange={rien}
+        title="Cabinet comptable"
+        description="Rennes, lead venu du salon"
+        footer={<Button>Prendre rendez-vous</Button>}
+        ongoingTask={
+          <section aria-label="Appel en cours" className="flex items-center gap-2">
+            <Status tone="success">En ligne, 02:14</Status>
+            <span className="ml-auto" />
+            <Button>Couper le micro</Button>
+            <Button variant="danger">Raccrocher</Button>
+          </section>
+        }
+      >
+        <Fiche />
+      </Panel>
+    </Ecran>
+  )
+}
+
 export default {
   titre: 'Panneau',
   fiche: 'produit/composants/panneau.md',
   Rendu,
-  scenes: [{ nom: 'modal', Rendu: Modal }],
+  scenes: [
+    { nom: 'modal', Rendu: Modal },
+    { nom: 'tache-en-cours', Rendu: TacheEnCours },
+  ],
 } satisfies Planche

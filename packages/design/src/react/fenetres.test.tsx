@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { type ReactNode, useRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -378,5 +378,44 @@ describe('Confirmation', () => {
   it('n’a aucune violation axe', async () => {
     render(confirmation())
     expect(await violationsAxe()).toEqual([])
+  })
+})
+
+describe('Panneau modal : une tâche en cours (#69)', () => {
+  const barre = (
+    <section aria-label="Appel en cours">
+      <Button>Raccrocher</Button>
+    </section>
+  )
+
+  it('garde la tâche utilisable dans le Panneau, sans lui donner le focus', async () => {
+    const fermer = vi.fn()
+    const { rerender } = render(
+      <Panel modal open onOpenChange={fermer} title="Cabinet comptable" ongoingTask={barre}>
+        <p>La fiche.</p>
+      </Panel>,
+    )
+    const panneau = screen.getByRole('dialog')
+    expect(within(panneau).getByRole('region', { name: 'Appel en cours' })).toBeTruthy()
+    expect(document.activeElement).toBe(panneau)
+    expect(await violationsAxe()).toEqual([])
+    // L'appel se termine : la barre part, le Panneau reste ouvert.
+    rerender(
+      <Panel modal open onOpenChange={fermer} title="Cabinet comptable">
+        <p>La fiche.</p>
+      </Panel>,
+    )
+    expect(screen.queryByRole('region', { name: 'Appel en cours' })).toBeNull()
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    expect(fermer).not.toHaveBeenCalled()
+  })
+
+  it('non modal, ne rend pas la tâche : la barre de l’écran reste utilisable', () => {
+    render(
+      <Panel open onOpenChange={() => {}} title="Cabinet comptable" ongoingTask={barre}>
+        <p>La fiche.</p>
+      </Panel>,
+    )
+    expect(screen.queryByRole('region', { name: 'Appel en cours' })).toBeNull()
   })
 })

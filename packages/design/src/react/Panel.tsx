@@ -25,6 +25,12 @@ export interface PanelProps {
   initialFocus?: RefObject<HTMLElement | null>
   closeLabel?: string
   /**
+   * Modal seulement : une tâche en cours qu'il faut pouvoir finir sans fermer le Panneau (la barre
+   * d'un appel), sous le pied, dans le `<dialog>` : le reste de l'écran est inerte (#69). Une région
+   * nommée par l'appelant. Non modal, rien n'est rendu : l'écran, et sa barre, restent utilisables.
+   */
+  ongoingTask?: ReactNode
+  /**
    * La largeur : `md` (620 px, défaut en modal), `lg` (1 024 px) pour une fiche à deux colonnes.
    * Non modal, sans `size`, la largeur vient de la grille de l'appelant.
    */
@@ -55,6 +61,7 @@ export function Panel({
   modal = false,
   size,
   framed = false,
+  ongoingTask,
   className,
   ...props
 }: PanelProps) {
@@ -63,6 +70,7 @@ export function Panel({
     return (
       <Fenetre
         {...props}
+        tacheEnCours={ongoingTask}
         enTeteSepare
         titre={TITRE}
         forme={`fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full ${LARGEUR_MODALE[size ?? 'md']} max-w-none rounded-none border-0 border-l`}
@@ -89,7 +97,7 @@ function PanneauEnPage({
   initialFocus,
   closeLabel = 'Fermer',
   className,
-}: Omit<PanelProps, 'open' | 'modal' | 'size' | 'framed'>) {
+}: Omit<PanelProps, 'open' | 'modal' | 'size' | 'framed' | 'ongoingTask'>) {
   const id = useId()
   const aside = useRef<HTMLElement>(null)
   const corps = useRef<HTMLDivElement>(null)
