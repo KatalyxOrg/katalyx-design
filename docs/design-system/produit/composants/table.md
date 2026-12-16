@@ -18,6 +18,7 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 - Avec une fiche ouverte à côté, la ligne de cette fiche est **active** (Modèle [Liste et sa fiche](../modeles/liste-et-sa-fiche.md)).
 - Une suite de cartes égales à la place d'une table est un tic (`kit-de-cartes`).
 - Plus d'une page de lignes : la [Pagination](pagination.md) sous la Table.
+- Une Table consultée sur téléphone : la variante **empilée** (`stacked`), plutôt qu'un défilement horizontal.
 
 ## Anatomie
 
@@ -37,6 +38,13 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 - **Sélection contrainte** (`isRowSelectable`, `max`) : une ligne qui ne peut pas être choisie garde une case désactivée, jamais une case qui ne fait rien ; une fois le plafond atteint, les cases encore décochées se désactivent. La case d'en-tête juge « tout » parmi les lignes choisissables, dans la limite du plafond : elle complète ce qui est déjà coché par les premières lignes choisissables dans l'ordre affiché, et « rien » laisse cochées les lignes qu'on ne peut plus décocher. Les clés choisies sur une autre page restent choisies et comptent pour le plafond. Pourquoi une ligne n'est pas choisissable se lit dans une colonne (un Statut, une raison), pas dans la seule case grisée.
 - **En chargement** (`loading`) : l'en-tête reste, des lignes de [Squelette](squelette.md) occupent le corps (`loadingRows`, 5 par défaut), la table se dit occupée (`aria-busy`).
 - **Vide** (`empty`) : sans ligne, ce qu'on passe (un [État vide](etat-vide.md)) s'affiche dans le cadre, sur toute la largeur, sous l'en-tête.
+- **Empilée** (`stacked`) : décidée par l'appelant. Quand le cadre de la Table a moins de 48rem (768 px) de large, chaque ligne devient un bloc, sans défilement horizontal. Le seuil se juge sur le cadre (une container query), pas sur l'écran : une Table étroite à côté d'une fiche s'empile aussi. Dans le bloc :
+  - la première colonne qui n'est pas une action sert de **titre**, en `graisse-demi-grasse` ; la case de sélection se place à côté ;
+  - chaque autre cellule tient sa ligne, l'en-tête de sa colonne devant sa valeur, en `taille-legende`, `texte-secondaire`, sur un tiers de la largeur ; une colonne `numeric` s'aligne alors à gauche, toujours en chiffres tabulaires ;
+  - une cellule **vide** (la cellule rend `null`, `undefined`, `false` ou `''`) ne montre rien, pas même son en-tête : jamais de libellé seul ;
+  - les colonnes `actions` passent sous les données, à gauche, sans libellé, et vont à la ligne quand elles ne tiennent pas ;
+  - l'en-tête reste, en une rangée qui va à la ligne : seuls les en-têtes triables (leurs boutons) et la case « tout » y sont montrés ; les autres sont masqués à l'écran mais toujours lus. Sans tri ni sélection, la rangée est seulement lue ;
+  - le trait indicateur de la ligne active passe à gauche de tout le bloc.
 
 ## États
 
@@ -51,6 +59,7 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 | En-tête trié | libellé `texte`, flèche haut ou bas |
 | En-tête triable non trié | libellé `texte-secondaire`, double flèche |
 | Focus | anneau `focus` sur le bouton de tri ou de ligne |
+| Empilée, sous 48rem de cadre | un bloc par ligne, séparé par un filet `trait` ; titre en `graisse-demi-grasse`, en-têtes des cellules en `texte-secondaire` |
 
 En sombre, le Statut d'une cellule reste lisible : il se pose sur `surface` ou `selection`, qui tiennent ses paires.
 
@@ -60,6 +69,7 @@ En sombre, le Statut d'une cellule reste lisible : il se pose sur `surface` ou `
 - L'en-tête reste visible quand la Table défile dans son cadre.
 - Une ligne cliquable s'ouvre au clic n'importe où, sauf sur un autre élément interactif de la ligne (un lien, un bouton d'action) ; au clavier, Tab atteint le bouton de sa première cellule, Entrée l'ouvre.
 - Une Table vide laisse place à l'[État vide](etat-vide.md) ; une Table qui charge, à des [Squelettes](squelette.md) de la hauteur d'une ligne.
+- Empilée, tout garde son sens : le tri par les boutons de la rangée d'en-tête, la sélection par la case du titre et la case « tout », la ligne active, la ligne cliquable (au clavier par le bouton de son titre), le chargement et l'état vide. Au-delà de 48rem de cadre, la Table empilée est la Table ordinaire.
 
 ## Rédaction
 
@@ -73,13 +83,15 @@ En sombre, le Statut d'une cellule reste lisible : il se pose sur `surface` ou `
 - Le tri est un `<button>` dans l'en-tête ; la colonne triée porte `aria-sort` (`ascending` ou `descending`), les autres n'en ont pas.
 - La ligne active porte `aria-current="true"` ; le trait et la graisse la doublent à l'écran (WCAG 1.4.1).
 - Les icônes de tri sont décoratives.
+- Empilée, la Table garde ses balises et pose en plus les rôles `table`, `rowgroup`, `row`, `columnheader` et `cell` : un `display: block` retire sinon la sémantique de table dans certains navigateurs. L'en-tête montré devant chaque valeur est `aria-hidden` : le lecteur d'écran l'annonce déjà par la colonne, et le nom de la cellule reste sa valeur. Un en-tête non triable masqué à l'écran reste lu, pour que la grille garde toutes ses colonnes.
+- Les colonnes `actions` se placent en dernier : l'ordre du focus suit celui du code, pas l'ordre affiché.
 
 | Touche | Effet |
 |---|---|
 | Tab | passe d'un bouton de tri à l'autre, puis aux boutons des lignes |
 | Entrée, Espace | trie la colonne, ou ouvre la ligne |
 
-Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
+Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête. La variante empilée attend encore le sien (`pnpm parcours`, « Table empilée ») : la Table ordinaire est Prête, la variante empilée pas encore.
 
 ## À faire / À éviter
 
@@ -93,6 +105,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Reflex · relecture : `isRowSelectable` et `max` pour une sélection contrainte, plutôt qu'une case recodée ou un `onChange` qui filtre en silence.
 - **À éviter** · Floor · relecture : une case à cocher dans le bouton d'une ligne cliquable (élément interactif imbriqué).
 - **À faire** · Reflex · relecture : `loading` et `empty` plutôt que de remplacer toute la Table : l'en-tête et le cadre restent en place.
+- **À faire** · Reflex · relecture : `stacked` pour une Table consultée sur téléphone, et `actions: true` sur la colonne des actions de la ligne.
+- **À éviter** · Reflex · relecture : une seconde liste de cartes codée à côté de la Table pour le téléphone, ou une Table qui défile en largeur sur un écran étroit.
 
 ## Jetons consommés
 
@@ -137,7 +151,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 |---|---|---|---|
 | `caption` | `string` | exigé | la légende, qui nomme la Table |
 | `hideCaption` | `boolean` | `false` | la légende est lue, pas affichée |
-| `columns` | `{ key, header, cell, numeric?, sortable?, className? }[]` | exigé | les colonnes ; `className` règle la largeur |
+| `columns` | `{ key, header, cell, numeric?, sortable?, actions?, className? }[]` | exigé | les colonnes ; `className` règle la largeur ; `actions` marque la colonne des actions de la ligne, que la variante empilée place sous les données, sans libellé |
 | `rows`, `rowKey` | `T[]`, `(row) => string` | exigé | les lignes et leur clé |
 | `sort`, `onSortChange` | `{ key, direction }`, `(sort) => void` | — | le tri, tenu par l'appelant |
 | `activeRowKey` | `string \| null` | — | la ligne de la fiche ouverte |
@@ -146,3 +160,4 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `loading`, `loadingRows` | `boolean`, `number` | `false`, `5` | des lignes de squelette sous l'en-tête |
 | `empty` | `ReactNode` | — | ce qui s'affiche sur toute la largeur quand il n'y a aucune ligne |
 | `className` | `string` | — | la mise en page seulement (la hauteur qui défile) |
+| `stacked` | `boolean` | `false` | la variante empilée : sous 48rem de cadre, un bloc par ligne |

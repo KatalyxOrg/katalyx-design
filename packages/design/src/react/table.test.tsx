@@ -530,3 +530,215 @@ describe('Table : le focus d’une ligne cliquée (#68)', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cabinet comptable' }))
   })
 })
+
+interface Contrat {
+  id: string
+  client: string
+  ville: string | null
+  montant: number
+}
+
+const CONTRATS: Contrat[] = [
+  { id: 'a', client: 'Atelier de menuiserie', ville: 'Rennes', montant: 3 },
+  { id: 'b', client: 'Cabinet comptable', ville: null, montant: 12 },
+  { id: 'c', client: 'Agence immobilière', ville: 'Brest', montant: 1 },
+]
+
+const COLONNES_EMPILEES: TableColumn<Contrat>[] = [
+  { key: 'client', header: 'Client', cell: (c) => c.client, sortable: true },
+  { key: 'ville', header: 'Ville', cell: (c) => c.ville },
+  { key: 'montant', header: 'Montant', cell: (c) => c.montant, numeric: true, sortable: true },
+  {
+    key: 'actions',
+    header: 'Actions',
+    actions: true,
+    cell: (c) => <Button aria-label={`Appeler ${c.client}`}>Appeler</Button>,
+  },
+]
+
+function Empilee({
+  ouvrir,
+  active = null,
+}: {
+  ouvrir?: (contrat: Contrat) => void
+  active?: string | null
+}) {
+  const [tri, setTri] = useState<TableSort>({ key: 'client', direction: 'ascending' })
+  const [choisis, setChoisis] = useState<string[]>([])
+  const lignes = [...CONTRATS].sort((a, b) => {
+    const ordre =
+      tri.key === 'montant' ? a.montant - b.montant : a.client.localeCompare(b.client, 'fr')
+    return tri.direction === 'ascending' ? ordre : -ordre
+  })
+  return (
+    <>
+      <output>{choisis.join(',')}</output>
+      <Table
+        stacked
+        caption="Contrats"
+        columns={COLONNES_EMPILEES}
+        rows={lignes}
+        rowKey={(c) => c.id}
+        sort={tri}
+        onSortChange={setTri}
+        activeRowKey={active}
+        onRowClick={ouvrir}
+        selection={{
+          selected: choisis,
+          onChange: setChoisis,
+          rowLabel: (c) => `Sélectionner ${c.client}`,
+        }}
+      />
+    </>
+  )
+}
+
+const ligneDe = (client: string) =>
+  screen.getByRole('cell', { name: client }).closest('tr') as HTMLElement
+
+describe('Table empilée (#75)', () => {
+  it('pose les rôles de table explicitement, que l’affichage en bloc n’efface pas', () => {
+    render(<Empilee />)
+    const table = screen.getByRole('table', { name: 'Contrats' })
+    expect(table.getAttribute('role')).toBe('table')
+    for (const groupe of table.querySelectorAll('thead, tbody'))
+      expect(groupe.getAttribute('role')).toBe('rowgroup')
+    for (const ligne of table.querySelectorAll('tr')) expect(ligne.getAttribute('role')).toBe('row')
+    for (const entete of table.querySelectorAll('th'))
+      expect(entete.getAttribute('role')).toBe('columnheader')
+    for (const cellule of table.querySelectorAll('td'))
+      expect(cellule.getAttribute('role')).toBe('cell')
+  })
+
+  it('prend la largeur de son cadre pour seuil : une container query, marquée sur le cadre', () => {
+    render(<Empilee />)
+    const cadre = screen.getByRole('table').parentElement as HTMLElement
+    expect(cadre.className).toContain('@container')
+    expect(cadre.hasAttribute('data-k-empilee')).toBe(true)
+  })
+
+  it('met devant chaque valeur l’en-tête de sa colonne, caché aux lecteurs d’écran', () => {
+    render(<Empilee />)
+    const ligne = ligneDe('Atelier de menuiserie')
+    const libelles = [...ligne.querySelectorAll('[data-k-libelle]')]
+    expect(libelles.map((l) => l.textContent)).toEqual(['Ville', 'Montant'])
+    for (const l of libelles) expect(l.getAttribute('aria-hidden')).toBe('true')
+    // Le nom de la cellule reste sa seule valeur.
+    expect(within(ligne).getByRole('cell', { name: 'Rennes' })).toBeTruthy()
+    expect(within(ligne).getByRole('cell', { name: '3' })).toBeTruthy()
+  })
+
+  it('la première colonne qui n’est pas une action est le titre du bloc, sans libellé', () => {
+    render(<Empilee />)
+    const titre = ligneDe('Atelier de menuiserie').querySelector('[data-k-titre]') as HTMLElement
+    expect(titre.textContent).toBe('Atelier de menuiserie')
+    expect(titre.querySelector('[data-k-libelle]')).toBeNull()
+  })
+
+  it('une cellule vide n’affiche pas de libellé seul', () => {
+    render(<Empilee />)
+    const ligne = ligneDe('Cabinet comptable')
+    expect([...ligne.querySelectorAll('[data-k-libelle]')].map((l) => l.textContent)).toEqual([
+      'Montant',
+    ])
+    const vide = ligne.querySelectorAll('td')[2] as HTMLElement
+    expect(vide.textContent).toBe('')
+    expect(vide.hasAttribute('data-k-vide')).toBe(true)
+  })
+
+  it('les actions passent sous les données, sans libellé', () => {
+    render(<Empilee />)
+    const ligne = ligneDe('Atelier de menuiserie')
+    const actions = ligne.querySelector('[data-k-actions]') as HTMLElement
+    expect(within(actions).getByRole('button', { name: 'Appeler Atelier de menuiserie' }))
+    expect(actions.querySelector('[data-k-libelle]')).toBeNull()
+    expect(actions.className).toContain('@max-[48rem]:order-last')
+    expect(actions.className).toContain('@max-[48rem]:flex-wrap')
+  })
+
+  it('l’en-tête reste : les boutons de tri, leur aria-sort, et la case « tout »', async () => {
+    render(<Empilee />)
+    const client = screen.getByRole('columnheader', { name: /Client/ })
+    expect(client.getAttribute('aria-sort')).toBe('ascending')
+    // Un en-tête non triable n'est plus montré, mais reste lu : la grille garde ses colonnes.
+    expect(screen.getByRole('columnheader', { name: 'Ville' }).className).toContain(
+      '@max-[48rem]:sr-only',
+    )
+    const titres = () =>
+      [...document.querySelectorAll('tbody [data-k-titre]')].map((t) => t.textContent)
+    expect(titres()).toEqual(['Agence immobilière', 'Atelier de menuiserie', 'Cabinet comptable'])
+    await userEvent.click(within(client).getByRole('button'))
+    expect(client.getAttribute('aria-sort')).toBe('descending')
+    expect(titres()[0]).toBe('Cabinet comptable')
+    await userEvent.click(screen.getByRole('button', { name: /Montant/ }))
+    expect(screen.getByRole('columnheader', { name: /Montant/ }).getAttribute('aria-sort')).toBe(
+      'ascending',
+    )
+    expect(titres()).toEqual(['Agence immobilière', 'Atelier de menuiserie', 'Cabinet comptable'])
+  })
+
+  it('la sélection garde son sens : la case de la ligne, à côté du titre, et la case « tout »', async () => {
+    render(<Empilee />)
+    await userEvent.click(caseDe('Cabinet comptable'))
+    expect(choisis()).toBe('b')
+    expect(caseTout().indeterminate).toBe(true)
+    await userEvent.click(caseTout())
+    expect(choisis()).toBe('c,a,b')
+    const caseB = caseDe('Cabinet comptable').closest('td') as HTMLElement
+    expect(caseB.nextElementSibling?.hasAttribute('data-k-titre')).toBe(true)
+  })
+
+  it('la ligne cliquable s’ouvre par le bouton de son titre ; la ligne active le dit', async () => {
+    const ouvrir = vi.fn()
+    render(<Empilee ouvrir={ouvrir} active="b" />)
+    const bouton = screen.getByRole('button', { name: 'Cabinet comptable' })
+    expect(bouton.closest('td')?.hasAttribute('data-k-titre')).toBe(true)
+    bouton.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(ouvrir).toHaveBeenCalledWith(CONTRATS[1])
+    // Un clic sur une action n'ouvre pas la ligne.
+    ouvrir.mockClear()
+    await userEvent.click(screen.getByRole('button', { name: 'Appeler Cabinet comptable' }))
+    expect(ouvrir).not.toHaveBeenCalled()
+    expect(ligneDe('Cabinet comptable').getAttribute('aria-current')).toBe('true')
+  })
+
+  it('le chargement et l’état vide gardent leur sens', () => {
+    const { unmount } = render(
+      <Table
+        stacked
+        caption="Contrats"
+        columns={COLONNES_EMPILEES}
+        rows={[]}
+        rowKey={(c) => c.id}
+        loading
+      />,
+    )
+    expect(screen.getByRole('table').getAttribute('aria-busy')).toBe('true')
+    expect(screen.getAllByRole('row').length).toBeGreaterThan(1)
+    unmount()
+    render(
+      <Table
+        stacked
+        caption="Contrats"
+        columns={COLONNES_EMPILEES}
+        rows={[]}
+        rowKey={(c) => c.id}
+        empty={<p>Aucun contrat.</p>}
+      />,
+    )
+    const cellule = screen.getByRole('cell', { name: 'Aucun contrat.' })
+    expect(cellule.getAttribute('colspan')).toBe(String(COLONNES_EMPILEES.length))
+    expect(cellule.querySelector('[data-k-libelle]')).toBeNull()
+  })
+
+  it('n’a aucune violation axe', async () => {
+    render(<Empilee ouvrir={() => {}} active="a" />)
+    expect(await violationsAxe()).toEqual([])
+  })
+
+  it('sans stacked, le rendu ne change pas : ni rôles explicites, ni libellés', () => {
+    const { container } = render(<Liste />)
+    expect(container.querySelector('[role], [data-k-libelle], [data-k-empilee]')).toBeNull()
+  })
+})
