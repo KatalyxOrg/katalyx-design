@@ -39,7 +39,7 @@ Décidé au ticket [Questions transverses du Socle : icônes, Rédaction, e-mail
 - **WCAG 2.2 AA, entièrement en Floor**, sur le web, sur Flutter et dans les PDF. Katalyx n'est pas soumis au RGAA et ne publie pas de déclaration.
 - **Le contraste se vérifie sur les paires de jetons**, aplats compris, et non document par document.
 - **Le PDF Éditorial est balisé**, avec l'ordre de lecture du DOM. La chaîne gagne deux vérifications Floor (amendement de l'ADR 0010).
-- **Un passage manuel au lecteur d'écran** (VoiceOver ou NVDA) est exigé pour qu'une Fiche de Composant interactif Produit passe Prête. Les tests axe ne voient ni l'ordre d'annonce ni le focus d'un menu.
+- **Un passage manuel au lecteur d'écran** (VoiceOver, NVDA ou Orca) est exigé pour qu'une Fiche de Composant interactif Produit passe Prête. Les tests axe ne voient ni l'ordre d'annonce ni le focus d'un menu. **Bloque** la Fiche ce qui empêche de s'en servir : un contrôle inutilisable au clavier, un nom, un état ou une erreur non annoncés, un focus perdu. Une annonce maladroite ou trop bavarde devient une issue, et la Fiche passe Prête. Orca, seul lecteur du poste Linux du mainteneur, est admis depuis décembre 2026 ; il est moins répandu que les deux autres.
 
 ## Pistes écartées
 
