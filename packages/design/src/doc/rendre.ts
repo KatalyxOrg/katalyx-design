@@ -202,6 +202,11 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
       `le HTML livré remplacerait la source ${source} : choisissez un autre dossier de sortie`,
     )
 
+  if (apercu.html === chemin)
+    return echec(
+      `l’aperçu d’un refus remplacerait la source ${source} : choisissez un autre dossier de sortie`,
+    )
+
   const manque = outilsManquants()
   if (manque) return echec(manque)
 

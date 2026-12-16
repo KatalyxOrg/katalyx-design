@@ -2,7 +2,14 @@
 // vérification a son document cassé exprès, qui doit échouer avec le bon message. On juge le HTML
 // livré, le nombre de pages et le résultat des vérifications, jamais les octets du PDF.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -659,6 +666,17 @@ describe('katalyx-doc : les nombres et --corriger (#39)', () => {
 })
 
 describe('katalyx-doc : le contrat', () => {
+  it('refuse une source que son propre aperçu remplacerait, sans y toucher', async () => {
+    const { dossier } = documentDEssai({ corps: '<p>Juste.</p>' })
+    const sortie = join(dossier, 'livrable')
+    const source = join(sortie, 'apercu-refuse', 'note.html')
+    mkdirSync(dirname(source), { recursive: true })
+    writeFileSync(source, 'la source')
+    const rendu = await rendre(source, { sortie, corriger: true })
+    expect(rendu.erreur).toContain('l’aperçu d’un refus remplacerait la source')
+    expect(readFileSync(source, 'utf8')).toBe('la source')
+  })
+
   it(
     'refuse un document sans titre, avant toute vérification',
     async () => {
