@@ -472,11 +472,20 @@ describe('Panneau modal : le focus quand la tâche en cours disparaît (#71)', (
 })
 
 describe('modales empilées fermées ensemble (#73)', () => {
-  function Pile({ ordre }: { ordre: 'fiche-d-abord' | 'fenetre-d-abord' }) {
+  function Pile({
+    ordre,
+    modal,
+    ensemble = true,
+  }: {
+    ordre: 'fiche-d-abord' | 'fenetre-d-abord'
+    modal: boolean
+    /** Sinon, la fiche se ferme d'abord, et la Fenêtre ensuite. */
+    ensemble?: boolean
+  }) {
     const [fiche, setFiche] = useState(false)
     const [suite, setSuite] = useState(false)
     const panneau = (
-      <Panel modal key="fiche" open={fiche} onOpenChange={setFiche} title="La fiche">
+      <Panel modal={modal} key="fiche" open={fiche} onOpenChange={setFiche} title="La fiche">
         <Button onClick={() => setSuite(true)}>Déplacer</Button>
       </Panel>
     )
@@ -484,7 +493,7 @@ describe('modales empilées fermées ensemble (#73)', () => {
       <Dialog key="suite" open={suite} onOpenChange={setSuite} title="Déplacer le lead">
         <Button
           onClick={() => {
-            setSuite(false)
+            if (ensemble || !fiche) setSuite(false)
             setFiche(false)
           }}
         >
@@ -500,13 +509,22 @@ describe('modales empilées fermées ensemble (#73)', () => {
     )
   }
 
-  it.each(['fiche-d-abord', 'fenetre-d-abord'] as const)(
-    'le focus revient au déclencheur resté dans la page (%s)',
-    async (ordre) => {
-      render(<Pile ordre={ordre} />)
+  it.each([
+    { ordre: 'fiche-d-abord', modal: true },
+    { ordre: 'fenetre-d-abord', modal: true },
+    { ordre: 'fiche-d-abord', modal: false },
+    { ordre: 'fenetre-d-abord', modal: false },
+    { ordre: 'fiche-d-abord', modal: false, ensemble: false },
+    { ordre: 'fenetre-d-abord', modal: false, ensemble: false },
+  ] as const)(
+    'le focus revient au déclencheur resté dans la page ($ordre, modal : $modal, $ensemble)',
+    async (cas) => {
+      render(<Pile {...cas} />)
       await userEvent.click(screen.getByRole('button', { name: 'Ouvrir la fiche' }))
       await userEvent.click(screen.getByRole('button', { name: 'Déplacer' }))
       await userEvent.click(screen.getByRole('button', { name: 'Valider' }))
+      const reste = screen.queryByRole('button', { name: 'Valider' })
+      if (reste) await userEvent.click(reste)
       expect(screen.queryByRole('dialog')).toBeNull()
       expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Ouvrir la fiche' }))
     },

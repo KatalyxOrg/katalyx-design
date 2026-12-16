@@ -27,8 +27,10 @@ export interface Ouverture {
   zones: RefObject<HTMLElement | null>[]
 }
 
-/** Les modales ouvertes, la dernière au-dessus : celle qui doit tenir le focus. */
-const modales: { element: HTMLElement; quittes: HTMLElement[] }[] = []
+/** Les Fenêtres et les Panneaux ouverts, dans l'ordre d'ouverture, et où chacun rend le focus. */
+const ouverts: { element: HTMLElement; modal: boolean; quittes: HTMLElement[] }[] = []
+/** La modale du dessus : celle qui doit tenir le focus. */
+const modaleDuDessus = () => ouverts.findLast((o) => o.modal)?.element
 
 const focusPerdu = () => !document.activeElement || document.activeElement === document.body
 
@@ -49,13 +51,11 @@ export function useOuverture({ conteneur, modal, initialFocus, zones }: Ouvertur
     // quand l'appel se termine) : le navigateur rend alors le focus à une page inerte. La modale du
     // dessus le reprend (#71).
     const reprendre = () => {
-      if (focusPerdu()) modales.at(-1)?.element.focus()
+      if (focusPerdu()) modaleDuDessus()?.focus()
     }
     const observateur = new MutationObserver(reprendre)
-    if (modal) {
-      modales.push({ element, quittes })
-      observateur.observe(element, { childList: true, subtree: true })
-    }
+    ouverts.push({ element, modal, quittes })
+    if (modal) observateur.observe(element, { childList: true, subtree: true })
     // Non modal, l'écran reste utilisable : choisir une autre ligne change la fiche sans la fermer.
     // Le focus revient au dernier élément quitté hors du Panneau, pas à celui de la première
     // ouverture (#68) ; à défaut (une Fenêtre fermée depuis), au précédent encore dans la page.
@@ -73,19 +73,19 @@ export function useOuverture({ conteneur, modal, initialFocus, zones }: Ouvertur
       document.removeEventListener('focusin', suivre)
       if (element instanceof HTMLDialogElement && element.open) element.close()
       observateur.disconnect()
-      const place = modales.findIndex((m) => m.element === element)
-      if (place >= 0) modales.splice(place, 1)
-      // Fermée avec celles du dessus, dont le déclencheur part avec elle : elles héritent du sien,
-      // en dernier recours (#73).
-      for (const { quittes: dessus } of place >= 0 ? modales.slice(place) : []) {
-        const restes = dessus.filter((e) => !element.contains(e))
-        dessus.splice(0, dessus.length, ...quittes, ...restes)
+      const place = ouverts.findIndex((o) => o.element === element)
+      ouverts.splice(place, 1)
+      // Ce qui s'est ouvert depuis elle perd son déclencheur, qui part avec elle : il hérite du sien,
+      // en dernier recours, qu'il se ferme en même temps ou plus tard (#73).
+      for (const { quittes: suivants } of ouverts.slice(place)) {
+        const restes = suivants.filter((e) => !element.contains(e))
+        suivants.splice(0, suivants.length, ...new Set([...quittes, ...restes]))
       }
       if (!focusPerdu() && !element.contains(document.activeElement)) return
       const cible = quittes.findLast((e) => e.isConnected)
       cible?.focus()
       // Le déclencheur a disparu, ou il est derrière une modale restée ouverte : elle le reprend.
-      if (!cible || document.activeElement !== cible) modales.at(-1)?.element.focus()
+      if (!cible || document.activeElement !== cible) modaleDuDessus()?.focus()
     }
   }, [])
 }
