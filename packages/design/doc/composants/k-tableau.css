@@ -31,6 +31,12 @@
   font-weight: var(--k-graisse-grasse);
 }
 
+/* Une cellule peut porter des Puces ou plusieurs paragraphes : son dernier bloc n'ajoute pas de
+   marge sous lui, la cellule garde son seul espacement. */
+.k-tableau :is(td, th) > :last-child {
+  margin-bottom: 0;
+}
+
 .k-tableau .k-tableau__nombre {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -60,5 +66,8 @@
   }
   .k-tableau tr {
     break-inside: avoid;
+  }
+  .k-tableau__legende {
+    break-before: avoid;
   }
 }

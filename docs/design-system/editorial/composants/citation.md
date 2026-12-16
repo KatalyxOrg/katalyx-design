@@ -1,0 +1,75 @@
+---
+nom: Citation
+identifiant: [k-citation]
+statut: Prête
+resume: Les mots d'un autre, rapportés tels quels entre guillemets, en retrait sous un filet, avec leur source.
+rendus: [écran, A4, diapo]
+orange: —
+lies: [Phrase-clé, Encadré]
+---
+
+# Citation
+
+## Usage
+
+Rapporter les mots exacts d'un autre, quand leur formulation compte autant que leur sens : un article de loi, une clause d'un contrat, la phrase d'un utilisateur entendu en entretien, l'énoncé d'une norme. Un cahier des charges cite ses sources, un rapport cite les personnes interrogées.
+
+- La conclusion du document, dans les mots de Katalyx, est une [Phrase-clé](phrase-cle.md), pas une Citation.
+- Une remarque, une nuance ou un avertissement est un [Encadré](encadre.md).
+- Quelques mots cités dans une phrase restent dans la phrase, entre guillemets « » : la Citation est pour un passage qu'on détache.
+
+## Anatomie
+
+- `k-citation` : le bloc, une `<figure>`, en retrait de `espace-5` derrière un filet `trait` de l'épaisseur `epaisseur-trait`.
+- `k-citation__texte` : le passage cité, un `<blockquote>`, au corps du chapo, interligne `ample`, en un ou plusieurs paragraphes.
+- `k-citation__source` : qui l'a dit ou écrit, et où, une `<figcaption>` au corps de la légende, `texte-secondaire`.
+
+## Variantes
+
+Aucune.
+
+## Comportement
+
+Aucune interactivité. Un passage dans une autre langue porte sa `lang` : la Citation garde alors la typographie de sa langue, que la vérification `typographie-francaise` ne juge pas.
+
+## Impression
+
+- La Citation ne se coupe pas : `break-inside: avoid`. Un passage plus long qu'un tiers de page se résume, ou se cite en annexe.
+- Le filet et le retrait s'impriment tels quels, sans fond.
+
+## Rédaction
+
+- **Règle** · Floor · relecture `rien-d-invente` : le passage est cité mot pour mot, depuis sa source ; une coupure s'écrit « […] ».
+- **Règle** · Floor · lint, katalyx-doc `typographie-francaise` : le passage s'ouvre et se ferme par des guillemets « » avec insécables, écrits dans le texte.
+- **Règle** · Reflex · relecture : la source nomme l'auteur ou le texte, puis le lieu ou la date (« Règlement (UE) 2016/679, article 5 ») ; une personne interrogée est nommée par son rôle, jamais sans son accord.
+
+## Accessibilité
+
+- `<blockquote>` dit au lecteur d'écran qu'il s'agit d'une citation ; la `<figcaption>` est lue après le passage, comme sa source.
+- Un passage dans une autre langue porte `lang` (`lang-manquante`), pour être lu avec la bonne prononciation.
+- `texte-secondaire` tient 4,5:1 sur `fond` (paire déclarée) ; le filet est décoratif.
+
+## À faire / À éviter
+
+- **À faire** · Reflex · relecture : nommer la source de chaque Citation, sous le passage.
+- **À éviter** · Floor · test, relecture `filet-gauche-pastel` : colorer le filet ou poser un fond pastel sous la Citation.
+- **À faire** · Reflex · relecture : couper un long passage par « […] » plutôt que d'en citer une page.
+- **À éviter** · Reflex · relecture : mettre en gras ou en couleur un mot du passage : la Citation rapporte, elle ne commente pas.
+- **À éviter** · Reflex · relecture : poser un grand guillemet décoratif au-dessus du passage.
+
+## Jetons consommés
+
+`texte-secondaire`, `trait`, `epaisseur-trait`, `interligne-ample`, `taille-chapo-a4`, `taille-chapo-ecran`, `taille-chapo-diapo`, `taille-legende-a4` (par `--k-rendu-*`), `espace-3`, `espace-5`.
+
+## Balisage
+
+Les guillemets sont écrits dans le texte ; la source suit le passage dans le DOM.
+
+```html
+<figure class="k-citation">
+  <blockquote class="k-citation__texte">
+    <p>« Adéquates, pertinentes et limitées à ce qui est nécessaire au regard des finalités pour lesquelles elles sont traitées. »</p>
+  </blockquote>
+  <figcaption class="k-citation__source">Règlement (UE) 2016/679, article 5, paragraphe 1, point c</figcaption>
+</figure>
+```
