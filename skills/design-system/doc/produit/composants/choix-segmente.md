@@ -16,6 +16,7 @@ Le Choix segmenté fait choisir une option parmi deux à cinq, toutes visibles :
 
 - Le choix prend effet tout de suite, sans bouton Valider.
 - Plus de cinq options, ou des libellés longs : la [Liste de choix](liste-de-choix.md).
+- Une question d'un formulaire, qui se valide avec lui, ou des options qui portent une aide : le [Choix unique](choix-unique.md).
 - Un filtre par statut, avec ses nombres : les [Compteurs de statut](compteurs-de-statut.md).
 - Changer de vue dans une fiche : les [Onglets](onglets.md).
 

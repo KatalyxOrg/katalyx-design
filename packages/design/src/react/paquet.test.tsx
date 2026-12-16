@@ -17,6 +17,7 @@ const COMPOSANTS_P1 = [
   'TextArea',
   'Select',
   'Checkbox',
+  'RadioGroup',
   'Status',
   'Tag',
   'Dialog',

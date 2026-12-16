@@ -29,6 +29,7 @@ export { type BreadcrumbItem, PageHeader, type PageHeaderProps } from './PageHea
 export { Pagination, type PaginationProps } from './Pagination.tsx'
 export { Panel, type PanelProps, type PanelSize } from './Panel.tsx'
 export { ProgressBar, type ProgressBarProps } from './ProgressBar.tsx'
+export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup.tsx'
 export {
   SegmentedControl,
   type SegmentedControlProps,
