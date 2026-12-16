@@ -2,7 +2,7 @@
 name: katalyx-doc
 description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
-version: 0.4.0
+version: 0.4.1
 ---
 
 <!--
@@ -21,7 +21,7 @@ Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-
 Le skill `design-system`, installé avec lui au même tag, porte la doc : les Fiches des Composants (`../design-system/doc/editorial/composants/`), des Modèles et les règles. Les deux s'installent ensemble :
 
 ```bash
-npx skills add KatalyxOrg/katalyx-design#v0.4.0 --skill katalyx-doc --skill design-system
+npx skills add KatalyxOrg/katalyx-design#v0.4.1 --skill katalyx-doc --skill design-system
 ```
 
 La commande a besoin de poppler (`pdffonts`, `pdfinfo`, `pdftotext` : `sudo apt install poppler-utils`, `brew install poppler`) et du Chromium de Playwright, dont elle donne la ligne d'installation s'il manque.
@@ -72,7 +72,7 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 ## 4. Rendre et vérifier
 
 ```bash
-npx --yes --package @katalyx/design@0.4.0 katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
+npx --yes --package @katalyx/design@0.4.1 katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
 ```
 
 Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; le livrable précédent est gardé si le rendu est refusé, et un aperçu marqué « refusé » s'écrit dans son sous-dossier `apercu-refuse/` : le regarder pour comprendre une page qui déborde, ne jamais le livrer. La source n'est modifiée que par `--corriger`, qui y pose les espaces insécables manquantes (ponctuation, guillemets, nombres) : le lancer dès que la vérification 11 relève des espaces ; un guillemet droit ou un point médian se réécrit à la main. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
