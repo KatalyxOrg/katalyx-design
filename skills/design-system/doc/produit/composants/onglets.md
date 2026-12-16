@@ -1,7 +1,7 @@
 ---
 nom: Onglets
 identifiant: [Tabs]
-statut: Spécifiée
+statut: Prête
 resume: Plusieurs vues d'une même fiche, une à la fois, parcourues aux flèches et soulignées à l'encre.
 plateformes: [react]
 orange: —

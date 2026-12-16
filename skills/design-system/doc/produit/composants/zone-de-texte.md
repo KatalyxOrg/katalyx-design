@@ -1,7 +1,7 @@
 ---
 nom: Zone de texte
 identifiant: [TextArea]
-statut: Spécifiée
+statut: Prête
 resume: Une saisie sur plusieurs lignes, avec l'API du Champ.
 plateformes: [react]
 orange: focus

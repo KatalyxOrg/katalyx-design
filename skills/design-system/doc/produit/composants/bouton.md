@@ -1,7 +1,7 @@
 ---
 nom: Bouton
 identifiant: [Button]
-statut: Spécifiée
+statut: Prête
 resume: Déclenche une action ; le principal porte l'orange avec un texte à l'encre.
 plateformes: [react]
 orange: action

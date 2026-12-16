@@ -1,7 +1,7 @@
 ---
 nom: Panneau
 identifiant: [Panel]
-statut: Spécifiée
+statut: Prête
 resume: Un panneau latéral, modal sur le voile ou posé dans la page à côté d'une liste.
 plateformes: [react]
 orange: —

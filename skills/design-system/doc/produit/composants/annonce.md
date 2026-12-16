@@ -1,7 +1,7 @@
 ---
 nom: Annonce
 identifiant: [Toaster]
-statut: Spécifiée
+statut: Prête
 resume: Un message bref, annoncé dans un coin de l'écran après une action, par le Toaster de sonner déjà stylé.
 plateformes: [react]
 orange: —

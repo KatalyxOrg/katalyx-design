@@ -1,7 +1,7 @@
 ---
 nom: Compteurs de statut
 identifiant: [StatusCounters]
-statut: Spécifiée
+statut: Prête
 resume: Le nombre de fiches par statut au-dessus d'une liste, chaque compteur filtrant la liste sur son statut.
 plateformes: [react]
 orange: sélection

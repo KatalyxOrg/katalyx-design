@@ -1,7 +1,7 @@
 ---
 nom: Case à cocher
 identifiant: [Checkbox]
-statut: Spécifiée
+statut: Prête
 resume: Un oui ou non, ou une sélection dans une liste, avec son libellé, son aide et son erreur reliés.
 plateformes: [react]
 orange: sélection

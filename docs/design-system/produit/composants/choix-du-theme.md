@@ -1,7 +1,7 @@
 ---
 nom: Choix du thème
 identifiant: [ThemeChoice]
-statut: Spécifiée
+statut: Prête
 resume: Système, Clair ou Sombre, mémorisé sur l'appareil, avec sa mécanique sans flash et sans Next.
 plateformes: [react]
 orange: sélection

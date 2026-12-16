@@ -1,7 +1,7 @@
 ---
 nom: Menu de l'utilisateur
 identifiant: [UserMenu]
-statut: Spécifiée
+statut: Prête
 resume: Au pied de la Barre latérale, qui est connecté, le Choix du thème et la déconnexion.
 plateformes: [react]
 orange: —

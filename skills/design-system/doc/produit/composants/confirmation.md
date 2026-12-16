@@ -1,7 +1,7 @@
 ---
 nom: Confirmation
 identifiant: [ConfirmDialog]
-statut: Spécifiée
+statut: Prête
 resume: Une question avant une action qu'on ne défait pas, avec Annuler et le verbe du titre.
 plateformes: [react]
 orange: action

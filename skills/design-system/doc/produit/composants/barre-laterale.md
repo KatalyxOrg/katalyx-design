@@ -1,7 +1,7 @@
 ---
 nom: Barre latérale
 identifiant: [Sidebar]
-statut: Spécifiée
+statut: Prête
 resume: La navigation principale de l'Enveloppe, en Aplat, qui marque la page courante et devient un Panneau modal sur mobile.
 plateformes: [react]
 orange: sélection

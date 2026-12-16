@@ -1,7 +1,7 @@
 ---
 nom: Choix segmenté
 identifiant: [SegmentedControl]
-statut: Spécifiée
+statut: Prête
 resume: Deux à cinq choix exclusifs côte à côte, un groupe radio parcouru aux flèches.
 plateformes: [react]
 orange: sélection

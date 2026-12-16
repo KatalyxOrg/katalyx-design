@@ -1,7 +1,7 @@
 ---
 nom: En-tête de page
 identifiant: [PageHeader]
-statut: Spécifiée
+statut: Prête
 resume: En haut du contenu, le fil d'Ariane, le seul titre de niveau 1, sa description et les actions de la page.
 plateformes: [react]
 orange: —
