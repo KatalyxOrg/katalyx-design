@@ -20,6 +20,7 @@ La liste des Composants et des Modèles de la Déclinaison Produit, écrite à l
 | 1 | Composant | Zone de texte | `TextArea` | react | P1 | focus | `Textarea` ; l'API du Champ, aide comprise. |
 | 1 | Composant | Liste de choix | `Select` | react | P1 | focus | `<select>` natif ; l'API du Champ ; les `<select>` bruts des filtres. |
 | 1 | Composant | Case à cocher | `Checkbox` | react | P1 | sélection | `Checkbox` ; id par `useId`, aide et erreur reliées. |
+| 1 | Composant | Choix unique | `RadioGroup` | react | P1 | sélection | Les boutons radio bruts ; radios natifs dans un `fieldset`, légende obligatoire, aide et erreur reliées. Passé de P2 à P1 pour kstart, publié par la `1.1.0`. |
 | 2 | Composant | Statut | `Status` | react | P1 | — | La part statut de `Badge`, les badges de statut et les pastilles rondes. Plus d'orange en statut. |
 | 2 | Composant | Étiquette | `Tag` | react | P1 | — | La part neutre de `Badge`. |
 | 3 | Composant | Fenêtre | `Dialog` | react | P1 | — | Corrige `close()`, le focus initial et son retour, l'écouteur `cancel`, `aria-describedby` ; bouton Fermer par défaut. `DialogTrigger` et `DialogClose` disparaissent. |
@@ -55,7 +56,6 @@ La liste des Composants et des Modèles de la Déclinaison Produit, écrite à l
 | Composant | Chiffre clé | `Stat` | react | P2 | — | La carte KPI recodée, sans icône sur pastille orange clair. |
 | Composant | Portrait | `Avatar` | react | P2 | — | `Avatar`, avec `role="img"`. |
 | Composant | Interrupteur | `Switch` | react | P2 | sélection | Les bascules faites main. |
-| Composant | Choix unique | `RadioGroup` | react | P2 | sélection | Les boutons radio bruts. |
 | Composant | Envoi de fichier | `FileDrop` | react | P2 | focus | Les zones de dépôt recodées. |
 | Composant | Champ à copier | `CopyField` | react | P2 | focus | Les champs à copier des invitations et des clés. |
 | Modèle | Tableau de bord | — | — | P2 | — | Les accueils à chiffres clés. |

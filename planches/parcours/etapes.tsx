@@ -10,6 +10,7 @@ import {
   PageHeader,
   Pagination,
   Panel,
+  RadioGroup,
   SegmentedControl,
   Select,
   Sidebar,
@@ -132,6 +133,40 @@ function ExempleCaseACocher() {
         onChange={(e) => setDeux(e.target.checked)}
       />
     </div>
+  )
+}
+
+function ExempleChoixUnique() {
+  const [niveau, setNiveau] = useState<string>()
+  const [envoye, setEnvoye] = useState(false)
+  return (
+    <form
+      className="flex flex-col items-start gap-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        setEnvoye(true)
+      }}
+    >
+      <RadioGroup
+        label="Votre niveau en Python"
+        name="python"
+        hint="Une seule réponse."
+        value={niveau}
+        onValueChange={setNiveau}
+        error={
+          envoye && !niveau
+            ? 'Aucun niveau choisi : choisissez celui qui vous décrit le mieux.'
+            : undefined
+        }
+        options={[
+          { value: 'decouverte', label: 'Découverte', hint: 'Je n’ai jamais pratiqué.' },
+          { value: 'pratique', label: 'Pratique' },
+          { value: 'maitrise', label: 'Maîtrise', disabled: true },
+          { value: 'expertise', label: 'Expertise' },
+        ]}
+      />
+      <Button type="submit">Valider</Button>
+    </form>
   )
 }
 
@@ -472,6 +507,32 @@ export const COMPOSANTS: Composant[] = [
         attendu: '« Recevoir les rappels », cochée, puis l’aide « Un e-mail chaque matin ».',
       },
       { geste: 'Espace.', attendu: 'Le nouvel état : non cochée.' },
+    ],
+  },
+  {
+    id: 'choix-unique',
+    nom: 'Choix unique',
+    Exemple: ExempleChoixUnique,
+    etapes: [
+      {
+        geste: 'Tab jusqu’à « Valider », Entrée, puis Maj+Tab pour revenir dans le groupe.',
+        attendu:
+          'Le groupe « Votre niveau en Python », son aide « Une seule réponse » et l’erreur « Aucun niveau choisi… », puis « Expertise », bouton radio, non coché, non valide, avec sa position dans le groupe.',
+      },
+      {
+        geste: 'Haut.',
+        attendu:
+          '« Pratique », bouton radio, coché : la flèche coche en sautant « Maîtrise », désactivée. Il n’est plus dit non valide.',
+      },
+      {
+        geste: 'Haut.',
+        attendu: '« Découverte », coché, puis son aide « Je n’ai jamais pratiqué ».',
+      },
+      {
+        geste: 'Tab.',
+        attendu:
+          'Le focus sort du groupe, sans passer par les autres options : « Valider, bouton ».',
+      },
     ],
   },
   {
