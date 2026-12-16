@@ -646,6 +646,43 @@ describe('Table empilée (#75)', () => {
     expect(vide.hasAttribute('data-k-vide')).toBe(true)
   })
 
+  it('une liste vide ou un fragment vide est une cellule vide', () => {
+    render(
+      <Table
+        stacked
+        caption="Vides"
+        columns={[
+          { key: 'nom', header: 'Nom', cell: (l: { nom: string }) => l.nom },
+          { key: 'liste', header: 'Étiquettes', cell: () => [] },
+          {
+            key: 'fragment',
+            header: 'Note',
+            cell: () => (
+              <>
+                {null}
+                {[]}
+              </>
+            ),
+          },
+          { key: 'vrai', header: 'Drapeau', cell: () => true },
+        ]}
+        rows={[{ nom: 'Seule' }]}
+        rowKey={(l) => l.nom}
+      />,
+    )
+    const ligne = ligneDe('Seule')
+    expect(ligne.querySelectorAll('[data-k-libelle]')).toHaveLength(0)
+    expect(ligne.querySelectorAll('[data-k-vide]')).toHaveLength(3)
+  })
+
+  it('une valeur longue se coupe au lieu d’élargir le bloc', () => {
+    render(<Empilee />)
+    for (const cellule of ligneDe('Atelier de menuiserie').querySelectorAll('td')) {
+      expect(cellule.className).toContain('@max-[48rem]:min-w-0')
+      expect(cellule.className).toContain('@max-[48rem]:[overflow-wrap:anywhere]')
+    }
+  })
+
   it('les actions passent sous les données, sans libellé', () => {
     render(<Empilee />)
     const ligne = ligneDe('Atelier de menuiserie')

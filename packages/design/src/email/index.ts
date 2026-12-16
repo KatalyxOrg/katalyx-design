@@ -149,8 +149,8 @@ export function email(e: Email): EmailRendu {
     '',
   ].join('\n')
 
-  // La version texte dit tout ce que dit le HTML, dans le même ordre, chaque adresse en clair. La
-  // phrase qui précède l'adresse du bouton n'y est pas : l'adresse y est déjà écrite.
+  // La version texte dit tout ce que dit le HTML, dans le même ordre, chaque adresse en clair. Avec
+  // `enClair`, le bouton y est écrit comme dans le HTML : libellé, phrase, puis adresse.
   const texte = [
     e.titre,
     ...e.paragraphes,
@@ -159,7 +159,13 @@ export function email(e: Email): EmailRendu {
         '\n',
       ),
     ),
-    ...(e.bouton ? [lienClair(e.bouton)] : []),
+    ...(e.bouton
+      ? [
+          e.bouton.enClair
+            ? `${e.bouton.libelle}\n${e.bouton.enClair}\n${e.bouton.url}`
+            : lienClair(e.bouton),
+        ]
+      : []),
     ...(e.liens?.length ? [e.liens.map(lienClair).join('\n')] : []),
     ...(e.signature ? [`${e.signature}\nKATALYX`] : []),
     `--\n${e.pied.expediteur}\n${e.pied.raison}\n${e.pied.lien ? `${lienClair(e.pied.lien)}\n` : ''}`,

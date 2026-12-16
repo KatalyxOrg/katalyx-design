@@ -11,7 +11,7 @@
 // passe en blocs « libellé, valeur » quand son cadre a moins de 48rem (une container query) : les
 // rôles de table sont posés explicitement, que l'affichage en bloc retirerait sinon (#75).
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import type { MouseEvent, ReactNode } from 'react'
+import { Fragment, isValidElement, type MouseEvent, type ReactNode } from 'react'
 import { Checkbox } from './Checkbox.tsx'
 import { cn, focusRing } from './cn.ts'
 import { Skeleton } from './Skeleton.tsx'
@@ -108,7 +108,9 @@ const EMPILEE = {
   /** Une ligne : un bloc dont le trait indicateur passe à gauche de tout le bloc. */
   ligne:
     '@max-[48rem]:flex @max-[48rem]:h-auto @max-[48rem]:flex-wrap @max-[48rem]:items-center @max-[48rem]:gap-x-2 @max-[48rem]:gap-y-1 @max-[48rem]:border-0 @max-[48rem]:border-b @max-[48rem]:border-l-(length:--k-epaisseur-indicateur) @max-[48rem]:border-solid @max-[48rem]:border-trait @max-[48rem]:px-3 @max-[48rem]:py-2',
-  cellule: '@max-[48rem]:block @max-[48rem]:border-0 @max-[48rem]:p-0 @max-[48rem]:text-left',
+  /** Une cellule : un contenu long (une adresse, un jeton) se coupe au lieu d'élargir le bloc. */
+  cellule:
+    '@max-[48rem]:block @max-[48rem]:min-w-0 @max-[48rem]:border-0 @max-[48rem]:p-0 @max-[48rem]:text-left @max-[48rem]:[overflow-wrap:anywhere]',
   /** Une donnée : sur sa propre ligne, l'en-tête devant la valeur. */
   donnee:
     '@max-[48rem]:flex @max-[48rem]:basis-full @max-[48rem]:items-baseline @max-[48rem]:gap-2',
@@ -125,8 +127,17 @@ const EMPILEE = {
     'hidden w-1/3 shrink-0 text-legende leading-corps font-demi-grasse text-texte-secondaire @max-[48rem]:block',
 }
 
-/** Une cellule vide : `null`, `undefined`, `false` (un `&&` faux) ou une chaîne vide. */
-const estVide = (contenu: ReactNode) => contenu == null || contenu === false || contenu === ''
+/**
+ * Une cellule vide : `null`, `undefined`, un booléen (un `&&`), une chaîne vide, ou une liste ou un
+ * fragment qui ne contiennent que du vide (une liste d'étiquettes sans étiquette).
+ */
+function estVide(contenu: ReactNode): boolean {
+  if (contenu == null || typeof contenu === 'boolean' || contenu === '') return true
+  if (Array.isArray(contenu)) return contenu.every(estVide)
+  if (isValidElement<{ children?: ReactNode }>(contenu) && contenu.type === Fragment)
+    return estVide(contenu.props.children)
+  return false
+}
 
 function IconeDeTri({ direction }: { direction?: TableSort['direction'] }) {
   const Icone =

@@ -41,7 +41,7 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 - **Empilée** (`stacked`) : décidée par l'appelant. Quand le cadre de la Table a moins de 48rem (768 px) de large, chaque ligne devient un bloc, sans défilement horizontal. Le seuil se juge sur le cadre (une container query), pas sur l'écran : une Table étroite à côté d'une fiche s'empile aussi. Dans le bloc :
   - la première colonne qui n'est pas une action sert de **titre**, en `graisse-demi-grasse` ; la case de sélection se place à côté ;
   - chaque autre cellule tient sa ligne, l'en-tête de sa colonne devant sa valeur, en `taille-legende`, `texte-secondaire`, sur un tiers de la largeur ; une colonne `numeric` s'aligne alors à gauche, toujours en chiffres tabulaires ;
-  - une cellule **vide** (la cellule rend `null`, `undefined`, `false` ou `''`) ne montre rien, pas même son en-tête : jamais de libellé seul ;
+  - une cellule **vide** (la cellule rend `null`, `undefined`, un booléen, `''`, ou une liste ou un fragment sans contenu) ne montre rien, pas même son en-tête : jamais de libellé seul. Une valeur longue (une adresse, un jeton) se coupe au lieu d'élargir le bloc ;
   - les colonnes `actions` passent sous les données, à gauche, sans libellé, et vont à la ligne quand elles ne tiennent pas ;
   - l'en-tête reste, en une rangée qui va à la ligne : seuls les en-têtes triables (leurs boutons) et la case « tout » y sont montrés ; les autres sont masqués à l'écran mais toujours lus. Sans tri ni sélection, la rangée est seulement lue ;
   - le trait indicateur de la ligne active passe à gauche de tout le bloc.
