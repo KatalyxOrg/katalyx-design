@@ -224,6 +224,7 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
         message: expect.stringMatching(
           /^police du système « .+ » employée : body > main > p:nth-of-type\(2\)$/,
         ),
+        passage: { chemin: 'body > main > p:nth-of-type(2)' },
       })
     },
     DELAI,
@@ -258,6 +259,7 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           regle: 'glyphe-absent',
           message:
             "« ✓ » (U+2713) n'existe ni dans Bricolage Grotesque, ni dans Schibsted Grotesk, ni dans JetBrains Mono : body > main > p:nth-of-type(2), « Étape faite ✓ hier. »",
+          passage: { chemin: 'body > main > p:nth-of-type(2)', extrait: 'Étape faite ✓ hier.' },
         },
       ])
       // La police système qui en découle n'est pas signalée une seconde fois.
@@ -284,6 +286,10 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           message: expect.stringMatching(
             /^la page fixe n° 2 \(section#trop\) déborde de \d+ px en bas : section#trop > p:nth-of-type\(\d+\) sort de la page, « Une ligne de trop sur cette diapositive\. »$/,
           ),
+          passage: {
+            chemin: expect.stringMatching(/^section#trop > p:nth-of-type\(\d+\)$/),
+            extrait: 'Une ligne de trop sur cette diapositive.',
+          },
         },
       ])
     },
@@ -298,7 +304,11 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
       })
       const rendu = await rendre(chemin, { sortie })
       expect(fautesDe(rendu, 4)).toEqual([
-        { regle: 'image-cassee', message: 'image cassée : body > figure > img' },
+        {
+          regle: 'image-cassee',
+          message: 'image cassée : body > figure > img',
+          passage: { chemin: 'body > figure > img' },
+        },
       ])
     },
     DELAI,
@@ -341,6 +351,7 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
         message: expect.stringMatching(
           /^police du système « .+ » employée : body > main > p:nth-of-type\(2\)$/,
         ),
+        passage: { chemin: 'body > main > p:nth-of-type(2)' },
       })
     },
     DELAI,
@@ -373,10 +384,12 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           regle: 'a-completer-restant',
           message:
             'marqueur [À compléter : montant] : body > p, « Le budget est de [À compléter : montant]. »',
+          passage: { chemin: 'body > p', extrait: 'Le budget est de [À compléter : montant].' },
         },
         {
           regle: 'a-completer-restant',
           message: 'marqueur [à compléter] dans l’attribut alt : body > img',
+          passage: { chemin: 'body > img', extrait: '[à compléter]' },
         },
       ])
     },
@@ -440,11 +453,13 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           regle: 'alt-manquant',
           message:
             'image sans attribut alt : body > img:nth-of-type(1) (alt="" si elle est décorative)',
+          passage: { chemin: 'body > img:nth-of-type(1)' },
         },
         {
           regle: 'alt-manquant',
           message:
             'schéma sans nom accessible : body > svg:nth-of-type(1) (role="img" et aria-label, ou aria-hidden="true" s\'il est décoratif)',
+          passage: { chemin: 'body > svg:nth-of-type(1)' },
         },
       ])
     },
@@ -482,33 +497,40 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           regle: 'typographie-francaise',
           message:
             'espace ordinaire avant « ? », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(1), « Pourquoi ? »',
+          passage: { chemin: 'body > p:nth-of-type(1)', extrait: 'Pourquoi ?' },
         },
         {
           regle: 'typographie-francaise',
           message: 'espace insécable manquante avant « ? » : body > p:nth-of-type(2), « Comment? »',
+          passage: { chemin: 'body > p:nth-of-type(2)', extrait: 'Comment?' },
         },
         {
           regle: 'typographie-francaise',
           message:
             'guillemet " : les guillemets français sont « », avec des espaces insécables : body > p:nth-of-type(3), « Un "mot". »',
+          passage: { chemin: 'body > p:nth-of-type(3)', extrait: 'Un "mot".' },
         },
         {
           regle: 'typographie-francaise',
           message:
             'guillemet " : les guillemets français sont « », avec des espaces insécables : body > p:nth-of-type(3), « Un "mot". »',
+          passage: { chemin: 'body > p:nth-of-type(3)', extrait: 'Un "mot".' },
         },
         {
           regle: 'typographie-francaise',
           message: 'espace insécable manquante après « : body > p:nth-of-type(4), « Un « mot ». »',
+          passage: { chemin: 'body > p:nth-of-type(4)', extrait: 'Un « mot ».' },
         },
         {
           regle: 'typographie-francaise',
           message: 'espace insécable manquante avant » : body > p:nth-of-type(4), « Un « mot ». »',
+          passage: { chemin: 'body > p:nth-of-type(4)', extrait: 'Un « mot ».' },
         },
         {
           regle: 'point-median',
           message:
             'point médian : ni écriture inclusive ni séparateur de gabarit : body > p:nth-of-type(5), « Les lecteur·rices. »',
+          passage: { chemin: 'body > p:nth-of-type(5)', extrait: 'Les lecteur·rices.' },
         },
       ])
     },
@@ -528,6 +550,7 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           regle: 'mots-creux',
           message:
             '« Découvrez » est dans la liste des mots interdits : body > p:nth-of-type(1), « Découvrez notre offre. »',
+          passage: { chemin: 'body > p:nth-of-type(1)', extrait: 'Découvrez notre offre.' },
         },
       ])
     },
@@ -548,6 +571,7 @@ describe('katalyx-doc : les vérifications ne se laissent pas tromper par le bal
           regle: 'mots-creux',
           message:
             '« en toute simplicité » est dans la liste des mots interdits : body > p, « Commandez en toute simplicité. »',
+          passage: { chemin: 'body > p', extrait: 'Commandez en toute simplicité.' },
         },
       ])
     },

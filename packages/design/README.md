@@ -10,6 +10,7 @@ Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit
 - `@katalyx/design/email` : la fonction `email({ objet, titre, paragraphes, bouton?, pied, logo? })`, sans dépendance, qui renvoie le HTML (tableaux, toujours en clair, polices du système, un seul bouton orange) et le texte d'un e-mail transactionnel ; le logo est servi par jsDelivr à la version du paquet, et `logo` remplace son URL ;
 - la commande `katalyx-design` : les garde-fous d'un Support (voir plus bas) ;
 - la commande `katalyx-doc <document.html> [--sortie <dossier>] [--corriger]` : rend un document Éditorial (un HTML autonome) en HTML livré et en PDF, après douze vérifications qui bloquent le rendu. Elle a besoin de poppler (`pdffonts`, `pdfinfo`) et du Chromium de Playwright (`npx playwright-core@<version> install chromium-headless-shell`, la version étant celle dont dépend le paquet).
+- `@katalyx/design/doc` : le même rendu appelé depuis un serveur, `rendreDocument({ html, nom, corriger? })`, qui renvoie le PDF en octets ou chaque faute avec son passage (voir plus bas). Mêmes besoins que la commande.
 - `doc/` : la feuille (`document.css`, `composants/k-*.css`) et le JavaScript d'interactivité (`interactivite.js`) des Composants Éditoriaux `k-`, que `katalyx-doc` injecte dans chaque document avec les logos posés par `<img data-k-logo="logo-blanc">` (ADR 0016). Un document n'a donc qu'à employer les classes `k-` décrites par les Fiches d'Éditorial.
 
 Tout est généré depuis la source des jetons du dépôt [KatalyxOrg/katalyx-design](https://github.com/KatalyxOrg/katalyx-design). Le code est sous licence MIT ; le nom et le logo Katalyx sont réservés (`TRADEMARKS.md`) ; les polices gardent leur licence OFL.
@@ -83,3 +84,63 @@ Un dossier du dépôt qui n'est pas le Support (une extension de navigateur, un 
       - run: npm run design:check
       # … puis la construction et la publication de l'image.
 ```
+
+## Le rendu d'un document depuis un serveur
+
+`@katalyx/design/doc` rend un document Éditorial reçu en mémoire, avec les douze vérifications de `katalyx-doc`. Aucune option n'en désactive une. Rien n'est écrit hors d'un dossier temporaire propre à chaque appel, retiré à la fin : deux rendus simultanés ne se gênent pas.
+
+```ts
+import { rendreDocument } from '@katalyx/design/doc'
+
+const rendu = await rendreDocument({ html, nom: 'cahier-des-charges' })
+if (rendu.ok) {
+  // rendu.pdf : Uint8Array, rendu.html : le HTML livré, rendu.pages
+  return new Response(rendu.pdf, { headers: { 'content-type': 'application/pdf' } })
+}
+// Refusé : rendu.erreur (entrée hors contrat, outil manquant) ou les vérifications en échec.
+for (const v of rendu.verifications.filter((v) => v.etat === 'echec'))
+  for (const faute of v.fautes) {
+    // faute.regle : `mots-creux` ; faute.message : la phrase de la commande ;
+    // faute.passage : { chemin: 'body > main > p:nth-of-type(2)', extrait: 'Découvrez notre offre.' }
+  }
+```
+
+`corriger: true` pose d'abord dans le HTML reçu les espaces insécables qui manquent, comme `--corriger` ; `rendu.corrections` en donne le nombre. Le `passage` d'une faute manque quand elle tient au document entier (`lang`, une requête réseau, les polices ou le format du PDF) ; son `extrait` manque quand elle tient à l'élément seul (une image sans `alt`).
+
+Le rendu lance Chromium et poppler à chaque appel (une à quelques secondes) : il se fait dans une route ou une tâche du serveur, jamais dans le rendu d'une page.
+
+### Dans une sortie `standalone` de Next
+
+La feuille, les Composants, les polices et les logos sont lus sur le disque, à côté du code du paquet. Le paquet reste donc hors du bundle du serveur, et ses fichiers sont copiés dans la sortie :
+
+```js
+// next.config.mjs
+export default {
+  output: 'standalone',
+  serverExternalPackages: ['@katalyx/design'],
+  outputFileTracingIncludes: {
+    // La route qui rend les documents, ou '/**' pour toutes.
+    '/api/cahier/**': [
+      './node_modules/@katalyx/design/editorial.css',
+      './node_modules/@katalyx/design/doc/**/*',
+      './node_modules/@katalyx/design/polices/**/*',
+      './node_modules/@katalyx/design/logos/**/*',
+    ],
+  },
+}
+```
+
+### Sur une image Debian
+
+Le serveur a besoin du Chromium de la version de Playwright épinglée par le paquet (`playwright-core`, dans ses `dependencies`), et de poppler (`pdffonts`, `pdfinfo`). Dans l'image de production, après `npm ci` :
+
+```dockerfile
+FROM node:24-bookworm-slim
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN apt-get update && apt-get install --yes --no-install-recommends poppler-utils \
+  && rm -rf /var/lib/apt/lists/*
+# … copie de l'application et de son node_modules, puis :
+RUN npx playwright-core install --with-deps chromium-headless-shell
+```
+
+`npx playwright-core` prend la version installée dans `node_modules`, celle que le paquet attend ; `--with-deps` installe les bibliothèques système de Chromium. `PLAYWRIGHT_BROWSERS_PATH` garde le navigateur hors du dossier personnel, pour que l'utilisateur qui lance le serveur le trouve. Sans Chromium ou sans poppler, `rendreDocument` ne lève pas d'exception : il renvoie `ok: false` et une `erreur` qui donne la commande d'installation.
