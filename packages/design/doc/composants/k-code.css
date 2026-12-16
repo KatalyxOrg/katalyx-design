@@ -32,6 +32,7 @@
 .k-code__contenu {
   margin: 0;
   padding: var(--k-espace-4);
+  box-decoration-break: clone;
   font-family: var(--k-police-code);
   font-size: var(--k-rendu-cellule);
   line-height: var(--k-interligne-corps);

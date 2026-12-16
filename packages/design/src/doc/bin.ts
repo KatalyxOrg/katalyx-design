@@ -12,7 +12,7 @@ const USAGE = `usage : katalyx-doc <document.html> [--sortie <dossier>] [--corri
 Rend un document Éditorial : le HTML livré (feuille et polices du paquet embarquées) et son PDF,
 écrits dans --sortie (par défaut livrable/, à côté du document) seulement si les douze
 vérifications passent. Sinon, le livrable précédent est conservé, et un aperçu marqué « refusé »
-est écrit à côté (<document>.refuse.html et .refuse.pdf), à regarder et jamais à diffuser.
+est écrit dans son sous-dossier apercu-refuse/, à regarder et jamais à diffuser.
 
 --corriger pose d'abord dans la source les espaces insécables qui manquent (avant « ; : ! ? », dans
 les guillemets, dans les nombres) : c'est la seule option qui modifie la source.`

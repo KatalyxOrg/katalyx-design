@@ -8,6 +8,9 @@ import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { type Rendu, rendre } from './rendre.ts'
 
+/** Les deux fichiers d'un rendu de `note.html`. */
+const LIVRES = ['note.html', 'note.pdf']
+
 // Chrome est lancé à chaque rendu : les délais par défaut ne suffisent pas.
 const DELAI = 60_000
 
@@ -390,7 +393,8 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           /^police « .+ » \(.+\) dans le PDF : hors des instances livrées par le paquet/,
         ),
       })
-      expect(readdirSync(sortie).sort()).toEqual(['note.refuse.html', 'note.refuse.pdf'])
+      expect(readdirSync(sortie)).toEqual(['apercu-refuse'])
+      expect(readdirSync(join(sortie, 'apercu-refuse')).sort()).toEqual(LIVRES)
     },
     DELAI,
   )
@@ -559,8 +563,6 @@ describe('katalyx-doc : les vérifications ne se laissent pas tromper par le bal
 /** Les vérifications faites dans la page, avant l'impression. */
 const AVANT = [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
 
-const LIVRES = ['note.html', 'note.pdf']
-
 describe('katalyx-doc : le livrable précédent est conservé', () => {
   it(
     'un rendu refusé dans la page ou dans le PDF ne touche ni au HTML ni au PDF livrés',
@@ -600,7 +602,8 @@ describe('katalyx-doc : le livrable précédent est conservé', () => {
       const refuse = await rendre(chemin, { sortie })
       expect(refuse.ok).toBe(false)
       expect(refuse.html).toBeUndefined()
-      expect(readdirSync(sortie).sort()).toEqual(['note.refuse.html', 'note.refuse.pdf'])
+      expect(readdirSync(sortie)).toEqual(['apercu-refuse'])
+      expect(readdirSync(join(sortie, 'apercu-refuse')).sort()).toEqual(LIVRES)
       expect(texteDuPdf(refuse.apercu?.pdf ?? '')).toContain('Aperçu refusé par katalyx-doc')
       expect(readFileSync(refuse.apercu?.html ?? '', 'utf8')).toContain('data-k-apercu-refuse')
 

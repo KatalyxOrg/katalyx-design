@@ -1,15 +1,24 @@
 // Le rendu d'un document Éditorial (ADR 0010, 0014) : un HTML autonome en entrée ; en sortie, le
 // HTML livré (feuille du paquet injectée, polices embarquées), son PDF, le nombre de pages et le
 // résultat des douze vérifications Floor. Le livrable n'est pas écrit tant qu'une vérification
-// échoue : le précédent est conservé (récit 40), et un aperçu marqué « refusé » s'écrit à côté, sous
-// un autre nom, pour voir ce qui ne va pas (#39). La source n'est modifiée que par `corriger`.
+// échoue : le précédent est conservé (récit 40), et un aperçu marqué « refusé » s'écrit dans
+// `apercu-refuse/`, pour voir ce qui ne va pas (#39). La source n'est modifiée que par `corriger`.
 //
 // Deux passages dans Chrome, piloté par Playwright :
 // 1. le document, polices servies par le routage, donne son titre, son format et les polices qu'il
 //    emploie (à l'écran comme à l'impression) : seules celles-là sont embarquées dans le HTML livré ;
 // 2. le HTML livré, sans aucun accès au réseau, est vérifié à l'écran puis en média `print`, puis
 //    imprimé dans un fichier temporaire que poppler vérifie avant qu'il remplace le livrable.
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, type CDPSession, chromium, type Page } from 'playwright-core'
@@ -150,6 +159,9 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
   return { dansLaPage, employees }
 }
 
+/** Les aperçus refusés ont leur dossier : aucun nom de livrable ne peut tomber sur l'un d'eux. */
+const DOSSIER_DES_APERCUS = 'apercu-refuse'
+
 /** Le bandeau d'un aperçu refusé, répété sur chaque page du PDF (`position: fixed`). */
 const BANDEAU = `<div data-k-apercu-refuse style="position: fixed; z-index: 2147483647; top: 0; left: 0; right: 0; padding: 4px 8px; background: var(--k-erreur); color: var(--k-fond); font: 700 12px/1.4 var(--k-police-texte); text-align: center">Aperçu refusé par katalyx-doc, à ne pas diffuser</div>`
 
@@ -160,6 +172,15 @@ const OPTIONS_DU_PDF = {
   outline: true,
   displayHeaderFooter: false,
 } as const
+
+/** Retire l'aperçu d'un refus passé, reconnu à son bandeau, et le dossier s'il ne reste rien. */
+function retirerLApercu(apercu: { html: string; pdf: string }) {
+  if (!existsSync(apercu.html)) return
+  if (!readFileSync(apercu.html, 'utf8').includes('data-k-apercu-refuse')) return
+  for (const f of [apercu.html, apercu.pdf]) rmSync(f, { force: true })
+  const dossier = dirname(apercu.html)
+  if (readdirSync(dossier).length === 0) rmdirSync(dossier)
+}
 
 const sansDoublon = (fautes: Faute[]) => [
   ...new Map(fautes.map((f) => [`${f.regle}\0${f.message}`, f])).values(),
@@ -173,8 +194,8 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
   const cibleHtml = join(sortie, `${nom}.html`)
   const ciblePdf = join(sortie, `${nom}.pdf`)
   const apercu = {
-    html: join(sortie, `${nom}.refuse.html`),
-    pdf: join(sortie, `${nom}.refuse.pdf`),
+    html: join(sortie, DOSSIER_DES_APERCUS, `${nom}.html`),
+    pdf: join(sortie, DOSSIER_DES_APERCUS, `${nom}.pdf`),
   }
   if (cibleHtml === chemin)
     return echec(
@@ -285,6 +306,7 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
     mkdirSync(sortie, { recursive: true })
     /** Le rendu refusé : le même document, son bandeau, et un nom qui ne se confond pas. */
     const ecrireLApercu = async () => {
+      mkdirSync(dirname(apercu.html), { recursive: true })
       await page.evaluate((bandeau) => {
         document.body.insertAdjacentHTML('beforeend', bandeau)
       }, BANDEAU)
@@ -323,7 +345,7 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
     renameSync(pdfTemporaire, ciblePdf)
     renameSync(htmlTemporaire, cibleHtml)
     // L'aperçu d'un refus précédent n'a plus lieu d'être.
-    for (const f of [apercu.html, apercu.pdf]) rmSync(f, { force: true })
+    retirerLApercu(apercu)
     return { ok: true, verifications, pages, html: cibleHtml, pdf: ciblePdf, corrections }
   } finally {
     for (const t of temporaires) rmSync(t, { force: true })

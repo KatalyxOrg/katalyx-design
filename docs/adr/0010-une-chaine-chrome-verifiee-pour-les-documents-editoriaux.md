@@ -68,7 +68,7 @@ Décidé au ticket [Garde-fous dans les Supports](https://github.com/KatalyxOrg/
 
 Le mémo de preuve du Pilote a levé 95 fautes d'espace au premier rendu, et un refus ne montrait rien ([#39](https://github.com/KatalyxOrg/katalyx-design/issues/39)). Les vérifications restent Floor et sans contournement.
 
-- **Un refus écrit un aperçu** à côté du livrable (`<document>.refuse.html` et `.refuse.pdf`), avec un bandeau « Aperçu refusé » sur chaque page. Le livrable précédent n'est pas touché, et le premier rendu accepté retire l'aperçu.
+- **Un refus écrit un aperçu** dans le sous-dossier `apercu-refuse/` du livrable, avec un bandeau « Aperçu refusé » sur chaque page. Le livrable précédent n'est pas touché, et le premier rendu accepté retire l'aperçu.
 - **`--corriger` pose les espaces insécables dans la source**, avant le rendu. C'est la seule option qui la modifie, et elle ne corrige que ce qui se corrige sans jugement : ni guillemet droit, ni point médian, ni mot interdit.
 - **La vérification 11 refuse aussi un nombre aux espaces ordinaires** : entre les milliers et avant un symbole (« 1 800 € », « 40 % »).
 - **La vérification 3 nomme le bloc qui déborde**, et non son conteneur.

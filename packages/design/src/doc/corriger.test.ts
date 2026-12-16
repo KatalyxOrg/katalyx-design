@@ -26,6 +26,36 @@ describe('corrigerLesEspaces', () => {
       '<p>12 500 000 €, 40 %, 3 k€</p>',
       `<p>12${_}500${_}000${_}€, 40${_}%, 3${_}k€</p>`,
     ],
+    [
+      'une ponctuation après du code',
+      '<p><code>pnpm</code> : oui</p>',
+      `<p><code>pnpm</code>${_}: oui</p>`,
+    ],
+    [
+      'un texte de SVG',
+      '<svg><text><tspan>1</tspan> 800 €</text></svg>',
+      `<svg><text><tspan>1</tspan>${_}800${_}€</text></svg>`,
+    ],
+    [
+      'des balises qui sont du texte',
+      '<textarea>Le <code>prix ?</textarea>',
+      `<textarea>Le <code>prix${_}?</textarea>`,
+    ],
+    [
+      'une langue en entités',
+      '<div lang="en"><p lang="&#102;&#114;">Quoi ?</p></div>',
+      `<div lang="en"><p lang="&#102;&#114;">Quoi${_}?</p></div>`,
+    ],
+    [
+      'un lang cité dans un autre attribut',
+      `<p title='lang="en"'>Quoi ?</p>`,
+      `<p title='lang="en"'>Quoi${_}?</p>`,
+    ],
+    [
+      'des paragraphes à fermeture implicite',
+      '<p lang="en">Why ?<p>Quoi ?',
+      `<p lang="en">Why ?<p>Quoi${_}?`,
+    ],
     ['une entité', '<p>A &amp; B ; 5 &euro;</p>', `<p>A &amp; B${_}; 5${_}&euro;</p>`],
   ])('%s', (_nom, avant, apres) => {
     expect(corriger(avant)).toBe(page(apres))
@@ -42,6 +72,16 @@ describe('corrigerLesEspaces', () => {
       'les attributs et les commentaires',
       '<p title="Quoi ?" style="color: red">Oui</p><!-- quoi ? -->',
     ],
+    ['un script écrit comme une balise vide', '<script/>const m = "Prix ?";</script>'],
+    [
+      'une autre langue, malgré un lang cité dans un attribut',
+      `<p title='lang="fr"' lang="en">Why ? 1 800 €</p>`,
+    ],
+    [
+      'des entités longues',
+      '<p>Prix&NonBreakingSpace;&excl; «&NonBreakingSpace;a&NonBreakingSpace;»</p>',
+    ],
+    ['un CDATA, que la source ne redonne pas', '<svg><text><![CDATA[Prix ?]]></text></svg>'],
     ['une autre langue', '<p lang="en">Why ? 1 800</p>'],
     ['deux cellules voisines', '<td>12</td> <td>345</td>'],
     ['un numéro de téléphone et une année', '<p>02 99 00 11 22, en 2026 200 personnes</p>'],

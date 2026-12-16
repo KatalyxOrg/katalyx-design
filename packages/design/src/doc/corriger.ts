@@ -1,110 +1,95 @@
 // `katalyx-doc --corriger` (#39) : les espaces insécables que la vérification 11 exige, posées dans
 // la source. Seules les fautes d'espace se corrigent sans jugement ; un guillemet droit ou un point
-// médian se réécrit à la main. La source n'est pas reconstruite depuis le DOM : on lit son texte
-// balise par balise et on ne touche qu'aux espaces, le reste du fichier garde ses octets.
+// médian se réécrit à la main.
+//
+// La source est lue par parse5, qui suit les règles de HTML comme Chrome et donne la place de chaque
+// texte : on ne remplace que des espaces à ces places, le reste du fichier garde ses octets. Un
+// texte dont la source ne redonne pas exactement le contenu affiché (CDATA, balisage réordonné par
+// le parseur) sert de contexte, mais n'est jamais touché : la vérification 11 le signale.
 //
 // Comme la vérification 11 : seul le texte français compte, hors code et hors scripts.
+import { type DefaultTreeAdapterTypes, parse, parseFragment } from 'parse5'
 
-const INSECABLE = ' '
-const EST_INSECABLE = /[  ]/
+type Noeud = DefaultTreeAdapterTypes.Node
+type Element = DefaultTreeAdapterTypes.Element
+
+const INSECABLE = '\u00a0'
+const EST_INSECABLE = /[\u00a0\u202f]/
 const ORDINAIRE = /[ \t\r\n]/
 const PONCTUATION = /[;:!?]/
+/** Ce qui sépare deux blocs dans la suite des caractères : ni espace, ni chiffre, ni ponctuation. */
+const COUPURE = '\u0000'
 
-/** Le contenu de ces éléments n'est pas du texte du document, ou n'est pas du français. */
-const EXCLUS = new Set(['script', 'style', 'noscript', 'template', 'code', 'pre', 'kbd', 'samp'])
-/** Leur contenu se lit tel quel jusqu'à la balise fermante : un `<` n'y ouvre rien. */
-const BRUTS = new Set(['script', 'style'])
-const VIDES = new Set(
-  'area base br col embed hr img input link meta param source track wbr'.split(' '),
-)
+/** Leur contenu n'est pas du texte du document. */
+const HORS_TEXTE = new Set(['script', 'style', 'noscript', 'template'])
+/** Leur contenu n'est pas du français. */
+const CODE = new Set(['code', 'pre', 'kbd', 'samp'])
 /** Une balise en ligne ne coupe pas un nombre : `<strong>1 800</strong> €`. Toute autre le coupe. */
 const EN_LIGNE = new Set(
-  'a abbr b bdi bdo cite data del dfn em i ins mark q s small span strong sub sup time u var wbr'.split(
+  'a abbr b bdi bdo cite code data del dfn em i ins kbd label mark q s samp small span strong sub sup textPath time tspan u var wbr'.split(
     ' ',
   ),
 )
 
-/** Un morceau de la source : un caractère de texte, une entité, ou une balise (`c` vide). */
-interface Unite {
-  source: string
-  /** Le caractère affiché ; une entité sans rapport avec la typographie vaut une lettre. */
+/** Un caractère affiché, et sa place dans la source s'il peut y être corrigé. */
+interface Caractere {
   c: string
   francais: boolean
+  place?: { debut: number; fin: number }
 }
 
-/** Ce qui sépare deux blocs dans la suite des caractères : ni espace, ni chiffre, ni ponctuation. */
-const COUPURE = '\u0000'
-
-const ENTITES: Record<string, string> = {
-  nbsp: ' ',
-  laquo: '«',
-  raquo: '»',
-  euro: '€',
-  colon: ':',
-  excl: '!',
-  quest: '?',
-  semi: ';',
-  percnt: '%',
+const decoder = (entite: string) => {
+  const noeud = parseFragment(entite).childNodes[0]
+  return noeud && 'value' in noeud ? noeud.value : entite
 }
 
-function caractereDe(entite: string): string {
-  const nom = entite.slice(1, -1)
-  const code = /^#x([\da-f]+)$/i.exec(nom)?.[1]
-  const decimal = /^#(\d+)$/.exec(nom)?.[1]
-  const point = code ? Number.parseInt(code, 16) : decimal ? Number(decimal) : undefined
-  if (point === undefined) return ENTITES[nom] ?? 'x'
-  return point > 0 && point <= 0xffff ? String.fromCharCode(point) : 'x'
-}
-
-function decouper(html: string): Unite[] {
-  const unites: Unite[] = []
-  const pile: { nom: string; exclu: boolean; francais: boolean }[] = []
-  const balise = (source: string, coupe: boolean) =>
-    unites.push({ source, c: coupe ? COUPURE : '', francais: false })
-  // Un commentaire, une déclaration, une balise et ses attributs entre guillemets, ou du texte.
-  const motif =
-    /<!--[\s\S]*?-->|<![^>]*>|<\/?([a-zA-Z][^\s/>]*)(?:"[^"]*"|'[^']*'|[^"'>])*>|&(?:#\d+|#[xX][\da-fA-F]+|[a-zA-Z]\w*);|[\s\S]/g
-  for (let m = motif.exec(html); m; m = motif.exec(html)) {
-    const source = m[0]
-    const nom = m[1]?.toLowerCase()
-    if (nom === undefined) {
-      if (source.length > 1 && source.startsWith('<')) {
-        balise(source, false)
-        continue
-      }
-      const cadre = pile.at(-1)
-      unites.push({
-        source,
-        c: source.length > 1 ? caractereDe(source) : source,
-        francais: cadre !== undefined && cadre.francais && !cadre.exclu,
-      })
-      continue
-    }
-    balise(source, !EN_LIGNE.has(nom))
-    if (source.startsWith('</')) {
-      const ouverte = pile.findLastIndex((e) => e.nom === nom)
-      if (ouverte >= 0) pile.length = ouverte
-      continue
-    }
-    if (VIDES.has(nom) || source.endsWith('/>')) continue
-    const parent = pile.at(-1)
-    const lang = /\slang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(source)
-    pile.push({
-      nom,
-      exclu: (parent?.exclu ?? false) || EXCLUS.has(nom),
-      francais: lang
-        ? /^fr\b/i.test(lang[1] ?? lang[2] ?? lang[3] ?? '')
-        : (parent?.francais ?? false),
-    })
-    if (BRUTS.has(nom)) {
-      const fin = html.slice(motif.lastIndex).search(new RegExp(`</${nom}`, 'i'))
-      const brut =
-        fin < 0 ? html.slice(motif.lastIndex) : html.slice(motif.lastIndex, motif.lastIndex + fin)
-      balise(brut, false)
-      motif.lastIndex += brut.length
-    }
+/** Les caractères d'un texte, chacun avec sa place ; sans place si la source ne le redonne pas. */
+function caracteresDe(valeur: string, html: string, debut: number, fin: number): Caractere[] {
+  const lus: Caractere[] = []
+  for (const m of html.slice(debut, fin).matchAll(/&#?\w+;?|\r\n|[\s\S]/g)) {
+    const place = { debut: debut + m.index, fin: debut + m.index + m[0].length }
+    const decode = m[0].length > 1 && m[0].startsWith('&') ? decoder(m[0]) : m[0]
+    if (decode === m[0] && m[0].startsWith('&')) {
+      // Une esperluette sans entité : des caractères ordinaires.
+      for (let i = 0; i < m[0].length; i++)
+        lus.push({
+          c: m[0][i] as string,
+          francais: true,
+          place: { debut: place.debut + i, fin: place.debut + i + 1 },
+        })
+    } else if (decode.length === 1 || m[0] === '\r\n') {
+      lus.push({ c: m[0] === '\r\n' ? '\n' : decode, francais: true, place })
+    } else for (const c of decode.split('')) lus.push({ c, francais: true })
   }
-  return unites
+  const rendu = lus.map((l) => (l.c === '\r' ? '\n' : l.c)).join('')
+  return rendu === valeur ? lus : valeur.split('').map((c) => ({ c, francais: true }))
+}
+
+function lire(html: string): Caractere[] {
+  const suite: Caractere[] = []
+  const coupe = () => suite.push({ c: COUPURE, francais: false })
+  const parcourir = (noeud: Noeud, francais: boolean, code: boolean) => {
+    if (noeud.nodeName === '#text' && 'value' in noeud) {
+      const place = noeud.sourceCodeLocation
+      const lus = place
+        ? caracteresDe(noeud.value, html, place.startOffset, place.endOffset)
+        : noeud.value.split('').map((c) => ({ c, francais }))
+      for (const l of lus) suite.push({ ...l, francais: francais && !code })
+      return
+    }
+    if (!('childNodes' in noeud)) return
+    const element = 'tagName' in noeud ? (noeud as Element) : undefined
+    if (element && HORS_TEXTE.has(element.tagName)) return
+    const lang = element?.attrs.find((a) => a.name === 'lang' && !a.prefix)?.value
+    const enFrancais = lang === undefined ? francais : /^fr\b/i.test(lang)
+    const bloc = element && !EN_LIGNE.has(element.tagName)
+    if (bloc) coupe()
+    for (const enfant of noeud.childNodes)
+      parcourir(enfant, enFrancais, code || (element !== undefined && CODE.has(element.tagName)))
+    if (bloc) coupe()
+  }
+  parcourir(parse(html, { sourceCodeLocationInfo: true }), false, false)
+  return suite
 }
 
 export interface Correction {
@@ -115,33 +100,34 @@ export interface Correction {
 
 /** Pose les espaces insécables manquantes ; `html` est rendu tel quel s'il n'y en a aucune. */
 export function corrigerLesEspaces(html: string): Correction {
-  const unites = decouper(html)
-  // Les caractères affichés, sans les balises en ligne : chacun renvoie à son unité.
-  const texte = unites.filter((u) => u.c !== '')
+  const texte = lire(html)
+  const retouches: { debut: number; fin: number; par: string }[] = []
   let nombre = 0
+  const c = (i: number) => texte[i]?.c ?? COUPURE
 
   /** Remplace par une seule espace insécable les espaces ordinaires de `debut` à `fin` (exclue). */
   const poser = (debut: number, fin: number) => {
-    for (let i = debut; i < fin; i++) {
-      const u = texte[i] as Unite
-      u.source = i === debut ? INSECABLE : ''
-      u.c = INSECABLE
-    }
+    const espaces = texte.slice(debut, fin)
+    if (espaces.some((e) => e.place === undefined)) return
+    espaces.forEach((e, i) => {
+      if (e.place) retouches.push({ ...e.place, par: i === 0 ? INSECABLE : '' })
+      e.c = INSECABLE
+    })
     nombre++
   }
-  const c = (i: number) => texte[i]?.c ?? COUPURE
-  /** Le premier indice de la suite d'espaces ordinaires françaises qui finit juste avant `i`. */
-  const debutDesEspaces = (i: number) => {
-    let debut = i
-    while (texte[debut - 1]?.francais && ORDINAIRE.test(c(debut - 1))) debut--
-    return debut
+  const inserer = (position: number | undefined) => {
+    if (position === undefined) return
+    retouches.push({ debut: position, fin: position, par: INSECABLE })
+    nombre++
   }
+  const estEspace = (i: number) => texte[i]?.francais === true && ORDINAIRE.test(c(i))
 
   for (let i = 0; i < texte.length; i++) {
-    const u = texte[i] as Unite
-    if (!u.francais) continue
-    if (PONCTUATION.test(u.c) || u.c === '»') {
-      const debut = debutDesEspaces(i)
+    if (!texte[i]?.francais) continue
+    const signe = c(i)
+    if (PONCTUATION.test(signe) || signe === '»') {
+      let debut = i
+      while (estEspace(debut - 1)) debut--
       const avant = c(debut - 1)
       // Rien avant dans le bloc : il n'y a pas de mot à retenir.
       if (avant === COUPURE) continue
@@ -150,44 +136,37 @@ export function corrigerLesEspaces(html: string): Correction {
         continue
       }
       if (EST_INSECABLE.test(avant)) continue
-      if (u.c !== '»') {
+      if (signe !== '»') {
         if (PONCTUATION.test(avant)) continue
-        if (u.c === ':' && /\d/.test(avant) && /\d/.test(c(i + 1))) continue
+        if (signe === ':' && /\d/.test(avant) && /\d/.test(c(i + 1))) continue
         if (dansUneUrl(texte, i)) continue
       }
-      u.source = INSECABLE + u.source
-      nombre++
-    } else if (u.c === '«') {
+      inserer(texte[i]?.place?.debut)
+    } else if (signe === '«') {
       let fin = i + 1
-      while (texte[fin]?.francais && ORDINAIRE.test(c(fin))) fin++
+      while (estEspace(fin)) fin++
       if (c(fin) === COUPURE) continue
       if (fin > i + 1) poser(i + 1, fin)
-      else if (!EST_INSECABLE.test(c(fin))) {
-        u.source += INSECABLE
-        nombre++
-      }
+      else if (!EST_INSECABLE.test(c(fin))) inserer(texte[i]?.place?.fin)
     }
   }
 
   // Les nombres : entre les milliers, et avant l'unité. Mêmes motifs que la vérification 11.
-  const suite = texte.map((u) => (u.francais ? u.c : COUPURE)).join('')
   for (const motif of [MILLIERS, UNITE]) {
+    const suite = texte.map((t) => (t.francais ? t.c : COUPURE)).join('')
     for (const m of suite.matchAll(new RegExp(motif, 'gu'))) {
-      let dedans = false
       for (let i = m.index; i < m.index + m[0].length; i++) {
-        const u = texte[i] as Unite
-        if (!ORDINAIRE.test(u.c)) {
-          dedans = false
-          continue
-        }
-        u.source = dedans ? '' : INSECABLE
-        if (!dedans) nombre++
-        dedans = true
+        let fin = i
+        while (fin < m.index + m[0].length && ORDINAIRE.test(c(fin))) fin++
+        if (fin > i) poser(i, fin)
       }
     }
   }
 
-  return { html: nombre === 0 ? html : unites.map((u) => u.source).join(''), nombre }
+  let corrige = html
+  for (const { debut, fin, par } of retouches.sort((a, b) => b.debut - a.debut || b.fin - a.fin))
+    corrige = corrige.slice(0, debut) + par + corrige.slice(fin)
+  return { html: corrige, nombre }
 }
 
 /** « 1 800 » : un à trois chiffres, puis des groupes de trois, dont une espace est ordinaire. */
@@ -196,7 +175,7 @@ export const MILLIERS =
 /** « 40 % », « 300 k€ » : une espace ordinaire entre un nombre et un symbole. */
 export const UNITE = '\\d+[ \\t\\r\\n]+(?:[€$£%‰]|[kM]€|Md€|°C)'
 
-function dansUneUrl(texte: Unite[], i: number): boolean {
+function dansUneUrl(texte: Caractere[], i: number): boolean {
   const borne = (c: string | undefined) => c === undefined || c === COUPURE || /\s/.test(c)
   let debut = i
   let fin = i
@@ -204,7 +183,7 @@ function dansUneUrl(texte: Unite[], i: number): boolean {
   while (!borne(texte[fin]?.c)) fin++
   const mot = texte
     .slice(debut, fin)
-    .map((u) => u.c)
+    .map((t) => t.c)
     .join('')
   return /:\/\/|^www\./i.test(mot)
 }
