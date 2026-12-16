@@ -178,7 +178,7 @@ function ExemplePanneau() {
         description="Nantes, lead venu du salon"
         footer={<Button>Prendre rendez-vous</Button>}
         ongoingTask={
-          <section aria-label="Appel en cours" className="flex items-center gap-2">
+          <section aria-label="Appel en cours" className="flex flex-wrap items-center gap-2">
             <Status tone="success">En ligne</Status>
             <span className="ml-auto" />
             <Button variant="danger">Raccrocher</Button>
