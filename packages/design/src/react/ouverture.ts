@@ -27,18 +27,34 @@ export interface Ouverture {
   zones: RefObject<HTMLElement | null>[]
 }
 
+/** Les modales ouvertes, la dernière au-dessus : celle qui doit tenir le focus. */
+const modales: HTMLElement[] = []
+
+const focusPerdu = () => !document.activeElement || document.activeElement === document.body
+
 export function useOuverture({ conteneur, modal, initialFocus, zones }: Ouverture) {
   // Une seule fois par ouverture : le Composant n'est monté que tant qu'il est ouvert.
   useLayoutEffect(() => {
     const element = conteneur.current
     if (!element) return
     const declencheur =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null
+      !focusPerdu() && document.activeElement instanceof HTMLElement ? document.activeElement : null
     if (modal && element instanceof HTMLDialogElement && !element.open) element.showModal()
     const premier = zones
       .map((z) => z.current?.querySelector<HTMLElement>(FOCALISABLES))
       .find(Boolean)
     ;(initialFocus?.current ?? premier ?? element).focus()
+    // L'élément qui a le focus peut disparaître pendant que la modale reste ouverte (« Raccrocher »,
+    // quand l'appel se termine) : le navigateur rend alors le focus à une page inerte. La modale du
+    // dessus le reprend (#71).
+    const reprendre = () => {
+      if (focusPerdu()) modales.at(-1)?.focus()
+    }
+    const observateur = new MutationObserver(reprendre)
+    if (modal) {
+      modales.push(element)
+      observateur.observe(element, { childList: true, subtree: true })
+    }
     // Non modal, l'écran reste utilisable : choisir une autre ligne change la fiche sans la fermer.
     // Le focus revient au dernier élément quitté hors du Panneau, pas à celui de la première
     // ouverture (#68) ; à défaut (une Fenêtre fermée depuis), au précédent encore dans la page.
@@ -56,9 +72,14 @@ export function useOuverture({ conteneur, modal, initialFocus, zones }: Ouvertur
     return () => {
       document.removeEventListener('focusin', suivre)
       if (element instanceof HTMLDialogElement && element.open) element.close()
-      const actif = document.activeElement
-      const focusPerdu = !actif || actif === document.body || element.contains(actif)
-      if (focusPerdu) quittes.findLast((e) => e.isConnected)?.focus()
+      observateur.disconnect()
+      const place = modales.indexOf(element)
+      if (place >= 0) modales.splice(place, 1)
+      if (!focusPerdu() && !element.contains(document.activeElement)) return
+      const cible = quittes.findLast((e) => e.isConnected)
+      cible?.focus()
+      // Le déclencheur a disparu, ou il est derrière une modale restée ouverte : elle le reprend.
+      if (!cible || document.activeElement !== cible) modales.at(-1)?.focus()
     }
   }, [])
 }

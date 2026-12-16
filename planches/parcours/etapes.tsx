@@ -167,9 +167,17 @@ function ExempleFenetre() {
 
 function ExemplePanneau() {
   const [ouvert, setOuvert] = useState(false)
+  const [appel, setAppel] = useState(true)
   return (
     <>
-      <Button onClick={() => setOuvert(true)}>Ouvrir la fiche</Button>
+      <Button
+        onClick={() => {
+          setAppel(true)
+          setOuvert(true)
+        }}
+      >
+        Ouvrir la fiche
+      </Button>
       <Panel
         modal
         open={ouvert}
@@ -178,11 +186,15 @@ function ExemplePanneau() {
         description="Nantes, lead venu du salon"
         footer={<Button>Prendre rendez-vous</Button>}
         ongoingTask={
-          <section aria-label="Appel en cours" className="flex flex-wrap items-center gap-2">
-            <Status tone="success">En ligne</Status>
-            <span className="ml-auto" />
-            <Button variant="danger">Raccrocher</Button>
-          </section>
+          appel && (
+            <section aria-label="Appel en cours" className="flex flex-wrap items-center gap-2">
+              <Status tone="success">En ligne</Status>
+              <span className="ml-auto" />
+              <Button variant="danger" onClick={() => setAppel(false)}>
+                Raccrocher
+              </Button>
+            </section>
+          )
         }
       >
         <TextField label="Téléphone" type="tel" />
@@ -506,6 +518,11 @@ export const COMPOSANTS: Composant[] = [
       {
         geste: 'Tab jusqu’à « Raccrocher ».',
         attendu: 'La région « Appel en cours » est annoncée, puis « Raccrocher, bouton ».',
+      },
+      {
+        geste: 'Entrée.',
+        attendu:
+          'L’appel se termine : le lecteur revient au Panneau « Cabinet comptable », pas au début de la page.',
       },
       { geste: 'Échap.', attendu: '« Ouvrir la fiche, bouton » reprend le focus.' },
     ],
