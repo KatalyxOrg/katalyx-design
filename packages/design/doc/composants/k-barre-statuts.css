@@ -5,6 +5,13 @@
 .k-barre-statuts {
   margin: 0 0 var(--k-espace-4);
   break-inside: avoid;
+  /* Elle reste sur la page du début du Tableau qu'elle précède, ou de la fin de celui qu'elle suit. */
+  break-after: avoid;
+}
+
+.k-tableau + .k-barre-statuts {
+  break-before: avoid;
+  break-after: auto;
 }
 
 .k-barre-statuts:empty {
@@ -14,33 +21,41 @@
 .k-barre-statuts__barre {
   display: flex;
   gap: var(--k-espace-1);
-  height: var(--k-espace-3);
   margin: 0 0 var(--k-espace-2);
 }
 
 .k-barre-statuts__segment {
   flex: 1 1 0;
-  background: currentColor;
+  /* Un segment étroit garde la place de son nombre. */
+  min-width: max-content;
+  /* Sans marge latérale : la largeur reste proportionnelle au nombre. */
+  padding: var(--k-espace-1) 0;
+  text-align: center;
+  color: var(--k-fond);
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-serre);
+  font-variant-numeric: tabular-nums;
 }
 
 .k-barre-statuts__segment--succes {
-  color: var(--k-succes);
+  background: var(--k-succes);
 }
 
 .k-barre-statuts__segment--attention {
-  color: var(--k-attention);
+  background: var(--k-attention);
 }
 
 .k-barre-statuts__segment--info {
-  color: var(--k-info);
+  background: var(--k-info);
 }
 
 .k-barre-statuts__segment--erreur {
-  color: var(--k-erreur);
+  background: var(--k-erreur);
 }
 
 .k-barre-statuts__segment--neutre {
-  color: var(--k-texte-secondaire);
+  background: var(--k-texte-secondaire);
 }
 
 .k-barre-statuts__legende {

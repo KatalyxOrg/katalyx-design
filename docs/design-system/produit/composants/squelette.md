@@ -1,7 +1,7 @@
 ---
 nom: Squelette
 identifiant: [Skeleton]
-statut: Spécifiée
+statut: Prête
 resume: La place d'un contenu qui charge, immobile et masquée au lecteur d'écran.
 plateformes: [react]
 orange: —

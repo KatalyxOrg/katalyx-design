@@ -16,6 +16,8 @@ export interface EntreeDeLaPage {
   couverture: [number, number][]
   /** La liste fermée des mots interdits, en minuscules, apostrophe droite. */
   mots: string[]
+  /** Les motifs des nombres aux espaces ordinaires (`corriger.ts`) : milliers, puis unité. */
+  nombres: string[]
 }
 
 export interface SortieDeLaPage {
@@ -29,6 +31,7 @@ export async function verifierLaPage({
   familles,
   couverture,
   mots,
+  nombres,
 }: EntreeDeLaPage): Promise<SortieDeLaPage> {
   const fautes: Record<number, Faute[]> = {
     1: [],
@@ -139,25 +142,34 @@ export async function verifierLaPage({
       debords.push(`${page.scrollHeight - page.clientHeight} px en bas`)
     if (page.scrollWidth > page.clientWidth + 1)
       debords.push(`${page.scrollWidth - page.clientWidth} px à droite`)
-    let fautif: Element | undefined
-    for (const enfant of page.querySelectorAll('*')) {
+    const sort = (enfant: Element) => {
       const r = enfant.getBoundingClientRect()
-      if (r.width === 0 && r.height === 0) continue
-      if (
+      if (r.width === 0 && r.height === 0) return false
+      return (
         r.right > cadre.right + 1 ||
         r.bottom > cadre.bottom + 1 ||
         r.left < cadre.left - 1 ||
         r.top < cadre.top - 1
-      ) {
-        fautif = enfant
-        break
-      }
+      )
     }
+    // Le bloc à corriger, pas son conteneur : celui-ci ne sort que parce que son contenu en sort.
+    let fautif = [...page.querySelectorAll('*')].find(sort)
+    for (let dedans = fautif; dedans; ) {
+      dedans = [...dedans.children].find(
+        (e) => sort(e) && !getComputedStyle(e).display.startsWith('inline'),
+      )
+      if (dedans) fautif = dedans
+    }
+    const debutDuBloc = (fautif?.textContent ?? '').replace(/\s+/g, ' ').trim()
+    const citation =
+      debutDuBloc === ''
+        ? ''
+        : `, « ${debutDuBloc.slice(0, 50)}${debutDuBloc.length > 50 ? '…' : ''} »`
     if (debords.length > 0 || fautif)
       faute(
         3,
         'page-fixe-debordee',
-        `la page fixe n° ${i + 1} (${chemin(page)}) déborde${debords.length > 0 ? ` de ${debords.join(' et ')}` : ''}${fautif ? ` : ${chemin(fautif)} sort de la page` : ''}`,
+        `la page fixe n° ${i + 1} (${chemin(page)}) déborde${debords.length > 0 ? ` de ${debords.join(' et ')}` : ''}${fautif ? ` : ${chemin(fautif)} sort de la page${citation}` : ''}`,
       )
   })
 
@@ -332,6 +344,17 @@ export async function verifierLaPage({
   }
   for (const [bloc, { texte: valeur, francais: verifie }] of blocs) {
     if (!verifie) continue
+    // 11, suite. Les nombres, lus par bloc : deux cellules voisines ne forment pas un nombre.
+    for (const motif of nombres) {
+      for (const m of valeur.matchAll(new RegExp(motif, 'gu'))) {
+        if (!ordinaires.test(m[0])) continue
+        faute(
+          11,
+          'typographie-francaise',
+          `espace ordinaire dans « ${m[0].replace(/\s+/g, ' ')} », à remplacer par une espace insécable (U+00A0) : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
+        )
+      }
+    }
     const minuscule = valeur.toLowerCase().replace(/[’ʼ]/g, "'")
     for (const expression of mots) {
       const motif = new RegExp(

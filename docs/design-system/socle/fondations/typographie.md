@@ -1,6 +1,6 @@
 ---
 nom: Typographie
-statut: Spécifiée
+statut: Prête
 resume: Le couple typographique et la mono, une échelle de tailles unique pour tous les rendus, les interlignes, les graisses et le crénage.
 ---
 

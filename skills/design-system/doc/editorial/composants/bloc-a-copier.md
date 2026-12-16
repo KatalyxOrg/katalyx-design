@@ -1,7 +1,7 @@
 ---
 nom: Bloc à copier
 identifiant: [k-code]
-statut: Spécifiée
+statut: Prête
 resume: Un code, une commande ou un message prêt à copier, avec un bouton « Copier » à l'écran que l'impression retire.
 rendus: [écran, A4]
 orange: —
@@ -37,7 +37,7 @@ Donner au lecteur un texte à reprendre tel quel : une commande, un extrait de c
 ## Impression
 
 - Le bouton est retiré (`display: none` en `@media print`) : l'impression se dégrade sans rien perdre du contenu.
-- Le bloc ne se coupe pas : `break-inside: avoid`. Un code plus long qu'une demi-page A4 va en annexe.
+- Le bloc peut se couper entre deux pages, avec au moins trois lignes d'un paragraphe de chaque côté (`orphans`, `widows`) ; il garde ses marges intérieures des deux côtés (`box-decoration-break: clone`). Il ne laisse donc plus un grand blanc en bas de page (#41). Son en-tête ne se sépare pas du contenu. Un code plus long qu'une demi-page A4 va en annexe.
 - Les lignes longues passent à la ligne (`white-space: pre-wrap`), rien n'est coupé au bord de la page.
 
 ## Rédaction

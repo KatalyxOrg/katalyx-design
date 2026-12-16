@@ -1,7 +1,7 @@
 ---
 nom: Encadré
 identifiant: [k-encadre]
-statut: Spécifiée
+statut: Prête
 resume: Une remarque à part, sur le fond discret, sans filet ni pastel ; repliable à l'écran, toujours dépliée à l'impression.
 rendus: [écran, A4]
 orange: —
@@ -36,8 +36,8 @@ Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, 
 
 ## Impression
 
-- Un Encadré ne se coupe jamais : `break-inside: avoid`.
-- Un Encadré plus haut qu'une demi-page A4 se découpe ou passe au texte courant.
+- Un Encadré peut se couper entre deux pages, avec au moins trois lignes d'un paragraphe de chaque côté (`orphans`, `widows`) ; il garde ses marges intérieures des deux côtés (`box-decoration-break: clone`). Il ne laisse donc plus un grand blanc en bas de page (#41). Son titre ne se sépare pas de la suite, ni son dernier bloc de ce qui le précède.
+- Un Encadré plus haut qu'une demi-page A4 passe au texte courant.
 - Replié à l'écran, déplié sur le papier.
 
 ## Rédaction

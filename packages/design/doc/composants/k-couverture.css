@@ -55,6 +55,15 @@
   color: var(--k-sur-aplat);
 }
 
+.k-couverture > .k-surtitre {
+  margin-top: auto;
+}
+
+/* Précédé d'un Surtitre, le titre le suit : c'est le Surtitre que la marge pousse en bas. */
+.k-couverture > .k-surtitre + .k-couverture__titre {
+  margin-top: 0;
+}
+
 .k-couverture__chapo {
   max-width: 36em;
   margin: var(--k-espace-5) 0 0;

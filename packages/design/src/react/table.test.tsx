@@ -1,11 +1,14 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { violationsAxe } from './essai.tsx'
 import {
+  Button,
   DefinitionList,
+  Menu,
   Pagination,
+  Panel,
   Status,
   Table,
   type TableColumn,
@@ -456,5 +459,74 @@ describe('Liste de définitions', () => {
       </>,
     )
     expect(await violationsAxe()).toEqual([])
+  })
+})
+
+describe('Table : le focus d’une ligne cliquée (#68)', () => {
+  function ListeEtFiche() {
+    const [ouvert, setOuvert] = useState<string | null>(null)
+    return (
+      <>
+        <Liste ouvrir={(l) => setOuvert(l.id)} active={ouvert} />
+        <Panel modal open={ouvert !== null} onOpenChange={() => setOuvert(null)} title="La fiche" />
+      </>
+    )
+  }
+
+  it('fiche toujours ouverte : Fermer rend le focus à la dernière ligne choisie', async () => {
+    function ListeEtFicheACote() {
+      const [ouvert, setOuvert] = useState<string | null>(null)
+      return (
+        <>
+          <Liste ouvrir={(l) => setOuvert(l.id)} active={ouvert} />
+          <Panel open={ouvert !== null} onOpenChange={() => setOuvert(null)} title="La fiche" />
+        </>
+      )
+    }
+    render(<ListeEtFicheACote />)
+    await userEvent.click(screen.getByRole('cell', { name: 'Rennes' }))
+    await userEvent.click(screen.getByRole('cell', { name: 'Nantes' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Fermer' }))
+    expect(screen.queryByRole('complementary')).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cabinet comptable' }))
+  })
+
+  it('un Menu ouvert depuis la fiche ne devient pas le déclencheur', async () => {
+    function ListeEtFicheAMenu() {
+      const [ouvert, setOuvert] = useState<string | null>(null)
+      return (
+        <>
+          <Liste ouvrir={(l) => setOuvert(l.id)} active={ouvert} />
+          <Panel open={ouvert !== null} onOpenChange={() => setOuvert(null)} title="La fiche">
+            <Menu
+              trigger={<Button>Actions</Button>}
+              items={[{ label: 'Renommer', onSelect: () => {} }]}
+            />
+          </Panel>
+        </>
+      )
+    }
+    render(<ListeEtFicheAMenu />)
+    await userEvent.click(screen.getByRole('cell', { name: 'Rennes' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
+    const ligne = await screen.findByRole('menuitem', { name: 'Renommer' })
+    // Le Menu a le focus et il est encore dans la page quand la fiche se ferme.
+    ligne.focus()
+    screen.getByRole('button', { name: 'Fermer', hidden: true }).focus()
+    screen.getByRole('button', { name: 'Fermer', hidden: true }).click()
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Atelier de menuiserie', hidden: true }),
+      ),
+    )
+  })
+
+  it('un clic sur une cellule donne le focus à la ligne, que le Panneau lui rend', async () => {
+    render(<ListeEtFiche />)
+    await userEvent.click(screen.getByRole('cell', { name: 'Nantes' }))
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cabinet comptable' }))
   })
 })

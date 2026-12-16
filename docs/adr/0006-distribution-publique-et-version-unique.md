@@ -35,4 +35,4 @@ Décidé au ticket [Distribution : comment chaque Support consomme le design sys
 - `katalyx-doc` entre dans ce dépôt (`skills/katalyx-doc/`). La chaîne écrit le CSS Éditorial, les polices et les logos dans ses assets. Il s'installe globalement et suit la dernière version : un document est figé une fois produit. Il embarque sa propre copie testée du Floor du Socle et d'Éditorial, pour ne pas dépendre d'un skill `design-system` installé à côté.
 - Les polices sont fournies dans chaque livraison, en woff2 variables pour le web et en instances statiques pour l'impression et pour Flutter. Plus aucun Support ne les charge depuis Google Fonts au moment de l'exécution.
 - Les sorties générées sont versionnées dans git et couvertes par un test de dérive : paquet npm, paquet Dart, assets des skills, copie de la doc.
-- katalyx-nextjs-starter dépend de `@katalyx/design` et embarque le skill épinglé : tout nouveau SaaS naît dans le design system.
+- Le futur starter dépendra de `@katalyx/design` et embarquera le skill épinglé : tout nouveau SaaS naîtra dans le design system. katalyx-nextjs-starter est archivé sans avoir migré (ADR 0007).

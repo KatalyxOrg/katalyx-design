@@ -1,6 +1,6 @@
 ---
 nom: Icônes
-statut: Spécifiée
+statut: Prête
 resume: Lucide comme seul jeu d'icônes, son trait, ses trois tailles, et quand une icône a le droit d'être là.
 ---
 

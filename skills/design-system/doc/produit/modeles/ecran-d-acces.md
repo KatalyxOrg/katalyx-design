@@ -1,7 +1,7 @@
 ---
 nom: Écran d'accès
 orange: —
-statut: Spécifiée
+statut: Prête
 resume: Connexion, inscription, invitation et consentement, centrés sur le fond, hors de l'Enveloppe.
 ---
 

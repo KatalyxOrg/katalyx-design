@@ -1,7 +1,7 @@
 ---
 nom: Phrase-clé
 identifiant: [k-phrase]
-statut: Spécifiée
+statut: Prête
 resume: Le document dit en une phrase, sous un trait d'encre, à lire avant tout le reste.
 rendus: [écran, A4, diapo]
 orange: —

@@ -37,6 +37,10 @@
   font-weight: var(--k-graisse-grasse);
 }
 
+.k-frise__contenu > .k-puces {
+  margin: var(--k-espace-2) 0 0;
+}
+
 /* La piste, puis la barre, dans la troisième colonne : la barre commence à son début, pour sa durée. */
 .k-frise__etape::before,
 .k-frise__etape::after {
@@ -45,6 +49,13 @@
   grid-row: 1;
   align-self: center;
   height: var(--k-espace-3);
+}
+
+/* Une étape qui porte une liste est haute : la barre reste en face de son intitulé. */
+.k-frise__etape:has(.k-puces)::before,
+.k-frise__etape:has(.k-puces)::after {
+  align-self: start;
+  margin-top: calc((1lh - var(--k-espace-3)) / 2);
 }
 
 .k-frise__etape::before {

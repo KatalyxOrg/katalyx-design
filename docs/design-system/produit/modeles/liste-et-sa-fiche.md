@@ -1,7 +1,7 @@
 ---
 nom: Liste et sa fiche
 orange: —
-statut: Spécifiée
+statut: Prête
 resume: Une liste dense filtrée par ses statuts, et la fiche de la ligne choisie dans un Panneau, modal ou toujours ouvert.
 ---
 
@@ -33,7 +33,7 @@ Le paquet ne livre aucun code de Modèle : la liste, ses données et ses actions
 - De haut en bas : l'En-tête de page, les Compteurs, puis la Table et sa Pagination.
 - **Fiche en Panneau modal** : le Panneau (620 px au plus) sur le voile, collé au bord droit.
 - **Fiche toujours ouverte** : une grille de deux colonnes, la Table (qui perd ses colonnes secondaires) et le Panneau non modal (360 px), collé en haut au défilement.
-- **Mobile** : la fiche toujours ouverte n'existe pas ; la fiche s'ouvre en Panneau modal pleine largeur.
+- **Mobile** : la fiche toujours ouverte n'existe pas ; la fiche s'ouvre en Panneau modal pleine largeur. Une barre de tâche en cours (un appel) passe alors dans le Panneau (`ongoingTask`).
 
 ## Comportement
 

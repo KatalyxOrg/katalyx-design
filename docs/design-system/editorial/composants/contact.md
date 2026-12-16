@@ -1,7 +1,7 @@
 ---
 nom: Contact
 identifiant: [k-contact]
-statut: Spécifiée
+statut: Prête
 resume: À qui écrire, et comment, à la fin d'un document ou d'une diapositive.
 rendus: [écran, A4, diapo]
 orange: —

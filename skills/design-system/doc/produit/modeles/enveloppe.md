@@ -1,7 +1,7 @@
 ---
 nom: Enveloppe
 orange: —
-statut: Spécifiée
+statut: Prête
 resume: La coquille de tout Support Produit, la Barre latérale en Aplat à gauche et la page à droite.
 ---
 

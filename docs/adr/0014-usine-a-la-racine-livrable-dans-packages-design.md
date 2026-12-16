@@ -27,7 +27,7 @@ Décidé au ticket [Organisation du dépôt et de ses paquets](https://github.co
 - **Le `@source` est porté par le paquet** (précision de l'ADR 0008) : dans Tailwind v4, le chemin d'un `@source` se lit par rapport à la feuille qui le contient. Un Support n'écrit donc plus que `@import "@katalyx/design/tailwind.css"`. À vérifier sur le Pilote parkour.
 - **Le logo des e-mails** est servi par jsDelivr, épinglé à la version du paquet. Il est donc disponible dès la première `0.x`, sans infrastructure. La fonction accepte une URL en paramètre pour qu'un Support puisse la surcharger.
 - **Lucide** reste une peer dependency de `react` seulement (ADR 0008, 0012). Le paquet ne redistribue aucune icône : les Supports Éditoriaux prennent Lucide directement.
-- **La commande `katalyx-doc`** dépend de `playwright-core`, dépendance normale épinglée exactement. `pdffonts` (poppler) reste un outil système : la commande échoue en donnant la commande d'installation s'il manque.
+- **La commande `katalyx-doc`** dépend de `playwright-core`, dépendance normale épinglée exactement, et de `parse5`, qui lit la source pour `--corriger`. `pdffonts` (poppler) reste un outil système : la commande échoue en donnant la commande d'installation s'il manque.
 - **La CI** (GitHub Actions) :
   - `verifier`, sur chaque PR et sur `main` : typecheck, Vitest, test de dérive, tests de la doc, et rendu vérifié des exemples de chaque Forme avec la commande du workspace ;
   - `publier`, sur un tag `vX.Y.Z` : il relance `verifier`, contrôle que le tag correspond à la version du paquet, publie sur npmjs (`next` en `0.x`, `latest` à partir de la v1) en trusted publishing OIDC avec provenance, et crée la Release. La première `0.0.x` est publiée à la main, puis le paquet est relié au workflow.

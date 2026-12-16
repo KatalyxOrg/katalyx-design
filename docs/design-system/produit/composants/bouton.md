@@ -80,7 +80,7 @@ En sombre, seules les variables changent : `sur-accent` reste l'encre sur l'oran
 | Tab | atteint le Bouton (même en chargement) |
 | Entrée, Espace | déclenche l'action |
 
-Le passage au lecteur d'écran (VoiceOver ou NVDA) est exigé pour que la Fiche passe Prête.
+Le passage au lecteur d'écran (VoiceOver, NVDA ou Orca) est exigé pour que la Fiche passe Prête.
 
 ## À faire / À éviter
 

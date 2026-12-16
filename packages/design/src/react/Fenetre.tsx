@@ -29,6 +29,8 @@ export interface FenetreProps {
   titre: string
   /** L'en-tête est séparé du corps par un filet (le Panneau). */
   enTeteSepare?: boolean
+  /** Sous le pied, une tâche en cours gardée utilisable (le Panneau modal) ; jamais le focus initial. */
+  tacheEnCours?: ReactNode
 }
 
 export function Fenetre({
@@ -44,6 +46,7 @@ export function Fenetre({
   forme,
   titre,
   enTeteSepare = false,
+  tacheEnCours,
 }: FenetreProps) {
   const id = useId()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -119,6 +122,14 @@ export function Fenetre({
           className="flex flex-wrap items-center justify-end gap-2 border-t border-solid border-trait px-5 py-4"
         >
           {footer}
+        </div>
+      )}
+      {tacheEnCours && (
+        <div
+          data-k-tache-en-cours=""
+          className="shrink-0 border-t border-solid border-trait px-5 py-4"
+        >
+          {tacheEnCours}
         </div>
       )}
     </dialog>

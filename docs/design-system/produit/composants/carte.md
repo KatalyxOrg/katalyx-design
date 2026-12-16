@@ -1,7 +1,7 @@
 ---
 nom: Carte
 identifiant: [Card]
-statut: Spécifiée
+statut: Prête
 resume: Un conteneur seul, un trait, le rayon et un retrait, sans ombre ni en-tête imposé.
 plateformes: [react]
 orange: —

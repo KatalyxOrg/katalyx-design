@@ -63,3 +63,12 @@ La chaîne ajoute deux vérifications Floor sur le texte du DOM, avant l'impress
 Le texte dans `<code>`, `<pre>` et dans un élément dont la `lang` n'est pas `fr` en est exclu : le Floor n'admet aucune Levée, et une citation ou du code ne doivent pas bloquer le rendu.
 
 Décidé au ticket [Garde-fous dans les Supports](https://github.com/KatalyxOrg/katalyx-design/issues/15) (ADR 0015).
+
+## Amendement : des refus qui aident à corriger
+
+Le mémo de preuve du Pilote a levé 95 fautes d'espace au premier rendu, et un refus ne montrait rien ([#39](https://github.com/KatalyxOrg/katalyx-design/issues/39)). Les vérifications restent Floor et sans contournement.
+
+- **Un refus écrit un aperçu** dans le sous-dossier `apercu-refuse/` du livrable, avec un bandeau « Aperçu refusé » sur chaque page. Le livrable précédent n'est pas touché, et le premier rendu accepté retire l'aperçu.
+- **`--corriger` pose les espaces insécables dans la source**, avant le rendu. C'est la seule option qui la modifie, et elle ne corrige que ce qui se corrige sans jugement : ni guillemet droit, ni point médian, ni mot interdit.
+- **La vérification 11 refuse aussi un nombre aux espaces ordinaires** : entre les milliers et avant un symbole (« 1 800 € », « 40 % »).
+- **La vérification 3 nomme le bloc qui déborde**, et non son conteneur.

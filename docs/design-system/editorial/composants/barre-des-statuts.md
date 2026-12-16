@@ -1,7 +1,7 @@
 ---
 nom: Barre des statuts
 identifiant: [k-barre-statuts]
-statut: Spécifiée
+statut: Prête
 resume: La répartition des Statuts d'un Tableau, en une barre et sa légende, calculée à partir du Tableau qu'elle résume.
 rendus: [écran, A4, diapo]
 orange: —
@@ -22,7 +22,7 @@ Montrer d'un coup d'œil combien de faits sont connus, supposés ou à vérifier
 
 - `k-barre-statuts` : le conteneur, vide dans la source, qui nomme son Tableau par `data-k-tableau="<id>"`.
 - `k-barre-statuts__barre` : la barre, un segment par état, masquée au lecteur d'écran (`aria-hidden`).
-- `k-barre-statuts__segment` : un segment, de largeur proportionnelle au nombre de Statuts de son état, avec la variante de l'état (`--succes`, `--attention`, `--info`, `--erreur`, `--neutre`).
+- `k-barre-statuts__segment` : un segment, de largeur proportionnelle au nombre de Statuts de son état, avec la variante de l'état (`--succes`, `--attention`, `--info`, `--erreur`, `--neutre`). Il porte son nombre, en `fond` sur la couleur de l'état, dans l'ordre de la légende : les segments se distinguent encore en noir et blanc (#41).
 - `k-barre-statuts__legende` : la légende, une liste de [Statuts](statut.md) suivis de leur nombre (`k-barre-statuts__compte`).
 
 ## Variantes
@@ -38,7 +38,7 @@ Aucune. Les variantes des segments suivent celles des Statuts du Tableau.
 ## Impression
 
 - La barre et sa légende ne se coupent jamais : `break-inside: avoid`.
-- La placer avant le Tableau pour qu'elle reste sur la même page que son début.
+- Posée juste avant son Tableau, elle reste sur la page de son début (`break-after: avoid`) ; posée juste après, sur celle de sa fin.
 
 ## Rédaction
 
@@ -61,7 +61,7 @@ Aucune. Les variantes des segments suivent celles des Statuts du Tableau.
 
 ## Jetons consommés
 
-`succes`, `attention`, `info`, `erreur`, `texte-secondaire`, `graisse-grasse`, `taille-legende-a4`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
+`succes`, `attention`, `info`, `erreur`, `texte-secondaire`, `fond`, `graisse-grasse`, `interligne-serre`, `taille-legende-a4`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
 
 ## Balisage
 
@@ -74,8 +74,8 @@ La source ne contient que le conteneur ; le reste est écrit par le JavaScript d
 <!-- Ce que le JavaScript écrit dans le conteneur : -->
 <div class="k-barre-statuts" data-k-tableau="faits">
   <div class="k-barre-statuts__barre" aria-hidden="true">
-    <span class="k-barre-statuts__segment k-barre-statuts__segment--succes" style="flex-grow: 3"></span>
-    <span class="k-barre-statuts__segment k-barre-statuts__segment--attention" style="flex-grow: 1"></span>
+    <span class="k-barre-statuts__segment k-barre-statuts__segment--succes" style="flex-grow: 3">3</span>
+    <span class="k-barre-statuts__segment k-barre-statuts__segment--attention" style="flex-grow: 1">1</span>
   </div>
   <ul class="k-barre-statuts__legende">
     <li><span class="k-statut k-statut--succes">Connu</span> <span class="k-barre-statuts__compte">3</span></li>

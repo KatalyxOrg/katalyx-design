@@ -1,18 +1,29 @@
 // Le rendu d'un document Éditorial (ADR 0010, 0014) : un HTML autonome en entrée ; en sortie, le
 // HTML livré (feuille du paquet injectée, polices embarquées), son PDF, le nombre de pages et le
-// résultat des douze vérifications Floor. Rien n'est écrit tant qu'une vérification échoue : le
-// livrable précédent est conservé (récit 40), et la source n'est jamais modifiée.
+// résultat des douze vérifications Floor. Le livrable n'est pas écrit tant qu'une vérification
+// échoue : le précédent est conservé (récit 40), et un aperçu marqué « refusé » s'écrit dans
+// `apercu-refuse/`, pour voir ce qui ne va pas (#39). La source n'est modifiée que par `corriger`.
 //
 // Deux passages dans Chrome, piloté par Playwright :
 // 1. le document, polices servies par le routage, donne son titre, son format et les polices qu'il
 //    emploie (à l'écran comme à l'impression) : seules celles-là sont embarquées dans le HTML livré ;
 // 2. le HTML livré, sans aucun accès au réseau, est vérifié à l'écran puis en média `print`, puis
 //    imprimé dans un fichier temporaire que poppler vérifie avant qu'il remplace le livrable.
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, type CDPSession, chromium, type Page } from 'playwright-core'
 import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
+import { corrigerLesEspaces, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
 import { verifierLaPage } from './page.ts'
@@ -42,6 +53,8 @@ const DELAI_MS = 60_000
 export interface Options {
   /** Le dossier du livrable ; par défaut `livrable/`, à côté de la source. */
   sortie?: string
+  /** Pose d'abord dans la source les espaces insécables qui manquent. */
+  corriger?: boolean
 }
 
 export interface Rendu {
@@ -53,6 +66,10 @@ export interface Rendu {
   pages?: number
   html?: string
   pdf?: string
+  /** Le rendu refusé, marqué comme tel, à regarder et jamais à livrer. */
+  apercu?: { html: string; pdf: string }
+  /** Les espaces insécables posées dans la source par `corriger`. */
+  corrections?: number
 }
 
 const echec = (erreur: string): Rendu => ({ ok: false, erreur, verifications: bilan(new Map()) })
@@ -132,6 +149,7 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
     familles: FAMILLES,
     couverture: lireCouverture(POLICES),
     mots: MOTS_INTERDITS,
+    nombres: [MILLIERS, UNITE],
   })
   const employees = await policesEmployees(
     cdp,
@@ -139,6 +157,29 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
     famillesEmployables(POLICES),
   )
   return { dansLaPage, employees }
+}
+
+/** Les aperçus refusés ont leur dossier : aucun nom de livrable ne peut tomber sur l'un d'eux. */
+const DOSSIER_DES_APERCUS = 'apercu-refuse'
+
+/** Le bandeau d'un aperçu refusé, répété sur chaque page du PDF (`position: fixed`). */
+const BANDEAU = `<div data-k-apercu-refuse style="position: fixed; z-index: 2147483647; top: 0; left: 0; right: 0; padding: 4px 8px; background: var(--k-erreur); color: var(--k-fond); font: 700 12px/1.4 var(--k-police-texte); text-align: center">Aperçu refusé par katalyx-doc, à ne pas diffuser</div>`
+
+const OPTIONS_DU_PDF = {
+  preferCSSPageSize: true,
+  printBackground: true,
+  tagged: true,
+  outline: true,
+  displayHeaderFooter: false,
+} as const
+
+/** Retire l'aperçu d'un refus passé, reconnu à son bandeau, et le dossier s'il ne reste rien. */
+function retirerLApercu(apercu: { html: string; pdf: string }) {
+  if (!existsSync(apercu.html)) return
+  if (!readFileSync(apercu.html, 'utf8').includes('data-k-apercu-refuse')) return
+  for (const f of [apercu.html, apercu.pdf]) rmSync(f, { force: true })
+  const dossier = dirname(apercu.html)
+  if (readdirSync(dossier).length === 0) rmdirSync(dossier)
 }
 
 const sansDoublon = (fautes: Faute[]) => [
@@ -152,15 +193,31 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
   const sortie = resolve(options.sortie ?? join(dirname(chemin), 'livrable'))
   const cibleHtml = join(sortie, `${nom}.html`)
   const ciblePdf = join(sortie, `${nom}.pdf`)
+  const apercu = {
+    html: join(sortie, DOSSIER_DES_APERCUS, `${nom}.html`),
+    pdf: join(sortie, DOSSIER_DES_APERCUS, `${nom}.pdf`),
+  }
   if (cibleHtml === chemin)
     return echec(
       `le HTML livré remplacerait la source ${source} : choisissez un autre dossier de sortie`,
     )
 
+  if (apercu.html === chemin)
+    return echec(
+      `l’aperçu d’un refus remplacerait la source ${source} : choisissez un autre dossier de sortie`,
+    )
+
   const manque = outilsManquants()
   if (manque) return echec(manque)
 
-  const texte = readFileSync(chemin, 'utf8')
+  let texte = readFileSync(chemin, 'utf8')
+  let corrections: number | undefined
+  if (options.corriger) {
+    const corrige = corrigerLesEspaces(texte)
+    corrections = corrige.nombre
+    texte = corrige.html
+    if (corrections > 0) writeFileSync(chemin, texte)
+  }
   const editorial = readFileSync(join(PAQUET, 'editorial.css'), 'utf8')
   if (injecter(texte, '') === undefined)
     return echec('le document n’a pas de <head> : katalyx-doc y injecte la feuille du paquet')
@@ -250,32 +307,51 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
         } : le document doit tout contenir (image en data URI, SVG en ligne, aucune police ni feuille externe)`,
       })),
     )
+
+    mkdirSync(sortie, { recursive: true })
+    /** Le rendu refusé : le même document, son bandeau, et un nom qui ne se confond pas. */
+    const ecrireLApercu = async () => {
+      mkdirSync(dirname(apercu.html), { recursive: true })
+      await page.evaluate((bandeau) => {
+        document.body.insertAdjacentHTML('beforeend', bandeau)
+      }, BANDEAU)
+      await page.pdf({ path: apercu.pdf, ...OPTIONS_DU_PDF })
+      const fin = livre.toLowerCase().lastIndexOf('</body>')
+      writeFileSync(
+        apercu.html,
+        fin < 0 ? livre + BANDEAU : livre.slice(0, fin) + BANDEAU + livre.slice(fin),
+      )
+      return apercu
+    }
     if ([...fautes.values()].some((f) => f.length > 0))
-      return { ok: false, verifications: bilan(fautes) }
+      return {
+        ok: false,
+        verifications: bilan(fautes),
+        apercu: await ecrireLApercu(),
+        corrections,
+      }
 
     // L'impression, dans un fichier temporaire du dossier de sortie, puis la vérification du PDF.
-    mkdirSync(sortie, { recursive: true })
     const pdfTemporaire = join(sortie, `.${nom}.pdf.${process.pid}.tmp`)
     const htmlTemporaire = join(sortie, `.${nom}.html.${process.pid}.tmp`)
     temporaires.push(pdfTemporaire, htmlTemporaire)
     await page.pdf({
       path: pdfTemporaire,
-      preferCSSPageSize: true,
-      printBackground: true,
-      tagged: true,
-      outline: true,
-      displayHeaderFooter: false,
+      ...OPTIONS_DU_PDF,
     })
     fautes.set(7, verifierLesPolicesDuPdf(pdfTemporaire, nomsDesInstances(POLICES)))
     const { pages, fautes: format8 } = verifierLeFormat(pdfTemporaire, format)
     fautes.set(8, format8)
     const verifications = bilan(fautes)
-    if (verifications.some((v) => v.etat === 'echec')) return { ok: false, verifications, pages }
+    if (verifications.some((v) => v.etat === 'echec'))
+      return { ok: false, verifications, pages, apercu: await ecrireLApercu(), corrections }
 
     writeFileSync(htmlTemporaire, livre)
     renameSync(pdfTemporaire, ciblePdf)
     renameSync(htmlTemporaire, cibleHtml)
-    return { ok: true, verifications, pages, html: cibleHtml, pdf: ciblePdf }
+    // L'aperçu d'un refus précédent n'a plus lieu d'être.
+    retirerLApercu(apercu)
+    return { ok: true, verifications, pages, html: cibleHtml, pdf: ciblePdf, corrections }
   } finally {
     for (const t of temporaires) rmSync(t, { force: true })
     await navigateur.close()

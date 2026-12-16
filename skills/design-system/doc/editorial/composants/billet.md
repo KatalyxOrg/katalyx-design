@@ -1,8 +1,8 @@
 ---
 nom: Billet
 identifiant: [k-billet]
-statut: Spécifiée
-resume: Le prix d'une proposition ou d'un devis, en aplat orange, pour le trouver sans chercher.
+statut: Prête
+resume: Le prix que Katalyx propose, en aplat orange, pour le trouver sans chercher.
 rendus: [écran, A4]
 orange: chiffre
 lies: [Chiffres clés, Comparaison]
@@ -12,7 +12,7 @@ lies: [Chiffres clés, Comparaison]
 
 ## Usage
 
-Donner le prix d'une proposition ou d'un devis, une fois par document (récit 53). Le Billet est l'un des deux seuls endroits où l'orange est un fond, avec le chiffre décisif des [Chiffres clés](chiffres-cles.md) : il signale ce que le lecteur cherche en premier.
+Donner le prix que Katalyx propose, une fois par document (récit 53) : celui d'une proposition, d'un devis, ou de la mission que recommande un mémo d'avant-vente (#40). Un document qui affiche plusieurs prix les met dans un [Tableau](tableau.md). Le Billet est l'un des deux seuls endroits où l'orange est un fond, avec le chiffre décisif des [Chiffres clés](chiffres-cles.md) : il signale ce que le lecteur cherche en premier.
 
 - Le Billet ne porte qu'un prix : une durée, un nombre de participants ou une échéance vont dans les Chiffres clés.
 - Le détail du prix (lignes, quantités, total) va dans un [Tableau](tableau.md), dont le Billet reprend le total.
@@ -43,7 +43,7 @@ Aucune interactivité.
 ## Rédaction
 
 - **Règle** · Reflex · relecture : le prix s'écrit avec son unité et sa base (« 1 750 € HT »), avec une espace insécable entre le nombre et l'unité et entre les milliers.
-- **Règle** · Floor · relecture `rien-d-invente` : le prix est celui de la proposition, calculé et vérifiable dans le Tableau qui le détaille ; jamais une valeur plausible.
+- **Règle** · Floor · relecture `rien-d-invente` : le prix est celui que Katalyx propose, calculé et vérifiable dans le Tableau qui le détaille ; jamais une valeur plausible.
 
 ## Accessibilité
 
@@ -53,8 +53,8 @@ Aucune interactivité.
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture `billet-hors-prix` : réserver le Billet au prix de la proposition, une fois par document.
-- **À éviter** · Floor · relecture `billet-hors-prix` : mettre en Billet une durée, un nombre de jours ou un gain estimé.
+- **À faire** · Floor · relecture `billet-hors-prix` : réserver le Billet au prix que Katalyx propose, une fois par document.
+- **À éviter** · Floor · relecture `billet-hors-prix` : mettre en Billet une durée, un nombre de jours, un gain ou un budget estimé.
 - **À faire** · Reflex · relecture : reprendre dans le Billet le total du Tableau qui détaille le prix.
 - **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir le Billet ou y découper des encoches de ticket.
 - **À éviter** · Floor · test `texte-sur-orange` : poser un texte blanc sur l’orange du Billet.

@@ -1,11 +1,11 @@
 ---
 nom: Couverture
 identifiant: [k-couverture]
-statut: Spécifiée
+statut: Prête
 resume: L'aplat d'encre de la première page, avec le logo, la mention de diffusion, le titre, le chapo et le X géant pour Temps fort.
 rendus: [écran, A4]
 orange: —
-lies: [Mention de diffusion, Métadonnées, Chiffres clés]
+lies: [Mention de diffusion, Métadonnées, Chiffres clés, Surtitre]
 ---
 
 # Couverture
@@ -24,6 +24,7 @@ Ouvrir un document long (mémo d'analyse, proposition, rapport) par un aplat d'e
 - `k-couverture::before` : le X géant, le symbole blanc du logo à 150 % de la hauteur de l'aplat, ton sur ton (opacité 0,075), débordant en bas à droite et coupé par l'aplat. Il est posé par la feuille du paquet, jamais par l'auteur.
 - `k-couverture__haut` : la ligne du haut, le logo à gauche, la [Mention de diffusion](mention-de-diffusion.md) à droite.
 - `k-couverture__logo` : le logotype blanc, 140 px de large (`logo-largeur`).
+- [Surtitre](surtitre.md) (facultatif) : la Forme ou le sujet du document (« Mémo d'analyse »), juste au-dessus du titre.
 - `k-couverture__titre` : le titre du document, un `h1`, en extra-grasse, au corps du titre de Couverture du rendu (56 px en A4, 44 px à l'écran), crénage d'affiche.
 - `k-couverture__chapo` : une ou deux phrases sous le titre, en `sur-aplat-secondaire`.
 

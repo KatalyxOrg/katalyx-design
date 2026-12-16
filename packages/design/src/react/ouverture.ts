@@ -13,6 +13,9 @@ const FOCALISABLES = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
+/** Les flottants de Base UI, leurs gardes de focus, et les annonces de sonner. */
+const FLOTTANTS = '[data-base-ui-portal], [data-base-ui-focus-guard], [data-sonner-toaster]'
+
 export interface Ouverture {
   /** Le `<dialog>` ou l'`<aside>` ouvert. */
   conteneur: RefObject<HTMLElement | null>
@@ -36,11 +39,26 @@ export function useOuverture({ conteneur, modal, initialFocus, zones }: Ouvertur
       .map((z) => z.current?.querySelector<HTMLElement>(FOCALISABLES))
       .find(Boolean)
     ;(initialFocus?.current ?? premier ?? element).focus()
+    // Non modal, l'écran reste utilisable : choisir une autre ligne change la fiche sans la fermer.
+    // Le focus revient au dernier élément quitté hors du Panneau, pas à celui de la première
+    // ouverture (#68) ; à défaut (une Fenêtre fermée depuis), au précédent encore dans la page.
+    const quittes = declencheur ? [declencheur] : []
+    const suivre = (evenement: FocusEvent) => {
+      const cible = evenement.target
+      if (!(cible instanceof HTMLElement) || element.contains(cible)) return
+      // Ce qui flotte va disparaître : un Menu, une annonce, une Fenêtre ouverte par-dessus.
+      if (cible.closest(FLOTTANTS) || cible.closest('dialog') !== element.closest('dialog')) return
+      const place = quittes.indexOf(cible)
+      if (place >= 0) quittes.splice(place, 1)
+      quittes.push(cible)
+    }
+    if (!modal) document.addEventListener('focusin', suivre)
     return () => {
+      document.removeEventListener('focusin', suivre)
       if (element instanceof HTMLDialogElement && element.open) element.close()
       const actif = document.activeElement
       const focusPerdu = !actif || actif === document.body || element.contains(actif)
-      if (declencheur?.isConnected && focusPerdu) declencheur.focus()
+      if (focusPerdu) quittes.findLast((e) => e.isConnected)?.focus()
     }
   }, [])
 }

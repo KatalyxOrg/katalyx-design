@@ -1,7 +1,7 @@
 ---
 nom: Barre de progression
 identifiant: [ProgressBar]
-statut: Spécifiée
+statut: Prête
 resume: L'avancement d'une tâche ou d'un objectif, nommé, dit en texte, rempli à l'encre.
 plateformes: [react]
 orange: —

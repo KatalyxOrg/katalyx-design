@@ -11,13 +11,14 @@ Un mémo d'analyse fait l'état d'une situation et recommande une décision : av
 
 ## Ordre des sections
 
-0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture avec logo blanc et Mention de diffusion, Métadonnées, Chiffres clés (un seul décisif), Phrase-clé « Le mémo en une phrase ».
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture avec logo blanc, Mention de diffusion et Surtitre « Mémo d'analyse », Métadonnées, Chiffres clés (un seul décisif), Phrase-clé « Le mémo en une phrase ».
 1. **Sommaire**, cliquable.
 2. **Ce que l'on sait** : un Tableau des faits, chacun avec son Statut, et la Barre des statuts qui le résume. Une Figure si un schéma dit mieux.
 3. **Pourquoi agir maintenant** : une Grille de deux à quatre raisons.
 4. **Les options** : une Comparaison, l'option recommandée en aplat.
 5. **Ce que nous recommandons** : un Aplat (Surtitre, titre, Puces), puis ce qu'il faut lancer, avec un Bloc à copier si c'est une commande ou un message.
-6. **Risques et suite** : un Encadré « attention » pour le risque principal, des Puces pour la suite.
+   Dans un mémo d'avant-vente, le prix de la mission proposée va dans un Billet, une fois (règle `billet-hors-prix`).
+6. **Risques et suite** : un Encadré « attention » pour le risque principal, un Tableau à Statuts s'il y en a plusieurs (« Élevé », « Modéré », « Faible »), des Puces pour la suite.
 7. **Pied de page**, logo et mention.
 
 Les titres de section donnent leur conclusion quand l'ordre le permet. Un fait manquant s'écrit `[À compléter]` : la commande refuse alors de livrer.

@@ -1,6 +1,6 @@
 ---
 nom: Diapositive en une phrase
-statut: Spécifiée
+statut: Prête
 resume: Une diapositive qui ne porte qu'une phrase, au corps d'un titre, pour ce que la salle doit retenir.
 rendus: [diapo]
 orange: —

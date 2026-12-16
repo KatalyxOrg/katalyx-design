@@ -1,7 +1,7 @@
 ---
 nom: Statut
 identifiant: [k-statut]
-statut: Spécifiée
+statut: Prête
 resume: L'état d'un fait ou d'une ligne, dit par un carré et un libellé dans la couleur d'état ; jamais orange.
 rendus: [écran, A4, diapo]
 orange: —
@@ -16,6 +16,7 @@ Dire où en est un fait, une ligne, une étape : connu, hypothèse, à mesurer, 
 
 - Le Statut vit surtout dans une cellule de [Tableau](tableau.md) ; sa répartition se résume par une [Barre des statuts](barre-des-statuts.md).
 - Un avertissement d'un paragraphe est un [Encadré](encadre.md) « attention », pas un Statut.
+- Un niveau de risque (« Élevé », « Modéré », « Faible ») se rend par un Statut, en `erreur`, `attention` et `neutre` : Éditorial n'a pas d'échelle à part (#40).
 - L'orange n'est jamais un état : le Statut ne le prend pas.
 
 ## Anatomie

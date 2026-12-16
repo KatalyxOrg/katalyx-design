@@ -1,7 +1,7 @@
 ---
 nom: Étapes
 identifiant: [k-etapes]
-statut: Spécifiée
+statut: Prête
 resume: Une suite ordonnée d'actions ou d'objectifs, chaque numéro dans un carré noir.
 rendus: [écran, A4, diapo]
 orange: —

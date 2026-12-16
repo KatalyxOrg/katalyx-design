@@ -24,7 +24,10 @@ const PLANCHES = planchesDuDepot().map((id) => {
   return {
     id,
     grille: /(^|[{,\s])Rendu\s*[,}]/.test(exporte),
-    scenes: [...source.matchAll(/\bnom: '([a-z0-9-]+)'/g)].map((m) => m[1] ?? ''),
+    scenes: [...source.matchAll(/\bnom: '([a-z0-9-]+)'(?:[^}]*?\blargeur: (\d+))?/g)].map((m) => ({
+      nom: m[1] ?? '',
+      largeur: m[2] ? Number(m[2]) : undefined,
+    })),
   }
 })
 
@@ -74,8 +77,9 @@ for (const { id, grille, scenes } of PLANCHES)
         expect(await violationsAxe(page)).toEqual([])
         await expect(page).toHaveScreenshot(`${id}-${theme}.png`, { fullPage: true })
       })
-    for (const scene of scenes)
+    for (const { nom: scene, largeur } of scenes)
       test(`Planche ${id}-${scene}-${theme}`, async ({ page }) => {
+        if (largeur) await page.setViewportSize({ width: largeur, height: 800 })
         const racine = await ouvrir(page, id, theme, scene)
         expect(await racine.evaluate(constatsDeRendu)).toEqual([])
         expect(await violationsAxe(page)).toEqual([])

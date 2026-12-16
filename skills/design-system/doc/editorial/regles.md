@@ -21,7 +21,7 @@ Les douze vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des
 | `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
 | `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](composants/billet.md), et un carré pour les repères. | ADR 0016 |
 | `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
-| `billet-hors-prix` | Floor | relecture | Le [Billet](composants/billet.md) ne porte qu'un prix, celui d'une proposition ou d'un devis, une fois par document. | ADR 0004, 0016 |
+| `billet-hors-prix` | Floor | relecture | Le [Billet](composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document, quelle que soit sa Forme ; jamais une durée, un gain ni un budget estimé. | ADR 0004, 0016 |
 
 ### Vérifications de `katalyx-doc`
 

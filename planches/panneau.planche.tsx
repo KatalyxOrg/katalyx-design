@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Button, Panel, Status, Tag, TextField } from '../packages/design/src/react/index.ts'
 import { Ecran, Rangee, Rangees } from './commun.tsx'
 import { FondDEcran } from './fond.tsx'
@@ -7,7 +8,7 @@ const rien = () => {}
 
 function Fiche() {
   return (
-    <dl className="m-0 grid grid-cols-[140px_1fr] gap-x-4 gap-y-2">
+    <dl className="m-0 grid grid-cols-[minmax(80px,140px)_1fr] gap-x-4 gap-y-2">
       <dt className="text-texte-secondaire">Statut</dt>
       <dd className="m-0">
         <Status tone="info">Rendez-vous pris</Status>
@@ -68,9 +69,43 @@ function Modal() {
   )
 }
 
+/** Modal, un appel en cours : la barre reste utilisable sous le pied, dans le Panneau. */
+function TacheEnCours({ fond = <FondDEcran /> }: { fond?: ReactNode }) {
+  return (
+    <Ecran>
+      {fond}
+      <Panel
+        modal
+        open
+        onOpenChange={rien}
+        title="Cabinet comptable"
+        description="Rennes, lead venu du salon"
+        footer={<Button>Prendre rendez-vous</Button>}
+        ongoingTask={
+          <section aria-label="Appel en cours" className="flex flex-wrap items-center gap-2">
+            <Status tone="success">En ligne, 02:14</Status>
+            <span className="ml-auto" />
+            <Button>Couper le micro</Button>
+            <Button variant="danger">Raccrocher</Button>
+          </section>
+        }
+      >
+        <Fiche />
+      </Panel>
+    </Ecran>
+  )
+}
+
+/** À 320 px, sans le décor, qui n'est fait que pour un écran large : la barre se replie. */
+const TacheEnCoursEtroite = () => <TacheEnCours fond={null} />
+
 export default {
   titre: 'Panneau',
   fiche: 'produit/composants/panneau.md',
   Rendu,
-  scenes: [{ nom: 'modal', Rendu: Modal }],
+  scenes: [
+    { nom: 'modal', Rendu: Modal },
+    { nom: 'tache-en-cours', Rendu: TacheEnCours },
+    { nom: 'tache-en-cours-etroit', largeur: 320, Rendu: TacheEnCoursEtroite },
+  ],
 } satisfies Planche

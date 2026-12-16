@@ -48,10 +48,10 @@ Chaque Fiche de Fondation, de Composant et de Modèle porte un champ `statut` :
 |---|---|
 | **Brouillon** | Fiche proposée : des rubriques manquent, ou des valeurs restent à trancher. |
 | **Spécifiée** | La Fiche est complète sur le papier : toutes ses rubriques remplies, chaque valeur arrêtée dans la source et écrite entre balises, les paires de contraste calculées, au moins deux paires À faire / À éviter. C'est le statut d'une Fiche P1 **avant que son code commence**. |
-| **Prête** | En plus, la preuve est faite. Pour un Composant de Produit : sa Planche, en clair et en sombre, dans tous ses états, avec ses captures comparées, et, s'il est interactif, son passage au lecteur d'écran. Pour un Composant Éditorial : son emploi dans le document d'exemple d'une Forme, rendu et vérifié par `katalyx-doc` en CI. Pour une Fondation : ses jetons émis par la chaîne et employés par les Pilotes. Toutes les Fiches P1 sont Prêtes au tag `v1.0.0`. |
+| **Prête** | En plus, la preuve est faite. Pour un Composant de Produit : sa Planche, en clair et en sombre, dans tous ses états, avec ses captures comparées, et, s'il est interactif, son passage au lecteur d'écran. Pour un Composant Éditorial : son emploi dans le document d'exemple d'une Forme, rendu et vérifié par `katalyx-doc` en CI. Pour un Modèle : son exemple assemblé, capturé (Produit) ou rendu en CI (Éditorial). Pour une Fondation : ses jetons émis par la chaîne et employés par les Pilotes. Toutes les Fiches P1 sont Prêtes au tag `v1.0.0`. |
 | **Dépréciée** | La Fiche nomme son remplaçant ; tout nouvel emploi est refusé. |
 
-Les onze Fondations du Socle sont Spécifiées depuis l'arbitrage de leurs valeurs ([#26](https://github.com/KatalyxOrg/katalyx-design/issues/26)).
+Les Fondations, les Composants et Modèles Éditoriaux, les Modèles et les Composants non interactifs de Produit sont Prêts depuis décembre 2026. Les Composants interactifs de Produit le deviennent un à un, à leur passage au lecteur d'écran ([#33](https://github.com/KatalyxOrg/katalyx-design/issues/33)).
 
 ## La forme d'une Fiche
 

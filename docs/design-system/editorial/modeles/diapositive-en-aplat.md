@@ -1,6 +1,6 @@
 ---
 nom: Diapositive en aplat
-statut: Spécifiée
+statut: Prête
 resume: La diapositive de base d'une présentation, moitié en aplat d'encre pour le titre, moitié sur le fond pour le contenu.
 rendus: [diapo]
 orange: —

@@ -7,7 +7,7 @@ Un programme de formation dit à qui la formation s'adresse, ce que l'on saura f
 | Lecteur | le dirigeant ou le responsable de formation qui choisit, et le financeur qui vérifie |
 | Registre | vouvoiement, « nous » pour Katalyx (règle `registre`) |
 | Format | `data-k-format="a4"` (le défaut) : publié en PDF, paginé en A4 |
-| Prix | hors taxes, par personne, dans un Tableau ; jamais de Billet, réservé à une proposition (règle `billet-hors-prix`) |
+| Prix | hors taxes, par personne, dans un Tableau ; pas de Billet, puisqu'il y en a plusieurs (règle `billet-hors-prix`) |
 | Diffusion | « Programme public » et l'édition, dans la Mention de diffusion |
 
 ## Ordre des sections

@@ -1,6 +1,6 @@
 ---
 nom: Rédaction
-statut: Spécifiée
+statut: Prête
 resume: Le ton, le Registre, la typographie française et la liste fermée des mots creux, communs à tous les Supports.
 ---
 

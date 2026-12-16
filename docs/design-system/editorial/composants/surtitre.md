@@ -1,7 +1,7 @@
 ---
 nom: Surtitre
 identifiant: [k-surtitre]
-statut: Spécifiée
+statut: Prête
 resume: Ce qui précède un titre et le situe, en casse normale, après un carré orange.
 rendus: [écran, A4, diapo]
 orange: repère

@@ -1,6 +1,6 @@
 ---
 nom: Espacement
-statut: Spécifiée
+statut: Prête
 resume: L'échelle d'espacement unique en neuf crans, la marge de page, les hauteurs de contrôle et la cible minimale.
 ---
 

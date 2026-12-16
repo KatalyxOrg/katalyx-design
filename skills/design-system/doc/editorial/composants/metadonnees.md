@@ -1,7 +1,7 @@
 ---
 nom: Métadonnées
 identifiant: [k-meta]
-statut: Spécifiée
+statut: Prête
 resume: Qui écrit, pour qui, quand et en quelle version, en une liste de définitions en colonnes.
 rendus: [écran, A4, diapo]
 orange: —

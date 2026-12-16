@@ -1,6 +1,6 @@
 ---
 nom: Élévation
-statut: Spécifiée
+statut: Prête
 resume: Comment une surface se détache d'une autre, par l'aplat, le trait et la surface relevée, et la seule ombre de Produit.
 ---
 

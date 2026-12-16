@@ -9,6 +9,8 @@ export interface Scene {
   nom: string
   /** Ce qui flotte au-dessus de l'écran (une Fenêtre, un Menu ouvert), capturé dans la fenêtre. */
   Rendu: ComponentType
+  /** La largeur de la fenêtre, si ce n'est pas 1280 px : un écran étroit. */
+  largeur?: number
 }
 
 export interface Planche {

@@ -1,11 +1,11 @@
-/* Tableau (`k-tableau`) : en-tête en aplat, filets fins, chiffres tabulaires. */
+/* Tableau (`k-tableau`) : en-tête en aplat, filets fins. Les chiffres ne sont tabulaires que dans
+   les cellules de nombres : le réglage élargit aussi la ponctuation (ADR 0005, #38). */
 .k-tableau {
   width: 100%;
   margin: 0 0 var(--k-espace-5);
   border-collapse: collapse;
   font-size: var(--k-rendu-cellule);
   line-height: var(--k-interligne-corps);
-  font-variant-numeric: tabular-nums;
 }
 
 .k-tableau thead th {
@@ -33,6 +33,12 @@
 
 .k-tableau .k-tableau__nombre {
   text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Une fourchette (« 3 000 à 5 000 € ») ne passe pas à la ligne en son milieu. */
+.k-tableau td.k-tableau__nombre {
+  white-space: nowrap;
 }
 
 .k-tableau__total > * {

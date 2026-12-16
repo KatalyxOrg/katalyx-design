@@ -32,6 +32,8 @@
         "planches/montage.tsx",
         "planches/demonstration/montage.tsx",
         "planches/demonstration/demonstration.css",
+        "planches/parcours/montage.tsx",
+        "planches/parcours/parcours.css",
         "planches/planches.css",
         "planches/captures/*.captures.ts",
         "planches/captures/playwright.config.ts"

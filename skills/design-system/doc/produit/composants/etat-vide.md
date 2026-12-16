@@ -1,7 +1,7 @@
 ---
 nom: État vide
 identifiant: [EmptyState]
-statut: Spécifiée
+statut: Prête
 resume: À la place d'une liste sans ligne, pourquoi elle est vide et ce qu'on peut faire.
 plateformes: [react]
 orange: —

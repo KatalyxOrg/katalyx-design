@@ -1,6 +1,6 @@
 ---
 nom: Accessibilité
-statut: Spécifiée
+statut: Prête
 resume: WCAG 2.2 AA en Floor sur le web, Flutter et les PDF, le contraste vérifié sur les paires de jetons, le focus, les cibles et le passage au lecteur d'écran.
 ---
 
@@ -12,7 +12,7 @@ L'Accessibilité fixe l'engagement de Katalyx : **WCAG 2.2 AA, entièrement en F
 
 - **Le contraste se vérifie sur les paires de jetons**, aplats compris, et non document par document : chaque rôle de couleur déclare ses paires, et la chaîne refuse d'écrire si l'une est sous son seuil ([Couleur](couleur.md#accessibilité)).
 - **Le PDF Éditorial est balisé**, avec l'ordre de lecture du DOM ; `katalyx-doc` vérifie les `alt`, les noms accessibles des schémas et la langue (ADR 0010, amendement).
-- **Un passage manuel au lecteur d'écran** (VoiceOver ou NVDA) est exigé pour qu'une Fiche de Composant interactif de Produit passe Prête : les tests axe ne voient ni l'ordre d'annonce ni le focus d'un menu.
+- **Un passage manuel au lecteur d'écran** (VoiceOver, NVDA ou Orca) est exigé pour qu'une Fiche de Composant interactif de Produit passe Prête : les tests axe ne voient ni l'ordre d'annonce ni le focus d'un menu.
 - L'accessibilité n'est pas une couche à part : chaque Fiche de Composant la traite dans sa rubrique « Accessibilité ».
 
 ## Règles

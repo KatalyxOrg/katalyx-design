@@ -1,7 +1,7 @@
 ---
 nom: Étiquette
 identifiant: [Tag]
-statut: Spécifiée
+statut: Prête
 resume: Une marque neutre qui classe une fiche, sans couleur d'état ni orange.
 plateformes: [react]
 orange: —

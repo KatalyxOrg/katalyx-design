@@ -2,6 +2,7 @@
 // de `katalyx-doc` la feuille des Composants, leur JavaScript d'interactivité et les logos, sans
 // réseau. On juge le HTML livré tel qu'un lecteur l'ouvre : à l'écran, puis à l'impression, où
 // l'interactivité se dégrade (récit 46, ADR 0016).
+import { execFileSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -155,6 +156,9 @@ ${ligne('succes', 'Connu')}${ligne('succes', 'Connu')}${ligne('succes', 'Connu')
       const page = await ouvrir(corps, 'print')
       const legende = await page.locator('.k-barre-statuts__legende li').allTextContents()
       expect(legende).toEqual(['Connu 3', 'Hypothèse 1'])
+      // Le nombre de chaque segment, dans l'ordre de la légende : il se lit en noir et blanc (#41).
+      const nombres = await page.locator('.k-barre-statuts__segment').allTextContents()
+      expect(nombres).toEqual(['3', '1'])
       const largeurs = await page
         .locator('.k-barre-statuts__segment')
         .evaluateAll((s) => s.map((e) => e.getBoundingClientRect().width))
@@ -183,6 +187,93 @@ ${ligne('succes', 'Connu')}${ligne('succes', 'Connu')}${ligne('succes', 'Connu')
       expect(a.debut).toBe(0)
       expect(b.largeur / a.largeur).toBeCloseTo(3, 1)
       expect(b.debut).toBeCloseTo(a.largeur, 0)
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+/** Le numéro de la page du PDF où se lit chaque texte. */
+async function pagesDe(corps: string, textes: RegExp[]): Promise<number[]> {
+  const { chemin, sortie } = documentDEssai(corps)
+  const rendu = await rendre(chemin, { sortie })
+  expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+  const pages = execFileSync('pdftotext', [rendu.pdf ?? '', '-'], { encoding: 'utf8' }).split('\f')
+  return textes.map((t) => pages.findIndex((p) => t.test(p)) + 1)
+}
+const espace = (mm: number) => `<div style="height: ${mm}mm"></div>`
+
+describe('katalyx-doc : les coupures de page (#41)', () => {
+  it(
+    'un Encadré long se coupe entre deux pages au lieu de laisser un blanc ; un court reste entier',
+    async () => {
+      const encadre = (n: number) =>
+        `<aside class="k-encadre"><p class="k-encadre__titre">Le titre</p>${Array.from({ length: n }, (_, i) => `<p>Paragraphe ${i + 1}.</p>`).join('')}</aside>`
+      expect(await pagesDe(espace(170) + encadre(20), [/Le titre/, /Paragraphe 20\./])).toEqual([
+        1, 2,
+      ])
+      // Le titre et son seul paragraphe : jamais séparés, où que tombe la fin de la page.
+      for (const mm of [220, 228, 236, 244]) {
+        const [titre, texte] = await pagesDe(espace(mm) + encadre(1), [
+          /Le titre/,
+          /Paragraphe 1\./,
+        ])
+        expect(titre).toBe(texte)
+      }
+    },
+    DELAI,
+  )
+
+  it(
+    'la Barre des statuts reste sur la page du début de son Tableau',
+    async () => {
+      const lignes = Array.from(
+        { length: 12 },
+        (_, i) =>
+          `<tr><td>Fait ${i + 1}.</td><td><span class="k-statut k-statut--succes">Connu</span></td></tr>`,
+      ).join('')
+      for (const mm of [215, 225, 232, 238]) {
+        const [barre, tableau] = await pagesDe(
+          `${espace(mm)}<div class="k-barre-statuts" data-k-tableau="faits"></div><table class="k-tableau" id="faits"><thead><tr><th scope="col">Sujet</th><th scope="col">Statut</th></tr></thead><tbody>${lignes}</tbody></table>`,
+          [/Connu/, /Fait 1\./],
+        )
+        expect(barre).toBe(tableau)
+      }
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () => {
+  it(
+    'les chiffres ne sont tabulaires que dans les cellules de nombres',
+    async () => {
+      const page = await ouvrir(
+        '<table class="k-tableau"><tbody><tr><td id="texte">0,5 jour</td><td class="k-tableau__nombre" id="nombre">12,50</td></tr></tbody></table>',
+        'print',
+      )
+      expect(await style(page, '#texte', 'font-variant-numeric')).toBe('normal')
+      expect(await style(page, '#nombre', 'font-variant-numeric')).toBe('tabular-nums')
+      expect(await style(page, '#nombre', 'white-space')).toBe('nowrap')
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'un Surtitre dans la Couverture se pose juste au-dessus du titre, en bas de l’aplat',
+    async () => {
+      const page = await ouvrir(
+        '<header class="k-couverture"><p class="k-surtitre">Mémo d’analyse</p><h1 class="k-couverture__titre">Le titre</h1></header>',
+        'screen',
+      )
+      const boite = async (s: string) =>
+        (await page.locator(s).boundingBox()) ?? { y: 0, height: 0 }
+      const surtitre = await boite('.k-surtitre')
+      const titre = await boite('.k-couverture__titre')
+      const couverture = await boite('.k-couverture')
+      expect(titre.y - (surtitre.y + surtitre.height)).toBeLessThan(16)
+      expect(surtitre.y - couverture.y).toBeGreaterThan(couverture.height / 2)
       await page.close()
     },
     DELAI,

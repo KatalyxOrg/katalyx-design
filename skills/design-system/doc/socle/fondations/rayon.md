@@ -1,6 +1,6 @@
 ---
 nom: Rayon
-statut: Spécifiée
+statut: Prête
 resume: L'échelle des rayons du Socle, où chaque Déclinaison choisit le sien.
 ---
 

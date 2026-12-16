@@ -1,7 +1,7 @@
 ---
 nom: Sommaire
 identifiant: [k-sommaire]
-statut: Spécifiée
+statut: Prête
 resume: La liste des Sections du document, cliquables, sans numéros de page.
 rendus: [écran, A4]
 orange: —
