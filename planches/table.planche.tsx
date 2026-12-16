@@ -1,4 +1,6 @@
+import { Phone } from 'lucide-react'
 import {
+  Button,
   EmptyState,
   Status,
   type StatusTone,
@@ -179,4 +181,51 @@ function Rendu() {
   )
 }
 
-export default { titre: 'Table', fiche: 'produit/composants/table.md', Rendu } satisfies Planche
+const COLONNES_EMPILEES: TableColumn<Lead>[] = [
+  ...COLONNES,
+  {
+    key: 'actions',
+    header: 'Actions',
+    actions: true,
+    cell: (l) => (
+      <Button size="sm" icon={<Phone />} aria-label={`Appeler ${l.societe}`}>
+        Appeler
+      </Button>
+    ),
+  },
+]
+
+/**
+ * À 360 px, la variante empilée : chaque ligne en bloc, la société en titre à côté de sa case, une
+ * ligne par donnée avec son en-tête, l'action dessous ; l'en-tête ne garde que le tri et la case
+ * « tout ».
+ */
+function EmpileeEtroite() {
+  return (
+    <div className="p-4">
+      <Table
+        stacked
+        caption="Leads de la campagne"
+        columns={COLONNES_EMPILEES}
+        rows={LEADS.slice(0, 3)}
+        rowKey={(l) => l.id}
+        sort={{ key: 'societe', direction: 'ascending' }}
+        onSortChange={rien}
+        activeRowKey="c"
+        onRowClick={rien}
+        selection={{
+          selected: ['a'],
+          onChange: rien,
+          rowLabel: (l) => `Sélectionner ${l.societe}`,
+        }}
+      />
+    </div>
+  )
+}
+
+export default {
+  titre: 'Table',
+  fiche: 'produit/composants/table.md',
+  Rendu,
+  scenes: [{ nom: 'empilee-etroit', largeur: 360, Rendu: EmpileeEtroite }],
+} satisfies Planche
