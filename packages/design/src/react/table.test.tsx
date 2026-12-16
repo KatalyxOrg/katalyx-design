@@ -1,10 +1,12 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { violationsAxe } from './essai.tsx'
 import {
+  Button,
   DefinitionList,
+  Menu,
   Pagination,
   Panel,
   Status,
@@ -487,6 +489,36 @@ describe('Table : le focus d’une ligne cliquée (#68)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Fermer' }))
     expect(screen.queryByRole('complementary')).toBeNull()
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cabinet comptable' }))
+  })
+
+  it('un Menu ouvert depuis la fiche ne devient pas le déclencheur', async () => {
+    function ListeEtFicheAMenu() {
+      const [ouvert, setOuvert] = useState<string | null>(null)
+      return (
+        <>
+          <Liste ouvrir={(l) => setOuvert(l.id)} active={ouvert} />
+          <Panel open={ouvert !== null} onOpenChange={() => setOuvert(null)} title="La fiche">
+            <Menu
+              trigger={<Button>Actions</Button>}
+              items={[{ label: 'Renommer', onSelect: () => {} }]}
+            />
+          </Panel>
+        </>
+      )
+    }
+    render(<ListeEtFicheAMenu />)
+    await userEvent.click(screen.getByRole('cell', { name: 'Rennes' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }))
+    const ligne = await screen.findByRole('menuitem', { name: 'Renommer' })
+    // Le Menu a le focus et il est encore dans la page quand la fiche se ferme.
+    ligne.focus()
+    screen.getByRole('button', { name: 'Fermer', hidden: true }).focus()
+    screen.getByRole('button', { name: 'Fermer', hidden: true }).click()
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Atelier de menuiserie', hidden: true }),
+      ),
+    )
   })
 
   it('un clic sur une cellule donne le focus à la ligne, que le Panneau lui rend', async () => {

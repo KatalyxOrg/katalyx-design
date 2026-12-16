@@ -13,6 +13,9 @@ const FOCALISABLES = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
+/** Les flottants de Base UI, leurs gardes de focus, et les annonces de sonner. */
+const FLOTTANTS = '[data-base-ui-portal], [data-base-ui-focus-guard], [data-sonner-toaster]'
+
 export interface Ouverture {
   /** Le `<dialog>` ou l'`<aside>` ouvert. */
   conteneur: RefObject<HTMLElement | null>
@@ -43,6 +46,8 @@ export function useOuverture({ conteneur, modal, initialFocus, zones }: Ouvertur
     const suivre = (evenement: FocusEvent) => {
       const cible = evenement.target
       if (!(cible instanceof HTMLElement) || element.contains(cible)) return
+      // Ce qui flotte va disparaître : un Menu, une annonce, une Fenêtre ouverte par-dessus.
+      if (cible.closest(FLOTTANTS) || cible.closest('dialog') !== element.closest('dialog')) return
       const place = quittes.indexOf(cible)
       if (place >= 0) quittes.splice(place, 1)
       quittes.push(cible)
