@@ -256,6 +256,12 @@ export function Table<T>({
                 ? (evenement: MouseEvent<HTMLTableRowElement>) => {
                     const cible = (evenement.target as Element).closest(INTERACTIFS)
                     if (cible && !cible.hasAttribute('data-k-ligne')) return
+                    // Un clic hors du bouton de ligne lui donne le focus : la fiche qui s'ouvre le retient
+                    // comme déclencheur et le lui rend à la fermeture (#68, WCAG 2.4.3).
+                    if (!cible)
+                      evenement.currentTarget
+                        .querySelector<HTMLElement>('[data-k-ligne]')
+                        ?.focus({ preventScroll: true })
                     onRowClick(row)
                   }
                 : undefined

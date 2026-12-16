@@ -6,6 +6,7 @@ import { violationsAxe } from './essai.tsx'
 import {
   DefinitionList,
   Pagination,
+  Panel,
   Status,
   Table,
   type TableColumn,
@@ -456,5 +457,26 @@ describe('Liste de définitions', () => {
       </>,
     )
     expect(await violationsAxe()).toEqual([])
+  })
+})
+
+describe('Table : le focus d’une ligne cliquée (#68)', () => {
+  function ListeEtFiche() {
+    const [ouvert, setOuvert] = useState<string | null>(null)
+    return (
+      <>
+        <Liste ouvrir={(l) => setOuvert(l.id)} active={ouvert} />
+        <Panel modal open={ouvert !== null} onOpenChange={() => setOuvert(null)} title="La fiche" />
+      </>
+    )
+  }
+
+  it('un clic sur une cellule donne le focus à la ligne, que le Panneau lui rend', async () => {
+    render(<ListeEtFiche />)
+    await userEvent.click(screen.getByRole('cell', { name: 'Nantes' }))
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cabinet comptable' }))
   })
 })
