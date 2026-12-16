@@ -1,6 +1,6 @@
 ---
 nom: Première page
-statut: Spécifiée
+statut: Prête
 resume: La première page d'un mémo ou d'une proposition, qui dit en une page de quoi il s'agit, pour qui, et ce qui compte.
 rendus: [écran, A4]
 orange: —

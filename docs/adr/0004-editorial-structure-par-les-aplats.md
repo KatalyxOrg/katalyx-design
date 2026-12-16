@@ -7,7 +7,7 @@ Décidé au ticket [Direction visuelle Éditorial](https://github.com/KatalyxOrg
 ## Emprunts aux deux autres directions
 
 - **De « Fiches »** : la barre des statuts, calculée à partir du tableau qu'elle résume, et la frise d'un déroulé, proportionnelle aux durées. On montre plutôt que dire.
-- **De « Lettre »** : la diapositive qui tient en une phrase, comme deuxième Modèle de diapositive, et le billet orange, réservé au prix d'une proposition ou d'un devis.
+- **De « Lettre »** : la diapositive qui tient en une phrase, comme deuxième Modèle de diapositive, et le billet orange, réservé au prix que Katalyx propose, une fois par document (élargi au mémo d'avant-vente par #40).
 - **Temps fort d'une couverture** : le X du logo en très grand, ton sur ton dans l'aplat noir. Il tient en noir et blanc et ne doit rien à un dégradé. Le halo et le grain restent le Temps fort du footer du site.
 
 ## Pistes écartées

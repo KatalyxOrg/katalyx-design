@@ -1,7 +1,7 @@
 ---
 nom: Chiffres clés
 identifiant: [k-chiffres]
-statut: Spécifiée
+statut: Prête
 resume: Une rangée de chiffres, chacun avec son libellé ; seul le chiffre décisif est en orange, texte encre.
 rendus: [écran, A4, diapo]
 orange: chiffre
@@ -15,7 +15,7 @@ lies: [Billet, Couverture]
 Montrer les trois ou quatre nombres qui résument un document : un prix, une durée, un volume, un écart. Sur la [Première page](../modeles/premiere-page.md), sous les Métadonnées ; dans le corps, pour ouvrir une Section.
 
 - **Seul le chiffre décisif est en orange** (récit 50) : celui qui décide, un par rangée au plus, en aplat orange avec du texte encre (`chiffre-decisif-unique`).
-- Le prix d'une proposition prend le [Billet](billet.md), pas un chiffre décisif.
+- Le prix que Katalyx propose prend le [Billet](billet.md), pas un chiffre décisif.
 - Un chiffre sans source n'a pas sa place : rien n'est inventé.
 
 ## Anatomie
@@ -43,6 +43,7 @@ La rangée ne se coupe jamais : `break-inside: avoid`. Le fond orange s'imprime 
 
 - **Règle** · Floor · relecture `rien-d-invente` : chaque chiffre a sa source ou sa condition dans sa note ; une valeur inconnue s'écrit `[À compléter]`.
 - **Règle** · Reflex · relecture : le libellé dit ce que le chiffre compte, en trois à cinq mots ; l'unité va dans la valeur (« 3 h », « 300 € HT »).
+- **Règle** · Reflex · relecture : trois chiffres par rangée en A4 quand ce sont des montants (« 12 500 € »), quatre seulement s'ils sont courts (« 3 h », « 12 »).
 - **Règle** · Reflex · relecture : un nombre suit la typographie française (espace insécable entre milliers et avant l'unité).
 
 ## Accessibilité

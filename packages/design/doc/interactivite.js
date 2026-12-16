@@ -63,6 +63,8 @@
         const segment = document.createElement('span')
         segment.className = `k-barre-statuts__segment k-barre-statuts__segment--${etat}`
         segment.style.flexGrow = String(nombre)
+        // Le nombre distingue les segments en noir et blanc, dans l'ordre de la légende.
+        segment.textContent = String(nombre)
         segments.append(segment)
         const entree = document.createElement('li')
         const statut = document.createElement('span')

@@ -1,11 +1,11 @@
 ---
 nom: Frise
 identifiant: [k-frise]
-statut: Spécifiée
+statut: Prête
 resume: Un déroulé, une ligne par étape, chacune avec une barre proportionnelle à sa durée ; minutée ou par phases.
 rendus: [écran, A4, diapo]
 orange: —
-lies: [Étapes, Tableau]
+lies: [Étapes, Tableau, Puces]
 ---
 
 # Frise
@@ -24,7 +24,7 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 - `k-frise` : la liste ordonnée (`<ol>`), qui porte `data-total`, la durée totale dans l'unité choisie.
 - `k-frise__etape` : une étape (`<li>`), avec `data-debut` (son début depuis le départ) et `data-duree` (sa durée), dans la même unité.
 - `k-frise__quand` : l'heure ou la période, en chiffres tabulaires, `texte-secondaire`.
-- `k-frise__contenu` : ce qui s'y fait ; `k-frise__intitule` en grasse pour son nom.
+- `k-frise__contenu` : ce qui s'y fait ; `k-frise__intitule` en grasse pour son nom. Il peut porter des [Puces](puces.md), sous l'intitulé, pour le détail d'une phase : il s'écrit alors en `<div>`, et la barre reste en face de l'intitulé.
 - La barre : dans la troisième colonne, une piste `fond-discret` et, par-dessus, une barre `texte-secondaire` qui commence à `data-debut / data-total` et dure `data-duree / data-total` de la piste. Elle est dessinée par la feuille (`attr()` typé), sans JavaScript.
 
 ## Variantes

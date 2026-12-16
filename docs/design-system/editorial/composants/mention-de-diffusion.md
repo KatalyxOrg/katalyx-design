@@ -1,7 +1,7 @@
 ---
 nom: Mention de diffusion
 identifiant: [k-diffusion]
-statut: Spécifiée
+statut: Prête
 resume: À qui le document peut être remis, dans un cadre de filet.
 rendus: [écran, A4]
 orange: —

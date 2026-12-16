@@ -1,7 +1,7 @@
 ---
 nom: Aplat
 identifiant: [k-aplat]
-statut: Spécifiée
+statut: Prête
 resume: Un bloc d'encre qui porte la hiérarchie : ce qu'il faut voir d'abord, en texte clair sur le noir.
 rendus: [écran, A4, diapo]
 orange: —
@@ -33,9 +33,9 @@ Aucune interactivité. À l'écran comme à l'impression, l'aplat est imprimé (
 
 ## Impression
 
-- Un Aplat ne se coupe jamais entre deux pages : `break-inside: avoid`.
+- Un Aplat peut se couper entre deux pages, avec au moins trois lignes d'un paragraphe de chaque côté (`orphans`, `widows`) ; il garde ses marges intérieures des deux côtés (`box-decoration-break: clone`). Il ne laisse donc plus un grand blanc en bas de page (#41).
 - Le dernier enfant perd sa marge basse, pour que le bloc se ferme sur son contenu.
-- Un Aplat plus haut qu'une page A4 ne se coupe pas proprement : le découper en deux blocs, ou passer au texte courant.
+- Un Aplat plus haut qu'une demi-page A4 se découpe en deux blocs, ou passe au texte courant.
 
 ## Rédaction
 

@@ -1,7 +1,7 @@
 ---
 nom: Pied de page
 identifiant: [k-pied]
-statut: Spécifiée
+statut: Prête
 resume: La fin sobre d'un document ou d'une diapositive, le logo et une mention, en aplat.
 rendus: [A4, diapo]
 orange: —

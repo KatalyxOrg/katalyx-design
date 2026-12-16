@@ -1,7 +1,7 @@
 ---
 nom: Grille
 identifiant: [k-grille]
-statut: Spécifiée
+statut: Prête
 resume: Deux à quatre colonnes de contenu égales, sans cadre ni rayon.
 rendus: [écran, A4, diapo]
 orange: —

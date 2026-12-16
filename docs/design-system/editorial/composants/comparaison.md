@@ -1,7 +1,7 @@
 ---
 nom: Comparaison
 identifiant: [k-comparaison]
-statut: Spécifiée
+statut: Prête
 resume: Des options côte à côte, dont la recommandée se lit en aplat.
 rendus: [écran, A4, diapo]
 orange: —

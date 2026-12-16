@@ -1,7 +1,7 @@
 ---
 nom: Section
 identifiant: [k-section]
-statut: Spécifiée
+statut: Prête
 resume: Une partie numérotée du document, dont le numéro se lit dans un carré noir.
 rendus: [écran, A4]
 orange: —

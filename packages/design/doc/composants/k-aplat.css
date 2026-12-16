@@ -4,9 +4,14 @@
   padding: var(--k-espace-6);
   background: var(--k-aplat);
   color: var(--k-sur-aplat);
-  break-inside: avoid;
+  /* Un bloc long se coupe entre deux pages, avec au moins trois lignes de chaque côté, et garde ses
+     marges des deux côtés de la coupure (#41). */
+  box-decoration-break: clone;
+  orphans: 3;
+  widows: 3;
 }
 
 .k-aplat > :last-child {
   margin-bottom: 0;
+  break-before: avoid;
 }

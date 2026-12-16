@@ -1,7 +1,7 @@
 ---
 nom: Figure
 identifiant: [k-figure]
-statut: Spécifiée
+statut: Prête
 resume: Une image ou un schéma et sa légende, avec un emplacement visible tant que l'image manque.
 rendus: [écran, A4, diapo]
 orange: —
