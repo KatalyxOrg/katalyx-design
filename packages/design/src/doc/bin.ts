@@ -7,11 +7,15 @@ import { relative } from 'node:path'
 import { parseArgs } from 'node:util'
 import { rendre } from './rendre.ts'
 
-const USAGE = `usage : katalyx-doc <document.html> [--sortie <dossier>]
+const USAGE = `usage : katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
 
 Rend un document Éditorial : le HTML livré (feuille et polices du paquet embarquées) et son PDF,
 écrits dans --sortie (par défaut livrable/, à côté du document) seulement si les douze
-vérifications passent. Sinon, le livrable précédent est conservé.`
+vérifications passent. Sinon, le livrable précédent est conservé, et un aperçu marqué « refusé »
+est écrit à côté (<document>.refuse.html et .refuse.pdf), à regarder et jamais à diffuser.
+
+--corriger pose d'abord dans la source les espaces insécables qui manquent (avant « ; : ! ? », dans
+les guillemets, dans les nombres) : c'est la seule option qui modifie la source.`
 
 /** Au-delà, les fautes d'une vérification sont résumées. */
 const FAUTES_MONTREES = 20
@@ -19,7 +23,11 @@ const FAUTES_MONTREES = 20
 function lireLesArguments() {
   try {
     return parseArgs({
-      options: { sortie: { type: 'string' }, aide: { type: 'boolean', short: 'h' } },
+      options: {
+        sortie: { type: 'string' },
+        corriger: { type: 'boolean' },
+        aide: { type: 'boolean', short: 'h' },
+      },
       allowPositionals: true,
     })
   } catch (e) {
@@ -39,13 +47,22 @@ if (source === undefined || reste.length > 0) {
   process.exit(2)
 }
 
-const rendu = await rendre(source, { sortie: arguments_.values.sortie })
+const rendu = await rendre(source, {
+  sortie: arguments_.values.sortie,
+  corriger: arguments_.values.corriger,
+})
 if (rendu.erreur) {
   console.error(`katalyx-doc : ${rendu.erreur}`)
   process.exit(1)
 }
 
 const lignes = [`katalyx-doc : ${source}`]
+if (rendu.corrections !== undefined)
+  lignes.push(
+    rendu.corrections === 0
+      ? '  aucune espace insécable à poser dans la source'
+      : `  ${rendu.corrections} espace${rendu.corrections > 1 ? 's' : ''} insécable${rendu.corrections > 1 ? 's' : ''} posée${rendu.corrections > 1 ? 's' : ''} dans la source`,
+  )
 for (const v of rendu.verifications) {
   const signe = { ok: '✓', echec: '✗', 'non-lancee': '–' }[v.etat]
   lignes.push(
@@ -67,6 +84,10 @@ if (rendu.ok) {
   lignes.push(
     `Rendu refusé : ${echecs} vérification${echecs > 1 ? 's' : ''} en échec. Le livrable précédent est conservé.`,
   )
+  if (rendu.apercu)
+    lignes.push(`Aperçu refusé, à ne pas diffuser : ${relative(process.cwd(), rendu.apercu.pdf)}`)
+  if (rendu.verifications.some((v) => v.fautes.some((f) => f.message.startsWith('espace '))))
+    lignes.push('Les espaces insécables se posent dans la source avec --corriger.')
   console.error(lignes.join('\n'))
   process.exit(1)
 }

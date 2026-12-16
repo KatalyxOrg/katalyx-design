@@ -272,7 +272,7 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
         {
           regle: 'page-fixe-debordee',
           message: expect.stringMatching(
-            /^la page fixe n° 2 \(section#trop\) déborde de \d+ px en bas : section#trop > p:nth-of-type\(\d+\) sort de la page$/,
+            /^la page fixe n° 2 \(section#trop\) déborde de \d+ px en bas : section#trop > p:nth-of-type\(\d+\) sort de la page, « Une ligne de trop sur cette diapositive\. »$/,
           ),
         },
       ])
@@ -390,8 +390,7 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           /^police « .+ » \(.+\) dans le PDF : hors des instances livrées par le paquet/,
         ),
       })
-      expect(existsSync(sortie)).toBe(true)
-      expect(readdirSync(sortie)).toEqual([])
+      expect(readdirSync(sortie).sort()).toEqual(['note.refuse.html', 'note.refuse.pdf'])
     },
     DELAI,
   )
@@ -560,6 +559,8 @@ describe('katalyx-doc : les vérifications ne se laissent pas tromper par le bal
 /** Les vérifications faites dans la page, avant l'impression. */
 const AVANT = [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
 
+const LIVRES = ['note.html', 'note.pdf']
+
 describe('katalyx-doc : le livrable précédent est conservé', () => {
   it(
     'un rendu refusé dans la page ou dans le PDF ne touche ni au HTML ni au PDF livrés',
@@ -567,8 +568,7 @@ describe('katalyx-doc : le livrable précédent est conservé', () => {
       const { chemin, sortie } = documentDEssai({ corps: '<p>La première version.</p>' })
       const bon = await rendre(chemin, { sortie })
       expect(bon.ok).toBe(true)
-      const livres = () =>
-        readdirSync(sortie).map((f) => [f, readFileSync(join(sortie, f)).toString('base64')])
+      const livres = () => LIVRES.map((f) => [f, readFileSync(join(sortie, f)).toString('base64')])
       const avant = livres()
 
       writeFileSync(
@@ -589,6 +589,67 @@ describe('katalyx-doc : le livrable précédent est conservé', () => {
       const refuseDansLePdf = await rendre(chemin, { sortie })
       expect(etats(refuseDansLePdf)[8]).toBe('echec')
       expect(livres()).toEqual(avant)
+    },
+    DELAI,
+  )
+
+  it(
+    'un rendu refusé laisse un aperçu marqué, que le rendu juste suivant retire (#39)',
+    async () => {
+      const { chemin, sortie } = documentDEssai({ corps: '<p>[À compléter] La version.</p>' })
+      const refuse = await rendre(chemin, { sortie })
+      expect(refuse.ok).toBe(false)
+      expect(refuse.html).toBeUndefined()
+      expect(readdirSync(sortie).sort()).toEqual(['note.refuse.html', 'note.refuse.pdf'])
+      expect(texteDuPdf(refuse.apercu?.pdf ?? '')).toContain('Aperçu refusé par katalyx-doc')
+      expect(readFileSync(refuse.apercu?.html ?? '', 'utf8')).toContain('data-k-apercu-refuse')
+
+      writeFileSync(chemin, readFileSync(chemin, 'utf8').replace('[À compléter] ', ''))
+      const juste = await rendre(chemin, { sortie })
+      expect(juste.ok).toBe(true)
+      expect(readdirSync(sortie).sort()).toEqual(LIVRES)
+      expect(texteDuPdf(juste.pdf ?? '')).not.toContain('Aperçu refusé')
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les nombres et --corriger (#39)', () => {
+  it(
+    '11. un nombre écrit avec des espaces ordinaires, même coupé par un élément en ligne',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps: `<p>Soit 1 800\u00a0€ par mois.</p><p>Soit <strong>40</strong> % du total.</p>
+<table><tr><td>12</td> <td>345</td></tr></table><p>En 2026 200 personnes, au 02 99 00 11 22.</p>`,
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 11).map((f) => f.message)).toEqual([
+        'espace ordinaire dans « 1 800 », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(1), « Soit 1 800\u00a0€ par mois. »'.replace(
+          '\u00a0',
+          ' ',
+        ),
+        'espace ordinaire dans « 40 % », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(2), « Soit 40 % du total. »',
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    '--corriger pose les espaces dans la source, puis rend le document',
+    () => {
+      const { chemin, dossier } = documentDEssai({
+        corps: '<p>Combien ? De 1 800 € à 2 400 € : « en clair ».</p>',
+      })
+      const resultat = spawnSync(process.execPath, [BIN, chemin, '--corriger'], {
+        encoding: 'utf8',
+        cwd: dossier,
+      })
+      expect(resultat.stderr).toBe('')
+      expect(resultat.status).toBe(0)
+      expect(resultat.stdout).toContain('8 espaces insécables posées dans la source')
+      expect(readFileSync(chemin, 'utf8')).toContain(
+        '<p>Combien\u00a0? De 1\u00a0800\u00a0€ à 2\u00a0400\u00a0€\u00a0: «\u00a0en clair\u00a0».</p>',
+      )
     },
     DELAI,
   )
