@@ -471,6 +471,24 @@ describe('Table : le focus d’une ligne cliquée (#68)', () => {
     )
   }
 
+  it('fiche toujours ouverte : Fermer rend le focus à la dernière ligne choisie', async () => {
+    function ListeEtFicheACote() {
+      const [ouvert, setOuvert] = useState<string | null>(null)
+      return (
+        <>
+          <Liste ouvrir={(l) => setOuvert(l.id)} active={ouvert} />
+          <Panel open={ouvert !== null} onOpenChange={() => setOuvert(null)} title="La fiche" />
+        </>
+      )
+    }
+    render(<ListeEtFicheACote />)
+    await userEvent.click(screen.getByRole('cell', { name: 'Rennes' }))
+    await userEvent.click(screen.getByRole('cell', { name: 'Nantes' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Fermer' }))
+    expect(screen.queryByRole('complementary')).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cabinet comptable' }))
+  })
+
   it('un clic sur une cellule donne le focus à la ligne, que le Panneau lui rend', async () => {
     render(<ListeEtFiche />)
     await userEvent.click(screen.getByRole('cell', { name: 'Nantes' }))

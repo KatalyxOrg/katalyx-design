@@ -53,7 +53,7 @@ En sombre, le Panneau reste sur `surface`, comme la Fenêtre, pour que ses Statu
 - L'appelant tient l'état (`open`, `onOpenChange`) ; Échap et Fermer appellent `onOpenChange(false)`, le voile aussi en modal.
 - **À l'ouverture**, le focus va à `initialFocus`, sinon au premier élément focalisable du corps (et du pied, en modal), sinon au Panneau lui-même. Non modal, il ne va jamais à l'action du pied.
 - **Une tâche en cours** ne prend jamais le focus à l'ouverture ; elle peut apparaître ou partir pendant que le Panneau est ouvert, sans déplacer le focus. L'appelant retire alors sa barre de l'écran : la même tâche n'est pas affichée deux fois.
-- **À la fermeture**, le focus revient au déclencheur, s'il était dans le Panneau ou perdu.
+- **À la fermeture**, le focus revient au déclencheur, s'il était dans le Panneau ou perdu. Non modal, c'est le dernier élément quitté hors du Panneau : la ligne de la fiche montrée, et non celle de la première ouverture.
 - Non modal, Tab sort du Panneau vers le reste de l'écran ; Échap ne ferme que si le focus est dedans.
 
 ## Rédaction
@@ -83,6 +83,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À éviter** · Reflex · relecture : un Panneau modal pour une fiche qu'on consulte en parcourant une liste.
 - **À faire** · Reflex · relecture : la largeur d'un Panneau non modal fixée par la grille de l'appelant (`className`).
 - **À faire** · Reflex · relecture : `ongoingTask` pour une barre fixée au bas de l'écran qui doit rester utilisable pendant qu'un Panneau modal est ouvert.
+- **À faire** · Reflex · relecture : laisser la rangée de la tâche en cours se replier (`flex-wrap`), pour que chaque bouton reste atteignable à 320 px de large (WCAG 1.4.10).
 - **À éviter** · Reflex · relecture : y mettre les actions de la fiche, qui vont au pied.
 - **À faire** · Reflex · relecture : `size="lg"` pour une fiche à deux colonnes, plutôt que de la tasser dans 620 px.
 - **À faire** · Reflex · relecture : `framed` pour un Panneau non modal posé à côté d'une Table.
