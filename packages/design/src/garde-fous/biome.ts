@@ -4,13 +4,15 @@
 // placés sous sa configuration : le dossier temporaire porte donc un lien vers le Support, et Biome
 // y lit les fichiers par ce lien. `preset: none` : seuls les plugins GritQL jugent, ni formatage ni imports. Les diagnostics
 // des plugins sont rapportés à leur règle ; les autres (fichier illisible, plugin qui ne compile pas)
-// sont gardés à part, et échouent toujours. Copié des garde-fous de Kather (`biome.ts`).
+// sont gardés à part, et échouent toujours. Quand le Support déclare des fonctions de texte, les
+// règles de texte y sont copiées, élargies à ces fonctions (`fonctions-de-texte.ts`). Copié des garde-fous de Kather (`biome.ts`).
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Diagnostic } from './cliquet.ts'
+import { elargirAuxFonctions, estRegleDeTexte } from './fonctions-de-texte.ts'
 import type { Plugin } from './niveaux.ts'
 
 const BIOME = createRequire(import.meta.url).resolve('@biomejs/biome/bin/biome')
@@ -34,7 +36,19 @@ interface DiagnosticBiome {
   location?: { path?: string; start?: { line: number } }
 }
 
-function configuration(racine: string, plugins: Plugin[]): string {
+/** Le chemin du plugin à donner à Biome : le livré, ou sa copie élargie aux fonctions de texte. */
+function cheminDuPlugin(dossier: string, plugin: Plugin, fonctionsDeTexte: readonly string[]) {
+  if (fonctionsDeTexte.length === 0 || !estRegleDeTexte(plugin.identifiant)) return plugin.chemin
+  const copie = join(dossier, `${plugin.langage}-${plugin.identifiant}.grit`)
+  writeFileSync(copie, elargirAuxFonctions(readFileSync(plugin.chemin, 'utf8'), fonctionsDeTexte))
+  return copie
+}
+
+function configuration(
+  racine: string,
+  plugins: Plugin[],
+  fonctionsDeTexte: readonly string[],
+): string {
   const dossier = mkdtempSync(join(tmpdir(), 'katalyx-design-biome-'))
   symlinkSync(racine, join(dossier, LIEN), 'junction')
   writeFileSync(
@@ -47,17 +61,25 @@ function configuration(racine: string, plugins: Plugin[]): string {
       assist: { enabled: false },
       css: { parser: { tailwindDirectives: true } },
       linter: { enabled: true, rules: { preset: 'none' } },
-      plugins: plugins.map((p) => p.chemin),
+      plugins: plugins.map((p) => cheminDuPlugin(dossier, p, fonctionsDeTexte)),
     }),
   )
   return dossier
 }
 
-/** Lance `biome lint` sur ces fichiers, en chemins depuis la racine du Support. */
-export function lancerBiome(racine: string, fichiers: string[], plugins: Plugin[]): Sortie {
+/**
+ * Lance `biome lint` sur ces fichiers, en chemins depuis la racine du Support ; les règles de texte
+ * lisent aussi le premier argument des `fonctionsDeTexte`.
+ */
+export function lancerBiome(
+  racine: string,
+  fichiers: string[],
+  plugins: Plugin[],
+  fonctionsDeTexte: readonly string[] = [],
+): Sortie {
   const sortie: Sortie = { diagnostics: [], autres: [] }
   if (fichiers.length === 0) return sortie
-  const dossier = configuration(racine, plugins)
+  const dossier = configuration(racine, plugins, fonctionsDeTexte)
   try {
     for (let i = 0; i < fichiers.length; i += PAR_LOT) {
       const r = spawnSync(

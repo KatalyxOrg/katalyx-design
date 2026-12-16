@@ -3,8 +3,8 @@
 // montée du paquet, et il ne touche à rien d'autre que ses trois entrées.
 //   - le script `"design:check": "katalyx-design verifier"` du `package.json` ;
 //   - les hooks PostToolUse et Stop dans `.claude/settings.json`, fusionnés avec ceux du Support ;
-//   - `katalyx-design.json` : la Déclinaison, les règles actives de cette version, et le Cliquet,
-//     gardé tel quel.
+//   - `katalyx-design.json` : la Déclinaison, les règles actives de cette version ; `hors`,
+//     `fonctionsDeTexte` et le Cliquet, gardés tels quels.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { DECLINAISONS, type Declinaison, reglesActives } from './niveaux.ts'
@@ -97,6 +97,7 @@ export function init(
   ecrireConfiguration(racine, {
     declinaison,
     hors: lue?.hors ?? [],
+    fonctionsDeTexte: lue?.fonctionsDeTexte ?? [],
     regles,
     cliquet: lue?.cliquet ?? {},
   })
