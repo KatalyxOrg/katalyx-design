@@ -13,6 +13,7 @@ export const JETONS_DE_L_EMAIL = {
   encre: 'couleur.neutre.950',
   texteSecondaire: 'couleur.neutre.600',
   orange: 'couleur.orange.aplat',
+  orangeTexte: 'couleur.orange.texte-clair',
   police: 'police.systeme',
   colonne: 'dimension.email-colonne',
   rayon: 'dimension.rayon-aucun',

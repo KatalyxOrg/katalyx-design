@@ -16,6 +16,8 @@ export const VALEURS = {
   texteSecondaire: '#6b6463',
   /** `couleur.orange.aplat` */
   orange: '#e85431',
+  /** `couleur.orange.texte-clair` */
+  orangeTexte: '#b53a1c',
   /** `police.systeme` */
   police: '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
   /** `dimension.email-colonne` */
