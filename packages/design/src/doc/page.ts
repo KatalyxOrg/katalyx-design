@@ -7,7 +7,7 @@
 //
 // `verifierLaPage` est envoyée telle quelle dans la page par `page.evaluate` : elle ne doit rien
 // référencer hors de son corps.
-import type { Faute } from './verifications.ts'
+import type { Faute, Passage } from './verifications.ts'
 
 export interface EntreeDeLaPage {
   /** Les familles du design system. */
@@ -44,8 +44,8 @@ export async function verifierLaPage({
     11: [],
     12: [],
   }
-  const faute = (numero: number, regle: string, message: string) =>
-    fautes[numero]?.push({ regle, message })
+  const faute = (numero: number, regle: string, message: string, passage?: Passage) =>
+    fautes[numero]?.push(passage ? { regle, message, passage } : { regle, message })
 
   /** Un chemin lisible jusqu'à l'élément : `body > main > p:nth-of-type(2)`, ou `#id > …`. */
   const chemin = (element: Element | null): string => {
@@ -66,12 +66,15 @@ export async function verifierLaPage({
     }
     return parties.join(' > ') || 'html'
   }
-  const extrait = (texte: string, index: number) => {
+  /** Le texte autour de `index`, tel que le passage d'une faute le donne. */
+  const autour = (texte: string, index: number) => {
     const debut = Math.max(0, index - 25)
     const fin = Math.min(texte.length, index + 25)
     const brut = texte.slice(debut, fin).replace(/\s+/g, ' ').trim()
-    return `« ${debut > 0 ? '…' : ''}${brut}${fin < texte.length ? '…' : ''} »`
+    return `${debut > 0 ? '…' : ''}${brut}${fin < texte.length ? '…' : ''}`
   }
+  /** Le même, cité dans le message. */
+  const extrait = (texte: string, index: number) => `« ${autour(texte, index)} »`
   const point = (c: string) =>
     `U+${(c.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')}`
 
@@ -127,6 +130,7 @@ export async function verifierLaPage({
           2,
           'glyphe-absent',
           `« ${c} » (${point(c)}) n'existe ni dans Bricolage Grotesque, ni dans Schibsted Grotesk, ni dans JetBrains Mono : ${ou}, ${extrait(valeur, index)}`,
+          { chemin: ou, extrait: autour(valeur, index) },
         )
       }
       index += c.length
@@ -161,15 +165,16 @@ export async function verifierLaPage({
       if (dedans) fautif = dedans
     }
     const debutDuBloc = (fautif?.textContent ?? '').replace(/\s+/g, ' ').trim()
-    const citation =
-      debutDuBloc === ''
-        ? ''
-        : `, « ${debutDuBloc.slice(0, 50)}${debutDuBloc.length > 50 ? '…' : ''} »`
+    const debut = `${debutDuBloc.slice(0, 50)}${debutDuBloc.length > 50 ? '…' : ''}`
+    const citation = debutDuBloc === '' ? '' : `, « ${debut} »`
     if (debords.length > 0 || fautif)
       faute(
         3,
         'page-fixe-debordee',
         `la page fixe n° ${i + 1} (${chemin(page)}) déborde${debords.length > 0 ? ` de ${debords.join(' et ')}` : ''}${fautif ? ` : ${chemin(fautif)} sort de la page${citation}` : ''}`,
+        fautif
+          ? { chemin: chemin(fautif), ...(debutDuBloc === '' ? {} : { extrait: debut }) }
+          : { chemin: chemin(page) },
       )
   })
 
@@ -178,10 +183,14 @@ export async function verifierLaPage({
     const source = image.getAttribute('src') ?? ''
     const ou = chemin(image)
     if (!image.hasAttribute('alt'))
-      faute(9, 'alt-manquant', `image sans attribut alt : ${ou} (alt="" si elle est décorative)`)
+      faute(9, 'alt-manquant', `image sans attribut alt : ${ou} (alt="" si elle est décorative)`, {
+        chemin: ou,
+      })
     const locale = source === '' || /^(data|blob):/i.test(source)
     if (locale && (image.naturalWidth === 0 || source === ''))
-      faute(4, 'image-cassee', `image cassée${source === '' ? ' (sans source)' : ''} : ${ou}`)
+      faute(4, 'image-cassee', `image cassée${source === '' ? ' (sans source)' : ''} : ${ou}`, {
+        chemin: ou,
+      })
   }
 
   // 9. Schéma sans nom accessible : un SVG ou un `role="img"` qui n'est pas masqué.
@@ -205,6 +214,7 @@ export async function verifierLaPage({
         9,
         'alt-manquant',
         `schéma sans nom accessible : ${chemin(schema)} (role="img" et aria-label, ou aria-hidden="true" s'il est décoratif)`,
+        { chemin: chemin(schema) },
       )
   }
 
@@ -220,6 +230,7 @@ export async function verifierLaPage({
         6,
         'a-completer-restant',
         `marqueur ${m[0]} : ${chemin(texte.parentElement)}, ${extrait(texte.data, m.index ?? 0)}`,
+        { chemin: chemin(texte.parentElement), extrait: autour(texte.data, m.index ?? 0) },
       )
   }
   for (const element of document.querySelectorAll('*')) {
@@ -230,6 +241,7 @@ export async function verifierLaPage({
           6,
           'a-completer-restant',
           `marqueur ${m[0]} dans l’attribut ${attribut.name} : ${chemin(element)}`,
+          { chemin: chemin(element), extrait: autour(attribut.value, m.index ?? 0) },
         )
     }
   }
@@ -256,6 +268,10 @@ export async function verifierLaPage({
             11,
             'typographie-francaise',
             `espace insécable manquante après « : ${guillemetOuvert.ou}, ${extrait(guillemetOuvert.texte, guillemetOuvert.index)}`,
+            {
+              chemin: guillemetOuvert.ou,
+              extrait: autour(guillemetOuvert.texte, guillemetOuvert.index),
+            },
           )
         guillemetOuvert = undefined
       }
@@ -277,12 +293,14 @@ export async function verifierLaPage({
             ordinaires.test(avant)
               ? `espace ordinaire avant « ${c} », à remplacer par une espace insécable (U+00A0) : ${ou}, ${extrait(valeur, i)}`
               : `espace insécable manquante avant « ${c} » : ${ou}, ${extrait(valeur, i)}`,
+            { chemin: ou, extrait: autour(valeur, i) },
           )
         } else if ('"“”'.includes(c)) {
           faute(
             11,
             'typographie-francaise',
             `guillemet ${c} : les guillemets français sont « », avec des espaces insécables : ${ou}, ${extrait(valeur, i)}`,
+            { chemin: ou, extrait: autour(valeur, i) },
           )
         } else if (c === '«') {
           if (apres === '') guillemetOuvert = { ou, texte: valeur, index: i }
@@ -291,6 +309,7 @@ export async function verifierLaPage({
               11,
               'typographie-francaise',
               `espace insécable manquante après « : ${ou}, ${extrait(valeur, i)}`,
+              { chemin: ou, extrait: autour(valeur, i) },
             )
         } else if (c === '»') {
           if (!insecables.includes(avant))
@@ -298,12 +317,14 @@ export async function verifierLaPage({
               11,
               'typographie-francaise',
               `espace insécable manquante avant » : ${ou}, ${extrait(valeur, i)}`,
+              { chemin: ou, extrait: autour(valeur, i) },
             )
         } else if (c === '·') {
           faute(
             11,
             'point-median',
             `point médian : ni écriture inclusive ni séparateur de gabarit : ${ou}, ${extrait(valeur, i)}`,
+            { chemin: ou, extrait: autour(valeur, i) },
           )
         }
       }
@@ -352,6 +373,7 @@ export async function verifierLaPage({
           11,
           'typographie-francaise',
           `espace ordinaire dans « ${m[0].replace(/\s+/g, ' ')} », à remplacer par une espace insécable (U+00A0) : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
+          { chemin: chemin(bloc), extrait: autour(valeur, m.index ?? 0) },
         )
       }
     }
@@ -366,6 +388,7 @@ export async function verifierLaPage({
           12,
           'mots-creux',
           `« ${valeur.slice(m.index, (m.index ?? 0) + m[0].length)} » est dans la liste des mots interdits : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
+          { chemin: chemin(bloc), extrait: autour(valeur, m.index ?? 0) },
         )
     }
   }

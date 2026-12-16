@@ -24,6 +24,10 @@
       "types": "./dist/email/index.d.ts",
       "default": "./dist/email/index.js"
     },
+    "./doc": {
+      "types": "./dist/doc/index.d.ts",
+      "default": "./dist/doc/index.js"
+    },
     "./polices/*": "./polices/*",
     "./logos/*": "./logos/*",
     "./package.json": "./package.json"

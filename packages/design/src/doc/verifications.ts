@@ -7,11 +7,27 @@
 
 export type Etat = 'ok' | 'echec' | 'non-lancee'
 
+/** L'endroit du document en cause, pour le montrer sans relire le message. */
+export interface Passage {
+  /** Un chemin lisible jusqu'à l'élément : `body > main > p:nth-of-type(2)`, ou `section#id > …`. */
+  chemin: string
+  /**
+   * Le texte autour de la faute, sans les guillemets du message : `…faite ✓ hier.` Absent quand la
+   * faute tient à l'élément lui-même (une image sans `alt`, un schéma sans nom).
+   */
+  extrait?: string
+}
+
 export interface Faute {
   /** L'identifiant de la règle Floor, par exemple `glyphe-absent`. */
   regle: string
   /** Ce qui ne va pas et où : un agent doit pouvoir corriger sans chercher. */
   message: string
+  /**
+   * Le passage en cause, quand la faute en a un ; le message le cite déjà. Absent pour une faute
+   * du document entier (`lang`, requête réseau, polices et format du PDF).
+   */
+  passage?: Passage
 }
 
 export interface Verification {

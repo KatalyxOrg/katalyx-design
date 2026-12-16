@@ -119,6 +119,7 @@ export async function policesEmployees(
         fautes.push({
           regle: 'police-hors-design-system',
           message: `${police.isCustomFont ? 'police' : 'police du système'} « ${police.familyName} » employée : ${chemin}`,
+          passage: { chemin },
         })
       }
     }
