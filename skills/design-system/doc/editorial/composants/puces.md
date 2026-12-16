@@ -1,7 +1,7 @@
 ---
 nom: Puces
 identifiant: [k-puces]
-statut: Spécifiée
+statut: Prête
 resume: Une liste sans ordre, dont la seule puce est le carré orange.
 rendus: [écran, A4, diapo]
 orange: repère

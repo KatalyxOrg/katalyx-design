@@ -1,7 +1,7 @@
 ---
 nom: Avis
 identifiant: [Notice]
-statut: Spécifiée
+statut: Prête
 resume: Un message qui reste dans la page, en carré et titre du ton sur la surface, alerte pour une erreur.
 plateformes: [react]
 orange: —

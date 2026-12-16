@@ -1,6 +1,6 @@
 ---
 nom: Couleur
-statut: Spécifiée
+statut: Prête
 resume: Les couleurs primitives du Socle (la rampe des neutres, l'orange, les quatre états, la sélection) et les paires de contraste qu'elles tiennent.
 ---
 

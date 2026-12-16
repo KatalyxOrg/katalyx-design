@@ -72,10 +72,10 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 ## 4. Rendre et vérifier
 
 ```bash
-npx --yes --package @katalyx/design@0.3.1 katalyx-doc <document.html> [--sortie <dossier>]
+npx --yes --package @katalyx/design@0.3.1 katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
 ```
 
-Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; la source n'est jamais modifiée, et le livrable précédent est gardé si le rendu est refusé. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
+Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; le livrable précédent est gardé si le rendu est refusé, et un aperçu marqué « refusé » (`<document>.refuse.pdf` et `.refuse.html`) s'écrit à côté : le regarder pour comprendre une page qui déborde, ne jamais le livrer. La source n'est modifiée que par `--corriger`, qui y pose les espaces insécables manquantes (ponctuation, guillemets, nombres) : le lancer dès que la vérification 11 relève des espaces ; un guillemet droit ou un point médian se réécrit à la main. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
 
 Les douze vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
 
@@ -83,7 +83,7 @@ Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, a
 
 ## 5. Relire
 
-Les règles jugées à la relecture ne sont pas vues par la commande : Temps fort unique, un chiffre décisif au plus par rangée de Chiffres clés, un Billet pour le seul prix d'une proposition, pas de sens porté par la couleur seule, registre. Les relire dans le Floor ci-dessous avant de rendre la main.
+Les règles jugées à la relecture ne sont pas vues par la commande : Temps fort unique, un chiffre décisif au plus par rangée de Chiffres clés, un Billet pour le seul prix que Katalyx propose, pas de sens porté par la couleur seule, registre. Les relire dans le Floor ci-dessous avant de rendre la main.
 
 ## Floor du Socle
 
@@ -147,7 +147,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais. Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché, jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](../design-system/doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
+| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais ; dans un document, espace insécable entre les milliers et avant un symbole (« 1 800 € »). Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché, jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](../design-system/doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
 | `point-median` | Floor | katalyx-doc | Aucun point médian (U+00B7) : ni écriture inclusive abrégée, ni séparateur de gabarit. Hors code et hors texte dans une autre langue. | ADR 0012 ; hallmark 63 |
 | `mots-creux` | Floor | lint, katalyx-doc | Aucun mot de la liste fermée des mots creux et du registre IA, tenue dans [Rédaction](../design-system/doc/socle/fondations/redaction.md#mots-creux-et-registre-ia). Hors code et hors texte dans une autre langue. | ADR 0010, 0012, 0015 ; hallmark 19 |
 
@@ -175,7 +175,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](../design-system/doc/editorial/composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
 | `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](../design-system/doc/editorial/composants/billet.md), et un carré pour les repères. | ADR 0016 |
 | `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](../design-system/doc/editorial/composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
-| `billet-hors-prix` | Floor | relecture | Le [Billet](../design-system/doc/editorial/composants/billet.md) ne porte qu'un prix, celui d'une proposition ou d'un devis, une fois par document. | ADR 0004, 0016 |
+| `billet-hors-prix` | Floor | relecture | Le [Billet](../design-system/doc/editorial/composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document, quelle que soit sa Forme ; jamais une durée, un gain ni un budget estimé. | ADR 0004, 0016 |
 
 ### Vérifications de `katalyx-doc`
 

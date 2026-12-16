@@ -1,7 +1,7 @@
 ---
 nom: Liste de définitions
 identifiant: [DefinitionList]
-statut: Spécifiée
+statut: Prête
 resume: Le corps d'une fiche, en paires terme et valeur sur un vrai dl.
 plateformes: [react]
 orange: —

@@ -1,6 +1,6 @@
 ---
 nom: Mouvement
-statut: Spécifiée
+statut: Prête
 resume: Trois durées et deux courbes pour les transitions d'interface, ce qui peut bouger, et le mouvement réduit.
 ---
 

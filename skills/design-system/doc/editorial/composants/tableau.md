@@ -1,8 +1,8 @@
 ---
 nom: Tableau
 identifiant: [k-tableau]
-statut: Spécifiée
-resume: Des données en lignes et en colonnes, sous un en-tête en aplat, avec des chiffres tabulaires.
+statut: Prête
+resume: Des données en lignes et en colonnes, sous un en-tête en aplat, avec des chiffres tabulaires dans ses colonnes de nombres.
 rendus: [écran, A4, diapo]
 orange: —
 lies: [Statut, Barre des statuts]
@@ -20,10 +20,10 @@ Montrer des faits comparables : ce que l'on sait et son statut, un budget, un pl
 
 ## Anatomie
 
-- `k-tableau` : un vrai `<table>`, pleine largeur, au corps de la cellule du rendu, chiffres tabulaires.
+- `k-tableau` : un vrai `<table>`, pleine largeur, au corps de la cellule du rendu.
 - `thead th` : l'en-tête, fond `aplat`, texte `sur-aplat`, en grasse.
 - `td`, `tbody th` : les cellules, séparées par un filet `trait` en bas ; un `th` de ligne est en grasse.
-- `k-tableau__nombre` : une cellule chiffrée, alignée à droite.
+- `k-tableau__nombre` : une cellule chiffrée, alignée à droite, en chiffres tabulaires et sans retour à la ligne (« 3 000 à 5 000 € »). Les autres cellules gardent des chiffres proportionnels : le réglage tabulaire élargit aussi la ponctuation (ADR 0005).
 - `k-tableau__total` : la ligne de total (souvent dans `<tfoot>`), sous un trait d'encre, en grasse.
 - `k-tableau__legende` : la légende, un `<caption>` sous le tableau, au corps de la légende, `texte-secondaire`.
 

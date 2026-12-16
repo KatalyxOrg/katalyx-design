@@ -1,6 +1,6 @@
 ---
 nom: E-mails
-statut: Spécifiée
+statut: Prête
 resume: Le gabarit unique des e-mails transactionnels, toujours en clair, sur les polices du système, et ses règles.
 ---
 

@@ -136,7 +136,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais. Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché, jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
+| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais ; dans un document, espace insécable entre les milliers et avant un symbole (« 1 800 € »). Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché, jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
 | `point-median` | Floor | katalyx-doc | Aucun point médian (U+00B7) : ni écriture inclusive abrégée, ni séparateur de gabarit. Hors code et hors texte dans une autre langue. | ADR 0012 ; hallmark 63 |
 | `mots-creux` | Floor | lint, katalyx-doc | Aucun mot de la liste fermée des mots creux et du registre IA, tenue dans [Rédaction](doc/socle/fondations/redaction.md#mots-creux-et-registre-ia). Hors code et hors texte dans une autre langue. | ADR 0010, 0012, 0015 ; hallmark 19 |
 
@@ -164,7 +164,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](doc/editorial/composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
 | `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](doc/editorial/composants/billet.md), et un carré pour les repères. | ADR 0016 |
 | `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](doc/editorial/composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
-| `billet-hors-prix` | Floor | relecture | Le [Billet](doc/editorial/composants/billet.md) ne porte qu'un prix, celui d'une proposition ou d'un devis, une fois par document. | ADR 0004, 0016 |
+| `billet-hors-prix` | Floor | relecture | Le [Billet](doc/editorial/composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document, quelle que soit sa Forme ; jamais une durée, un gain ni un budget estimé. | ADR 0004, 0016 |
 
 ### Vérifications de `katalyx-doc`
 

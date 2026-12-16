@@ -1,6 +1,6 @@
 ---
 nom: Logo
-statut: Spécifiée
+statut: Prête
 resume: Les fichiers du logo livrés par le paquet, leurs fonds, leur taille minimale, leur zone de protection et ce qui leur est interdit.
 ---
 
