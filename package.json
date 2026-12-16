@@ -14,6 +14,7 @@
     "katalyx-design": "node packages/design/src/garde-fous/bin.ts",
     "exemples": "node scripts/exemples.ts",
     "planches": "node scripts/planches.ts",
+    "parcours": "node scripts/parcours.ts",
     "release": "node scripts/release.ts",
     "format": "biome check --write .",
     "lint": "biome check .",

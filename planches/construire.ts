@@ -4,7 +4,8 @@
 // depuis le paquet par le serveur des captures. Le site va dans `node_modules/.cache/planches/`.
 // À côté, la page de démonstration des Modèles (`demonstration/`) : elle importe le paquet compilé
 // par `tsc` (`@katalyx/design/react` → `dist/react`), et sa feuille n'a que les trois imports d'un
-// Support, compilée depuis son dossier.
+// Support, compilée depuis son dossier. Le parcours au lecteur d'écran (`parcours/`, `pnpm parcours`)
+// est construit de la même façon.
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -29,25 +30,27 @@ const PAGE = `<!doctype html>
 `
 
 const PAQUET = join(DEPOT, 'packages/design')
-const DEMONSTRATION = join(DOSSIER, 'demonstration')
 
-/** La page des Modèles : le script du thème en tête de `<head>`, comme sans serveur. */
-const PAGE_DEMONSTRATION = `<!doctype html>
+/** Une page montée comme dans un Support : le script du thème en tête de `<head>`, sans serveur. */
+const pageDeSupport = (id: string, titre: string, temoin = '') => `<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
     <script>${THEME_SCRIPT}</script>
-    <title>Modèles de Produit</title>
+    <title>${titre}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="/demonstration.css" />
+    <link rel="stylesheet" href="/${id}.css" />
   </head>
   <body>
-    <div id="demonstration"></div>
-    <span data-temoin="palette-par-defaut" class="bg-blue-500 p-10 text-lg rounded-lg shadow-md"></span>
-    <script type="module" src="/demonstration.js"></script>
+    <div id="${id}"></div>${temoin}
+    <script type="module" src="/${id}.js"></script>
   </body>
 </html>
 `
+
+/** Des classes de la palette de Tailwind, que le pont doit avoir retirées. */
+const TEMOIN = `
+    <span data-temoin="palette-par-defaut" class="bg-blue-500 p-10 text-lg rounded-lg shadow-md"></span>`
 
 /** `@katalyx/design/react` résolu comme dans un Support : le JS compilé du paquet. */
 const paquetCompile: Plugin = {
@@ -92,17 +95,24 @@ export async function construire(): Promise<void> {
     ['--input', join(DOSSIER, 'planches.css'), '--output', join(SITE, 'planches.css')],
     { cwd: DEPOT, stdio: 'pipe' },
   )
-  await construireLaDemonstration()
+  await construireLesPagesDeSupport()
 }
 
-async function construireLaDemonstration(): Promise<void> {
+/** La démonstration des Modèles et le parcours au lecteur d'écran, avec le paquet compilé. */
+async function construireLesPagesDeSupport(): Promise<void> {
   execFileSync(join(PAQUET, 'node_modules/.bin/tsc'), ['-p', join(PAQUET, 'tsconfig.build.json')], {
     stdio: 'pipe',
   })
-  writeFileSync(join(SITE, 'demonstration.html'), PAGE_DEMONSTRATION)
+  await construireUnePage('demonstration', 'Modèles de Produit', TEMOIN)
+  await construireUnePage('parcours', 'Parcours au lecteur d’écran')
+}
+
+async function construireUnePage(id: string, titre: string, temoin?: string): Promise<void> {
+  const dossier = join(DOSSIER, id)
+  writeFileSync(join(SITE, `${id}.html`), pageDeSupport(id, titre, temoin))
   await build({
-    entryPoints: [join(DEMONSTRATION, 'montage.tsx')],
-    outfile: join(SITE, 'demonstration.js'),
+    entryPoints: [join(dossier, 'montage.tsx')],
+    outfile: join(SITE, `${id}.js`),
     bundle: true,
     format: 'esm',
     jsx: 'automatic',
@@ -111,10 +121,10 @@ async function construireLaDemonstration(): Promise<void> {
     logLevel: 'error',
     plugins: [paquetCompile],
   })
-  // Depuis le dossier de la démonstration : Tailwind y trouve seul les sources du « Support ».
+  // Depuis le dossier de la page : Tailwind y trouve seul les sources du « Support ».
   execFileSync(
     join(DEPOT, 'node_modules/.bin/tailwindcss'),
-    ['--input', 'demonstration.css', '--output', join(SITE, 'demonstration.css')],
-    { cwd: DEMONSTRATION, stdio: 'pipe' },
+    ['--input', `${id}.css`, '--output', join(SITE, `${id}.css`)],
+    { cwd: dossier, stdio: 'pipe' },
   )
 }
