@@ -1,7 +1,7 @@
 ---
 nom: Pagination
 identifiant: [Pagination]
-statut: Spécifiée
+statut: Prête
 resume: La navigation entre les pages d'une Table, la courante et ses voisines, le reste élidé.
 plateformes: [react]
 orange: —

@@ -1,7 +1,7 @@
 ---
 nom: Fenêtre
 identifiant: [Dialog]
-statut: Spécifiée
+statut: Prête
 resume: Une tâche courte au-dessus de l'écran, dans un dialog modal natif qui rend le focus en se fermant.
 plateformes: [react]
 orange: —

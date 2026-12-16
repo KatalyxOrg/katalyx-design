@@ -1,7 +1,7 @@
 ---
 nom: Menu
 identifiant: [Menu]
-statut: Spécifiée
+statut: Prête
 resume: Une courte liste d'actions ou de filtres ouverte par un Bouton, au clavier, sur Base UI.
 plateformes: [react]
 orange: focus

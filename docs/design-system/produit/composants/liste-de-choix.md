@@ -1,7 +1,7 @@
 ---
 nom: Liste de choix
 identifiant: [Select]
-statut: Spécifiée
+statut: Prête
 resume: Un choix dans une liste fermée, par le <select> natif, avec l'API du Champ.
 plateformes: [react]
 orange: focus

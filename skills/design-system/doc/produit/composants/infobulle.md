@@ -1,7 +1,7 @@
 ---
 nom: Infobulle
 identifiant: [Tooltip]
-statut: Spécifiée
+statut: Prête
 resume: Un texte court qui précise un contrôle, au survol comme au focus du clavier, sur Base UI.
 plateformes: [react]
 orange: —

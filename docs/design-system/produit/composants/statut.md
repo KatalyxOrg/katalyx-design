@@ -1,7 +1,7 @@
 ---
 nom: Statut
 identifiant: [Status]
-statut: Spécifiée
+statut: Prête
 resume: L'état d'une fiche, en un carré et un libellé colorés, sans fond, jamais orange.
 plateformes: [react]
 orange: —

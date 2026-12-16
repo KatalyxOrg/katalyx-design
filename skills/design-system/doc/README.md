@@ -51,7 +51,7 @@ Chaque Fiche de Fondation, de Composant et de Modèle porte un champ `statut` :
 | **Prête** | En plus, la preuve est faite. Pour un Composant de Produit : sa Planche, en clair et en sombre, dans tous ses états, avec ses captures comparées, et, s'il est interactif, son passage au lecteur d'écran. Pour un Composant Éditorial : son emploi dans le document d'exemple d'une Forme, rendu et vérifié par `katalyx-doc` en CI. Pour un Modèle : son exemple assemblé, capturé (Produit) ou rendu en CI (Éditorial). Pour une Fondation : ses jetons émis par la chaîne et employés par les Pilotes. Toutes les Fiches P1 sont Prêtes au tag `v1.0.0`. |
 | **Dépréciée** | La Fiche nomme son remplaçant ; tout nouvel emploi est refusé. |
 
-Les Fondations, les Composants et Modèles Éditoriaux, les Modèles et les Composants non interactifs de Produit sont Prêts depuis décembre 2026. Les Composants interactifs de Produit le deviennent un à un, à leur passage au lecteur d'écran ([#33](https://github.com/KatalyxOrg/katalyx-design/issues/33)).
+Toutes les Fiches P1 sont Prêtes depuis décembre 2026 : les Composants interactifs de Produit l'ont été les derniers, à leur passage au lecteur d'écran avec Orca ([#33](https://github.com/KatalyxOrg/katalyx-design/issues/33)). Une Fiche de Composant interactif dont le comportement change repasse ce passage (`pnpm parcours`).
 
 ## La forme d'une Fiche
 

@@ -1,7 +1,7 @@
 ---
 nom: Champ
 identifiant: [TextField]
-statut: Spécifiée
+statut: Prête
 resume: Une saisie sur une ligne, avec son libellé, son aide et son erreur reliés au champ.
 plateformes: [react]
 orange: focus

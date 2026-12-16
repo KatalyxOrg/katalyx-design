@@ -1,7 +1,7 @@
 ---
 nom: Table
 identifiant: [Table]
-statut: Spécifiée
+statut: Prête
 resume: Une liste dense en vraie table, triable au clavier, à en-tête collant, dont la ligne active porte le trait orange.
 plateformes: [react]
 orange: sélection
