@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { type ReactNode, useRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -417,5 +417,56 @@ describe('Panneau modal : une tâche en cours (#69)', () => {
       </Panel>,
     )
     expect(screen.queryByRole('region', { name: 'Appel en cours' })).toBeNull()
+  })
+})
+
+describe('Panneau modal : le focus quand la tâche en cours disparaît (#71)', () => {
+  /** La fiche d'un lead pendant un appel ; raccrocher retire la barre, et peut ouvrir la suite. */
+  function Appel({ suite = false }: { suite?: boolean }) {
+    const [enCours, setEnCours] = useState(true)
+    const [qualification, setQualification] = useState(false)
+    return (
+      <>
+        <Panel
+          modal
+          open
+          onOpenChange={() => {}}
+          title="Cabinet comptable"
+          ongoingTask={
+            enCours ? (
+              <section aria-label="Appel en cours">
+                <Button
+                  onClick={() => {
+                    setEnCours(false)
+                    if (suite) setQualification(true)
+                  }}
+                >
+                  Raccrocher
+                </Button>
+              </section>
+            ) : undefined
+          }
+        >
+          <p>La fiche.</p>
+        </Panel>
+        <Dialog open={qualification} onOpenChange={setQualification} title="Qualifier l’appel" />
+      </>
+    )
+  }
+  const fiche = () => screen.getByRole('dialog', { name: 'Cabinet comptable' })
+
+  it('le Panneau reprend le focus que la barre avait', async () => {
+    render(<Appel />)
+    await userEvent.click(screen.getByRole('button', { name: 'Raccrocher' }))
+    await waitFor(() => expect(document.activeElement).toBe(fiche()))
+  })
+
+  it('la Fenêtre ouverte à la fin de l’appel rend le focus au Panneau resté dessous', async () => {
+    render(<Appel suite />)
+    await userEvent.click(screen.getByRole('button', { name: 'Raccrocher' }))
+    const qualification = screen.getByRole('dialog', { name: 'Qualifier l’appel' })
+    expect(qualification.contains(document.activeElement)).toBe(true)
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(document.activeElement).toBe(fiche()))
   })
 })
