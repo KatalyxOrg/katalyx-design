@@ -1,6 +1,6 @@
 ---
 name: katalyx-doc
-description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses treize vérifications échoue.
+description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, présentation commerciale, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses treize vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
 version: 1.1.1
 ---
@@ -39,7 +39,8 @@ Une Forme est un type de document : son lecteur, son registre, son format de pag
 | `rapport` | rendre un audit, un diagnostic, une étude | vous | A4 |
 | `compte-rendu` | restituer une séance ou un lot de travail : décisions et actions | vous | A4 |
 | `programme-de-formation` | publier le programme d'une formation : objectifs, déroulé, tarifs | vous | A4 |
-| `presentation` | projeter des diapositives de 960 × 540 pt | vous | diapo |
+| `presentation` | projeter des diapositives de 960 × 540 pt, pour une séance | vous | diapo |
+| `presentation-commerciale` | présenter Katalyx à un prospect, en rendez-vous puis en PDF lu seul : ouverture, preuves, appel à l'action | vous | diapo |
 | `atelier` | animer une séance minutée (document interne) | tu | A4 |
 | `preparation` | mener seul un bloc de travail pas à pas (document interne) | tu | A4 |
 | `guide-equipe` | faire installer ou régler un outil par un membre de l'équipe | vous | A4 |

@@ -55,6 +55,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Forme | Compte-rendu | `compte-rendu` | écran, A4 | P1 | — | `formes/compte-rendu.html` de l'ancien skill |
 | Forme | Programme de formation | `programme-de-formation` | écran, A4 | P1 | — | les programmes des formations et du site |
 | Forme | Présentation | `presentation` | diapo | P1 | — | le diaporama des formations (`katalyx-slides.css`) |
+| Forme | Présentation commerciale | `presentation-commerciale` | diapo | P1 | — | le deck commercial fait à la main, hors design system (#98) |
 | Forme | Cahier des charges | `cahier-des-charges` | écran, A4 | P1 | — | le cahier des charges de kstart, remis aux prospects (#79) |
 
 ## P2
