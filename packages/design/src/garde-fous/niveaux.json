@@ -304,6 +304,13 @@
     ],
     "partie": "socle"
   },
+  "logo-client-sans-accord": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
   "logo-deforme": {
     "niveau": "Floor",
     "verificateurs": [

@@ -49,7 +49,7 @@ export const VERIFICATIONS = [
   { numero: 6, nom: 'aucun marqueur [À compléter]' },
   { numero: 7, nom: 'polices du PDF (pdffonts)' },
   { numero: 8, nom: 'format des pages du PDF' },
-  { numero: 9, nom: 'alt des images et nom accessible des schémas' },
+  { numero: 9, nom: 'alt des images, nom accessible des schémas, accord des logos de clients' },
   { numero: 10, nom: 'lang du document' },
   { numero: 11, nom: 'typographie française' },
   { numero: 12, nom: 'mots interdits' },

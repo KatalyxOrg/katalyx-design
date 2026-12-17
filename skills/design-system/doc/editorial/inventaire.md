@@ -39,6 +39,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
 | Composant | Contact | `k-contact` | écran, A4, diapo | P1 | — | `.contact` |
 | Composant | Citation | `k-citation` | écran, A4, diapo | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
+| Composant | Références | `k-references` | écran, A4, diapo | P1 | — | le bandeau des logos clients de katalyx.fr et des présentations commerciales ; clients réels, accord noté (#94) |
 | Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
@@ -94,4 +95,4 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 - La maquette de conversation `.chat`, à émojis (ADR 0012).
 - Le marqueur `[À compléter]`, qui est une vérification de la chaîne (`a-completer-restant`).
 - La diapositive en aplat orange (« partage coupé »), écartée : un aplat orange fait de l'orange un fond, pas un signal.
-- Ce qui n'appartient qu'à katalyx.fr : mega-menu, FAQ, avis, logos clients, cas clients, formulaires, cookies, écran d'agent, briques `ui/`, footer et son halo.
+- Ce qui n'appartient qu'à katalyx.fr : mega-menu, FAQ, avis, cas clients, formulaires, cookies, écran d'agent, briques `ui/`, footer et son halo.

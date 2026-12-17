@@ -383,6 +383,33 @@ describe('katalyx-doc : le Schéma (#90)', () => {
   )
 })
 
+describe('katalyx-doc : les Références (#94)', () => {
+  it(
+    'des logos de formats différents, à hauteur égale et en niveaux de gris, entre deux filets',
+    async () => {
+      const svg = (l: number, h: number) =>
+        `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${l}" height="${h}"><rect width="${l}" height="${h}" fill="#1a73e8"/></svg>`).toString('base64')}`
+      const page = await ouvrir(
+        `<ul class="k-references">
+  <li class="k-references__client"><img class="k-references__logo" src="${svg(200, 50)}" alt="Logo factice A, pour l’exemple" data-accord="2026-11"></li>
+  <li class="k-references__client"><img class="k-references__logo" src="${svg(60, 60)}" alt="Logo factice B, pour l’exemple" data-accord="2026-09"></li>
+</ul>`,
+        'print',
+      )
+      const hauteurs = await page
+        .locator('.k-references__logo')
+        .evaluateAll((l) => l.map((i) => i.getBoundingClientRect().height))
+      expect(hauteurs[0]).toBeGreaterThan(0)
+      expect(hauteurs[0]).toBe(hauteurs[1])
+      expect(await style(page, '.k-references__logo', 'filter')).toBe('grayscale(1)')
+      expect(await style(page, '.k-references', 'border-top-style')).toBe('solid')
+      expect(await style(page, '.k-references', 'border-bottom-style')).toBe('solid')
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : le Surtitre balisé (#86)', () => {
   it(
     'un passage balisé (lang, strong, lien) garde l’espace normale, et le carré reste sur la première ligne',

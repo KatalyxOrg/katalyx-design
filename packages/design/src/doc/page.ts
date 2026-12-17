@@ -198,6 +198,25 @@ export async function verifierLaPage({
       faute(9, 'alt-manquant', `image sans attribut alt : ${ou} (alt="" si elle est décorative)`, {
         chemin: ou,
       })
+    // Un logo de client (Références, #94) : son nom en `alt`, et le mois de son accord.
+    if (image.closest('.k-references')) {
+      if (!/^\d{4}-\d{2}(-\d{2})?$/.test(image.getAttribute('data-accord') ?? ''))
+        faute(
+          9,
+          'logo-client-sans-accord',
+          `logo de client sans accord noté : ${ou} (data-accord="AAAA-MM", le mois où le client a accepté de figurer)`,
+          { chemin: ou },
+        )
+      if (image.hasAttribute('alt') && (image.getAttribute('alt') ?? '').trim() === '')
+        faute(
+          9,
+          'alt-manquant',
+          `logo de client sans le nom du client : ${ou} (alt="<nom du client>")`,
+          {
+            chemin: ou,
+          },
+        )
+    }
     const locale = source === '' || /^(data|blob):/i.test(source)
     if (locale && (image.naturalWidth === 0 || source === ''))
       faute(4, 'image-cassee', `image cassée${source === '' ? ' (sans source)' : ''} : ${ou}`, {

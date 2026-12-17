@@ -467,6 +467,44 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
   )
 
   it(
+    '9. un logo de client sans accord noté, ou sans le nom du client (#94)',
+    async () => {
+      const logo = (attributs: string) =>
+        `<li class="k-references__client"><img class="k-references__logo" src="${PIXEL}" ${attributs}></li>`
+      const { chemin, sortie } = documentDEssai({
+        corps: `<ul class="k-references">
+${logo('alt="Client factice A" data-accord="2026-11"')}
+${logo('alt="Client factice B"')}
+${logo('alt="Client factice C" data-accord="bientôt"')}
+${logo('alt="" data-accord="2026-11"')}
+</ul>`,
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 9)).toEqual([
+        {
+          regle: 'logo-client-sans-accord',
+          message:
+            'logo de client sans accord noté : body > ul > li:nth-of-type(2) > img (data-accord="AAAA-MM", le mois où le client a accepté de figurer)',
+          passage: { chemin: 'body > ul > li:nth-of-type(2) > img' },
+        },
+        {
+          regle: 'logo-client-sans-accord',
+          message:
+            'logo de client sans accord noté : body > ul > li:nth-of-type(3) > img (data-accord="AAAA-MM", le mois où le client a accepté de figurer)',
+          passage: { chemin: 'body > ul > li:nth-of-type(3) > img' },
+        },
+        {
+          regle: 'alt-manquant',
+          message:
+            'logo de client sans le nom du client : body > ul > li:nth-of-type(4) > img (alt="<nom du client>")',
+          passage: { chemin: 'body > ul > li:nth-of-type(4) > img' },
+        },
+      ])
+    },
+    DELAI,
+  )
+
+  it(
     '10. un document sans lang',
     async () => {
       const { chemin, sortie } = documentDEssai({ lang: null, corps: '<p>Sans langue.</p>' })
