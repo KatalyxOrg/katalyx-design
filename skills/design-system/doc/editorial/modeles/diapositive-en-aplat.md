@@ -14,14 +14,14 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 
 ## Composition
 
-- [Aplat](../composants/aplat.md) à gauche, qui porte un [Surtitre](../composants/surtitre.md) (la séance, l'heure) et le titre de la diapositive (`h2`).
+- [Aplat](../composants/aplat.md) à gauche, qui porte en haut un [Surtitre](../composants/surtitre.md) (la séance, l'heure) et le titre de la diapositive (`h2`), douze mots au plus.
 - À droite, sur le fond : des [Puces](../composants/puces.md), des [Étapes](../composants/etapes.md) ou une [Frise](../composants/frise.md), au plus un de ces Composants.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, en bas à droite, sur le fond.
 
 ## Disposition
 
-- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes : l'Aplat prend un peu plus du tiers de la largeur et toute la hauteur ; la colonne de droite reçoit une marge intérieure de `marge-page`. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.
-- Les tailles sont celles du rendu diapositive (titre de niveau 2 à 28 px, texte courant à 16 px), choisies par la feuille du paquet.
+- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes : l'Aplat prend un peu plus du tiers de la largeur et toute la hauteur ; le Surtitre et le titre s'y posent **en haut**, là où la salle les voit par-dessus les têtes (#89). La colonne de droite reçoit une marge intérieure de `marge-page`. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.
+- Les tailles sont celles du rendu diapositive (titre de niveau 2 à 44 px, texte courant, légende et cellule à 16 px au moins), choisies par la feuille du paquet.
 - **Écran** : les diapositives s'empilent, chacune cernée d'un filet, à leur taille.
 - Pas d'A4 : un document imprimé ouvre sur une [Première page](premiere-page.md).
 
@@ -46,3 +46,4 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : passer l'aplat de la diapositive en orange.
 - **À faire** · Reflex · relecture `composant-hors-paquet` : écrire la grille de la diapositive avec les rôles, et prendre les Composants pour tout le reste.
 - **À éviter** · Floor · katalyx-doc `page-fixe-debordee` : laisser un contenu dépasser du bas de la diapositive.
+- **À éviter** · Floor · katalyx-doc `titre-diapo-long` : écrire un titre de plus de douze mots ; couper la diapositive ou porter le détail dans le contenu.

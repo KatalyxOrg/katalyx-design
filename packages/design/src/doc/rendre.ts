@@ -1,6 +1,6 @@
 // Le rendu d'un document Éditorial (ADR 0010, 0014) : un HTML autonome en entrée ; en sortie, le
 // HTML livré (feuille du paquet injectée, polices embarquées), son PDF, le nombre de pages et le
-// résultat des douze vérifications Floor.
+// résultat des treize vérifications Floor.
 //
 // `rendreEnMemoire` fait le rendu sans rien écrire hors de son propre dossier temporaire, retiré à
 // la fin : l'export serveur (`index.ts`, #80) s'en sert tel quel. `rendre`, celui de la commande,
@@ -59,6 +59,8 @@ const POLICES = join(PAQUET, 'polices')
 const ORIGINE = 'https://katalyx-doc.invalid'
 const DOCUMENT = `${ORIGINE}/document.html`
 const DELAI_MS = 60_000
+/** Le plafond de mots d'un titre de diapositive (vérification 13, #89). */
+const MOTS_PAR_TITRE_DE_DIAPOSITIVE = 12
 
 export interface Options {
   /** Le dossier du livrable ; par défaut `livrable/`, à côté de la source. */
@@ -166,6 +168,7 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
     mots: MOTS_INTERDITS,
     nombres: [MILLIERS, UNITE, DUREE],
     jalon: JALON,
+    motsParTitre: MOTS_PAR_TITRE_DE_DIAPOSITIVE,
   })
   const employees = await policesEmployees(
     cdp,
@@ -202,7 +205,7 @@ export type RenduEnMemoire =
     }
 
 /**
- * Rend un HTML autonome, avec les douze vérifications. Le PDF passe par un dossier temporaire
+ * Rend un HTML autonome, avec les treize vérifications. Le PDF passe par un dossier temporaire
  * propre à l'appel (poppler lit un fichier), retiré à la fin : deux rendus simultanés ne se
  * croisent pas. `nom` nomme ce fichier ; `apercu` demande, en cas de refus, le rendu marqué.
  */

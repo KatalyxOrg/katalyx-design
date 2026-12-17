@@ -66,7 +66,7 @@ const fautesDe = (rendu: Rendu, numero: number) =>
 
 describe('katalyx-doc : un document juste', () => {
   it(
-    'écrit le HTML et le PDF A4, et les douze vérifications passent',
+    'écrit le HTML et le PDF A4, et les treize vérifications passent',
     async () => {
       const { chemin, sortie } = documentDEssai({
         corps: '<h1>Le titre donne la conclusion</h1><p>Un paragraphe en Schibsted Grotesk.</p>',
@@ -74,7 +74,7 @@ describe('katalyx-doc : un document juste', () => {
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.erreur).toBeUndefined()
       expect(rendu.verifications.map((v) => [v.numero, v.etat])).toEqual(
-        Array.from({ length: 12 }, (_, i) => [i + 1, 'ok']),
+        Array.from({ length: 13 }, (_, i) => [i + 1, 'ok']),
       )
       expect(rendu.ok).toBe(true)
       expect(rendu.pages).toBe(1)
@@ -553,6 +553,61 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           passage: { chemin: 'body > p:nth-of-type(1)', extrait: 'Découvrez notre offre.' },
         },
       ])
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : le titre d’une diapositive (#89)', () => {
+  const diapo = (titre: string, balise = 'h2') =>
+    `<section class="k-page"><${balise}>${titre}</${balise}></section>`
+  it(
+    '13. un titre de diapositive de plus de douze mots est refusé, avec son compte',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: [
+          diapo('Faire entrer l’IA dans votre entreprise, à votre façon', 'h1'),
+          diapo(
+            'Des industriels et des développeurs, pas des convertis de la dernière heure ni des vendeurs',
+          ),
+          diapo(
+            'Quatre éléments dans chaque demande\u00a0: contexte, consigne, format et itération',
+          ),
+        ].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(fautesDe(rendu, 13)).toEqual([
+        {
+          regle: 'titre-diapo-long',
+          message:
+            'titre de diapositive de 15 mots, 12 au plus : couper la diapositive, ou porter le détail dans son contenu : body > section:nth-of-type(2) > h2, « Des industriels et des développeurs, pas des convertis de la dernière heure ni des vendeurs »',
+          passage: {
+            chemin: 'body > section:nth-of-type(2) > h2',
+            extrait:
+              'Des industriels et des développeurs, pas des convertis de la dernière heure ni des vendeurs',
+          },
+        },
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    '13. ne compte ni la phrase d’une Diapositive en une phrase, ni un titre hors présentation',
+    async () => {
+      const long =
+        'Une bonne demande donne un contexte, une consigne et un format, puis on itère sans fin'
+      const presentation = documentDEssai({
+        format: 'presentation',
+        corps: `<section class="k-page"><div class="k-phrase k-phrase--affiche"><h2 class="k-phrase__texte">${long}</h2></div></section>`,
+      })
+      expect(
+        fautesDe(await rendre(presentation.chemin, { sortie: presentation.sortie }), 13),
+      ).toEqual([])
+      const a4 = documentDEssai({ corps: `<h2>${long}</h2>` })
+      expect(fautesDe(await rendre(a4.chemin, { sortie: a4.sortie }), 13)).toEqual([])
     },
     DELAI,
   )

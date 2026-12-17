@@ -364,8 +364,8 @@
   },
   "taille-legende-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-3}",
-    "$description": "La taille du texte secondaire et la légende sur la diapositive.",
+    "$value": "{dimension.taille-texte-6}",
+    "$description": "La taille du texte secondaire et la légende sur la diapositive : le plancher de 16 px d’un texte projeté (#89).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le texte secondaire et la légende, en diapositive",
@@ -397,8 +397,8 @@
   },
   "taille-cellule-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-5}",
-    "$description": "La taille de la cellule de Tableau sur la diapositive.",
+    "$value": "{dimension.taille-texte-6}",
+    "$description": "La taille de la cellule de Tableau sur la diapositive : le plancher de 16 px d’un texte projeté (#89).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "la cellule de Tableau, en diapositive",
@@ -496,8 +496,8 @@
   },
   "taille-titre-2-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-9}",
-    "$description": "La taille du titre de niveau 2 sur la diapositive.",
+    "$value": "{dimension.taille-texte-11}",
+    "$description": "La taille du titre de niveau 2 sur la diapositive : le titre de la diapositive, lisible de loin (#89).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 2, en diapositive",

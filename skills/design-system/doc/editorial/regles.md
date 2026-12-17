@@ -2,7 +2,7 @@
 
 Les règles propres à la Déclinaison Éditorial : katalyx.fr et les documents rendus par `katalyx-doc` (mémos d'analyse, propositions, programmes de formation, présentations…). Elles s'ajoutent à celles du [Socle](../socle/regles.md), qui en donne la forme, les niveaux et les vérificateurs ; un identifiant est unique dans les trois `regles.md`.
 
-Les douze vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des règles Floor, sans option pour les contourner. Celles qui valent aussi pour le web sont dans le Socle : `police-hors-design-system` (vérification 1), `alt-manquant` (9), `lang-manquante` (10), `typographie-francaise` et `point-median` (11), `mots-creux` (12). Les autres sont ici.
+Les treize vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des règles Floor, sans option pour les contourner. Celles qui valent aussi pour le web sont dans le Socle : `police-hors-design-system` (vérification 1), `alt-manquant` (9), `lang-manquante` (10), `typographie-francaise` et `point-median` (11), `mots-creux` (12). Les autres sont ici.
 
 ## Floor
 
@@ -35,6 +35,7 @@ Les douze vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
 | `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
 | `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
+| `titre-diapo-long` | Floor | katalyx-doc | Dans une présentation, le titre d'une diapositive (`h1` ou `h2` d'une page fixe, hors [Phrase-clé](composants/phrase-cle.md)) a douze mots au plus : sa taille de 44 px ne doit pas pousser au débordement. Couper la diapositive, ou porter le détail dans son contenu. | ADR 0010 (vérification 13), #89 |
 
 ## Reflex
 

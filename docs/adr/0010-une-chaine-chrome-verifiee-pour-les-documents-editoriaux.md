@@ -72,3 +72,11 @@ Le mémo de preuve du Pilote a levé 95 fautes d'espace au premier rendu, et un 
 - **`--corriger` pose les espaces insécables dans la source**, avant le rendu. C'est la seule option qui la modifie, et elle ne corrige que ce qui se corrige sans jugement : ni guillemet droit, ni point médian, ni mot interdit.
 - **La vérification 11 refuse aussi un nombre aux espaces ordinaires** : entre les milliers et avant un symbole (« 1 800 € », « 40 % »).
 - **La vérification 3 nomme le bloc qui déborde**, et non son conteneur.
+
+## Amendement : une vérification des titres de diapositive
+
+Le titre d'une diapositive passe de 28 à 44 px et monte en haut de l'Aplat, pour se lire de loin. Une taille plus grande pousse au débordement : la chaîne ajoute une vérification Floor dans la page, ce qui porte leur nombre à treize.
+
+13. dans une présentation, un titre de diapositive (`h1` ou `h2` d'une page fixe, hors Phrase-clé) a douze mots au plus (`titre-diapo-long`).
+
+Décidé au grilling du 17/12/2026, ticket [Échelle des tailles en diapo](https://github.com/KatalyxOrg/katalyx-design/issues/89).

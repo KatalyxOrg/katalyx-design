@@ -13,7 +13,7 @@ Ce fichier reprend le catalogue de tics du [rapport hallmark](https://github.com
 - **Vérificateurs**, un ou plusieurs par règle, séparés par une virgule :
   - `lint` : un plugin GritQL que `katalyx-design verifier` lance dans un Support (ADR 0015) ;
   - `test` : un test du dépôt katalyx-design (chaîne des jetons, Composants, e-mails, doc) ;
-  - `katalyx-doc` : une des douze vérifications de la commande qui rend les documents Éditoriaux (ADR 0010) ;
+  - `katalyx-doc` : une des treize vérifications de la commande qui rend les documents Éditoriaux (ADR 0010) ;
   - `capture` : jugée sur une Planche ;
   - `relecture` : jugée par le relecteur sans contexte, puis par Victor.
 

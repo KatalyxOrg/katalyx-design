@@ -64,7 +64,7 @@ Deux hooks de Claude Code, écrits par `init`, tiennent la boucle en cours de ro
 
 Pour monter le paquet, monter le skill avec lui (`npx skills add KatalyxOrg/katalyx-design#v<version> --skill design-system`), relancer `npx katalyx-design init --declinaison <déclinaison>`, puis absorber l'existant des règles nouvelles avec `npx katalyx-design verifier --absorber=<règle>` dans la même PR. Une règle déjà active n'absorbe plus rien : son infraction se corrige.
 
-Pour un document Éditorial, la vérification est celle de la commande `katalyx-doc`, qui refuse de livrer un document dont une des douze vérifications échoue.
+Pour un document Éditorial, la vérification est celle de la commande `katalyx-doc`, qui refuse de livrer un document dont une des treize vérifications échoue.
 
 ## Quand une règle bloque
 
@@ -178,6 +178,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
 | `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
 | `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
+| `titre-diapo-long` | Floor | katalyx-doc | Dans une présentation, le titre d'une diapositive (`h1` ou `h2` d'une page fixe, hors [Phrase-clé](doc/editorial/composants/phrase-cle.md)) a douze mots au plus : sa taille de 44 px ne doit pas pousser au débordement. Couper la diapositive, ou porter le détail dans son contenu. | ADR 0010 (vérification 13), #89 |
 
 ## Floor de la Déclinaison Produit
 

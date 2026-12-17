@@ -1,5 +1,5 @@
 // Les vérifications faites dans la page, avant l'impression, sur le DOM tel que Chrome l'a mis en
-// page : 1 (polices déclarées), 2, 3, 4, 6, 9, 10, 11 et 12. `rendre.ts` l'appelle à l'écran puis
+// page : 1 (polices déclarées), 2, 3, 4, 6, 9, 10, 11, 12 et 13. `rendre.ts` l'appelle à l'écran puis
 // pour l'impression ; seule la 1 garde les fautes des deux médias, les autres ne dépendent pas du
 // média ou ne valent que pour l'impression (la 3). La 5 (réseau) est relevée par le routage de
 // Playwright, et la part de la 1 qui lit les polices réellement employées passe par le protocole de
@@ -20,6 +20,8 @@ export interface EntreeDeLaPage {
   nombres: string[]
   /** Le motif d'un jalon (« J+30 ») écrit avec des espaces (`corriger.ts`). */
   jalon: string
+  /** Le nombre de mots au plus d'un titre de diapositive (vérification 13). */
+  motsParTitre: number
 }
 
 export interface SortieDeLaPage {
@@ -35,6 +37,7 @@ export async function verifierLaPage({
   mots,
   nombres,
   jalon,
+  motsParTitre,
 }: EntreeDeLaPage): Promise<SortieDeLaPage> {
   const fautes: Record<number, Faute[]> = {
     1: [],
@@ -46,6 +49,7 @@ export async function verifierLaPage({
     10: [],
     11: [],
     12: [],
+    13: [],
   }
   const faute = (numero: number, regle: string, message: string, passage?: Passage) =>
     fautes[numero]?.push(passage ? { regle, message, passage } : { regle, message })
@@ -401,6 +405,23 @@ export async function verifierLaPage({
           'mots-creux',
           `« ${valeur.slice(m.index, (m.index ?? 0) + m[0].length)} » est dans la liste des mots interdits : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
           { chemin: chemin(bloc), extrait: autour(valeur, m.index ?? 0) },
+        )
+    }
+  }
+
+  // 13. Le titre d'une diapositive tient en peu de mots : sa taille ne doit pas pousser au débordement
+  // (#89). La phrase d'une Diapositive en une phrase a sa propre règle (vingt mots, relecture).
+  if (document.documentElement.getAttribute('data-k-format') === 'presentation') {
+    for (const titre of document.querySelectorAll('.k-page :is(h1, h2)')) {
+      if (titre.closest('.k-phrase')) continue
+      const texte = (titre.textContent ?? '').replace(/\s+/g, ' ').trim()
+      const nombre = texte.split(/[\s\u00a0\u202f]+/).filter((m) => /[\p{L}\p{N}]/u.test(m)).length
+      if (nombre > motsParTitre)
+        faute(
+          13,
+          'titre-diapo-long',
+          `titre de diapositive de ${nombre} mots, ${motsParTitre} au plus : couper la diapositive, ou porter le détail dans son contenu : ${chemin(titre)}, « ${texte} »`,
+          { chemin: chemin(titre), extrait: texte },
         )
     }
   }

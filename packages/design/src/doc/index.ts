@@ -1,5 +1,5 @@
 // L'export serveur `@katalyx/design/doc` (#80) : le rendu de `katalyx-doc`, appelé depuis un
-// serveur sur un HTML reçu en mémoire. Les mêmes douze vérifications que la commande, sans option
+// serveur sur un HTML reçu en mémoire. Les mêmes treize vérifications que la commande, sans option
 // pour en désactiver une ; le PDF revient en octets, rien n'est écrit hors du dossier temporaire
 // propre à chaque appel. Chromium (celui de `playwright-core`) et poppler doivent être installés
 // sur la machine (README).
@@ -22,7 +22,7 @@ export interface DocumentARendre {
 }
 
 interface Commun {
-  /** Les douze vérifications, dans l'ordre de l'ADR 0010 ; une faute porte son `passage`. */
+  /** Les treize vérifications, dans l'ordre de l'ADR 0010 ; une faute porte son `passage`. */
   verifications: Verification[]
   /** Les espaces insécables posées par `corriger`, s'il a été demandé. */
   corrections?: number
@@ -46,7 +46,7 @@ export type DocumentRendu =
       erreur?: string
     })
 
-/** Rend un document Éditorial : le HTML livré et son PDF, si les douze vérifications passent. */
+/** Rend un document Éditorial : le HTML livré et son PDF, si les treize vérifications passent. */
 export async function rendreDocument({
   html,
   nom,

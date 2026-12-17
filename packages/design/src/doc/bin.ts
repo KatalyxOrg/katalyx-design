@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // La commande `katalyx-doc` du paquet (récits 32 et 33, ADR 0010 et 0014) : un HTML autonome en
-// entrée, le HTML livré et son PDF en sortie, après les douze vérifications Floor. Aucune option ne
+// entrée, le HTML livré et son PDF en sortie, après les treize vérifications Floor. Aucune option ne
 // contourne une vérification. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est
 // refusé, 2 si la commande est mal appelée.
 import { relative } from 'node:path'
@@ -10,7 +10,7 @@ import { rendre } from './rendre.ts'
 const USAGE = `usage : katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
 
 Rend un document Éditorial : le HTML livré (feuille et polices du paquet embarquées) et son PDF,
-écrits dans --sortie (par défaut livrable/, à côté du document) seulement si les douze
+écrits dans --sortie (par défaut livrable/, à côté du document) seulement si les treize
 vérifications passent. Sinon, le livrable précédent est conservé, et un aperçu marqué « refusé »
 est écrit dans son sous-dossier apercu-refuse/, à regarder et jamais à diffuser.
 

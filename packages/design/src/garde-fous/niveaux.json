@@ -512,6 +512,13 @@
     ],
     "partie": "socle"
   },
+  "titre-diapo-long": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
   "transition-hors-liste": {
     "niveau": "Reflex",
     "verificateurs": [

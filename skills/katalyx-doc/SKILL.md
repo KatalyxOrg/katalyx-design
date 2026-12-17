@@ -1,6 +1,6 @@
 ---
 name: katalyx-doc
-description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
+description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses treize vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
 version: 1.1.1
 ---
@@ -16,7 +16,7 @@ puis recopier. La version ci-dessus, et celle de chaque commande npx, sont celle
 
 # Document Katalyx
 
-Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-` de la Déclinaison Éditorial, puis rendu par la commande `katalyx-doc` du paquet `@katalyx/design`. La commande injecte la feuille, les polices, les logos et le JavaScript du paquet, fait douze vérifications, et n'écrit le HTML livré et son PDF que si toutes passent. Ce skill ne garde que ses instructions, ses Formes et leurs exemples : aucun asset, aucune chaîne de rendu. Il vit au même tag que le paquet, et appelle la commande à cette version.
+Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-` de la Déclinaison Éditorial, puis rendu par la commande `katalyx-doc` du paquet `@katalyx/design`. La commande injecte la feuille, les polices, les logos et le JavaScript du paquet, fait treize vérifications, et n'écrit le HTML livré et son PDF que si toutes passent. Ce skill ne garde que ses instructions, ses Formes et leurs exemples : aucun asset, aucune chaîne de rendu. Il vit au même tag que le paquet, et appelle la commande à cette version.
 
 Le skill `design-system`, installé avec lui au même tag, porte la doc : les Fiches des Composants (`../design-system/doc/editorial/composants/`), des Modèles et les règles. Les deux s'installent ensemble :
 
@@ -78,7 +78,7 @@ npx --yes --package @katalyx/design@1.1.1 katalyx-doc <document.html> [--sortie 
 
 Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; le livrable précédent est gardé si le rendu est refusé, et un aperçu marqué « refusé » s'écrit dans son sous-dossier `apercu-refuse/` : le regarder pour comprendre une page qui déborde, ne jamais le livrer. La source n'est modifiée que par `--corriger`, qui y pose les espaces insécables manquantes (ponctuation, guillemets, nombres, unités de temps) et resserre un jalon (« J + 30 » devient « J+30 ») : le lancer dès que la vérification 11 relève des espaces ; un guillemet droit ou un point médian se réécrit à la main. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
 
-Les douze vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
+Les treize vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux, titres de diapositive de douze mots au plus. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
 
 Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, aucun texte de l'exemple ne reste, aucun bloc n'est coupé en deux. Terminer par les chemins du HTML et du PDF, la Forme choisie et le nombre de pages.
 
@@ -190,3 +190,4 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
 | `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
 | `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
+| `titre-diapo-long` | Floor | katalyx-doc | Dans une présentation, le titre d'une diapositive (`h1` ou `h2` d'une page fixe, hors [Phrase-clé](../design-system/doc/editorial/composants/phrase-cle.md)) a douze mots au plus : sa taille de 44 px ne doit pas pousser au débordement. Couper la diapositive, ou porter le détail dans son contenu. | ADR 0010 (vérification 13), #89 |
