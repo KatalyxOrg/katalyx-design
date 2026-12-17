@@ -20,7 +20,8 @@ Situer un titre quand le titre seul ne suffit pas : la séquence d'une diapositi
 ## Anatomie
 
 - `k-surtitre` : un paragraphe court, au corps de la légende, en grasse, `texte-secondaire`.
-- `k-surtitre::before` : le carré orange (`accent`), de 0,6 em de côté, posé par la feuille.
+- `k-surtitre::before` : le carré orange (`accent`), de 0,6 em de côté, posé par la feuille dans le retrait du Surtitre et centré sur sa première ligne.
+- Le texte s'écoule comme celui d'un paragraphe : un passage balisé (`<span lang="en">`, `<strong>`, un lien) garde ses espaces ordinaires, sans enveloppe.
 
 ## Variantes
 
@@ -58,9 +59,11 @@ Le Surtitre tient sur une ligne ; il précède son titre, qui ne reste pas seul 
 
 ## Balisage
 
-Le carré vient de la feuille : l'auteur n'écrit que le texte.
+Le carré vient de la feuille : l'auteur n'écrit que le texte, balisé comme il le serait ailleurs.
 
 ```html
 <p class="k-surtitre">Proposition, décembre 2026</p>
 <h1>Formation IA Dirigeants pour un comité de direction</h1>
+
+<p class="k-surtitre">Format 1, <span lang="en">do it yourself</span></p>
 ```

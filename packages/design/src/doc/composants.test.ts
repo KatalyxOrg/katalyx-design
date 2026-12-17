@@ -280,6 +280,50 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
   )
 })
 
+describe('katalyx-doc : le Surtitre balisé (#86)', () => {
+  it(
+    'un passage balisé (lang, strong, lien) garde l’espace normale, et le carré reste sur la première ligne',
+    async () => {
+      const surtitres = [
+        '<p class="k-surtitre" id="brut">Format 1, do it yourself</p>',
+        '<p class="k-surtitre" id="lang">Format 1, <span lang="en">do it yourself</span></p>',
+        '<p class="k-surtitre" id="fort">Format 1, <strong>do it yourself</strong></p>',
+        '<p class="k-surtitre" id="lien">Format 1, <a href="https://katalyx.fr">do it yourself</a></p>',
+        '<div class="k-aplat"><p class="k-surtitre" id="aplat">Format 1, <span lang="en">do it yourself</span></p></div>',
+      ].join('\n')
+      const page = await ouvrir(surtitres, 'print')
+      /** L'abscisse du « d » de « do », relative au Surtitre, et le carré. */
+      const mesure = (id: string) =>
+        page.$eval(`#${id}`, (p) => {
+          const marcheur = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
+          for (let n = marcheur.nextNode(); n; n = marcheur.nextNode()) {
+            const i = (n as Text).data.indexOf('do')
+            if (i < 0) continue
+            const r = document.createRange()
+            r.setStart(n, i)
+            r.setEnd(n, i + 1)
+            const carre = getComputedStyle(p, '::before')
+            return {
+              d: r.getBoundingClientRect().left - p.getBoundingClientRect().left,
+              carre: { largeur: carre.width, fond: carre.backgroundColor },
+            }
+          }
+          throw new Error('« do » introuvable')
+        })
+      const brut = await mesure('brut')
+      expect(brut.carre.fond).toBe('rgb(232, 84, 49)')
+      for (const id of ['lang', 'fort', 'lien', 'aplat']) {
+        const m = await mesure(id)
+        // La graisse est la même partout (le Surtitre est en grasse) : le « d » tombe au même endroit.
+        expect(m.d, id).toBeCloseTo(brut.d, 0)
+        expect(m.carre, id).toEqual(brut.carre)
+      }
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : les logos du paquet', () => {
   it(
     'un <img data-k-logo> reçoit le logo en data URI, et le X géant de la Couverture aussi',

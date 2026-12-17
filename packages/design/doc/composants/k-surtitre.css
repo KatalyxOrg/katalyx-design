@@ -1,9 +1,12 @@
-/* Surtitre (`k-surtitre`) : ce qui précède un titre, en casse normale, après un carré orange (repère). */
+/*
+ * Surtitre (`k-surtitre`) : ce qui précède un titre, en casse normale, après un carré orange (repère).
+ * Le texte s'écoule comme un paragraphe, quel que soit son balisage (#86) : le carré est posé en
+ * position absolue dans le retrait, centré sur la première ligne.
+ */
 .k-surtitre {
-  display: flex;
-  align-items: center;
-  gap: var(--k-espace-2);
+  position: relative;
   margin: 0 0 var(--k-espace-2);
+  padding-left: calc(0.6em + var(--k-espace-2));
   font-size: var(--k-rendu-legende);
   font-weight: var(--k-graisse-grasse);
   line-height: var(--k-interligne-corps);
@@ -12,7 +15,9 @@
 
 .k-surtitre::before {
   content: "";
-  flex: none;
+  position: absolute;
+  top: calc((var(--k-interligne-corps) * 1em - 0.6em) / 2);
+  left: 0;
   width: 0.6em;
   height: 0.6em;
   background: var(--k-accent);
