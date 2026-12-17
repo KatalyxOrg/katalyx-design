@@ -322,6 +322,67 @@ describe('katalyx-doc : le numéro des diapositives (#88)', () => {
   )
 })
 
+describe('katalyx-doc : le Schéma (#90)', () => {
+  it(
+    'deux flux : la colonne qui remonte se lit de bas en haut, chaque étape face à son niveau',
+    async () => {
+      const etape = (id: string) =>
+        `<li class="k-schema__etape" id="${id}"><strong class="k-schema__titre">Étape ${id}</strong></li>`
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--flux">
+  <div class="k-schema__flux k-schema__flux--descend"><p class="k-schema__sens">Descend</p><ol class="k-schema__etapes">${['d1', 'd2', 'd3'].map(etape).join('')}</ol></div>
+  <ol class="k-schema__niveaux"><li class="k-schema__niveau" id="n1">Haut</li><li class="k-schema__niveau" id="n2">Milieu</li><li class="k-schema__niveau" id="n3">Bas</li></ol>
+  <div class="k-schema__flux k-schema__flux--remonte"><p class="k-schema__sens">Remonte</p><ol class="k-schema__etapes" start="4">${['r4', 'r5', 'r6'].map(etape).join('')}</ol></div>
+</figure>`,
+        'print',
+      )
+      const haut = async (id: string) => (await page.locator(`#${id}`).boundingBox())?.y ?? 0
+      // La première étape qui remonte est en bas, face au dernier niveau ; la dernière en haut.
+      expect(await haut('r4')).toBeCloseTo(await haut('n3'), 0)
+      expect(await haut('r6')).toBeCloseTo(await haut('n1'), 0)
+      expect(await haut('d1')).toBeCloseTo(await haut('n1'), 0)
+      const numero = (id: string) =>
+        page.$eval(`#${id}`, (e) => getComputedStyle(e, '::before').content)
+      expect(await numero('r4')).toBe('counter(list-item)')
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'axe : un repère se pose à sa position, son libellé reste dans l’axe',
+    async () => {
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--axe">
+  <p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p>
+  <ol class="k-schema__reperes">
+    <li class="k-schema__repere" id="debut" style="--k-position: 0%">Former</li>
+    <li class="k-schema__repere k-schema__repere--accent" id="milieu" style="--k-position: 50%">Faire avec vous</li>
+    <li class="k-schema__repere" id="fin" style="--k-position: 100%">Faire pour vous</li>
+  </ol>
+</figure>`,
+        'print',
+      )
+      const boite = async (s: string) =>
+        (await page.locator(s).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+      const axe = await boite('.k-schema__reperes')
+      const debut = await boite('#debut')
+      const milieu = await boite('#milieu')
+      const fin = await boite('#fin')
+      expect(debut.x).toBeCloseTo(axe.x, 0)
+      expect(milieu.x + milieu.width / 2).toBeCloseTo(axe.x + axe.width / 2, 0)
+      expect(fin.x + fin.width).toBeCloseTo(axe.x + axe.width, 0)
+      // Un libellé tient sur une ligne : il n'est pas serré contre le bout de l'axe.
+      expect(fin.height).toBeLessThan(debut.height * 1.5)
+      expect(
+        await page.$eval('#milieu', (e) => getComputedStyle(e, '::before').backgroundColor),
+      ).toBe('rgb(232, 84, 49)')
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : le Surtitre balisé (#86)', () => {
   it(
     'un passage balisé (lang, strong, lien) garde l’espace normale, et le carré reste sur la première ligne',

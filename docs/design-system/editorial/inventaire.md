@@ -39,6 +39,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
 | Composant | Contact | `k-contact` | écran, A4, diapo | P1 | — | `.contact` |
 | Composant | Citation | `k-citation` | écran, A4, diapo | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
+| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
 | Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` |
@@ -60,7 +61,6 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 | Composant | Liste de contrôle | `k-controle` | écran, A4 | P2 | — | `.check`, `.options` ; interrupteurs mémorisés à l'écran, case vide à l'impression |
 | Composant | À dire | `k-a-dire` | écran, A4 | P2 | — | `.dire` de l'atelier |
 | Composant | Barres | `k-barres` | écran, A4, diapo | P2 | — | barres horizontales des rapports |
-| Composant | Schéma | `k-schema` | écran, A4, diapo | P2 | — | `.sch-*` ; vocabulaire des SVG à unifier |
 | Composant | Lignes | `k-lignes` | écran, A4 | P2 | — | `.lignes` |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo | P2 | — | `.tag` neutre |
 | Modèle | Page de prix | — | écran, A4 | P2 | — | page « Tarifs et modalités » des programmes |
