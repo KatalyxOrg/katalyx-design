@@ -148,6 +148,20 @@
     ],
     "partie": "socle"
   },
+  "diapo-dense": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
+  "diapo-monotone": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
   "document-non-autonome": {
     "niveau": "Floor",
     "verificateurs": [

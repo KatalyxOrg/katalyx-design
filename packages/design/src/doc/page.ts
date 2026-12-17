@@ -22,6 +22,8 @@ export interface EntreeDeLaPage {
   jalon: string
   /** Le nombre de mots au plus d'un titre de diapositive (vérification 13). */
   motsParTitre: number
+  /** Les seuils des avertissements d'une présentation (#97), qui ne bloquent pas le rendu. */
+  seuils: { motsParDiapositive: number; memeModeleALaSuite: number }
 }
 
 export interface SortieDeLaPage {
@@ -29,6 +31,8 @@ export interface SortieDeLaPage {
   fautes: Record<number, Faute[]>
   /** Les éléments qui contiennent un caractère hors de la pile (sa police système en découle). */
   cheminsDesGlyphesAbsents: string[]
+  /** Les avertissements Reflex d'une présentation : densité et rythme des diapositives (#97). */
+  avertissements: Faute[]
 }
 
 export async function verifierLaPage({
@@ -38,6 +42,7 @@ export async function verifierLaPage({
   nombres,
   jalon,
   motsParTitre,
+  seuils,
 }: EntreeDeLaPage): Promise<SortieDeLaPage> {
   const fautes: Record<number, Faute[]> = {
     1: [],
@@ -409,13 +414,17 @@ export async function verifierLaPage({
     }
   }
 
+  /** Les mots d'un texte : ce qui, entre deux espaces, porte une lettre ou un chiffre. */
+  const compterLesMots = (texte: string) =>
+    texte.split(/[\s\u00a0\u202f]+/).filter((m) => /[\p{L}\p{N}]/u.test(m)).length
+
   // 13. Le titre d'une diapositive tient en peu de mots : sa taille ne doit pas pousser au débordement
   // (#89). La phrase d'une Diapositive en une phrase a sa propre règle (vingt mots, relecture).
   if (document.documentElement.getAttribute('data-k-format') === 'presentation') {
     for (const titre of document.querySelectorAll('.k-page :is(h1, h2)')) {
       if (titre.closest('.k-phrase')) continue
       const texte = (titre.textContent ?? '').replace(/\s+/g, ' ').trim()
-      const nombre = texte.split(/[\s\u00a0\u202f]+/).filter((m) => /[\p{L}\p{N}]/u.test(m)).length
+      const nombre = compterLesMots(texte)
       if (nombre > motsParTitre)
         faute(
           13,
@@ -426,5 +435,38 @@ export async function verifierLaPage({
     }
   }
 
-  return { fautes, cheminsDesGlyphesAbsents: [...cheminsDesGlyphesAbsents] }
+  // Les avertissements d'une présentation (#97), règles Reflex : ils ne bloquent pas le rendu.
+  const avertissements: Faute[] = []
+  if (document.documentElement.getAttribute('data-k-format') === 'presentation') {
+    const diapositives = [...document.querySelectorAll('.k-page')]
+    diapositives.forEach((diapositive, i) => {
+      // Le texte lu sur la diapositive, nœud par nœud, sans son pied (logo et numéro).
+      const lu = textes
+        .filter((t) => diapositive.contains(t) && !t.parentElement?.closest('.k-pied'))
+        .map((t) => t.data)
+        .join(' ')
+      const nombre = compterLesMots(lu)
+      if (nombre > seuils.motsParDiapositive)
+        avertissements.push({
+          regle: 'diapo-dense',
+          message: `la diapositive n° ${i + 1} compte ${nombre} mots, ${seuils.motsParDiapositive} au plus conseillés : la couper en deux, ou porter le détail dans un document remis`,
+          passage: { chemin: chemin(diapositive) },
+        })
+    })
+    let debut = 0
+    diapositives.forEach((_, i) => {
+      const modele = (n: number) => diapositives[n]?.getAttribute('data-k-modele') ?? ''
+      if (i + 1 < diapositives.length && modele(i + 1) === modele(i) && modele(i) !== '') return
+      const longueur = i - debut + 1
+      if (modele(i) !== '' && longueur > seuils.memeModeleALaSuite)
+        avertissements.push({
+          regle: 'diapo-monotone',
+          message: `les diapositives n° ${debut + 1} à ${i + 1} suivent toutes le Modèle « ${modele(i)} », ${seuils.memeModeleALaSuite} de suite au plus conseillées : alterner avec un autre Modèle`,
+          passage: { chemin: chemin(diapositives[debut] ?? null) },
+        })
+      debut = i + 1
+    })
+  }
+
+  return { fautes, cheminsDesGlyphesAbsents: [...cheminsDesGlyphesAbsents], avertissements }
 }

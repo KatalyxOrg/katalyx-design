@@ -80,6 +80,8 @@ Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <
 
 Les treize vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux, titres de diapositive de douze mots au plus. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
 
+Une présentation reçoit aussi deux **avertissements**, qui ne bloquent pas le rendu : une diapositive de plus de 70 mots (`diapo-dense`), plus de trois diapositives du même Modèle à la suite (`diapo-monotone`). Les lire, et couper ou alterner avant de livrer.
+
 Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, aucun texte de l'exemple ne reste, aucun bloc n'est coupé en deux. Terminer par les chemins du HTML et du PDF, la Forme choisie et le nombre de pages.
 
 ## 5. Relire

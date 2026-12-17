@@ -61,6 +61,8 @@ const DOCUMENT = `${ORIGINE}/document.html`
 const DELAI_MS = 60_000
 /** Le plafond de mots d'un titre de diapositive (vérification 13, #89). */
 const MOTS_PAR_TITRE_DE_DIAPOSITIVE = 12
+/** Les seuils des avertissements d'une présentation (#97). */
+const SEUILS_DES_AVERTISSEMENTS = { motsParDiapositive: 70, memeModeleALaSuite: 3 }
 
 export interface Options {
   /** Le dossier du livrable ; par défaut `livrable/`, à côté de la source. */
@@ -82,12 +84,15 @@ export interface Rendu {
   apercu?: { html: string; pdf: string }
   /** Les espaces insécables posées dans la source par `corriger`. */
   corrections?: number
+  /** Les avertissements Reflex (densité et rythme des diapositives, #97) : ils ne bloquent rien. */
+  avertissements: Faute[]
 }
 
 const echec = (erreur: string) => ({
   ok: false as const,
   erreur,
   verifications: bilan(new Map()),
+  avertissements: [],
 })
 
 const VIEWPORTS: Record<Format, { width: number; height: number }> = {
@@ -169,6 +174,7 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
     nombres: [MILLIERS, UNITE, DUREE],
     jalon: JALON,
     motsParTitre: MOTS_PAR_TITRE_DE_DIAPOSITIVE,
+    seuils: SEUILS_DES_AVERTISSEMENTS,
   })
   const employees = await policesEmployees(
     cdp,
@@ -194,11 +200,19 @@ const OPTIONS_DU_PDF = {
 
 /** Le rendu fait en mémoire : rien n'est écrit hors du dossier temporaire du rendu. */
 export type RenduEnMemoire =
-  | { ok: true; verifications: Verification[]; pages: number; html: string; pdf: Uint8Array }
+  | {
+      ok: true
+      verifications: Verification[]
+      avertissements: Faute[]
+      pages: number
+      html: string
+      pdf: Uint8Array
+    }
   | {
       ok: false
       erreur?: string
       verifications: Verification[]
+      avertissements: Faute[]
       pages?: number
       /** Le rendu refusé, marqué comme tel, quand il a été demandé. */
       apercu?: { html: string; pdf: Uint8Array }
@@ -320,8 +334,14 @@ export async function rendreEnMemoire(
         pdf,
       }
     }
+    const { avertissements } = impression.dansLaPage
     if ([...fautes.values()].some((f) => f.length > 0))
-      return { ok: false, verifications: bilan(fautes), apercu: await leRenduRefuse() }
+      return {
+        ok: false,
+        verifications: bilan(fautes),
+        avertissements,
+        apercu: await leRenduRefuse(),
+      }
 
     // L'impression, dans le dossier temporaire du rendu, puis la vérification du PDF.
     temporaire = mkdtempSync(join(tmpdir(), 'katalyx-doc-'))
@@ -332,10 +352,11 @@ export async function rendreEnMemoire(
     fautes.set(8, format8)
     const verifications = bilan(fautes)
     if (verifications.some((v) => v.etat === 'echec'))
-      return { ok: false, verifications, pages, apercu: await leRenduRefuse() }
+      return { ok: false, verifications, avertissements, pages, apercu: await leRenduRefuse() }
     return {
       ok: true,
       verifications,
+      avertissements,
       pages,
       html: livre,
       pdf: new Uint8Array(readFileSync(fichier)),
@@ -393,15 +414,18 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
   }
 
   const rendu = await rendreEnMemoire(texte, { nom, apercu: true })
+  const { avertissements } = rendu
   if (!rendu.ok) {
     if (rendu.erreur !== undefined) return { ...echec(rendu.erreur), corrections }
-    if (!rendu.apercu) return { ok: false, verifications: rendu.verifications, corrections }
+    if (!rendu.apercu)
+      return { ok: false, verifications: rendu.verifications, avertissements, corrections }
     mkdirSync(dirname(apercu.html), { recursive: true })
     writeFileSync(apercu.pdf, rendu.apercu.pdf)
     writeFileSync(apercu.html, rendu.apercu.html)
     return {
       ok: false,
       verifications: rendu.verifications,
+      avertissements,
       ...(rendu.pages === undefined ? {} : { pages: rendu.pages }),
       apercu,
       corrections,
@@ -426,6 +450,7 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
   return {
     ok: true,
     verifications: rendu.verifications,
+    avertissements,
     pages: rendu.pages,
     html: cibleHtml,
     pdf: ciblePdf,

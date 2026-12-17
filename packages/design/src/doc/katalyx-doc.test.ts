@@ -613,6 +613,70 @@ describe('katalyx-doc : le titre d’une diapositive (#89)', () => {
   )
 })
 
+describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () => {
+  const diapo = (modele: string, texte = 'Une idée par diapositive.') =>
+    `<section class="k-page" data-k-modele="${modele}"><h2>Un titre court</h2><p>${texte}</p><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
+  const prose = Array.from({ length: 74 }, (_, i) => `mot${i + 1}`).join(' ')
+
+  it(
+    'avertit d’une diapositive de plus de 70 mots et de quatre diapositives du même Modèle à la suite, sans refuser le rendu',
+    async () => {
+      const { chemin, sortie, dossier } = documentDEssai({
+        format: 'presentation',
+        corps: [
+          diapo('diapositive-en-aplat'),
+          diapo('diapositive-en-aplat', prose),
+          diapo('diapositive-en-aplat'),
+          diapo('diapositive-en-aplat'),
+          diapo('diapositive-en-une-phrase'),
+          diapo('diapositive-en-aplat'),
+        ].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(true)
+      expect(rendu.avertissements).toEqual([
+        {
+          regle: 'diapo-dense',
+          message:
+            'la diapositive n° 2 compte 77 mots, 70 au plus conseillés : la couper en deux, ou porter le détail dans un document remis',
+          passage: { chemin: 'body > section:nth-of-type(2)' },
+        },
+        {
+          regle: 'diapo-monotone',
+          message:
+            'les diapositives n° 1 à 4 suivent toutes le Modèle « diapositive-en-aplat », 3 de suite au plus conseillées : alterner avec un autre Modèle',
+          passage: { chemin: 'body > section:nth-of-type(1)' },
+        },
+      ])
+
+      const resultat = spawnSync(process.execPath, [BIN, chemin, '--sortie', sortie], {
+        encoding: 'utf8',
+        cwd: dossier,
+      })
+      expect(resultat.status).toBe(0)
+      expect(resultat.stdout).toContain('2 avertissements, qui ne bloquent pas le rendu :')
+      expect(resultat.stdout).toContain('[diapo-dense] la diapositive n° 2 compte 77 mots')
+    },
+    DELAI,
+  )
+
+  it(
+    'n’avertit de rien hors d’une présentation, ni pour trois diapositives du même Modèle',
+    async () => {
+      const presentation = documentDEssai({
+        format: 'presentation',
+        corps: [1, 2, 3].map(() => diapo('diapositive-en-aplat')).join('\n'),
+      })
+      expect(
+        (await rendre(presentation.chemin, { sortie: presentation.sortie })).avertissements,
+      ).toEqual([])
+      const a4 = documentDEssai({ corps: `<p>${prose}</p>` })
+      expect((await rendre(a4.chemin, { sortie: a4.sortie })).avertissements).toEqual([])
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : les vérifications ne se laissent pas tromper par le balisage', () => {
   it(
     '12. une expression interdite coupée par un élément en ligne',

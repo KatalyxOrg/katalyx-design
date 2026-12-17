@@ -5,7 +5,7 @@
 // sur la machine (README).
 import { corrigerLesEspaces } from './corriger.ts'
 import { rendreEnMemoire } from './rendre.ts'
-import type { Verification } from './verifications.ts'
+import type { Faute, Verification } from './verifications.ts'
 
 export type { Etat, Faute, Passage, Verification } from './verifications.ts'
 
@@ -26,6 +26,11 @@ interface Commun {
   verifications: Verification[]
   /** Les espaces insécables posées par `corriger`, s'il a été demandé. */
   corrections?: number
+  /**
+   * Les avertissements Reflex d'une présentation (une diapositive trop dense, trop de diapositives
+   * du même Modèle à la suite, #97) : ils ne bloquent jamais le rendu.
+   */
+  avertissements: Faute[]
 }
 
 export type DocumentRendu =
@@ -65,6 +70,7 @@ export async function rendreDocument({
     return {
       ok: true,
       verifications: rendu.verifications,
+      avertissements: rendu.avertissements,
       html: rendu.html,
       pdf: rendu.pdf,
       pages: rendu.pages,
@@ -73,6 +79,7 @@ export async function rendreDocument({
   return {
     ok: false,
     verifications: rendu.verifications,
+    avertissements: rendu.avertissements,
     ...(rendu.erreur === undefined ? {} : { erreur: rendu.erreur }),
     ...avecCorrections,
   }

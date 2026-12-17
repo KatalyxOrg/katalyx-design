@@ -43,4 +43,6 @@ Les treize vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont de
 |---|---|---|---|---|
 | `composant-hors-paquet` | Reflex | relecture | Un document s'assemble avec les Composants `k-` du paquet ; le CSS écrit dans un document se limite à la disposition d'un Modèle (grille, position), avec des rôles. Un besoin que nul Composant ne couvre se signale par une PR sur katalyx-design. | ADR 0016 |
 | `crenage-petit-titre` | Reflex | relecture | Pas de crénage de titre sous 20 px : le titre de niveau 3 d'une page A4 (15 px) garde l'espacement de la police. | #26 ; [Typographie](../socle/fondations/typographie.md#le-crénage) |
+| `diapo-dense` | Reflex | katalyx-doc | Une diapositive compte 70 mots au plus, sans son pied : au-delà, la couper en deux ou porter le détail dans un document remis. `katalyx-doc` en avertit sans bloquer le rendu. | #97 |
+| `diapo-monotone` | Reflex | katalyx-doc | Trois diapositives au plus du même Modèle à la suite (`data-k-modele`) : alterner le clair et le sombre, le texte et la phrase seule. `katalyx-doc` en avertit sans bloquer le rendu. | #97 |
 | `frise-disproportionnee` | Reflex | relecture | Une [Frise](composants/frise.md) dit ses durées par ses attributs, et la barre de chaque étape leur est proportionnelle : jamais des étapes de même largeur pour des durées différentes. | ADR 0004, 0016 |

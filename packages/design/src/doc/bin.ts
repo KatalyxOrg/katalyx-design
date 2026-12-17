@@ -15,7 +15,11 @@ vérifications passent. Sinon, le livrable précédent est conservé, et un aper
 est écrit dans son sous-dossier apercu-refuse/, à regarder et jamais à diffuser.
 
 --corriger pose d'abord dans la source les espaces insécables qui manquent (avant « ; : ! ? », dans
-les guillemets, dans les nombres) : c'est la seule option qui modifie la source.`
+les guillemets, dans les nombres et les unités de temps) et resserre les jalons (« J+30 ») : c'est la
+seule option qui modifie la source.
+
+Une présentation reçoit aussi des avertissements, qui ne bloquent pas le rendu : une diapositive
+trop dense, ou trop de diapositives du même Modèle à la suite.`
 
 /** Au-delà, les fautes d'une vérification sont résumées. */
 const FAUTES_MONTREES = 20
@@ -72,6 +76,13 @@ for (const v of rendu.verifications) {
     lignes.push(`       [${f.regle}] ${f.message}`)
   if (v.fautes.length > FAUTES_MONTREES)
     lignes.push(`       … et ${v.fautes.length - FAUTES_MONTREES} autres`)
+}
+if (rendu.avertissements.length > 0) {
+  const n = rendu.avertissements.length
+  lignes.push(
+    `  ${n} avertissement${n > 1 ? 's' : ''}, qui ne bloque${n > 1 ? 'nt' : ''} pas le rendu :`,
+  )
+  for (const a of rendu.avertissements) lignes.push(`       [${a.regle}] ${a.message}`)
 }
 if (rendu.ok) {
   lignes.push(`HTML : ${relative(process.cwd(), rendu.html ?? '')}`)

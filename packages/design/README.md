@@ -9,7 +9,7 @@ Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit
 - `@katalyx/design/polices/*` et `@katalyx/design/logos/*` : les fichiers bruts ;
 - `@katalyx/design/email` : la fonction `email({ objet, titre, paragraphes, listes?, bouton?, liens?, signature?, pied, logo? })`, sans dépendance, qui renvoie le HTML (tableaux, toujours en clair, polices du système, un seul bouton orange, les autres actions en liens) et le texte d'un e-mail automatique ; le logo est servi par jsDelivr à la version du paquet, et `logo` remplace son URL ;
 - la commande `katalyx-design` : les garde-fous d'un Support (voir plus bas) ;
-- la commande `katalyx-doc <document.html> [--sortie <dossier>] [--corriger]` : rend un document Éditorial (un HTML autonome) en HTML livré et en PDF, après treize vérifications qui bloquent le rendu. Elle a besoin de poppler (`pdffonts`, `pdfinfo`) et du Chromium de Playwright (`npx playwright-core@<version> install chromium-headless-shell`, la version étant celle dont dépend le paquet).
+- la commande `katalyx-doc <document.html> [--sortie <dossier>] [--corriger]` : rend un document Éditorial (un HTML autonome) en HTML livré et en PDF, après treize vérifications qui bloquent le rendu ; une présentation reçoit en plus des avertissements de densité et de rythme, qui ne le bloquent pas. Elle a besoin de poppler (`pdffonts`, `pdfinfo`) et du Chromium de Playwright (`npx playwright-core@<version> install chromium-headless-shell`, la version étant celle dont dépend le paquet).
 - `@katalyx/design/doc` : le même rendu appelé depuis un serveur, `rendreDocument({ html, nom, corriger? })`, qui renvoie le PDF en octets ou chaque faute avec son passage (voir plus bas). Mêmes besoins que la commande.
 - `doc/` : la feuille (`document.css`, `composants/k-*.css`) et le JavaScript d'interactivité (`interactivite.js`) des Composants Éditoriaux `k-`, que `katalyx-doc` injecte dans chaque document avec les logos posés par `<img data-k-logo="logo-blanc">` (ADR 0016). Un document n'a donc qu'à employer les classes `k-` décrites par les Fiches d'Éditorial.
 
@@ -89,7 +89,7 @@ Les règles de texte (`typographie-francaise`, `mots-creux`, `exclamation`) lise
 
 ## Le rendu d'un document depuis un serveur
 
-`@katalyx/design/doc` rend un document Éditorial reçu en mémoire, avec les treize vérifications de `katalyx-doc`. Aucune option n'en désactive une. Rien n'est écrit hors d'un dossier temporaire propre à chaque appel, retiré à la fin : deux rendus simultanés ne se gênent pas.
+`@katalyx/design/doc` rend un document Éditorial reçu en mémoire, avec les treize vérifications de `katalyx-doc`. Aucune option n'en désactive une. Le résultat porte aussi ses `avertissements` (densité et rythme d'une présentation), qui ne bloquent jamais le rendu. Rien n'est écrit hors d'un dossier temporaire propre à chaque appel, retiré à la fin : deux rendus simultanés ne se gênent pas.
 
 ```ts
 import { rendreDocument } from '@katalyx/design/doc'

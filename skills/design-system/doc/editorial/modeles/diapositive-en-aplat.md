@@ -15,7 +15,7 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 ## Composition
 
 - [Aplat](../composants/aplat.md) à gauche, qui porte en haut un [Surtitre](../composants/surtitre.md) (la séance, l'heure) et le titre de la diapositive (`h2`), douze mots au plus.
-- À droite, sur le fond : des [Puces](../composants/puces.md), des [Étapes](../composants/etapes.md) ou une [Frise](../composants/frise.md), au plus un de ces Composants.
+- À droite, sur le fond : des [Puces](../composants/puces.md), des [Étapes](../composants/etapes.md), une [Frise](../composants/frise.md), une [Grille](../composants/grille.md), un [Tableau](../composants/tableau.md) court ou des [Chiffres clés](../composants/chiffres-cles.md) : un seul Composant principal, et au besoin un repère court ([Métadonnées](../composants/metadonnees.md), [Contact](../composants/contact.md)).
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, en bas à droite, sur le fond.
 
 ## Disposition
@@ -42,7 +42,9 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 
 ## À faire / À éviter
 
-- **À faire** · Reflex · relecture : tenir une diapositive en un titre et un seul Composant de contenu.
+- **À faire** · Reflex · relecture : tenir une diapositive en un titre et un seul Composant principal, plus au besoin un repère court (Métadonnées, Contact).
+- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 70 mots sur une diapositive, ou trois paragraphes de prose.
+- **À éviter** · Reflex · katalyx-doc `diapo-monotone` : enchaîner plus de trois Diapositives en aplat.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : passer l'aplat de la diapositive en orange.
 - **À faire** · Reflex · relecture `composant-hors-paquet` : écrire la grille de la diapositive avec les rôles, et prendre les Composants pour tout le reste.
 - **À éviter** · Floor · katalyx-doc `page-fixe-debordee` : laisser un contenu dépasser du bas de la diapositive.
