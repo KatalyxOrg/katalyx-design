@@ -14,7 +14,7 @@ lies: [Contact, Couverture]
 
 Clore un document par un bloc sobre : le logo et une mention (raison sociale, adresse, site). Sur une diapositive, une ligne en bas à droite. Le pied ne fait pas « plaquette » (récit 56) : le halo, le grain et le grand « Katalyx. » restent au footer du site.
 
-- Le pied courant de chaque page A4, « titre · n / N », est écrit par katalyx-doc dans le `@page` : l'auteur ne l'écrit jamais.
+- Le pied courant de chaque page A4, « titre · n / N », est écrit par katalyx-doc dans le `@page` ; le numéro « n / N » de chaque diapositive, dans son `k-pied--diapo`. L'auteur n'écrit jamais l'un ni l'autre.
 - Un appel à écrire (adresse, téléphone) se pose dans un [Contact](contact.md) au-dessus du pied, pas dans la mention.
 
 ## Anatomie
@@ -25,7 +25,7 @@ Clore un document par un bloc sobre : le logo et une mention (raison sociale, ad
 
 ## Variantes
 
-- `k-pied--diapo` : une ligne posée en bas à droite d'une diapositive (position absolue dans la `.k-page`), sur le fond, sans aplat, texte en `texte-secondaire`, logo noir (`data-k-logo="logo-noir"`).
+- `k-pied--diapo` : une ligne posée en bas à droite d'une diapositive (position absolue dans la `.k-page`), sur le fond, sans aplat, texte en `texte-secondaire`, logo noir (`data-k-logo="logo-noir"`). Posé dans un [Aplat](aplat.md) plein cadre (la Diapositive en une phrase sur aplat), il prend `sur-aplat-secondaire` et le logo blanc (`data-k-logo="logo-blanc"`). À gauche du logo, katalyx-doc écrit le numéro « n / N » de la diapositive, en chiffres tabulaires, sur toutes sauf la première (#88) : N est le nombre de diapositives affichées, compté au rendu. Une diapositive est un enfant direct de `<body>` : une page fixe enveloppée ou masquée n'est ni numérotée ni comptée.
 
 ## Comportement
 
@@ -34,7 +34,8 @@ Aucune interactivité.
 ## Impression
 
 - Le pied ne se coupe jamais : `break-inside: avoid`. Il suit le dernier bloc du document, après un écart `espace-8`.
-- Le pied courant « titre · n / N » de chaque page est écrit par katalyx-doc (Schibsted 400, 8 pt, `texte-secondaire`) ; les pages fixes (`.k-page`) n'en ont pas.
+- Le pied courant « titre · n / N » de chaque page A4 est écrit par katalyx-doc (Schibsted 400, 8 pt, `texte-secondaire`) ; les pages fixes A4 (`.k-page`) n'en ont pas.
+- Sur une diapositive, le numéro « n / N » est un compteur CSS posé par katalyx-doc : il se lit à l'écran comme dans le PDF, dans l'ordre du document. La première diapositive n'en porte pas.
 - `k-pied--diapo` vit dans la page fixe de la diapositive, que katalyx-doc refuse de voir déborder.
 
 ## Rédaction
@@ -52,7 +53,7 @@ Aucune interactivité.
 
 - **À faire** · Floor · relecture `logo-trop-petit` : poser le logotype à 140 px de large au moins.
 - **À éviter** · Floor · lint `degrade-ou-halo` : reprendre le halo et le grain du footer du site dans un document.
-- **À faire** · Reflex · relecture : laisser katalyx-doc écrire le pied courant « titre · n / N ».
+- **À faire** · Reflex · relecture : laisser katalyx-doc écrire le pied courant « titre · n / N » et le numéro des diapositives.
 - **À éviter** · Floor · relecture `temps-fort-unique` : faire du pied un second Temps fort (grand « Katalyx. », X géant).
 - **À éviter** · Floor · relecture `logo-sans-zone` : coller la mention au logo, dans sa zone de protection.
 

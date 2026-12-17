@@ -66,7 +66,7 @@ const fautesDe = (rendu: Rendu, numero: number) =>
 
 describe('katalyx-doc : un document juste', () => {
   it(
-    'écrit le HTML et le PDF A4, et les douze vérifications passent',
+    'écrit le HTML et le PDF A4, et les treize vérifications passent',
     async () => {
       const { chemin, sortie } = documentDEssai({
         corps: '<h1>Le titre donne la conclusion</h1><p>Un paragraphe en Schibsted Grotesk.</p>',
@@ -74,7 +74,7 @@ describe('katalyx-doc : un document juste', () => {
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.erreur).toBeUndefined()
       expect(rendu.verifications.map((v) => [v.numero, v.etat])).toEqual(
-        Array.from({ length: 12 }, (_, i) => [i + 1, 'ok']),
+        Array.from({ length: 13 }, (_, i) => [i + 1, 'ok']),
       )
       expect(rendu.ok).toBe(true)
       expect(rendu.pages).toBe(1)
@@ -467,6 +467,44 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
   )
 
   it(
+    '9. un logo de client sans accord noté, ou sans le nom du client (#94)',
+    async () => {
+      const logo = (attributs: string) =>
+        `<li class="k-references__client"><img class="k-references__logo" src="${PIXEL}" ${attributs}></li>`
+      const { chemin, sortie } = documentDEssai({
+        corps: `<ul class="k-references">
+${logo('alt="Client factice A" data-accord="2026-11"')}
+${logo('alt="Client factice B"')}
+${logo('alt="Client factice C" data-accord="2026-13"')}
+${logo('alt="" data-accord="2026-11"')}
+</ul>`,
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 9)).toEqual([
+        {
+          regle: 'logo-client-sans-accord',
+          message:
+            'logo de client sans accord noté : body > ul > li:nth-of-type(2) > img (data-accord="AAAA-MM", le mois où le client a accepté de figurer)',
+          passage: { chemin: 'body > ul > li:nth-of-type(2) > img' },
+        },
+        {
+          regle: 'logo-client-sans-accord',
+          message:
+            'logo de client sans accord noté : body > ul > li:nth-of-type(3) > img (data-accord="AAAA-MM", le mois où le client a accepté de figurer)',
+          passage: { chemin: 'body > ul > li:nth-of-type(3) > img' },
+        },
+        {
+          regle: 'alt-manquant',
+          message:
+            'logo de client sans le nom du client : body > ul > li:nth-of-type(4) > img (alt="<nom du client>")',
+          passage: { chemin: 'body > ul > li:nth-of-type(4) > img' },
+        },
+      ])
+    },
+    DELAI,
+  )
+
+  it(
     '10. un document sans lang',
     async () => {
       const { chemin, sortie } = documentDEssai({ lang: null, corps: '<p>Sans langue.</p>' })
@@ -553,6 +591,160 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
           passage: { chemin: 'body > p:nth-of-type(1)', extrait: 'Découvrez notre offre.' },
         },
       ])
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : le titre d’une diapositive (#89)', () => {
+  const diapo = (titre: string, balise = 'h2') =>
+    `<section class="k-page"><${balise}>${titre}</${balise}></section>`
+  it(
+    '13. un titre de diapositive de plus de douze mots est refusé, avec son compte',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: [
+          diapo('Faire entrer l’IA dans votre entreprise, à votre façon', 'h1'),
+          diapo(
+            'Des industriels et des développeurs, pas des convertis de la dernière heure ni des vendeurs',
+          ),
+          diapo(
+            'Quatre éléments dans chaque demande\u00a0: contexte, consigne, format et itération',
+          ),
+        ].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(fautesDe(rendu, 13)).toEqual([
+        {
+          regle: 'titre-diapo-long',
+          message:
+            'titre de diapositive de 15 mots, 12 au plus : couper la diapositive, ou porter le détail dans son contenu : body > section:nth-of-type(2) > h2, « Des industriels et des développeurs, pas des convertis de la dernière heure ni des vendeurs »',
+          passage: {
+            chemin: 'body > section:nth-of-type(2) > h2',
+            extrait:
+              'Des industriels et des développeurs, pas des convertis de la dernière heure ni des vendeurs',
+          },
+        },
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    '13. un saut de ligne sépare deux mots, un élément en ligne non',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: [
+          diapo(
+            'Nous aidons vos équipes à construire<br>des outils utiles pour leurs projets quotidiens',
+          ),
+          diapo(
+            'Une trans<strong>formation</strong> en douze mots, ni plus ni moins, pour nos clients',
+          ),
+        ].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 13).map((f) => f.message.slice(0, 33))).toEqual([
+        'titre de diapositive de 13 mots, ',
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    '13. ne compte ni la phrase d’une Diapositive en une phrase, ni un titre hors présentation',
+    async () => {
+      const long =
+        'Une bonne demande donne un contexte, une consigne et un format, puis on itère sans fin'
+      const presentation = documentDEssai({
+        format: 'presentation',
+        corps: `<section class="k-page"><div class="k-phrase k-phrase--affiche"><h2 class="k-phrase__texte">${long}</h2></div></section>`,
+      })
+      expect(
+        fautesDe(await rendre(presentation.chemin, { sortie: presentation.sortie }), 13),
+      ).toEqual([])
+      const a4 = documentDEssai({ corps: `<h2>${long}</h2>` })
+      expect(fautesDe(await rendre(a4.chemin, { sortie: a4.sortie }), 13)).toEqual([])
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () => {
+  const diapo = (modele: string, texte = 'Une idée par diapositive.') =>
+    `<section class="k-page" data-k-modele="${modele}"><h2>Un titre court</h2><p>${texte}</p><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
+  const prose = Array.from({ length: 74 }, (_, i) => `mot${i + 1}`).join(' ')
+
+  it(
+    'avertit d’une diapositive de plus de 70 mots et de quatre diapositives du même Modèle à la suite, sans refuser le rendu',
+    async () => {
+      const { chemin, sortie, dossier } = documentDEssai({
+        format: 'presentation',
+        corps: [
+          diapo('diapositive-en-aplat'),
+          diapo('diapositive-en-aplat', prose),
+          diapo('diapositive-en-aplat'),
+          diapo('diapositive-en-aplat'),
+          diapo('diapositive-en-une-phrase'),
+          diapo('diapositive-en-aplat'),
+        ].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(true)
+      expect(rendu.avertissements).toEqual([
+        {
+          regle: 'diapo-dense',
+          message:
+            'la diapositive n° 2 compte 77 mots, 70 au plus conseillés : la couper en deux, ou porter le détail dans un document remis',
+          passage: { chemin: 'body > section:nth-of-type(2)' },
+        },
+        {
+          regle: 'diapo-monotone',
+          message:
+            'les diapositives n° 1 à 4 suivent toutes le Modèle « diapositive-en-aplat », 3 de suite au plus conseillées : alterner avec un autre Modèle',
+          passage: { chemin: 'body > section:nth-of-type(1)' },
+        },
+      ])
+
+      const resultat = spawnSync(process.execPath, [BIN, chemin, '--sortie', sortie], {
+        encoding: 'utf8',
+        cwd: dossier,
+      })
+      expect(resultat.status).toBe(0)
+      expect(resultat.stdout).toContain('2 avertissements, qui ne bloquent pas le rendu :')
+      expect(resultat.stdout).toContain('[diapo-dense] la diapositive n° 2 compte 77 mots')
+    },
+    DELAI,
+  )
+
+  it(
+    'ne coupe pas un mot balisé en deux pour compter la densité',
+    async () => {
+      const soixanteSix = Array.from({ length: 66 }, (_, i) => `mot${i + 1}`).join(' ')
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: diapo('diapositive-en-aplat', `${soixanteSix} trans<strong>formation</strong>`),
+      })
+      expect((await rendre(chemin, { sortie })).avertissements).toEqual([])
+    },
+    DELAI,
+  )
+
+  it(
+    'n’avertit de rien hors d’une présentation, ni pour trois diapositives du même Modèle',
+    async () => {
+      const presentation = documentDEssai({
+        format: 'presentation',
+        corps: [1, 2, 3].map(() => diapo('diapositive-en-aplat')).join('\n'),
+      })
+      expect(
+        (await rendre(presentation.chemin, { sortie: presentation.sortie })).avertissements,
+      ).toEqual([])
+      const a4 = documentDEssai({ corps: `<p>${prose}</p>` })
+      expect((await rendre(a4.chemin, { sortie: a4.sortie })).avertissements).toEqual([])
     },
     DELAI,
   )
@@ -663,6 +855,32 @@ describe('katalyx-doc : les nombres et --corriger (#39)', () => {
           ' ',
         ),
         'espace ordinaire dans « 40 % », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(2), « Soit 40 % du total. »',
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    '11. une unité de temps sans espace insécable, et un jalon écrit avec des espaces (#87)',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps:
+          '<p>Une séance de 4 h 30.</p><p>Comptez 2 jours.</p><p>Le bilan à J + 30.</p><p>À J+30, à 14:30.</p>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 11).map((f) => [f.regle, f.message])).toEqual([
+        [
+          'typographie-francaise',
+          'espace ordinaire dans « 4 h 30 », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(1), « Une séance de 4 h 30. »',
+        ],
+        [
+          'typographie-francaise',
+          'espace ordinaire dans « 2 jours », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(2), « Comptez 2 jours. »',
+        ],
+        [
+          'typographie-francaise',
+          'jalon « J + 30 » : il s’écrit sans espace, « J+30 » : body > p:nth-of-type(3), « Le bilan à J + 30. »',
+        ],
       ])
     },
     DELAI,

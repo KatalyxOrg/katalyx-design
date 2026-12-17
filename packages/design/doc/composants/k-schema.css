@@ -1,0 +1,254 @@
+/*
+ * Schéma (`k-schema`, #90) : une idée qui se dessine, en HTML et en rôles, sans image. Deux cas :
+ * deux flux opposés autour d'une pile de niveaux (`k-schema--flux`), et un axe entre deux pôles
+ * (`k-schema--axe`). Le sens se lit sans la couleur : des flèches, des libellés, des numéros.
+ */
+.k-schema {
+  margin: 0 0 var(--k-espace-5);
+  break-inside: avoid;
+}
+
+.k-schema__legende {
+  /* Sous tout le Schéma, quelle que soit sa grille. */
+  grid-column: 1 / -1;
+  margin: var(--k-espace-3) 0 0;
+  font-size: var(--k-rendu-legende);
+  color: var(--k-texte-secondaire);
+}
+
+/* Deux flux opposés : une colonne qui descend, la pile des niveaux, une colonne qui remonte. */
+.k-schema--flux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6em, auto) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--k-espace-5);
+}
+
+.k-schema__flux {
+  display: contents;
+}
+
+.k-schema__sens {
+  grid-row: 1;
+  margin: 0 0 var(--k-espace-3);
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-schema__flux--descend > .k-schema__sens {
+  grid-column: 1;
+}
+
+.k-schema__flux--remonte > .k-schema__sens {
+  grid-column: 3;
+}
+
+.k-schema__etapes,
+.k-schema__niveaux {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-espace-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-schema__flux--descend > .k-schema__etapes {
+  grid-column: 1;
+  /* La flèche est à droite de la colonne, contre la pile. */
+  position: relative;
+  padding-right: var(--k-espace-5);
+}
+
+/* La colonne qui remonte se lit de bas en haut : la première étape est en bas, contre le terrain. */
+.k-schema__flux--remonte > .k-schema__etapes {
+  grid-column: 3;
+  flex-direction: column-reverse;
+  position: relative;
+  padding-left: var(--k-espace-5);
+}
+
+.k-schema__niveaux {
+  grid-column: 2;
+}
+
+.k-schema__etape,
+.k-schema__niveau {
+  flex: 1 1 0;
+}
+
+.k-schema__etape {
+  position: relative;
+  min-height: 1.9em;
+  padding-left: 2.6em;
+}
+
+/* Le numéro, dans un carré noir comme celui des Étapes ; il suit l'attribut `start` de la liste. */
+.k-schema__etape::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  font-family: var(--k-police-titre);
+  font-weight: var(--k-graisse-extra-grasse);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.k-schema__titre {
+  display: block;
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-schema__niveau {
+  display: grid;
+  place-items: center;
+  padding: var(--k-espace-3) var(--k-espace-4);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  font-family: var(--k-police-titre);
+  font-weight: var(--k-graisse-grasse);
+  text-align: center;
+}
+
+/* La flèche de chaque flux : un trait vertical et sa pointe, dans le sens de la lecture. */
+.k-schema__flux > .k-schema__etapes::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0.6em;
+  width: var(--k-epaisseur-indicateur);
+  background: var(--k-texte);
+}
+
+.k-schema__flux > .k-schema__etapes::before {
+  content: "";
+  position: absolute;
+  width: 0.8em;
+  height: 0.6em;
+  background: var(--k-texte);
+}
+
+.k-schema__flux--descend > .k-schema__etapes::after {
+  right: 0;
+}
+
+.k-schema__flux--descend > .k-schema__etapes::before {
+  right: calc(var(--k-epaisseur-indicateur) / 2 - 0.4em);
+  bottom: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.k-schema__flux--remonte > .k-schema__etapes::after {
+  left: 0;
+  top: 0.6em;
+  bottom: 0;
+}
+
+.k-schema__flux--remonte > .k-schema__etapes::before {
+  left: calc(var(--k-epaisseur-indicateur) / 2 - 0.4em);
+  top: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Un axe entre deux pôles : les pôles aux deux bouts, un filet, des repères posés dessus. */
+.k-schema--axe {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  row-gap: var(--k-espace-3);
+}
+
+.k-schema__pole {
+  margin: 0;
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-schema__pole:last-of-type {
+  text-align: right;
+}
+
+.k-schema__reperes {
+  grid-column: 1 / -1;
+  position: relative;
+  /* Les repères partagent une seule case : le plus haut libellé donne sa hauteur à l'axe. */
+  display: grid;
+  margin: 0;
+  padding: 1.25em 0 0;
+  list-style: none;
+  /* Le filet de l'axe, avec un trait à chaque bout. */
+  border-top: var(--k-epaisseur-indicateur) solid var(--k-texte);
+}
+
+.k-schema__reperes::before,
+.k-schema__reperes::after {
+  content: "";
+  position: absolute;
+  top: -0.5em;
+  height: 1em;
+  width: var(--k-epaisseur-indicateur);
+  background: var(--k-texte);
+}
+
+.k-schema__reperes::before {
+  left: 0;
+}
+
+.k-schema__reperes::after {
+  right: 0;
+}
+
+/*
+ * Un repère, à `--k-position` (de 0 % à 100 %) le long de l'axe. Son libellé glisse d'autant de sa
+ * propre largeur : aligné à gauche au début, centré au milieu, à droite à la fin.
+ */
+.k-schema__repere {
+  position: relative;
+  grid-area: 1 / 1;
+  justify-self: start;
+  width: max-content;
+  max-width: 14em;
+  margin-left: var(--k-position, 50%);
+  transform: translateX(calc(var(--k-position, 50%) * -1));
+  text-align: center;
+}
+
+.k-schema__repere::before {
+  content: "";
+  position: absolute;
+  top: calc(-1.25em - 0.5em - var(--k-epaisseur-indicateur) / 2);
+  left: var(--k-position, 50%);
+  width: 1em;
+  height: 1em;
+  margin-left: -0.5em;
+  background: var(--k-aplat);
+}
+
+.k-schema__repere--accent {
+  font-weight: var(--k-graisse-grasse);
+}
+
+/* Le repère qui compte, le seul en orange : le repère de l'axe, jamais un fond. */
+.k-schema__repere--accent::before {
+  background: var(--k-accent);
+}
+
+@media screen and (max-width: 40rem) {
+  .k-schema--flux {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: var(--k-espace-4);
+  }
+  .k-schema--flux .k-schema__flux > .k-schema__sens,
+  .k-schema--flux .k-schema__flux > .k-schema__etapes,
+  .k-schema--flux > .k-schema__niveaux {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

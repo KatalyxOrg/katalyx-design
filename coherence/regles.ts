@@ -18,7 +18,7 @@ export const ENTETE_REGLES = ['Identifiant', 'Niveau', 'Vérificateur', 'Énonc�
 export const NIVEAUX = ['Floor', 'Reflex', 'Finish']
 /**
  * `lint` : un plugin GritQL lancé par `katalyx-design verifier` dans un Support ; `test` : un test
- * Vitest du dépôt (chaîne des jetons, Composants, e-mails, doc) ; `katalyx-doc` : une des douze
+ * Vitest du dépôt (chaîne des jetons, Composants, e-mails, doc) ; `katalyx-doc` : une des treize
  * vérifications de la commande ; `capture` : une Planche ; `relecture` : le relecteur, puis Victor.
  */
 export const VERIFICATEURS = ['lint', 'test', 'katalyx-doc', 'capture', 'relecture']

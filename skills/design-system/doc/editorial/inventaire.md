@@ -15,7 +15,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 
 | Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
 |---|---|---|---|---|---|---|
-| Composant | Couverture | `k-couverture` | écran, A4 | P1 | — | `.hero`, `.a-top`, `.cover-title` ; aplat d'encre, X géant comme Temps fort |
+| Composant | Couverture | `k-couverture` | écran, A4, diapo | P1 | — | `.hero`, `.a-top`, `.cover-title` ; aplat d'encre, X géant comme Temps fort ; en diapo, la Diapositive d'ouverture (#92) |
 | Composant | Métadonnées | `k-meta` | écran, A4, diapo | P1 | — | `.hero__meta`, `.meta`, `.kv`, `.a-meta` (`<dl>`) |
 | Composant | Mention de diffusion | `k-diffusion` | écran, A4 | P1 | — | `.badge-internal` |
 | Composant | Pied de page | `k-pied` | A4, diapo | P1 | — | pieds `@page` et `::after` ; « titre · n / N » est écrit par la chaîne |
@@ -39,9 +39,15 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
 | Composant | Contact | `k-contact` | écran, A4, diapo | P1 | — | `.contact` |
 | Composant | Citation | `k-citation` | écran, A4, diapo | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
+| Composant | Références | `k-references` | écran, A4, diapo | P1 | — | le bandeau des logos clients de katalyx.fr et des présentations commerciales ; clients réels, accord noté (#94) |
+| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
-| Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` |
+| Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` ; sur le fond, ou sur un aplat d'encre plein cadre (#96) |
+| Modèle | Diapositive pleine largeur | — | diapo | P1 | — | le titre en haut sur le fond, le contenu sur toute la largeur (#91) |
+| Modèle | Diapositive d'ouverture | — | diapo | P1 | — | la Couverture en diapo, Temps fort d'une présentation, photo réelle (#92) |
+| Modèle | Diapositive avec photo | — | diapo | P1 | — | une photo de Katalyx à fond perdu sur une moitié (#95) |
+| Modèle | Dernière page | — | A4, diapo | P1 | — | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93) |
 | Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |
 | Forme | Proposition | `proposition` | écran, A4 | P1 | — | `formes/proposition.html` de l'ancien skill |
 | Forme | Mémoire technique | `memoire-technique` | écran, A4 | P1 | — | `formes/memoire-technique.html` de l'ancien skill |
@@ -49,6 +55,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Forme | Compte-rendu | `compte-rendu` | écran, A4 | P1 | — | `formes/compte-rendu.html` de l'ancien skill |
 | Forme | Programme de formation | `programme-de-formation` | écran, A4 | P1 | — | les programmes des formations et du site |
 | Forme | Présentation | `presentation` | diapo | P1 | — | le diaporama des formations (`katalyx-slides.css`) |
+| Forme | Présentation commerciale | `presentation-commerciale` | diapo | P1 | — | le deck commercial fait à la main, hors design system (#98) |
 | Forme | Cahier des charges | `cahier-des-charges` | écran, A4 | P1 | — | le cahier des charges de kstart, remis aux prospects (#79) |
 
 ## P2
@@ -60,11 +67,9 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 | Composant | Liste de contrôle | `k-controle` | écran, A4 | P2 | — | `.check`, `.options` ; interrupteurs mémorisés à l'écran, case vide à l'impression |
 | Composant | À dire | `k-a-dire` | écran, A4 | P2 | — | `.dire` de l'atelier |
 | Composant | Barres | `k-barres` | écran, A4, diapo | P2 | — | barres horizontales des rapports |
-| Composant | Schéma | `k-schema` | écran, A4, diapo | P2 | — | `.sch-*` ; vocabulaire des SVG à unifier |
 | Composant | Lignes | `k-lignes` | écran, A4 | P2 | — | `.lignes` |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo | P2 | — | `.tag` neutre |
 | Modèle | Page de prix | — | écran, A4 | P2 | — | page « Tarifs et modalités » des programmes |
-| Modèle | Dernière page | — | A4, diapo | P2 | — | dernière page des programmes, dernière diapositive |
 | Modèle | Diapositive de consigne | — | diapo | P2 | — | diapositive d'exercice des formations |
 | Forme | Atelier | `atelier` | écran, A4 | P2 | — | `formes/atelier.html` de l'ancien skill |
 | Forme | Préparation | `preparation` | écran, A4 | P2 | — | `formes/preparation.html` de l'ancien skill |
@@ -94,4 +99,4 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 - La maquette de conversation `.chat`, à émojis (ADR 0012).
 - Le marqueur `[À compléter]`, qui est une vérification de la chaîne (`a-completer-restant`).
 - La diapositive en aplat orange (« partage coupé »), écartée : un aplat orange fait de l'orange un fond, pas un signal.
-- Ce qui n'appartient qu'à katalyx.fr : mega-menu, FAQ, avis, logos clients, cas clients, formulaires, cookies, écran d'agent, briques `ui/`, footer et son halo.
+- Ce qui n'appartient qu'à katalyx.fr : mega-menu, FAQ, avis, cas clients, formulaires, cookies, écran d'agent, briques `ui/`, footer et son halo.

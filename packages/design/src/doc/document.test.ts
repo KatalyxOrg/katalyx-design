@@ -1,5 +1,5 @@
 // L'export serveur `@katalyx/design/doc` (#80) : `rendreDocument` rend un HTML reçu en mémoire,
-// avec les douze vérifications de la commande, et renvoie le PDF en octets. Un serveur (kstart) y
+// avec les treize vérifications de la commande, et renvoie le PDF en octets. Un serveur (kstart) y
 // lit chaque faute avec son passage, rend deux documents à la fois, et l'appelle depuis le paquet
 // installé, tel que `pnpm pack` le publie.
 import { execFileSync } from 'node:child_process'
@@ -48,14 +48,14 @@ function texteDuPdf(pdf: Uint8Array) {
 
 describe('rendreDocument', () => {
   it(
-    'accepte un document juste : les douze passent, le PDF et le HTML livré sont renvoyés',
+    'accepte un document juste : les treize passent, le PDF et le HTML livré sont renvoyés',
     async () => {
       const rendu = await rendreDocument({
         html: documentHtml({ corps: '<h1>Le titre donne la conclusion</h1><p>Juste.</p>' }),
         nom: 'note',
       })
       expect(rendu.verifications.map((v) => [v.numero, v.etat])).toEqual(
-        Array.from({ length: 12 }, (_, i) => [i + 1, 'ok']),
+        Array.from({ length: 13 }, (_, i) => [i + 1, 'ok']),
       )
       expect(rendu.ok).toBe(true)
       if (!rendu.ok) return
@@ -222,7 +222,7 @@ console.log(JSON.stringify({ ok: rendu.ok, etats: rendu.verifications.map((v) =>
         })
         expect(JSON.parse(sortie)).toEqual({
           ok: true,
-          etats: Array.from({ length: 12 }, () => 'ok'),
+          etats: Array.from({ length: 13 }, () => 'ok'),
           debut: '%PDF-',
         })
       } finally {

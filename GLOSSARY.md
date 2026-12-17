@@ -29,7 +29,7 @@ Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout
 _Avoid_: marque de fabrique, ADN, élément signature
 
 **Temps fort**:
-Le seul passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le footer du site, la couverture d'un mémo, la dernière slide. Un par Support au plus, jamais dans Produit.
+Le seul passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le footer du site, la couverture d'un mémo, l'ouverture d'une présentation (sa Diapositive d'ouverture). Un par Support au plus, jamais dans Produit.
 _Avoid_: moment signature, effet waouh
 
 **Aplat**:

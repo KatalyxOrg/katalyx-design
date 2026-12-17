@@ -27,7 +27,10 @@
   margin: 0;
 }
 
-/* Sur une diapositive : une ligne posée en bas à droite, sur le fond, logo noir. */
+/*
+ * Sur une diapositive : une ligne posée en bas à droite, sur le fond, logo noir. Le numéro « n / N »
+ * qui précède le logo est un `::before` écrit par katalyx-doc, qui seul connaît N (#88).
+ */
 .k-pied--diapo {
   position: absolute;
   right: var(--k-marge-page);
@@ -36,4 +39,9 @@
   padding: 0;
   background: none;
   color: var(--k-texte-secondaire);
+}
+
+/* Posé dans un Aplat plein cadre (Diapositive en une phrase sur aplat, #96) : texte clair, logo blanc. */
+.k-aplat .k-pied--diapo {
+  color: var(--k-sur-aplat-secondaire);
 }

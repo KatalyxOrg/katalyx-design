@@ -3,7 +3,7 @@ nom: Couverture
 identifiant: [k-couverture]
 statut: Prête
 resume: L'aplat d'encre de la première page, avec le logo, la mention de diffusion, le titre, le chapo et le X géant pour Temps fort.
-rendus: [écran, A4]
+rendus: [écran, A4, diapo]
 orange: —
 lies: [Mention de diffusion, Métadonnées, Chiffres clés, Surtitre]
 ---
@@ -16,7 +16,7 @@ Ouvrir un document long (mémo d'analyse, proposition, rapport) par un aplat d'e
 
 - La Couverture est la partie haute de la [Première page](../modeles/premiere-page.md) ; les [Métadonnées](metadonnees.md), les [Chiffres clés](chiffres-cles.md) et la [Phrase-clé](phrase-cle.md) suivent dessous.
 - Le X géant est le seul Temps fort du document : aucune autre page n'en porte (`temps-fort-unique`).
-- Une diapositive de titre n'est pas une Couverture : voir [Diapositive en aplat](../modeles/diapositive-en-aplat.md).
+- En rendu diapositive, la Couverture remplit la première page fixe d'une présentation : c'est la [Diapositive d'ouverture](../modeles/diapositive-d-ouverture.md), Temps fort de la présentation (#92). Une diapositive de titre de partie n'est pas une Couverture : voir [Diapositive en aplat](../modeles/diapositive-en-aplat.md).
 
 ## Anatomie
 
@@ -27,6 +27,7 @@ Ouvrir un document long (mémo d'analyse, proposition, rapport) par un aplat d'e
 - [Surtitre](surtitre.md) (facultatif) : la Forme ou le sujet du document (« Mémo d'analyse »), juste au-dessus du titre.
 - `k-couverture__titre` : le titre du document, un `h1`, en extra-grasse, au corps du titre de Couverture du rendu (56 px en A4, 44 px à l'écran), crénage d'affiche.
 - `k-couverture__chapo` : une ou deux phrases sous le titre, en `sur-aplat-secondaire`.
+- `k-couverture__photo` (facultative) : une photo réelle de Katalyx (l'équipe, une séance), une [Figure](figure.md) à fond perdu (`k-figure k-figure--fond-perdu k-couverture__photo`) posée sur les 42 % de droite, toute la hauteur. Le texte garde la gauche, et le X géant passe derrière le titre.
 
 ## Variantes
 
@@ -34,7 +35,7 @@ Aucune. Le Temps fort est toujours le même X ; une Couverture sans X n'est plus
 
 ## Comportement
 
-Aucune interactivité. À l'écran, la Couverture est un bloc de la colonne de lecture, d'au moins 26 rem de haut. Dans une page fixe A4 (`.k-page`), elle prend 56 % de la feuille.
+Aucune interactivité. À l'écran, la Couverture est un bloc de la colonne de lecture, d'au moins 26 rem de haut. Dans une page fixe A4 (`.k-page`), elle prend 56 % de la feuille ; dans une page fixe de diapositive, toute la page, avec le titre au corps du titre de niveau 1 du rendu (56 px).
 
 ## Impression
 
@@ -58,6 +59,8 @@ Aucune interactivité. À l'écran, la Couverture est un bloc de la colonne de l
 
 - **À faire** · Floor · relecture `logo-trop-petit` : poser le logotype à 140 px de large au moins, par `data-k-logo="logo-blanc"`.
 - **À éviter** · Floor · relecture `logo-deforme` : recolorer le logo, le détourer ou le poser dans une boîte sur l'aplat.
+- **À faire** · Floor · relecture `photo-hors-katalyx` : ne poser en `k-couverture__photo` qu'une photo réelle de Katalyx ou d'un client, avec l'accord des personnes.
+- **À éviter** · Floor · lint `degrade-ou-halo` : fondre la photo dans l'aplat par un dégradé ou un halo.
 - **À faire** · Floor · relecture `temps-fort-unique` : garder le X géant pour la seule Couverture du document.
 - **À éviter** · Floor · lint `degrade-ou-halo` : remplacer l'aplat par un dégradé, un halo ou un grain.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : poser la Couverture en aplat orange.

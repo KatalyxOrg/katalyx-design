@@ -109,17 +109,19 @@ Chaque Déclinaison donne ces rôles à ses Composants et à ses Formes. Une lig
 | Rôle | Interface dense (Produit) | A4 (Éditorial) | Diapositive (Éditorial) | Écran continu (Éditorial) |
 |---|---|---|---|---|
 | texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
-| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 3 (12) / corps, normale | 4 (13) / corps, normale |
-| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
+| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 6 (16) / corps, normale | 4 (13) / corps, normale |
+| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 6 (16) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
 | bouton | 4 (13) / corps, demi-grasse | — | — | — |
 | chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 7 (20) / titre, normale | 7 (20) / corps, normale |
 | titre de niveau 3 | 5 (15) / sous-titre, demi-grasse | 5 (15) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse |
-| titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 9 (28) / titre, grasse | 9 (28) / titre, grasse |
+| titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 11 (44) / serre, grasse | 9 (28) / titre, grasse |
 | titre de niveau 1 | 9 (28) / titre, grasse | 11 (44) / serre, grasse | 12 (56) / serre, grasse | 11 (44) / serre, grasse |
 | chiffre clé, compteur | 8 (24) / serre, demi-grasse, tabulaire | 10 (32) / serre, extra-grasse | 11 (44) / serre, extra-grasse | 10 (32) / serre, extra-grasse |
 | titre de couverture | — | 12 (56) / serre, extra-grasse, affiche | — | 11 (44) / serre, extra-grasse, affiche |
 
 La colonne « Écran continu » n'a **aucun relevé** : les prototypes ne montrent qu'une page A4 et une diapositive. Ses valeurs partent de la base web de 16 px.
+
+La colonne « Diapositive » a été revue en [#89](https://github.com/KatalyxOrg/katalyx-design/issues/89) : une diapositive est projetée, et 12 px ne se lisent pas au fond d'une salle. Le titre de la diapositive (`h2`) passe au cran 11 (44 px), et rien ne descend sous 16 px, ni la légende, ni les notes des Chiffres clés, ni les cellules de Tableau.
 
 ### Tranché
 

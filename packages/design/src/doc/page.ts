@@ -1,5 +1,5 @@
 // Les vérifications faites dans la page, avant l'impression, sur le DOM tel que Chrome l'a mis en
-// page : 1 (polices déclarées), 2, 3, 4, 6, 9, 10, 11 et 12. `rendre.ts` l'appelle à l'écran puis
+// page : 1 (polices déclarées), 2, 3, 4, 6, 9, 10, 11, 12 et 13. `rendre.ts` l'appelle à l'écran puis
 // pour l'impression ; seule la 1 garde les fautes des deux médias, les autres ne dépendent pas du
 // média ou ne valent que pour l'impression (la 3). La 5 (réseau) est relevée par le routage de
 // Playwright, et la part de la 1 qui lit les polices réellement employées passe par le protocole de
@@ -16,8 +16,14 @@ export interface EntreeDeLaPage {
   couverture: [number, number][]
   /** La liste fermée des mots interdits, en minuscules, apostrophe droite. */
   mots: string[]
-  /** Les motifs des nombres aux espaces ordinaires (`corriger.ts`) : milliers, puis unité. */
+  /** Les motifs des nombres aux espaces ordinaires (`corriger.ts`) : milliers, unité, durée. */
   nombres: string[]
+  /** Le motif d'un jalon (« J+30 ») écrit avec des espaces (`corriger.ts`). */
+  jalon: string
+  /** Le nombre de mots au plus d'un titre de diapositive (vérification 13). */
+  motsParTitre: number
+  /** Les seuils des avertissements d'une présentation (#97), qui ne bloquent pas le rendu. */
+  seuils: { motsParDiapositive: number; memeModeleALaSuite: number }
 }
 
 export interface SortieDeLaPage {
@@ -25,6 +31,8 @@ export interface SortieDeLaPage {
   fautes: Record<number, Faute[]>
   /** Les éléments qui contiennent un caractère hors de la pile (sa police système en découle). */
   cheminsDesGlyphesAbsents: string[]
+  /** Les avertissements Reflex d'une présentation : densité et rythme des diapositives (#97). */
+  avertissements: Faute[]
 }
 
 export async function verifierLaPage({
@@ -32,6 +40,9 @@ export async function verifierLaPage({
   couverture,
   mots,
   nombres,
+  jalon,
+  motsParTitre,
+  seuils,
 }: EntreeDeLaPage): Promise<SortieDeLaPage> {
   const fautes: Record<number, Faute[]> = {
     1: [],
@@ -43,6 +54,7 @@ export async function verifierLaPage({
     10: [],
     11: [],
     12: [],
+    13: [],
   }
   const faute = (numero: number, regle: string, message: string, passage?: Passage) =>
     fautes[numero]?.push(passage ? { regle, message, passage } : { regle, message })
@@ -186,6 +198,25 @@ export async function verifierLaPage({
       faute(9, 'alt-manquant', `image sans attribut alt : ${ou} (alt="" si elle est décorative)`, {
         chemin: ou,
       })
+    // Un logo de client (Références, #94) : son nom en `alt`, et le mois de son accord.
+    if (image.closest('.k-references')) {
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(image.getAttribute('data-accord') ?? ''))
+        faute(
+          9,
+          'logo-client-sans-accord',
+          `logo de client sans accord noté : ${ou} (data-accord="AAAA-MM", le mois où le client a accepté de figurer)`,
+          { chemin: ou },
+        )
+      if (image.hasAttribute('alt') && (image.getAttribute('alt') ?? '').trim() === '')
+        faute(
+          9,
+          'alt-manquant',
+          `logo de client sans le nom du client : ${ou} (alt="<nom du client>")`,
+          {
+            chemin: ou,
+          },
+        )
+    }
     const locale = source === '' || /^(data|blob):/i.test(source)
     if (locale && (image.naturalWidth === 0 || source === ''))
       faute(4, 'image-cassee', `image cassée${source === '' ? ' (sans source)' : ''} : ${ou}`, {
@@ -377,6 +408,15 @@ export async function verifierLaPage({
         )
       }
     }
+    for (const m of valeur.matchAll(new RegExp(jalon, 'gu'))) {
+      if (!/[\s\u00a0\u202f]/.test(m[0])) continue
+      faute(
+        11,
+        'typographie-francaise',
+        `jalon « ${m[0].replace(/[\s\u00a0\u202f]+/g, ' ')} » : il s’écrit sans espace, « ${m[0].replace(/[\s\u00a0\u202f]+/g, '')} » : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
+        { chemin: chemin(bloc), extrait: autour(valeur, m.index ?? 0) },
+      )
+    }
     const minuscule = valeur.toLowerCase().replace(/[’ʼ]/g, "'")
     for (const expression of mots) {
       const motif = new RegExp(
@@ -393,5 +433,59 @@ export async function verifierLaPage({
     }
   }
 
-  return { fautes, cheminsDesGlyphesAbsents: [...cheminsDesGlyphesAbsents] }
+  /** Les mots d'un texte : ce qui, entre deux espaces, porte une lettre ou un chiffre. */
+  const compterLesMots = (texte: string) =>
+    texte.split(/[\s\u00a0\u202f]+/).filter((m) => /[\p{L}\p{N}]/u.test(m)).length
+
+  // 13. Le titre d'une diapositive tient en peu de mots : sa taille ne doit pas pousser au débordement
+  // (#89). La phrase d'une Diapositive en une phrase a sa propre règle (vingt mots, relecture).
+  if (document.documentElement.getAttribute('data-k-format') === 'presentation') {
+    for (const titre of document.querySelectorAll('.k-page :is(h1, h2)')) {
+      if (titre.closest('.k-phrase')) continue
+      // Le texte tel qu'il s'affiche : un `<br>` sépare deux mots, un élément en ligne non.
+      const texte = (titre as HTMLElement).innerText.replace(/\s+/g, ' ').trim()
+      const nombre = compterLesMots(texte)
+      if (nombre > motsParTitre)
+        faute(
+          13,
+          'titre-diapo-long',
+          `titre de diapositive de ${nombre} mots, ${motsParTitre} au plus : couper la diapositive, ou porter le détail dans son contenu : ${chemin(titre)}, « ${texte} »`,
+          { chemin: chemin(titre), extrait: texte },
+        )
+    }
+  }
+
+  // Les avertissements d'une présentation (#97), règles Reflex : ils ne bloquent pas le rendu.
+  const avertissements: Faute[] = []
+  if (document.documentElement.getAttribute('data-k-format') === 'presentation') {
+    const diapositives = [...document.querySelectorAll('.k-page')]
+    diapositives.forEach((diapositive, i) => {
+      // Le texte tel qu'il s'affiche sur la diapositive, sans son pied (logo et numéro).
+      const pieds = [...diapositive.querySelectorAll<HTMLElement>('.k-pied')]
+      const nombre =
+        compterLesMots((diapositive as HTMLElement).innerText) -
+        pieds.reduce((n, pied) => n + compterLesMots(pied.innerText), 0)
+      if (nombre > seuils.motsParDiapositive)
+        avertissements.push({
+          regle: 'diapo-dense',
+          message: `la diapositive n° ${i + 1} compte ${nombre} mots, ${seuils.motsParDiapositive} au plus conseillés : la couper en deux, ou porter le détail dans un document remis`,
+          passage: { chemin: chemin(diapositive) },
+        })
+    })
+    let debut = 0
+    diapositives.forEach((_, i) => {
+      const modele = (n: number) => diapositives[n]?.getAttribute('data-k-modele') ?? ''
+      if (i + 1 < diapositives.length && modele(i + 1) === modele(i) && modele(i) !== '') return
+      const longueur = i - debut + 1
+      if (modele(i) !== '' && longueur > seuils.memeModeleALaSuite)
+        avertissements.push({
+          regle: 'diapo-monotone',
+          message: `les diapositives n° ${debut + 1} à ${i + 1} suivent toutes le Modèle « ${modele(i)} », ${seuils.memeModeleALaSuite} de suite au plus conseillées : alterner avec un autre Modèle`,
+          passage: { chemin: chemin(diapositives[debut] ?? null) },
+        })
+      debut = i + 1
+    })
+  }
+
+  return { fautes, cheminsDesGlyphesAbsents: [...cheminsDesGlyphesAbsents], avertissements }
 }

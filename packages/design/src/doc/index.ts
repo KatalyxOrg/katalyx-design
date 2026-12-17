@@ -1,11 +1,11 @@
 // L'export serveur `@katalyx/design/doc` (#80) : le rendu de `katalyx-doc`, appelé depuis un
-// serveur sur un HTML reçu en mémoire. Les mêmes douze vérifications que la commande, sans option
+// serveur sur un HTML reçu en mémoire. Les mêmes treize vérifications que la commande, sans option
 // pour en désactiver une ; le PDF revient en octets, rien n'est écrit hors du dossier temporaire
 // propre à chaque appel. Chromium (celui de `playwright-core`) et poppler doivent être installés
 // sur la machine (README).
 import { corrigerLesEspaces } from './corriger.ts'
 import { rendreEnMemoire } from './rendre.ts'
-import type { Verification } from './verifications.ts'
+import type { Faute, Verification } from './verifications.ts'
 
 export type { Etat, Faute, Passage, Verification } from './verifications.ts'
 
@@ -22,10 +22,15 @@ export interface DocumentARendre {
 }
 
 interface Commun {
-  /** Les douze vérifications, dans l'ordre de l'ADR 0010 ; une faute porte son `passage`. */
+  /** Les treize vérifications, dans l'ordre de l'ADR 0010 ; une faute porte son `passage`. */
   verifications: Verification[]
   /** Les espaces insécables posées par `corriger`, s'il a été demandé. */
   corrections?: number
+  /**
+   * Les avertissements Reflex d'une présentation (une diapositive trop dense, trop de diapositives
+   * du même Modèle à la suite, #97) : ils ne bloquent jamais le rendu.
+   */
+  avertissements: Faute[]
 }
 
 export type DocumentRendu =
@@ -46,7 +51,7 @@ export type DocumentRendu =
       erreur?: string
     })
 
-/** Rend un document Éditorial : le HTML livré et son PDF, si les douze vérifications passent. */
+/** Rend un document Éditorial : le HTML livré et son PDF, si les treize vérifications passent. */
 export async function rendreDocument({
   html,
   nom,
@@ -65,6 +70,7 @@ export async function rendreDocument({
     return {
       ok: true,
       verifications: rendu.verifications,
+      avertissements: rendu.avertissements,
       html: rendu.html,
       pdf: rendu.pdf,
       pages: rendu.pages,
@@ -73,6 +79,7 @@ export async function rendreDocument({
   return {
     ok: false,
     verifications: rendu.verifications,
+    avertissements: rendu.avertissements,
     ...(rendu.erreur === undefined ? {} : { erreur: rendu.erreur }),
     ...avecCorrections,
   }

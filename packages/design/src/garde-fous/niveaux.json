@@ -148,6 +148,20 @@
     ],
     "partie": "socle"
   },
+  "diapo-dense": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
+  "diapo-monotone": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
   "document-non-autonome": {
     "niveau": "Floor",
     "verificateurs": [
@@ -290,6 +304,13 @@
     ],
     "partie": "socle"
   },
+  "logo-client-sans-accord": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
   "logo-deforme": {
     "niveau": "Floor",
     "verificateurs": [
@@ -411,6 +432,13 @@
     ],
     "partie": "editorial"
   },
+  "photo-hors-katalyx": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
   "pixel-de-suivi": {
     "niveau": "Floor",
     "verificateurs": [
@@ -511,6 +539,13 @@
       "relecture"
     ],
     "partie": "socle"
+  },
+  "titre-diapo-long": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
   },
   "transition-hors-liste": {
     "niveau": "Reflex",

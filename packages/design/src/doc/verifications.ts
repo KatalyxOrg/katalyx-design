@@ -1,6 +1,6 @@
-// Les douze vérifications Floor de `katalyx-doc` (ADR 0010, amendé par les ADR 0012 et 0015), dans
-// l'ordre de l'ADR. Aucune option ne les contourne. Dix se font dans la page, avant l'impression ;
-// la 7 et la 8 lisent le PDF, et ne sont lancées que si les dix autres passent.
+// Les treize vérifications Floor de `katalyx-doc` (ADR 0010, amendé par les ADR 0012 et 0015, puis
+// par #89), dans l'ordre de l'ADR. Aucune option ne les contourne. Onze se font dans la page, avant
+// l'impression ; la 7 et la 8 lisent le PDF, et ne sont lancées que si les onze autres passent.
 //
 // Chaque faute porte l'identifiant de la règle Floor qu'elle enfreint, celui des `regles.md` de la
 // doc (vérificateur « chaîne »).
@@ -49,13 +49,14 @@ export const VERIFICATIONS = [
   { numero: 6, nom: 'aucun marqueur [À compléter]' },
   { numero: 7, nom: 'polices du PDF (pdffonts)' },
   { numero: 8, nom: 'format des pages du PDF' },
-  { numero: 9, nom: 'alt des images et nom accessible des schémas' },
+  { numero: 9, nom: 'alt des images, nom accessible des schémas, accord des logos de clients' },
   { numero: 10, nom: 'lang du document' },
   { numero: 11, nom: 'typographie française' },
   { numero: 12, nom: 'mots interdits' },
+  { numero: 13, nom: 'titres de diapositive courts' },
 ] as const
 
-/** Le bilan des douze, à partir des fautes relevées par numéro ; une absente est non lancée. */
+/** Le bilan des treize, à partir des fautes relevées par numéro ; une absente est non lancée. */
 export function bilan(fautes: Map<number, Faute[]>): Verification[] {
   return VERIFICATIONS.map(({ numero, nom }) => {
     const relevees = fautes.get(numero)

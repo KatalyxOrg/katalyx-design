@@ -65,7 +65,7 @@ Une liste ordinaire avec la classe `k-puces` ; le carré vient de la feuille.
 ```html
 <ul class="k-puces">
   <li><strong>Une source</strong> : le HTML du document, et rien d'autre.</li>
-  <li>Un rendu vérifié : douze vérifications avant d'écrire le PDF.</li>
+  <li>Un rendu vérifié : treize vérifications avant d'écrire le PDF.</li>
   <li>Aucune police chargée depuis le réseau.</li>
 </ul>
 ```

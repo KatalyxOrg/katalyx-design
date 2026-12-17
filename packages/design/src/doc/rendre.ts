@@ -1,6 +1,6 @@
 // Le rendu d'un document Éditorial (ADR 0010, 0014) : un HTML autonome en entrée ; en sortie, le
 // HTML livré (feuille du paquet injectée, polices embarquées), son PDF, le nombre de pages et le
-// résultat des douze vérifications Floor.
+// résultat des treize vérifications Floor.
 //
 // `rendreEnMemoire` fait le rendu sans rien écrire hors de son propre dossier temporaire, retiré à
 // la fin : l'export serveur (`index.ts`, #80) s'en sert tel quel. `rendre`, celui de la commande,
@@ -30,7 +30,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, type CDPSession, chromium, type Page } from 'playwright-core'
 import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
-import { corrigerLesEspaces, MILLIERS, UNITE } from './corriger.ts'
+import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
 import { verifierLaPage } from './page.ts'
@@ -59,6 +59,10 @@ const POLICES = join(PAQUET, 'polices')
 const ORIGINE = 'https://katalyx-doc.invalid'
 const DOCUMENT = `${ORIGINE}/document.html`
 const DELAI_MS = 60_000
+/** Le plafond de mots d'un titre de diapositive (vérification 13, #89). */
+const MOTS_PAR_TITRE_DE_DIAPOSITIVE = 12
+/** Les seuils des avertissements d'une présentation (#97). */
+const SEUILS_DES_AVERTISSEMENTS = { motsParDiapositive: 70, memeModeleALaSuite: 3 }
 
 export interface Options {
   /** Le dossier du livrable ; par défaut `livrable/`, à côté de la source. */
@@ -80,12 +84,15 @@ export interface Rendu {
   apercu?: { html: string; pdf: string }
   /** Les espaces insécables posées dans la source par `corriger`. */
   corrections?: number
+  /** Les avertissements Reflex (densité et rythme des diapositives, #97) : ils ne bloquent rien. */
+  avertissements: Faute[]
 }
 
 const echec = (erreur: string) => ({
   ok: false as const,
   erreur,
   verifications: bilan(new Map()),
+  avertissements: [],
 })
 
 const VIEWPORTS: Record<Format, { width: number; height: number }> = {
@@ -151,6 +158,10 @@ async function lireLeDocument(
   const lu = await page.evaluate(() => ({
     titre: document.title.trim(),
     format: document.documentElement.getAttribute('data-k-format'),
+    // Les diapositives que le compteur de la feuille numérote : enfants de <body>, affichées.
+    diapositives: [...document.querySelectorAll('body > .k-page')].filter(
+      (p) => getComputedStyle(p).display !== 'none',
+    ).length,
   }))
   await page.close()
   return { ...lu, employees }
@@ -163,7 +174,10 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
     familles: FAMILLES,
     couverture: lireCouverture(POLICES),
     mots: MOTS_INTERDITS,
-    nombres: [MILLIERS, UNITE],
+    nombres: [MILLIERS, UNITE, DUREE],
+    jalon: JALON,
+    motsParTitre: MOTS_PAR_TITRE_DE_DIAPOSITIVE,
+    seuils: SEUILS_DES_AVERTISSEMENTS,
   })
   const employees = await policesEmployees(
     cdp,
@@ -189,18 +203,26 @@ const OPTIONS_DU_PDF = {
 
 /** Le rendu fait en mémoire : rien n'est écrit hors du dossier temporaire du rendu. */
 export type RenduEnMemoire =
-  | { ok: true; verifications: Verification[]; pages: number; html: string; pdf: Uint8Array }
+  | {
+      ok: true
+      verifications: Verification[]
+      avertissements: Faute[]
+      pages: number
+      html: string
+      pdf: Uint8Array
+    }
   | {
       ok: false
       erreur?: string
       verifications: Verification[]
+      avertissements: Faute[]
       pages?: number
       /** Le rendu refusé, marqué comme tel, quand il a été demandé. */
       apercu?: { html: string; pdf: Uint8Array }
     }
 
 /**
- * Rend un HTML autonome, avec les douze vérifications. Le PDF passe par un dossier temporaire
+ * Rend un HTML autonome, avec les treize vérifications. Le PDF passe par un dossier temporaire
  * propre à l'appel (poppler lit un fichier), retiré à la fin : deux rendus simultanés ne se
  * croisent pas. `nom` nomme ce fichier ; `apercu` demande, en cas de refus, le rendu marqué.
  */
@@ -245,6 +267,7 @@ export async function rendreEnMemoire(
       editorial,
       format,
       titre: lu.titre,
+      diapositives: lu.diapositives,
       police: (f) => (lu.employees.has(f) || f === POLICE_DU_PIED ? dataUri(f) : null),
       composants: composants.css,
       logo,
@@ -314,8 +337,14 @@ export async function rendreEnMemoire(
         pdf,
       }
     }
+    const { avertissements } = impression.dansLaPage
     if ([...fautes.values()].some((f) => f.length > 0))
-      return { ok: false, verifications: bilan(fautes), apercu: await leRenduRefuse() }
+      return {
+        ok: false,
+        verifications: bilan(fautes),
+        avertissements,
+        apercu: await leRenduRefuse(),
+      }
 
     // L'impression, dans le dossier temporaire du rendu, puis la vérification du PDF.
     temporaire = mkdtempSync(join(tmpdir(), 'katalyx-doc-'))
@@ -326,10 +355,11 @@ export async function rendreEnMemoire(
     fautes.set(8, format8)
     const verifications = bilan(fautes)
     if (verifications.some((v) => v.etat === 'echec'))
-      return { ok: false, verifications, pages, apercu: await leRenduRefuse() }
+      return { ok: false, verifications, avertissements, pages, apercu: await leRenduRefuse() }
     return {
       ok: true,
       verifications,
+      avertissements,
       pages,
       html: livre,
       pdf: new Uint8Array(readFileSync(fichier)),
@@ -387,15 +417,18 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
   }
 
   const rendu = await rendreEnMemoire(texte, { nom, apercu: true })
+  const { avertissements } = rendu
   if (!rendu.ok) {
     if (rendu.erreur !== undefined) return { ...echec(rendu.erreur), corrections }
-    if (!rendu.apercu) return { ok: false, verifications: rendu.verifications, corrections }
+    if (!rendu.apercu)
+      return { ok: false, verifications: rendu.verifications, avertissements, corrections }
     mkdirSync(dirname(apercu.html), { recursive: true })
     writeFileSync(apercu.pdf, rendu.apercu.pdf)
     writeFileSync(apercu.html, rendu.apercu.html)
     return {
       ok: false,
       verifications: rendu.verifications,
+      avertissements,
       ...(rendu.pages === undefined ? {} : { pages: rendu.pages }),
       apercu,
       corrections,
@@ -420,6 +453,7 @@ export async function rendre(source: string, options: Options = {}): Promise<Ren
   return {
     ok: true,
     verifications: rendu.verifications,
+    avertissements,
     pages: rendu.pages,
     html: cibleHtml,
     pdf: ciblePdf,

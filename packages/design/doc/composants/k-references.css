@@ -1,0 +1,34 @@
+/*
+ * Références (`k-references`, #94) : une rangée de logos de clients réels, entre deux filets, à
+ * hauteur égale. Les logos passent en niveaux de gris pour ne pas concurrencer l'orange ; leur
+ * source reste le logo officiel du client.
+ */
+.k-references {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-espace-5) var(--k-espace-7);
+  margin: 0 0 var(--k-espace-5);
+  padding: var(--k-espace-5) 0;
+  border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+  border-bottom: var(--k-epaisseur-trait) solid var(--k-trait);
+  list-style: none;
+  break-inside: avoid;
+}
+
+.k-references__client {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k-references__logo {
+  display: block;
+  width: auto;
+  max-width: 8em;
+  height: 2.5em;
+  object-fit: contain;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}

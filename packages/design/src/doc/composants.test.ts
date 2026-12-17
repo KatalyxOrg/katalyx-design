@@ -173,8 +173,8 @@ ${ligne('succes', 'Connu')}${ligne('succes', 'Connu')}${ligne('succes', 'Connu')
     'Frise : chaque barre est proportionnelle à la durée de son étape, et commence à son début',
     async () => {
       const corps = `<ol class="k-frise" data-total="120">
-  <li class="k-frise__etape" id="a" data-debut="0" data-duree="30"><span class="k-frise__quand">9 h 00</span><span class="k-frise__contenu">Une demi-heure</span></li>
-  <li class="k-frise__etape" id="b" data-debut="30" data-duree="90"><span class="k-frise__quand">9 h 30</span><span class="k-frise__contenu">Une heure et demie</span></li>
+  <li class="k-frise__etape" id="a" data-debut="0" data-duree="30"><span class="k-frise__quand">9\u00a0h\u00a000</span><span class="k-frise__contenu">Une demi-heure</span></li>
+  <li class="k-frise__etape" id="b" data-debut="30" data-duree="90"><span class="k-frise__quand">9\u00a0h\u00a030</span><span class="k-frise__contenu">Une heure et demie</span></li>
 </ol>`
       const page = await ouvrir(corps, 'print')
       const barre = (id: string) =>
@@ -249,7 +249,7 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
     'les chiffres ne sont tabulaires que dans les cellules de nombres',
     async () => {
       const page = await ouvrir(
-        '<table class="k-tableau"><tbody><tr><td id="texte">0,5 jour</td><td class="k-tableau__nombre" id="nombre">12,50</td></tr></tbody></table>',
+        '<table class="k-tableau"><tbody><tr><td id="texte">0,5\u00a0jour</td><td class="k-tableau__nombre" id="nombre">12,50</td></tr></tbody></table>',
         'print',
       )
       expect(await style(page, '#texte', 'font-variant-numeric')).toBe('normal')
@@ -274,6 +274,285 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
       const couverture = await boite('.k-couverture')
       expect(titre.y - (surtitre.y + surtitre.height)).toBeLessThan(16)
       expect(surtitre.y - couverture.y).toBeGreaterThan(couverture.height / 2)
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : le numéro des diapositives (#88)', () => {
+  it(
+    'une diapositive masquée n’est ni numérotée ni comptée dans N',
+    async () => {
+      const diapo = (titre: string, style = '') =>
+        `<section class="k-page"${style}><h2>${titre}</h2><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
+      const { chemin, sortie } = documentDEssai(
+        [diapo('Ouverture'), diapo('Masquée', ' style="display: none"'), diapo('Fin')].join('\n'),
+        { format: 'presentation' },
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+      const pages = execFileSync('pdftotext', [rendu.pdf ?? '', '-'], { encoding: 'utf8' })
+      expect(pages.replace(/ /g, '')).toContain('2/2')
+      expect(pages.replace(/ /g, '')).not.toContain('/3')
+    },
+    DELAI,
+  )
+
+  it(
+    'chaque diapositive porte « n / N » dans son pied, sauf la première, à l’écran et dans le PDF',
+    async () => {
+      const diapo = (titre: string) =>
+        `<section class="k-page"><h2>${titre}</h2><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
+      const { chemin, sortie } = documentDEssai(
+        ['Ouverture', 'Deuxième', 'Troisième'].map(diapo).join('\n'),
+        { format: 'presentation' },
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+      const pages = execFileSync('pdftotext', [rendu.pdf ?? '', '-'], { encoding: 'utf8' })
+        .split('\f')
+        .slice(0, 3)
+      // pdftotext resserre les espaces autour de la barre oblique.
+      expect(pages.map((p) => /\d+ ?\/ ?\d+/.exec(p)?.[0].replace(/ /g, '') ?? null)).toEqual([
+        null,
+        '2/3',
+        '3/3',
+      ])
+
+      const page = await navigateur.newPage()
+      await page.route(/^(?!file:)/, (route) => route.abort())
+      await page.goto(pathToFileURL(rendu.html ?? '').href)
+      const numeros = await page.$$eval('.k-pied--diapo', (pieds) =>
+        pieds.map((p) => getComputedStyle(p, '::before').content),
+      )
+      expect(numeros[0]).toBe('none')
+      expect(numeros.slice(1).every((n) => n.includes('" / 3"'))).toBe(true)
+      expect(await style(page, 'section:nth-of-type(2) .k-pied--diapo', 'color')).toBe(
+        await page.$eval(
+          'section:nth-of-type(2) .k-pied--diapo',
+          (p) => getComputedStyle(p, '::before').color,
+        ),
+      )
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : le Schéma (#90)', () => {
+  it(
+    'deux flux : la colonne qui remonte se lit de bas en haut, chaque étape face à son niveau',
+    async () => {
+      const etape = (id: string) =>
+        `<li class="k-schema__etape" id="${id}"><strong class="k-schema__titre">Étape ${id}</strong></li>`
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--flux">
+  <div class="k-schema__flux k-schema__flux--descend"><p class="k-schema__sens">Descend</p><ol class="k-schema__etapes">${['d1', 'd2', 'd3'].map(etape).join('')}</ol></div>
+  <ol class="k-schema__niveaux"><li class="k-schema__niveau" id="n1">Haut</li><li class="k-schema__niveau" id="n2">Milieu</li><li class="k-schema__niveau" id="n3">Bas</li></ol>
+  <div class="k-schema__flux k-schema__flux--remonte"><p class="k-schema__sens">Remonte</p><ol class="k-schema__etapes" start="4">${['r4', 'r5', 'r6'].map(etape).join('')}</ol></div>
+</figure>`,
+        'print',
+      )
+      const haut = async (id: string) => (await page.locator(`#${id}`).boundingBox())?.y ?? 0
+      // La première étape qui remonte est en bas, face au dernier niveau ; la dernière en haut.
+      expect(await haut('r4')).toBeCloseTo(await haut('n3'), 0)
+      expect(await haut('r6')).toBeCloseTo(await haut('n1'), 0)
+      expect(await haut('d1')).toBeCloseTo(await haut('n1'), 0)
+      const numero = (id: string) =>
+        page.$eval(`#${id}`, (e) => getComputedStyle(e, '::before').content)
+      expect(await numero('r4')).toBe('counter(list-item)')
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'deux flux : sur un écran étroit, tout s’empile sur une colonne, dans l’ordre du document',
+    async () => {
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--flux">
+  <div class="k-schema__flux k-schema__flux--descend"><p class="k-schema__sens" id="s1">Descend</p><ol class="k-schema__etapes" id="e1"><li class="k-schema__etape">Un</li></ol></div>
+  <ol class="k-schema__niveaux" id="n"><li class="k-schema__niveau">Haut</li></ol>
+  <div class="k-schema__flux k-schema__flux--remonte"><p class="k-schema__sens" id="s2">Remonte</p><ol class="k-schema__etapes" id="e2"><li class="k-schema__etape">Deux</li></ol></div>
+</figure>`,
+        'screen',
+      )
+      await page.setViewportSize({ width: 360, height: 800 })
+      const boites = await Promise.all(
+        ['s1', 'e1', 'n', 's2', 'e2'].map(
+          async (id) => (await page.locator(`#${id}`).boundingBox()) ?? { x: 0, y: 0 },
+        ),
+      )
+      expect(new Set(boites.map((b) => Math.round(b.x))).size).toBe(1)
+      for (let i = 1; i < boites.length; i++)
+        expect(boites[i]?.y ?? 0).toBeGreaterThan(boites[i - 1]?.y ?? 0)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'axe : un libellé sur trois lignes agrandit l’axe, et la légende passe dessous, sur toute la largeur',
+    async () => {
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--axe">
+  <p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p>
+  <ol class="k-schema__reperes">
+    <li class="k-schema__repere" id="long" style="--k-position: 50%">Un libellé assez long pour tenir sur trois lignes au moins, sans plus de place</li>
+  </ol>
+  <figcaption class="k-schema__legende" id="legende">La légende.</figcaption>
+</figure>`,
+        'print',
+      )
+      const boite = async (s: string) =>
+        (await page.locator(s).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+      const long = await boite('#long')
+      const legende = await boite('#legende')
+      const schema = await boite('.k-schema')
+      expect(legende.y).toBeGreaterThanOrEqual(long.y + long.height)
+      expect(legende.x).toBeCloseTo(schema.x, 0)
+      expect(legende.width).toBeCloseTo(schema.width, 0)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'axe : un repère se pose à sa position, son libellé reste dans l’axe',
+    async () => {
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--axe">
+  <p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p>
+  <ol class="k-schema__reperes">
+    <li class="k-schema__repere" id="debut" style="--k-position: 0%">Former</li>
+    <li class="k-schema__repere k-schema__repere--accent" id="milieu" style="--k-position: 50%">Faire avec vous</li>
+    <li class="k-schema__repere" id="fin" style="--k-position: 100%">Faire pour vous</li>
+  </ol>
+</figure>`,
+        'print',
+      )
+      const boite = async (s: string) =>
+        (await page.locator(s).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+      const axe = await boite('.k-schema__reperes')
+      const debut = await boite('#debut')
+      const milieu = await boite('#milieu')
+      const fin = await boite('#fin')
+      expect(debut.x).toBeCloseTo(axe.x, 0)
+      expect(milieu.x + milieu.width / 2).toBeCloseTo(axe.x + axe.width / 2, 0)
+      expect(fin.x + fin.width).toBeCloseTo(axe.x + axe.width, 0)
+      // Un libellé tient sur une ligne : il n'est pas serré contre le bout de l'axe.
+      expect(fin.height).toBeLessThan(debut.height * 1.5)
+      expect(
+        await page.$eval('#milieu', (e) => getComputedStyle(e, '::before').backgroundColor),
+      ).toBe('rgb(232, 84, 49)')
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les Références (#94)', () => {
+  it(
+    'des logos de formats différents, à hauteur égale et en niveaux de gris, entre deux filets',
+    async () => {
+      const svg = (l: number, h: number) =>
+        `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${l}" height="${h}"><rect width="${l}" height="${h}" fill="#1a73e8"/></svg>`).toString('base64')}`
+      const page = await ouvrir(
+        `<ul class="k-references">
+  <li class="k-references__client"><img class="k-references__logo" src="${svg(200, 50)}" alt="Logo factice A, pour l’exemple" data-accord="2026-11"></li>
+  <li class="k-references__client"><img class="k-references__logo" src="${svg(60, 60)}" alt="Logo factice B, pour l’exemple" data-accord="2026-09"></li>
+</ul>`,
+        'print',
+      )
+      const hauteurs = await page
+        .locator('.k-references__logo')
+        .evaluateAll((l) => l.map((i) => i.getBoundingClientRect().height))
+      expect(hauteurs[0]).toBeGreaterThan(0)
+      expect(hauteurs[0]).toBe(hauteurs[1])
+      expect(await style(page, '.k-references__logo', 'filter')).toBe('grayscale(1)')
+      expect(await style(page, '.k-references', 'border-top-style')).toBe('solid')
+      expect(await style(page, '.k-references', 'border-bottom-style')).toBe('solid')
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : la Diapositive d’ouverture et la photo à fond perdu (#92, #95)', () => {
+  it(
+    'la Couverture remplit la diapositive, sa photo prend la droite, recadrée sur son point focal',
+    async () => {
+      const photo = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#777"/></svg>').toString('base64')}`
+      const page = await ouvrir(
+        `<section class="k-page">
+  <header class="k-couverture">
+    <div class="k-couverture__haut"><img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx"></div>
+    <p class="k-surtitre">Présentation de Katalyx</p>
+    <h1 class="k-couverture__titre">Faire entrer l’IA dans votre entreprise</h1>
+    <figure class="k-figure k-figure--fond-perdu k-couverture__photo" style="--k-point-focal: 50% 20%"><img src="${photo}" alt="Les trois associés de Katalyx"></figure>
+  </header>
+</section>`,
+        'print',
+        { format: 'presentation' },
+      )
+      const boite = async (s: string) =>
+        (await page.locator(s).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+      const diapo = await boite('.k-page')
+      const couverture = await boite('.k-couverture')
+      const image = await boite('.k-couverture__photo img')
+      const titre = await boite('.k-couverture__titre')
+      expect(couverture.height).toBeCloseTo(diapo.height, 0)
+      expect(image.height).toBeCloseTo(diapo.height, 0)
+      expect(image.x + image.width).toBeCloseTo(diapo.x + diapo.width, 0)
+      expect(image.width / diapo.width).toBeCloseTo(0.42, 2)
+      expect(titre.x + titre.width).toBeLessThanOrEqual(image.x)
+      expect(await style(page, '.k-couverture__photo img', 'object-position')).toBe('50% 20%')
+      expect(await style(page, '.k-couverture__photo img', 'object-fit')).toBe('cover')
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : le Surtitre balisé (#86)', () => {
+  it(
+    'un passage balisé (lang, strong, lien) garde l’espace normale, et le carré reste sur la première ligne',
+    async () => {
+      const surtitres = [
+        '<p class="k-surtitre" id="brut">Format 1, do it yourself</p>',
+        '<p class="k-surtitre" id="lang">Format 1, <span lang="en">do it yourself</span></p>',
+        '<p class="k-surtitre" id="fort">Format 1, <strong>do it yourself</strong></p>',
+        '<p class="k-surtitre" id="lien">Format 1, <a href="https://katalyx.fr">do it yourself</a></p>',
+        '<div class="k-aplat"><p class="k-surtitre" id="aplat">Format 1, <span lang="en">do it yourself</span></p></div>',
+      ].join('\n')
+      const page = await ouvrir(surtitres, 'print')
+      /** L'abscisse du « d » de « do », relative au Surtitre, et le carré. */
+      const mesure = (id: string) =>
+        page.$eval(`#${id}`, (p) => {
+          const marcheur = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
+          for (let n = marcheur.nextNode(); n; n = marcheur.nextNode()) {
+            const i = (n as Text).data.indexOf('do')
+            if (i < 0) continue
+            const r = document.createRange()
+            r.setStart(n, i)
+            r.setEnd(n, i + 1)
+            const carre = getComputedStyle(p, '::before')
+            return {
+              d: r.getBoundingClientRect().left - p.getBoundingClientRect().left,
+              carre: { largeur: carre.width, fond: carre.backgroundColor },
+            }
+          }
+          throw new Error('« do » introuvable')
+        })
+      const brut = await mesure('brut')
+      expect(brut.carre.fond).toBe('rgb(232, 84, 49)')
+      for (const id of ['lang', 'fort', 'lien', 'aplat']) {
+        const m = await mesure(id)
+        // La graisse est la même partout (le Surtitre est en grasse) : le « d » tombe au même endroit.
+        expect(m.d, id).toBeCloseTo(brut.d, 0)
+        expect(m.carre, id).toEqual(brut.carre)
+      }
       await page.close()
     },
     DELAI,

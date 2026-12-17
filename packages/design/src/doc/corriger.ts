@@ -19,6 +19,8 @@ const ORDINAIRE = /[ \t\r\n]/
 const PONCTUATION = /[;:!?]/
 /** Ce qui sépare deux blocs dans la suite des caractères : ni espace, ni chiffre, ni ponctuation. */
 const COUPURE = '\u0000'
+/** La frontière d'un élément en ligne, dans la suite lue pour les durées seulement. */
+const FRONTIERE = '\u0001'
 
 /** Leur contenu n'est pas du texte du document. */
 const HORS_TEXTE = new Set(['script', 'style', 'noscript', 'template'])
@@ -65,8 +67,10 @@ function caracteresDe(valeur: string, html: string, debut: number, fin: number):
   return rendu === valeur ? lus : valeur.split('').map((c) => ({ c, francais: true }))
 }
 
-function lire(html: string): Caractere[] {
+/** Les caractères affichés, et les places où un élément en ligne s'ouvre ou se ferme. */
+function lire(html: string): { suite: Caractere[]; frontieres: Set<number> } {
   const suite: Caractere[] = []
+  const frontieres = new Set<number>()
   const coupe = () => suite.push({ c: COUPURE, francais: false })
   const parcourir = (noeud: Noeud, francais: boolean, code: boolean) => {
     if (noeud.nodeName === '#text' && 'value' in noeud) {
@@ -84,12 +88,14 @@ function lire(html: string): Caractere[] {
     const enFrancais = lang === undefined ? francais : /^fr\b/i.test(lang)
     const bloc = element && !EN_LIGNE.has(element.tagName)
     if (bloc) coupe()
+    else if (element) frontieres.add(suite.length)
     for (const enfant of noeud.childNodes)
       parcourir(enfant, enFrancais, code || (element !== undefined && CODE.has(element.tagName)))
     if (bloc) coupe()
+    else if (element) frontieres.add(suite.length)
   }
   parcourir(parse(html, { sourceCodeLocationInfo: true }), false, false)
-  return suite
+  return { suite, frontieres }
 }
 
 export interface Correction {
@@ -100,7 +106,7 @@ export interface Correction {
 
 /** Pose les espaces insécables manquantes ; `html` est rendu tel quel s'il n'y en a aucune. */
 export function corrigerLesEspaces(html: string): Correction {
-  const texte = lire(html)
+  const { suite: texte, frontieres } = lire(html)
   const retouches: { debut: number; fin: number; par: string }[] = []
   let nombre = 0
   const c = (i: number) => texte[i]?.c ?? COUPURE
@@ -152,15 +158,47 @@ export function corrigerLesEspaces(html: string): Correction {
   }
 
   // Les nombres : entre les milliers, et avant l'unité. Mêmes motifs que la vérification 11.
+  const poserDansLaPlage = (debut: number, fin: number) => {
+    for (let i = debut; i < fin; i++) {
+      let bout = i
+      while (bout < fin && ORDINAIRE.test(c(bout))) bout++
+      if (bout > i) poser(i, bout)
+    }
+  }
   for (const motif of [MILLIERS, UNITE]) {
     const suite = texte.map((t) => (t.francais ? t.c : COUPURE)).join('')
-    for (const m of suite.matchAll(new RegExp(motif, 'gu'))) {
-      for (let i = m.index; i < m.index + m[0].length; i++) {
-        let fin = i
-        while (fin < m.index + m[0].length && ORDINAIRE.test(c(fin))) fin++
-        if (fin > i) poser(i, fin)
-      }
+    for (const m of suite.matchAll(new RegExp(motif, 'gu')))
+      poserDansLaPlage(m.index, m.index + m[0].length)
+  }
+  // Les durées : la frontière d'un élément en ligne finit un mot (`<span>9 h 00</span><span>Accueil`),
+  // car la feuille peut afficher l'élément en bloc. Elle est lue comme une espace insécable, sauf
+  // devant une minuscule, qui continue le mot (`2 se<em>maines</em>`, `2 <em>h</em>ôtels`).
+  const places: number[] = []
+  let avecFrontieres = ''
+  texte.forEach((t, i) => {
+    if (frontieres.has(i) && !/\p{Ll}/u.test(t.c)) {
+      avecFrontieres += FRONTIERE
+      places.push(-1)
     }
+    avecFrontieres += t.francais ? t.c : COUPURE
+    places.push(i)
+  })
+  for (const m of avecFrontieres.matchAll(new RegExp(DUREE, 'gu'))) {
+    const indicesDeLaDuree = places.slice(m.index, m.index + m[0].length).filter((p) => p >= 0)
+    if (indicesDeLaDuree.length > 0)
+      poserDansLaPlage(
+        indicesDeLaDuree[0] as number,
+        (indicesDeLaDuree[indicesDeLaDuree.length - 1] as number) + 1,
+      )
+  }
+
+  // Les jalons : « J + 30 » s'écrit « J+30 », sans aucune espace (#87).
+  const suite = texte.map((t) => (t.francais ? t.c : COUPURE)).join('')
+  for (const m of suite.matchAll(new RegExp(JALON, 'gu'))) {
+    const espaces = texte.slice(m.index, m.index + m[0].length).filter((t) => /\s/.test(t.c))
+    if (espaces.length === 0 || espaces.some((e) => e.place === undefined)) continue
+    for (const e of espaces) if (e.place) retouches.push({ ...e.place, par: '' })
+    nombre++
   }
 
   let corrige = html
@@ -174,6 +212,16 @@ export const MILLIERS =
   '(?<![\\p{L}\\d.,])\\d{1,3}(?:[ \\t\\r\\n\\u00a0\\u202f]+\\d{3})+(?![\\p{L}\\d])'
 /** « 40 % », « 300 k€ » : une espace ordinaire entre un nombre et un symbole. */
 export const UNITE = '\\d+[ \\t\\r\\n]+(?:[€$£%‰]|[kM]€|Md€|°C)'
+
+/**
+ * « 4 h 30 », « 2 jours », « 90 j » : un nombre et une unité de temps, en lettres ou en symbole, dont
+ * une espace est ordinaire (#87). Les minutes d'une heure (« 4 h 30 ») sont prises avec elle.
+ */
+export const DUREE =
+  '(?<![\\p{L}\\d.,])\\d+(?:,\\d+)?[ \\t\\r\\n\\u00a0\\u202f\\u0001]+(?:h[ \\t\\r\\n\\u00a0\\u202f\\u0001]+\\d{2}(?!\\d)|(?:h|min|s|j|jours?|semaines?|mois|ans?|heures?|minutes?|secondes?)(?![\\p{L}\\d-]))'
+/** « J + 30 », « J - 7 » : un jalon écrit avec des espaces ; il s'écrit « J+30 ». */
+export const JALON =
+  '(?<![\\p{L}\\d])J[\\s\\u00a0\\u202f]*[+\\-−][\\s\\u00a0\\u202f]*\\d+(?![\\p{L}\\d])'
 
 function dansUneUrl(texte: Caractere[], i: number): boolean {
   const borne = (c: string | undefined) => c === undefined || c === COUPURE || /\s/.test(c)

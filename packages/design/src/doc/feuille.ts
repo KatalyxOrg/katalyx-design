@@ -14,6 +14,11 @@ export interface Options {
   format: Format
   /** Le titre du document, écrit dans le pied ; absent, aucun pied (premier passage). */
   titre?: string
+  /**
+   * Le nombre de diapositives d'une présentation, écrit dans le pied de chacune (« n / N », #88) ;
+   * absent, aucun numéro (premier passage).
+   */
+  diapositives?: number
   police: SourceDePolice
   /** La feuille des Composants : `doc/document.css`, puis `doc/composants/*.css`. */
   composants?: string
@@ -38,6 +43,7 @@ function policesServies(editorial: string, police: SourceDePolice): string {
 
 interface Page {
   titre: string | undefined
+  diapositives: number | undefined
   couleur: string
   /** La marge latérale de la page A4, le rôle `marge-page` (68 px, arbitré en #26). */
   marge: string
@@ -69,14 +75,29 @@ const PAGES: Record<Format, (page: Page) => string> = {
   width: 210mm;
   height: 297mm;
 }`,
-  presentation: () => `@page {
+  presentation: ({ diapositives }) => `@page {
   size: 960pt 540pt;
   margin: 0;
 }
 .k-page {
   width: 960pt;
   height: 540pt;
-}`,
+}${
+    diapositives === undefined
+      ? ''
+      : `
+/*
+ * Le numéro « n / N » de chaque diapositive, sauf la première (#88). Une diapositive est un enfant
+ * direct de <body> ; N est le nombre de celles qui s'affichent, compté par katalyx-doc, comme le
+ * compteur, qui saute une page masquée.
+ */
+body { counter-reset: k-diapositive; }
+body > .k-page { counter-increment: k-diapositive; }
+body > .k-page ~ .k-page .k-pied--diapo::before {
+  content: counter(k-diapositive) ${chaineCss(` / ${diapositives}`)};
+  font-variant-numeric: tabular-nums;
+}`
+  }`,
 }
 
 /** Les `url("…/logos/<fichier>")` de la feuille des Composants, réécrites en data URI. */
@@ -91,6 +112,7 @@ export function feuille({
   editorial,
   format,
   titre,
+  diapositives,
   police,
   composants = '',
   logo,
@@ -114,7 +136,7 @@ code, pre, kbd, samp { font-family: var(--k-police-code); }
 button, input, select, textarea { font: inherit; }
 
 /* Les pages (ADR 0010) ; .k-page est une page de taille fixe : diapositive, couverture. */
-${PAGES[format]({ titre, couleur: couleur.trim(), marge })}
+${PAGES[format]({ titre, diapositives, couleur: couleur.trim(), marge })}
 .k-page {
   box-sizing: border-box;
   overflow: hidden;

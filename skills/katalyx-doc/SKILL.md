@@ -1,6 +1,6 @@
 ---
 name: katalyx-doc
-description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
+description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, présentation commerciale, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses treize vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
 version: 1.1.1
 ---
@@ -16,7 +16,7 @@ puis recopier. La version ci-dessus, et celle de chaque commande npx, sont celle
 
 # Document Katalyx
 
-Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-` de la Déclinaison Éditorial, puis rendu par la commande `katalyx-doc` du paquet `@katalyx/design`. La commande injecte la feuille, les polices, les logos et le JavaScript du paquet, fait douze vérifications, et n'écrit le HTML livré et son PDF que si toutes passent. Ce skill ne garde que ses instructions, ses Formes et leurs exemples : aucun asset, aucune chaîne de rendu. Il vit au même tag que le paquet, et appelle la commande à cette version.
+Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-` de la Déclinaison Éditorial, puis rendu par la commande `katalyx-doc` du paquet `@katalyx/design`. La commande injecte la feuille, les polices, les logos et le JavaScript du paquet, fait treize vérifications, et n'écrit le HTML livré et son PDF que si toutes passent. Ce skill ne garde que ses instructions, ses Formes et leurs exemples : aucun asset, aucune chaîne de rendu. Il vit au même tag que le paquet, et appelle la commande à cette version.
 
 Le skill `design-system`, installé avec lui au même tag, porte la doc : les Fiches des Composants (`../design-system/doc/editorial/composants/`), des Modèles et les règles. Les deux s'installent ensemble :
 
@@ -39,7 +39,8 @@ Une Forme est un type de document : son lecteur, son registre, son format de pag
 | `rapport` | rendre un audit, un diagnostic, une étude | vous | A4 |
 | `compte-rendu` | restituer une séance ou un lot de travail : décisions et actions | vous | A4 |
 | `programme-de-formation` | publier le programme d'une formation : objectifs, déroulé, tarifs | vous | A4 |
-| `presentation` | projeter des diapositives de 960 × 540 pt | vous | diapo |
+| `presentation` | projeter des diapositives de 960 × 540 pt, pour une séance | vous | diapo |
+| `presentation-commerciale` | présenter Katalyx à un prospect, en rendez-vous puis en PDF lu seul : ouverture, preuves, appel à l'action | vous | diapo |
 | `atelier` | animer une séance minutée (document interne) | tu | A4 |
 | `preparation` | mener seul un bloc de travail pas à pas (document interne) | tu | A4 |
 | `guide-equipe` | faire installer ou régler un outil par un membre de l'équipe | vous | A4 |
@@ -55,7 +56,7 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 
 - Les faits viennent des sources (notes, issues, programme publié, code), jamais de la mémoire ni de l'invention (règle `rien-d-invente`).
 - Un fait qui change le document (date, durée, montant, périmètre) et qui manque : le demander. Sinon, écrire `[À compléter : …]` à sa place ; la commande refuse alors de livrer, et la liste des marqueurs se donne à la fin.
-- Un document remis à un client ne nomme que ce client ; un exemple ou un document public n'en nomme aucun.
+- Un document remis à un client ne nomme que ce client ; un exemple ou un document public n'en nomme aucun. Seule exception : les [Références](../design-system/doc/editorial/composants/references.md) d'une présentation commerciale ou d'une proposition, qui montrent les clients ayant accepté de figurer dans un document remis à des prospects et transmis par eux. Avant l'envoi, l'auteur vérifie que l'accord noté (`data-accord`) couvre cet usage : `katalyx-doc` ne vérifie que sa présence.
 
 ## 3. Écrire le document
 
@@ -76,9 +77,11 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 npx --yes --package @katalyx/design@1.1.1 katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
 ```
 
-Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; le livrable précédent est gardé si le rendu est refusé, et un aperçu marqué « refusé » s'écrit dans son sous-dossier `apercu-refuse/` : le regarder pour comprendre une page qui déborde, ne jamais le livrer. La source n'est modifiée que par `--corriger`, qui y pose les espaces insécables manquantes (ponctuation, guillemets, nombres) : le lancer dès que la vérification 11 relève des espaces ; un guillemet droit ou un point médian se réécrit à la main. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
+Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; le livrable précédent est gardé si le rendu est refusé, et un aperçu marqué « refusé » s'écrit dans son sous-dossier `apercu-refuse/` : le regarder pour comprendre une page qui déborde, ne jamais le livrer. La source n'est modifiée que par `--corriger`, qui y pose les espaces insécables manquantes (ponctuation, guillemets, nombres, unités de temps) et resserre un jalon (« J + 30 » devient « J+30 ») : le lancer dès que la vérification 11 relève des espaces ; un guillemet droit ou un point médian se réécrit à la main. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
 
-Les douze vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
+Les treize vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux, titres de diapositive de douze mots au plus. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
+
+Une présentation reçoit aussi deux **avertissements**, qui ne bloquent pas le rendu : une diapositive de plus de 70 mots (`diapo-dense`), plus de trois diapositives du même Modèle à la suite (`diapo-monotone`). Les lire, et couper ou alterner avant de livrer.
 
 Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, aucun texte de l'exemple ne reste, aucun bloc n'est coupé en deux. Terminer par les chemins du HTML et du PDF, la Forme choisie et le nombre de pages.
 
@@ -123,7 +126,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `orange-en-texte` | Floor | relecture | L'orange `#E85431` ne se pose jamais en texte sur un fond clair (3,6:1) : le texte orange prend `couleur.orange.texte-clair` (ou `texte-sombre` sur un fond sombre). | ADR 0002 |
 | `texte-sur-orange` | Floor | test | Le texte posé sur l'orange est l'encre `#161110` (5,1:1), jamais le blanc (3,7:1) : le rôle `sur-accent` le porte, et sa paire est calculée. | ADR 0005, 0013 |
 | `orange-en-statut` | Floor | lint | L'orange est réservé à l'action principale, à la sélection, au focus (Produit), au chiffre décisif et au repère (Éditorial) : il ne marque jamais un statut, une étape en cours ni un état. Le lint prend une table de statuts, une condition sur un statut dont une branche est une classe orange, et un Statut orange ; `accent-texte`, le texte orange d'un lien, n'est pas une couleur de statut. | ADR 0005, 0013, 0015, 0016 |
-| `temps-fort-unique` | Floor | relecture | Un Support Éditorial a un Temps fort au plus (footer du site, couverture d'un mémo ou dernière diapositive) ; Produit n'en a aucun. | ADR 0001, 0016 ; glossaire |
+| `temps-fort-unique` | Floor | relecture | Un Support Éditorial a un Temps fort au plus (footer du site, couverture d'un mémo, Diapositive d'ouverture d'une présentation) ; la dernière diapositive reste sobre ; Produit n'en a aucun. | ADR 0001, 0016 ; #92 ; glossaire |
 | `noir-ou-blanc-purs` | Floor | test | La source des jetons ne contient ni `#000000` ni `#ffffff` : la rampe est teintée vers l'orange. Les fichiers du logo gardent leurs couleurs (voir [Logo](../design-system/doc/socle/fondations/logo.md#rôle)). | ADR 0002 ; hallmark 7a |
 | `police-hors-design-system` | Floor | lint, katalyx-doc | Aucune police hors des trois du Socle (Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono), qui viennent du paquet : ni `next/font/google`, ni `@fontsource`, ni `font-family` en dur, ni police système (sauf dans un e-mail). | ADR 0002, 0006, 0010, 0015 ; hallmark 1 |
 | `couleur-en-dur` | Floor | lint | Aucune couleur hors des jetons de rôle : ni hex, ni `rgb()`, ni valeur arbitraire `bg-[#…]`, ni classe de couleur que le pont ne définit pas (la palette par défaut d'un framework, indigo-500 ou Material, les couleurs secondaires de l'ancienne charte). Un `fill` ou un `stroke` dans un `<mask>` ou un `<clipPath>` SVG passe : il dit quelle partie du dessin est visible, pas une couleur affichée. | ADR 0002, 0015 ; hallmark 48, 74 |
@@ -148,7 +151,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais ; dans un document, espace insécable entre les milliers et avant un symbole (« 1 800 € »). Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché (texte JSX, props de texte, premier argument de `toast()` et des fonctions de texte déclarées dans `katalyx-design.json`), jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](../design-system/doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
+| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais ; dans un document, espace insécable entre les milliers, avant un symbole (« 1 800 € ») et autour d'une unité de temps (« 4 h 30 », « 2 jours », « 90 j »), et un jalon sans espace (« J+30 »). Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché (texte JSX, props de texte, premier argument de `toast()` et des fonctions de texte déclarées dans `katalyx-design.json`), jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](../design-system/doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
 | `point-median` | Floor | katalyx-doc | Aucun point médian (U+00B7) : ni écriture inclusive abrégée, ni séparateur de gabarit. Hors code et hors texte dans une autre langue. | ADR 0012 ; hallmark 63 |
 | `mots-creux` | Floor | lint, katalyx-doc | Aucun mot de la liste fermée des mots creux et du registre IA, tenue dans [Rédaction](../design-system/doc/socle/fondations/redaction.md#mots-creux-et-registre-ia). Hors code et hors texte dans une autre langue. | ADR 0010, 0012, 0015 ; hallmark 19 |
 
@@ -175,6 +178,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `puces-rondes` | Floor | test, relecture | La seule puce est le carré orange des [Puces](../design-system/doc/editorial/composants/puces.md) : ni puce ronde, ni tiret, ni icône en guise de puce. | ADR 0004, 0012, 0016 |
 | `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](../design-system/doc/editorial/composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
 | `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](../design-system/doc/editorial/composants/billet.md), et un carré pour les repères. | ADR 0016 |
+| `photo-hors-katalyx` | Floor | relecture | Une photo de personnes, de locaux ou de séances est une photo de Katalyx ou de ses clients, prise avec leur accord : jamais une photo de banque d'images, qui laisserait croire à de vraies séances, ni une image générée. Voir la [Diapositive avec photo](../design-system/doc/editorial/modeles/diapositive-avec-photo.md). | #95 ; règle `rien-d-invente` |
 | `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](../design-system/doc/editorial/composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
 | `billet-hors-prix` | Floor | relecture | Le [Billet](../design-system/doc/editorial/composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document, quelle que soit sa Forme ; jamais une durée, un gain ni un budget estimé. | ADR 0004, 0016 |
 
@@ -190,3 +194,5 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
 | `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
 | `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
+| `logo-client-sans-accord` | Floor | katalyx-doc | Un logo des [Références](../design-system/doc/editorial/composants/references.md) porte le mois où le client a accepté de figurer (`data-accord="AAAA-MM"`), et son nom en `alt`. | ADR 0010 (vérification 9), #94 |
+| `titre-diapo-long` | Floor | katalyx-doc | Dans une présentation, le titre d'une diapositive (`h1` ou `h2` d'une page fixe, hors [Phrase-clé](../design-system/doc/editorial/composants/phrase-cle.md)) a douze mots au plus : sa taille de 44 px ne doit pas pousser au débordement. Couper la diapositive, ou porter le détail dans son contenu. | ADR 0010 (vérification 13), #89 |
