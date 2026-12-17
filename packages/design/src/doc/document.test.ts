@@ -167,7 +167,7 @@ describe('@katalyx/design/doc, depuis le paquet empaqueté', () => {
     () => {
       const essai = mkdtempSync(join(tmpdir(), 'katalyx-doc-paquet-'))
       try {
-        // Une copie du paquet, compilée et empaquetée à part : `dist/` du dépôt, que d'autres
+        // Une copie du paquet, compilée par son `prepack` et empaquetée à part : `dist/` du dépôt, que d'autres
         // tests compilent en même temps, n'est pas touché.
         const copie = join(essai, 'copie')
         cpSync(PAQUET, copie, {
@@ -175,12 +175,8 @@ describe('@katalyx/design/doc, depuis le paquet empaqueté', () => {
           filter: (f) => !/[/\\](node_modules|dist)$|\.tgz$/.test(f),
         })
         symlinkSync(join(PAQUET, 'node_modules'), join(copie, 'node_modules'))
-        execFileSync(join(PAQUET, 'node_modules/.bin/tsc'), [
-          '-p',
-          join(copie, 'tsconfig.build.json'),
-        ])
         try {
-          execFileSync('pnpm', ['pack', '--ignore-scripts', '--pack-destination', essai], {
+          execFileSync('pnpm', ['pack', '--pack-destination', essai], {
             cwd: copie,
             stdio: 'pipe',
           })
