@@ -173,8 +173,8 @@ ${ligne('succes', 'Connu')}${ligne('succes', 'Connu')}${ligne('succes', 'Connu')
     'Frise : chaque barre est proportionnelle à la durée de son étape, et commence à son début',
     async () => {
       const corps = `<ol class="k-frise" data-total="120">
-  <li class="k-frise__etape" id="a" data-debut="0" data-duree="30"><span class="k-frise__quand">9 h 00</span><span class="k-frise__contenu">Une demi-heure</span></li>
-  <li class="k-frise__etape" id="b" data-debut="30" data-duree="90"><span class="k-frise__quand">9 h 30</span><span class="k-frise__contenu">Une heure et demie</span></li>
+  <li class="k-frise__etape" id="a" data-debut="0" data-duree="30"><span class="k-frise__quand">9\u00a0h\u00a000</span><span class="k-frise__contenu">Une demi-heure</span></li>
+  <li class="k-frise__etape" id="b" data-debut="30" data-duree="90"><span class="k-frise__quand">9\u00a0h\u00a030</span><span class="k-frise__contenu">Une heure et demie</span></li>
 </ol>`
       const page = await ouvrir(corps, 'print')
       const barre = (id: string) =>
@@ -249,7 +249,7 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
     'les chiffres ne sont tabulaires que dans les cellules de nombres',
     async () => {
       const page = await ouvrir(
-        '<table class="k-tableau"><tbody><tr><td id="texte">0,5 jour</td><td class="k-tableau__nombre" id="nombre">12,50</td></tr></tbody></table>',
+        '<table class="k-tableau"><tbody><tr><td id="texte">0,5\u00a0jour</td><td class="k-tableau__nombre" id="nombre">12,50</td></tr></tbody></table>',
         'print',
       )
       expect(await style(page, '#texte', 'font-variant-numeric')).toBe('normal')

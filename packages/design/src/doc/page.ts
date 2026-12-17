@@ -16,8 +16,10 @@ export interface EntreeDeLaPage {
   couverture: [number, number][]
   /** La liste fermée des mots interdits, en minuscules, apostrophe droite. */
   mots: string[]
-  /** Les motifs des nombres aux espaces ordinaires (`corriger.ts`) : milliers, puis unité. */
+  /** Les motifs des nombres aux espaces ordinaires (`corriger.ts`) : milliers, unité, durée. */
   nombres: string[]
+  /** Le motif d'un jalon (« J+30 ») écrit avec des espaces (`corriger.ts`). */
+  jalon: string
 }
 
 export interface SortieDeLaPage {
@@ -32,6 +34,7 @@ export async function verifierLaPage({
   couverture,
   mots,
   nombres,
+  jalon,
 }: EntreeDeLaPage): Promise<SortieDeLaPage> {
   const fautes: Record<number, Faute[]> = {
     1: [],
@@ -376,6 +379,15 @@ export async function verifierLaPage({
           { chemin: chemin(bloc), extrait: autour(valeur, m.index ?? 0) },
         )
       }
+    }
+    for (const m of valeur.matchAll(new RegExp(jalon, 'gu'))) {
+      if (!/[\s\u00a0\u202f]/.test(m[0])) continue
+      faute(
+        11,
+        'typographie-francaise',
+        `jalon « ${m[0].replace(/[\s\u00a0\u202f]+/g, ' ')} » : il s’écrit sans espace, « ${m[0].replace(/[\s\u00a0\u202f]+/g, '')} » : ${chemin(bloc)}, ${extrait(valeur, m.index ?? 0)}`,
+        { chemin: chemin(bloc), extrait: autour(valeur, m.index ?? 0) },
+      )
     }
     const minuscule = valeur.toLowerCase().replace(/[’ʼ]/g, "'")
     for (const expression of mots) {

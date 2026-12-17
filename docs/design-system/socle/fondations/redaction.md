@@ -19,7 +19,7 @@ La liste des mots interdits est une **source** : la vérification 12 de `katalyx
 
 ## Règles
 
-- **Règle** · Floor · lint, katalyx-doc `typographie-francaise` : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables.
+- **Règle** · Floor · lint, katalyx-doc `typographie-francaise` : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables ; dans un document, autour des nombres et des unités de temps (« 4 h 30 »).
 - **Règle** · Floor · katalyx-doc `point-median` : aucun point médian, ni écriture inclusive abrégée, ni séparateur.
 - **Règle** · Floor · lint, katalyx-doc `mots-creux` : aucun mot de la liste fermée ci-dessous.
 - **Règle** · Reflex · relecture `cadence-creuse` : pas de cadence du registre IA (« Pas une fonctionnalité. Une plateforme. ») ; elle ne se détecte pas par un mot.
@@ -40,6 +40,8 @@ La liste des mots interdits est une **source** : la vérification 12 de `katalyx
 | `·` (U+00B7) | refusé : ni « client·e·s », ni « A · B · C » | écrire « clientes et clients » |
 | espace fine insécable (U+202F) | permise, mais seule Bricolage Grotesque la dessine : préférer U+00A0 dans le texte en Schibsted | — |
 | nombres | espace insécable entre les milliers et avant l'unité ou le symbole | « 12 500 € », « 40 % » |
+| unités de temps | espace insécable entre le nombre et l'unité, en lettres comme en symbole (h, min, s, j, jours, semaines, mois, ans), et entre l'heure et ses minutes | « 4 h 30 », « 2 jours », « 90 j » |
+| jalons | sans espace autour du signe | « J+30 », « J-7 » |
 
 Le texte dans `code`, `pre` et dans un élément dont la `lang` n'est pas le français est hors de ces règles et de la liste ci-dessous (ADR 0010, amendement).
 

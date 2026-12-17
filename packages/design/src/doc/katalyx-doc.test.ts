@@ -669,6 +669,32 @@ describe('katalyx-doc : les nombres et --corriger (#39)', () => {
   )
 
   it(
+    '11. une unité de temps sans espace insécable, et un jalon écrit avec des espaces (#87)',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps:
+          '<p>Une séance de 4 h 30.</p><p>Comptez 2 jours.</p><p>Le bilan à J + 30.</p><p>À J+30, à 14:30.</p>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 11).map((f) => [f.regle, f.message])).toEqual([
+        [
+          'typographie-francaise',
+          'espace ordinaire dans « 4 h 30 », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(1), « Une séance de 4 h 30. »',
+        ],
+        [
+          'typographie-francaise',
+          'espace ordinaire dans « 2 jours », à remplacer par une espace insécable (U+00A0) : body > p:nth-of-type(2), « Comptez 2 jours. »',
+        ],
+        [
+          'typographie-francaise',
+          'jalon « J + 30 » : il s’écrit sans espace, « J+30 » : body > p:nth-of-type(3), « Le bilan à J + 30. »',
+        ],
+      ])
+    },
+    DELAI,
+  )
+
+  it(
     '--corriger pose les espaces dans la source, puis rend le document',
     () => {
       const { chemin, dossier } = documentDEssai({

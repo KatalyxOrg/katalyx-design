@@ -30,7 +30,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, type CDPSession, chromium, type Page } from 'playwright-core'
 import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
-import { corrigerLesEspaces, MILLIERS, UNITE } from './corriger.ts'
+import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
 import { verifierLaPage } from './page.ts'
@@ -163,7 +163,8 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
     familles: FAMILLES,
     couverture: lireCouverture(POLICES),
     mots: MOTS_INTERDITS,
-    nombres: [MILLIERS, UNITE],
+    nombres: [MILLIERS, UNITE, DUREE],
+    jalon: JALON,
   })
   const employees = await policesEmployees(
     cdp,
