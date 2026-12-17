@@ -28,7 +28,7 @@ Elle revient dans la Forme présentation, au plus une fois par partie.
 
 ## Impression
 
-- Une page du PDF de 960 × 540 pt (`pdf-format`), sans pied courant.
+- Une page du PDF de 960 × 540 pt (`pdf-format`), sans pied courant ; son Pied de page porte le numéro « n / N », écrit par katalyx-doc.
 - Une phrase trop longue déborde et bloque le rendu (`page-fixe-debordee`) : la raccourcir, jamais réduire le corps.
 
 ## Accessibilité

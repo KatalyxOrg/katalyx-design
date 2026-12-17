@@ -27,7 +27,7 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 
 ## Impression
 
-- Une diapositive est une page du PDF, de 960 × 540 pt (`pdf-format`), sans pied courant.
+- Une diapositive est une page du PDF, de 960 × 540 pt (`pdf-format`), sans pied courant ; son Pied de page porte le numéro « n / N », écrit par katalyx-doc.
 - Rien ne déborde : un contenu trop long bloque le rendu (`page-fixe-debordee`). Couper en deux diapositives plutôt que réduire le texte.
 
 ## Accessibilité

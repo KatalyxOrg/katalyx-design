@@ -6,7 +6,7 @@ Une présentation est faite de diapositives de 960 × 540 pt, empilées à l'éc
 |---|---|
 | Lecteur | ceux qui assistent à la séance, puis ceux qui reçoivent le PDF |
 | Registre | vouvoiement, « nous » pour Katalyx (règle `registre`) |
-| Format | `data-k-format="presentation"` sur `<html>` : chaque `.k-page` est une diapositive de 960 × 540 pt, sans pied courant |
+| Format | `data-k-format="presentation"` sur `<html>` : chaque `.k-page` est une diapositive de 960 × 540 pt, sans pied courant ; katalyx-doc numérote « n / N » le pied de chaque diapositive, sauf la première |
 | Modèles | Diapositive en aplat (`data-k-modele="diapositive-en-aplat"`), Diapositive en une phrase (`data-k-modele="diapositive-en-une-phrase"`) |
 | Débordement | une diapositive qui déborde bloque le rendu (`page-fixe-debordee`) : couper en deux diapositives plutôt que réduire le texte |
 

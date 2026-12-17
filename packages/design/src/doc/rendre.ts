@@ -151,6 +151,7 @@ async function lireLeDocument(
   const lu = await page.evaluate(() => ({
     titre: document.title.trim(),
     format: document.documentElement.getAttribute('data-k-format'),
+    diapositives: document.querySelectorAll('.k-page').length,
   }))
   await page.close()
   return { ...lu, employees }
@@ -246,6 +247,7 @@ export async function rendreEnMemoire(
       editorial,
       format,
       titre: lu.titre,
+      diapositives: lu.diapositives,
       police: (f) => (lu.employees.has(f) || f === POLICE_DU_PIED ? dataUri(f) : null),
       composants: composants.css,
       logo,

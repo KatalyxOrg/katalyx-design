@@ -280,6 +280,48 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
   )
 })
 
+describe('katalyx-doc : le numéro des diapositives (#88)', () => {
+  it(
+    'chaque diapositive porte « n / N » dans son pied, sauf la première, à l’écran et dans le PDF',
+    async () => {
+      const diapo = (titre: string) =>
+        `<section class="k-page"><h2>${titre}</h2><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
+      const { chemin, sortie } = documentDEssai(
+        ['Ouverture', 'Deuxième', 'Troisième'].map(diapo).join('\n'),
+        { format: 'presentation' },
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+      const pages = execFileSync('pdftotext', [rendu.pdf ?? '', '-'], { encoding: 'utf8' })
+        .split('\f')
+        .slice(0, 3)
+      // pdftotext resserre les espaces autour de la barre oblique.
+      expect(pages.map((p) => /\d+ ?\/ ?\d+/.exec(p)?.[0].replace(/ /g, '') ?? null)).toEqual([
+        null,
+        '2/3',
+        '3/3',
+      ])
+
+      const page = await navigateur.newPage()
+      await page.route(/^(?!file:)/, (route) => route.abort())
+      await page.goto(pathToFileURL(rendu.html ?? '').href)
+      const numeros = await page.$$eval('.k-pied--diapo', (pieds) =>
+        pieds.map((p) => getComputedStyle(p, '::before').content),
+      )
+      expect(numeros[0]).toBe('none')
+      expect(numeros.slice(1).every((n) => n.includes('" / 3"'))).toBe(true)
+      expect(await style(page, 'section:nth-of-type(2) .k-pied--diapo', 'color')).toBe(
+        await page.$eval(
+          'section:nth-of-type(2) .k-pied--diapo',
+          (p) => getComputedStyle(p, '::before').color,
+        ),
+      )
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : le Surtitre balisé (#86)', () => {
   it(
     'un passage balisé (lang, strong, lien) garde l’espace normale, et le carré reste sur la première ligne',
