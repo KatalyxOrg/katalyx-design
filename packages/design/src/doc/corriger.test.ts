@@ -78,6 +78,11 @@ describe('corrigerLesEspaces', () => {
       '<li><span>9 h 00, 20 min</span><span>Accueil</span></li>',
       `<li><span>9${_}h${_}00, 20${_}min</span><span>Accueil</span></li>`,
     ],
+    [
+      'une unité coupée par un élément en ligne',
+      '<p>Comptez 2 se<em>maines</em>.</p>',
+      `<p>Comptez 2${_}se<em>maines</em>.</p>`,
+    ],
     ['un jalon écrit avec des espaces', '<p>Le bilan à J + 30.</p>', '<p>Le bilan à J+30.</p>'],
   ])('%s', (_nom, avant, apres) => {
     expect(corriger(avant)).toBe(page(apres))
@@ -111,6 +116,7 @@ describe('corrigerLesEspaces', () => {
       'un jalon, une heure en deux-points et des mots qui commencent comme une unité',
       '<p>À J+30, à 14:30, les 3 hôtels et 2 ansibles, 4 mois-hommes.</p>',
     ],
+    ['un mot balisé qui commence comme une unité', '<p>Les 2 <em>h</em>ôtels de la ville.</p>'],
     ['une durée en code ou dans une autre langue', '<code>sleep 2 s</code><p lang="en">2 h 30</p>'],
   ])('ne touche pas à %s', (_nom, corps) => {
     expect(corrigerLesEspaces(page(corps))).toEqual({ html: page(corps), nombre: 0 })

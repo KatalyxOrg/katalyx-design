@@ -14,7 +14,7 @@ lies: [Chiffres clés, Citation]
 
 Montrer qui fait déjà confiance à Katalyx, d'un coup d'œil : une phrase de neuf noms séparés par des virgules passe inaperçue, une rangée de logos se voit. C'est une preuve, à sa place dans la partie « preuves » d'une présentation commerciale ou d'une proposition, à côté des [Chiffres clés](chiffres-cles.md). Passée en P1 quand la présentation commerciale a été le deuxième Support à en avoir besoin, après katalyx.fr (#94).
 
-- Seulement des clients réels, qui ont accepté de figurer : l'accord est noté dans la source, et `katalyx-doc` refuse un logo sans lui.
+- Seulement des clients réels, qui ont accepté de figurer dans un document remis à des prospects et transmis par eux : l'accord est noté dans la source, et `katalyx-doc` refuse un logo sans lui. La commande ne vérifie que la présence de l'accord ; l'auteur vérifie, avant l'envoi, qu'il couvre cet usage et qu'il tient toujours.
 - Un témoignage est une [Citation](citation.md) ; un cas client détaillé reste au site.
 
 ## Anatomie

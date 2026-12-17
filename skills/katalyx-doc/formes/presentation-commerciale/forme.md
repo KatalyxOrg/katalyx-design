@@ -9,6 +9,7 @@ Une présentation commerciale dit qui est Katalyx, ce que nous proposons, commen
 | Format | `data-k-format="presentation"` sur `<html>` : chaque `.k-page` est une diapositive de 960 × 540 pt ; katalyx-doc numérote « n / N » le pied de chaque diapositive, sauf la première |
 | Modèles | Diapositive d'ouverture (`diapositive-d-ouverture`), Diapositive en aplat (`diapositive-en-aplat`), Diapositive pleine largeur (`diapositive-pleine-largeur`), Diapositive avec photo (`diapositive-avec-photo`), Diapositive en une phrase (`diapositive-en-une-phrase`), sur le fond ou sur aplat, Dernière page (`derniere-page`) |
 | Temps fort | l'ouverture, et elle seule (règle `temps-fort-unique`) : la dernière diapositive reste sobre |
+| Références | les clients qui ont accepté de figurer dans un document transmis à des tiers, accord noté (`data-accord`) et vérifié par l'auteur avant l'envoi : c'est la seule exception à la règle « un document remis ne nomme que son client » |
 | Photos | seulement des photos de Katalyx ou de ses clients, avec leur accord (règle `photo-hors-katalyx`) ; jamais de banque d'images |
 | Débordement | une diapositive qui déborde bloque le rendu (`page-fixe-debordee`), un titre de plus de douze mots aussi (`titre-diapo-long`) ; plus de 70 mots ou plus de trois diapositives du même Modèle à la suite valent un avertissement (`diapo-dense`, `diapo-monotone`) |
 

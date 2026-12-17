@@ -9,6 +9,8 @@
 }
 
 .k-schema__legende {
+  /* Sous tout le Schéma, quelle que soit sa grille. */
+  grid-column: 1 / -1;
   margin: var(--k-espace-3) 0 0;
   font-size: var(--k-rendu-legende);
   color: var(--k-texte-secondaire);
@@ -175,9 +177,10 @@
 .k-schema__reperes {
   grid-column: 1 / -1;
   position: relative;
-  min-height: 3.5em;
+  /* Les repères partagent une seule case : le plus haut libellé donne sa hauteur à l'axe. */
+  display: grid;
   margin: 0;
-  padding: 0;
+  padding: 1.25em 0 0;
   list-style: none;
   /* Le filet de l'axe, avec un trait à chaque bout. */
   border-top: var(--k-epaisseur-indicateur) solid var(--k-texte);
@@ -206,11 +209,12 @@
  * propre largeur : aligné à gauche au début, centré au milieu, à droite à la fin.
  */
 .k-schema__repere {
-  position: absolute;
-  top: 1.25em;
-  left: var(--k-position, 50%);
+  position: relative;
+  grid-area: 1 / 1;
+  justify-self: start;
   width: max-content;
   max-width: 14em;
+  margin-left: var(--k-position, 50%);
   transform: translateX(calc(var(--k-position, 50%) * -1));
   text-align: center;
 }

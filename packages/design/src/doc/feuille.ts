@@ -86,10 +86,14 @@ const PAGES: Record<Format, (page: Page) => string> = {
     diapositives === undefined
       ? ''
       : `
-/* Le numéro « n / N » de chaque diapositive, sauf la première (#88) : N est compté par katalyx-doc. */
+/*
+ * Le numéro « n / N » de chaque diapositive, sauf la première (#88). Une diapositive est un enfant
+ * direct de <body> ; N est le nombre de celles qui s'affichent, compté par katalyx-doc, comme le
+ * compteur, qui saute une page masquée.
+ */
 body { counter-reset: k-diapositive; }
-.k-page { counter-increment: k-diapositive; }
-.k-page ~ .k-page .k-pied--diapo::before {
+body > .k-page { counter-increment: k-diapositive; }
+body > .k-page ~ .k-page .k-pied--diapo::before {
   content: counter(k-diapositive) ${chaineCss(` / ${diapositives}`)};
   font-variant-numeric: tabular-nums;
 }`

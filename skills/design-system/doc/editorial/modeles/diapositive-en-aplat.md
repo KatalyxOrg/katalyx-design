@@ -43,7 +43,8 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : tenir une diapositive en un titre et un seul Composant principal, plus au besoin un repère court (Métadonnées, Contact).
-- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 70 mots sur une diapositive, ou trois paragraphes de prose.
+- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 70 mots sur une diapositive.
+- **À éviter** · Reflex · relecture : poser trois paragraphes de prose sur une diapositive, même courts ; `katalyx-doc` ne compte que les mots.
 - **À éviter** · Reflex · katalyx-doc `diapo-monotone` : enchaîner plus de trois Diapositives en aplat.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : passer l'aplat de la diapositive en orange.
 - **À faire** · Reflex · relecture `composant-hors-paquet` : écrire la grille de la diapositive avec les rôles, et prendre les Composants pour tout le reste.

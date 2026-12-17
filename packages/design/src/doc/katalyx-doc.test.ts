@@ -633,6 +633,28 @@ describe('katalyx-doc : le titre d’une diapositive (#89)', () => {
   )
 
   it(
+    '13. un saut de ligne sépare deux mots, un élément en ligne non',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: [
+          diapo(
+            'Nous aidons vos équipes à construire<br>des outils utiles pour leurs projets quotidiens',
+          ),
+          diapo(
+            'Une trans<strong>formation</strong> en douze mots, ni plus ni moins, pour nos clients',
+          ),
+        ].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 13).map((f) => f.message.slice(0, 33))).toEqual([
+        'titre de diapositive de 13 mots, ',
+      ])
+    },
+    DELAI,
+  )
+
+  it(
     '13. ne compte ni la phrase d’une Diapositive en une phrase, ni un titre hors présentation',
     async () => {
       const long =
@@ -694,6 +716,19 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
       expect(resultat.status).toBe(0)
       expect(resultat.stdout).toContain('2 avertissements, qui ne bloquent pas le rendu :')
       expect(resultat.stdout).toContain('[diapo-dense] la diapositive n° 2 compte 77 mots')
+    },
+    DELAI,
+  )
+
+  it(
+    'ne coupe pas un mot balisé en deux pour compter la densité',
+    async () => {
+      const soixanteSix = Array.from({ length: 66 }, (_, i) => `mot${i + 1}`).join(' ')
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: diapo('diapositive-en-aplat', `${soixanteSix} trans<strong>formation</strong>`),
+      })
+      expect((await rendre(chemin, { sortie })).avertissements).toEqual([])
     },
     DELAI,
   )

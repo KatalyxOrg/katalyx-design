@@ -56,7 +56,7 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 
 - Les faits viennent des sources (notes, issues, programme publié, code), jamais de la mémoire ni de l'invention (règle `rien-d-invente`).
 - Un fait qui change le document (date, durée, montant, périmètre) et qui manque : le demander. Sinon, écrire `[À compléter : …]` à sa place ; la commande refuse alors de livrer, et la liste des marqueurs se donne à la fin.
-- Un document remis à un client ne nomme que ce client ; un exemple ou un document public n'en nomme aucun.
+- Un document remis à un client ne nomme que ce client ; un exemple ou un document public n'en nomme aucun. Seule exception : les [Références](../design-system/doc/editorial/composants/references.md) d'une présentation commerciale ou d'une proposition, qui montrent les clients ayant accepté de figurer dans un document remis à des prospects et transmis par eux. Avant l'envoi, l'auteur vérifie que l'accord noté (`data-accord`) couvre cet usage : `katalyx-doc` ne vérifie que sa présence.
 
 ## 3. Écrire le document
 

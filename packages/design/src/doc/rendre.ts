@@ -158,7 +158,10 @@ async function lireLeDocument(
   const lu = await page.evaluate(() => ({
     titre: document.title.trim(),
     format: document.documentElement.getAttribute('data-k-format'),
-    diapositives: document.querySelectorAll('.k-page').length,
+    // Les diapositives que le compteur de la feuille numérote : enfants de <body>, affichées.
+    diapositives: [...document.querySelectorAll('body > .k-page')].filter(
+      (p) => getComputedStyle(p).display !== 'none',
+    ).length,
   }))
   await page.close()
   return { ...lu, employees }

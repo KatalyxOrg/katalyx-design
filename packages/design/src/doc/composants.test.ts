@@ -282,6 +282,24 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
 
 describe('katalyx-doc : le numéro des diapositives (#88)', () => {
   it(
+    'une diapositive masquée n’est ni numérotée ni comptée dans N',
+    async () => {
+      const diapo = (titre: string, style = '') =>
+        `<section class="k-page"${style}><h2>${titre}</h2><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
+      const { chemin, sortie } = documentDEssai(
+        [diapo('Ouverture'), diapo('Masquée', ' style="display: none"'), diapo('Fin')].join('\n'),
+        { format: 'presentation' },
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+      const pages = execFileSync('pdftotext', [rendu.pdf ?? '', '-'], { encoding: 'utf8' })
+      expect(pages.replace(/ /g, '')).toContain('2/2')
+      expect(pages.replace(/ /g, '')).not.toContain('/3')
+    },
+    DELAI,
+  )
+
+  it(
     'chaque diapositive porte « n / N » dans son pied, sauf la première, à l’écran et dans le PDF',
     async () => {
       const diapo = (titre: string) =>
@@ -369,6 +387,32 @@ describe('katalyx-doc : le Schéma (#90)', () => {
       expect(new Set(boites.map((b) => Math.round(b.x))).size).toBe(1)
       for (let i = 1; i < boites.length; i++)
         expect(boites[i]?.y ?? 0).toBeGreaterThan(boites[i - 1]?.y ?? 0)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'axe : un libellé sur trois lignes agrandit l’axe, et la légende passe dessous, sur toute la largeur',
+    async () => {
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--axe">
+  <p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p>
+  <ol class="k-schema__reperes">
+    <li class="k-schema__repere" id="long" style="--k-position: 50%">Un libellé assez long pour tenir sur trois lignes au moins, sans plus de place</li>
+  </ol>
+  <figcaption class="k-schema__legende" id="legende">La légende.</figcaption>
+</figure>`,
+        'print',
+      )
+      const boite = async (s: string) =>
+        (await page.locator(s).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+      const long = await boite('#long')
+      const legende = await boite('#legende')
+      const schema = await boite('.k-schema')
+      expect(legende.y).toBeGreaterThanOrEqual(long.y + long.height)
+      expect(legende.x).toBeCloseTo(schema.x, 0)
+      expect(legende.width).toBeCloseTo(schema.width, 0)
       await page.close()
     },
     DELAI,

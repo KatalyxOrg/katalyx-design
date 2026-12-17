@@ -442,7 +442,8 @@ export async function verifierLaPage({
   if (document.documentElement.getAttribute('data-k-format') === 'presentation') {
     for (const titre of document.querySelectorAll('.k-page :is(h1, h2)')) {
       if (titre.closest('.k-phrase')) continue
-      const texte = (titre.textContent ?? '').replace(/\s+/g, ' ').trim()
+      // Le texte tel qu'il s'affiche : un `<br>` sépare deux mots, un élément en ligne non.
+      const texte = (titre as HTMLElement).innerText.replace(/\s+/g, ' ').trim()
       const nombre = compterLesMots(texte)
       if (nombre > motsParTitre)
         faute(
@@ -459,12 +460,11 @@ export async function verifierLaPage({
   if (document.documentElement.getAttribute('data-k-format') === 'presentation') {
     const diapositives = [...document.querySelectorAll('.k-page')]
     diapositives.forEach((diapositive, i) => {
-      // Le texte lu sur la diapositive, nœud par nœud, sans son pied (logo et numéro).
-      const lu = textes
-        .filter((t) => diapositive.contains(t) && !t.parentElement?.closest('.k-pied'))
-        .map((t) => t.data)
-        .join(' ')
-      const nombre = compterLesMots(lu)
+      // Le texte tel qu'il s'affiche sur la diapositive, sans son pied (logo et numéro).
+      const pieds = [...diapositive.querySelectorAll<HTMLElement>('.k-pied')]
+      const nombre =
+        compterLesMots((diapositive as HTMLElement).innerText) -
+        pieds.reduce((n, pied) => n + compterLesMots(pied.innerText), 0)
       if (nombre > seuils.motsParDiapositive)
         avertissements.push({
           regle: 'diapo-dense',

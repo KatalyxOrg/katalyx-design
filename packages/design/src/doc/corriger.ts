@@ -171,11 +171,12 @@ export function corrigerLesEspaces(html: string): Correction {
       poserDansLaPlage(m.index, m.index + m[0].length)
   }
   // Les durées : la frontière d'un élément en ligne finit un mot (`<span>9 h 00</span><span>Accueil`),
-  // car la feuille peut afficher l'élément en bloc. Elle est lue comme une espace insécable.
+  // car la feuille peut afficher l'élément en bloc. Elle est lue comme une espace insécable, sauf
+  // devant une minuscule, qui continue le mot (`2 se<em>maines</em>`, `2 <em>h</em>ôtels`).
   const places: number[] = []
   let avecFrontieres = ''
   texte.forEach((t, i) => {
-    if (frontieres.has(i)) {
+    if (frontieres.has(i) && !/\p{Ll}/u.test(t.c)) {
       avecFrontieres += FRONTIERE
       places.push(-1)
     }
