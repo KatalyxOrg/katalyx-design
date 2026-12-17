@@ -179,10 +179,15 @@ describe('@katalyx/design/doc, depuis le paquet empaqueté', () => {
           '-p',
           join(copie, 'tsconfig.build.json'),
         ])
-        execFileSync('pnpm', ['pack', '--ignore-scripts', '--pack-destination', essai], {
-          cwd: copie,
-          stdio: 'pipe',
-        })
+        try {
+          execFileSync('pnpm', ['pack', '--ignore-scripts', '--pack-destination', essai], {
+            cwd: copie,
+            stdio: 'pipe',
+          })
+        } catch (e) {
+          // La sortie d'erreur de pnpm, sans quoi l'échec ne dit rien de sa cause.
+          throw new Error(`pnpm pack : ${String((e as { stderr?: Buffer }).stderr ?? e)}`)
+        }
         const archive = readdirSync(essai).find((f) => f.endsWith('.tgz')) ?? ''
         const contenu = execFileSync('tar', ['-tzf', join(essai, archive)], { encoding: 'utf8' })
         expect(contenu).toContain('package/dist/doc/index.js')
