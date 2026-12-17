@@ -241,8 +241,9 @@
     grid-template-rows: none;
     row-gap: var(--k-espace-4);
   }
-  .k-schema__flux > *,
-  .k-schema__niveaux {
+  .k-schema--flux .k-schema__flux > .k-schema__sens,
+  .k-schema--flux .k-schema__flux > .k-schema__etapes,
+  .k-schema--flux > .k-schema__niveaux {
     grid-column: 1;
     grid-row: auto;
   }

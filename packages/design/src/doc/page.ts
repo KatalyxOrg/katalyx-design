@@ -200,7 +200,7 @@ export async function verifierLaPage({
       })
     // Un logo de client (Références, #94) : son nom en `alt`, et le mois de son accord.
     if (image.closest('.k-references')) {
-      if (!/^\d{4}-\d{2}(-\d{2})?$/.test(image.getAttribute('data-accord') ?? ''))
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(image.getAttribute('data-accord') ?? ''))
         faute(
           9,
           'logo-client-sans-accord',

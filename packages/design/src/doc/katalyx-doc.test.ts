@@ -475,7 +475,7 @@ describe('katalyx-doc : chaque vérification sur un document cassé exprès', ()
         corps: `<ul class="k-references">
 ${logo('alt="Client factice A" data-accord="2026-11"')}
 ${logo('alt="Client factice B"')}
-${logo('alt="Client factice C" data-accord="bientôt"')}
+${logo('alt="Client factice C" data-accord="2026-13"')}
 ${logo('alt="" data-accord="2026-11"')}
 </ul>`,
       })

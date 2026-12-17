@@ -350,6 +350,31 @@ describe('katalyx-doc : le Schéma (#90)', () => {
   )
 
   it(
+    'deux flux : sur un écran étroit, tout s’empile sur une colonne, dans l’ordre du document',
+    async () => {
+      const page = await ouvrir(
+        `<figure class="k-schema k-schema--flux">
+  <div class="k-schema__flux k-schema__flux--descend"><p class="k-schema__sens" id="s1">Descend</p><ol class="k-schema__etapes" id="e1"><li class="k-schema__etape">Un</li></ol></div>
+  <ol class="k-schema__niveaux" id="n"><li class="k-schema__niveau">Haut</li></ol>
+  <div class="k-schema__flux k-schema__flux--remonte"><p class="k-schema__sens" id="s2">Remonte</p><ol class="k-schema__etapes" id="e2"><li class="k-schema__etape">Deux</li></ol></div>
+</figure>`,
+        'screen',
+      )
+      await page.setViewportSize({ width: 360, height: 800 })
+      const boites = await Promise.all(
+        ['s1', 'e1', 'n', 's2', 'e2'].map(
+          async (id) => (await page.locator(`#${id}`).boundingBox()) ?? { x: 0, y: 0 },
+        ),
+      )
+      expect(new Set(boites.map((b) => Math.round(b.x))).size).toBe(1)
+      for (let i = 1; i < boites.length; i++)
+        expect(boites[i]?.y ?? 0).toBeGreaterThan(boites[i - 1]?.y ?? 0)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
     'axe : un repère se pose à sa position, son libellé reste dans l’axe',
     async () => {
       const page = await ouvrir(

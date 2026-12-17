@@ -183,8 +183,12 @@ export function corrigerLesEspaces(html: string): Correction {
     places.push(i)
   })
   for (const m of avecFrontieres.matchAll(new RegExp(DUREE, 'gu'))) {
-    const dans = places.slice(m.index, m.index + m[0].length).filter((p) => p >= 0)
-    if (dans.length > 0) poserDansLaPlage(dans[0] as number, (dans[dans.length - 1] as number) + 1)
+    const indicesDeLaDuree = places.slice(m.index, m.index + m[0].length).filter((p) => p >= 0)
+    if (indicesDeLaDuree.length > 0)
+      poserDansLaPlage(
+        indicesDeLaDuree[0] as number,
+        (indicesDeLaDuree[indicesDeLaDuree.length - 1] as number) + 1,
+      )
   }
 
   // Les jalons : « J + 30 » s'écrit « J+30 », sans aucune espace (#87).
