@@ -784,7 +784,7 @@ export const COMPOSANTS: Composant[] = [
         attendu: 'Bouton de tri ; le tri de la colonne passe de croissant à décroissant.',
       },
       {
-        geste: 'Tab jusqu’à la case « tout », Espace.',
+        geste: 'Maj+Tab jusqu’à la case « tout », Espace.',
         attendu: '« Sélectionner toutes les lignes », cochée ; puis chaque case de ligne cochée.',
       },
       {

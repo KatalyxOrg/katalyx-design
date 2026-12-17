@@ -1,7 +1,7 @@
 ---
 nom: Choix unique
 identifiant: [RadioGroup]
-statut: Spécifiée
+statut: Prête
 resume: Une question à une seule réponse dans un formulaire, des boutons radio natifs sous une légende, avec l'aide et l'erreur reliées.
 plateformes: [react]
 orange: sélection
