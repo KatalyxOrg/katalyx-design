@@ -52,6 +52,26 @@
   font-weight: var(--k-graisse-grasse);
 }
 
+/* La ligne de détail (`k-tableau__detail`) : une cellule pleine largeur (`colspan`) sous la ligne
+   qu'elle précise, qui porte des paragraphes et des Puces (les critères d'une exigence). La ligne
+   précisée perd son filet : la ligne et son détail se lisent comme un seul bloc, que le filet du
+   détail ferme. */
+.k-tableau tr:has(+ tr > .k-tableau__detail) > * {
+  padding-bottom: var(--k-espace-1);
+  border-bottom: 0;
+}
+
+.k-tableau .k-tableau__detail {
+  padding-top: var(--k-espace-1);
+  padding-bottom: var(--k-espace-3);
+}
+
+/* Un paragraphe du détail, souvent un libellé (« Critères d'acceptation »), reste près de ce qui
+   le suit. */
+.k-tableau__detail > p {
+  margin-bottom: var(--k-espace-2);
+}
+
 .k-tableau__legende {
   caption-side: bottom;
   padding-top: var(--k-espace-2);
@@ -66,6 +86,21 @@
   }
   .k-tableau tr {
     break-inside: avoid;
+  }
+  /* Un Tableau à plusieurs <tbody> : chacun est un groupe de lignes (une exigence et son détail),
+     qui ne se coupe pas. Plus haut qu'une page, il se coupe dans sa ligne de détail, jamais entre
+     la ligne précisée et le début de son détail. */
+  .k-tableau tbody:not(:only-of-type) {
+    break-inside: avoid;
+  }
+  .k-tableau tr:has(+ tr > .k-tableau__detail) {
+    break-after: avoid;
+  }
+  .k-tableau tr:has(> .k-tableau__detail) {
+    break-inside: auto;
+  }
+  .k-tableau__detail > :first-child {
+    break-after: avoid;
   }
   .k-tableau__legende {
     break-before: avoid;
