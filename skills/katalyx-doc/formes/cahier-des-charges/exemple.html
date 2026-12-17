@@ -3,7 +3,8 @@
   Document d'exemple de la Forme « cahier des charges » (#79). Le projet est fictif : un réseau de
   tiers-lieux qui veut une plateforme de réservation de ses salles. Aucun client réel, aucun prix.
   Les seuls faits réels sont les mentions légales de Katalyx et l'article du RGPD cité. Rendu et
-  vérifié en CI par `pnpm exemples` (katalyx-doc).
+  vérifié en CI par `pnpm exemples` (katalyx-doc). Les exigences fonctionnelles y sont en colonnes,
+  les non fonctionnelles en critères sous la ligne (Tableau par groupes, #83).
 -->
 <html lang="fr">
 <head>
@@ -166,6 +167,7 @@
       <tr><th scope="row">FAC-05</th><td>Le gestionnaire exporte les factures du mois pour la comptabilité.</td><td>Indispensable</td><td><ul class="k-puces"><li>Un export au format CSV, une ligne par ligne de facture, avec le numéro de facture, le membre, le montant hors taxes, la TVA et le montant toutes taxes comprises.</li></ul></td></tr>
       <tr><th scope="row">FAC-06</th><td>Le gestionnaire marque une facture comme payée.</td><td>Souhaitable</td><td><ul class="k-puces"><li>Le tableau de bord du lieu liste les factures impayées à plus de 30 jours.</li></ul></td></tr>
       <tr><th scope="row">FAC-07</th><td>Un membre rattaché à une entreprise reçoit une seule facture pour l'entreprise.</td><td>Facultative</td><td><ul class="k-puces"><li>La facture de l'entreprise regroupe les réservations de tous ses membres, par membre.</li></ul></td></tr>
+      <tr><th scope="row">FAC-08</th><td>Le membre règle sa facture en ligne, par carte.</td><td>Exclue de cette version</td><td><ul class="k-puces"><li>Hors du projet (section 02) : les membres continuent de régler par virement ou prélèvement.</li></ul></td></tr>
     </tbody>
   </table>
 
@@ -185,7 +187,7 @@
 
 <section class="k-section" id="non-fonctionnelles">
   <h2 class="k-section__titre"><span class="k-section__numero">05</span> Exigences non fonctionnelles</h2>
-  <p>Ces exigences valent pour toute la plateforme. Elles se vérifient à la recette comme les exigences fonctionnelles.</p>
+  <p>Ces exigences valent pour toute la plateforme. Elles se vérifient à la recette comme les exigences fonctionnelles. Parce que plusieurs demandent une explication, chacune y est suivie de sa raison, de ses critères d'acceptation et de ce qui reste à préciser avec vous.</p>
 
   <h3 id="donnees">5.1 Sécurité et données personnelles</h3>
   <p>La plateforme traite les données personnelles de vos membres : nom, adresse e-mail, téléphone, historique de réservations. Elle ne collecte que ce dont la réservation et la facturation ont besoin, selon le principe de minimisation du RGPD.</p>
@@ -197,34 +199,58 @@
   </figure>
   <table class="k-tableau">
     <caption class="k-tableau__legende">Exigences de sécurité et de protection des données.</caption>
-    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th></tr></thead>
     <tbody>
-      <tr><th scope="row">SEC-01</th><td>Les données sont hébergées dans l'Union européenne.</td><td>Indispensable</td><td><ul class="k-puces"><li>Le contrat d'hébergement nomme le pays de chaque centre de données, sauvegardes comprises.</li></ul></td></tr>
-      <tr><th scope="row">SEC-02</th><td>Le membre se connecte sans mot de passe à retenir.</td><td>Indispensable</td><td><ul class="k-puces"><li>Connexion par un lien envoyé par e-mail, valable 15 minutes et à usage unique.</li></ul></td></tr>
-      <tr><th scope="row">SEC-03</th><td>Chaque rôle ne voit que ce que son rôle exige.</td><td>Indispensable</td><td><ul class="k-puces"><li>Un gestionnaire ne voit ni les membres ni les factures d'un autre lieu.</li><li>Un test automatisé le vérifie pour chacun des quatre rôles.</li></ul></td></tr>
-      <tr><th scope="row">SEC-04</th><td>Le membre supprime son compte.</td><td>Indispensable</td><td><ul class="k-puces"><li>Ses données personnelles sont effacées sous 30 jours, sauf les factures, gardées dix ans pour la comptabilité.</li></ul></td></tr>
-      <tr><th scope="row">SEC-05</th><td>Les données sont sauvegardées chaque jour.</td><td>Indispensable</td><td><ul class="k-puces"><li>Une restauration complète est testée avant la mise en service, puis chaque trimestre.</li></ul></td></tr>
+      <tr><th scope="row" id="sec-01">SEC-01</th><td>Les données sont hébergées dans l'Union européenne.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="sec-01"><p>Les six lieux et la coordination accèdent à la même plateforme : un seul hébergement, pour toutes les données du réseau.</p><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Le contrat d'hébergement nomme le pays de chaque centre de données, sauvegardes comprises.</li></ul></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row" id="sec-02">SEC-02</th><td>Le membre se connecte sans mot de passe à retenir.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="sec-02"><p>Les membres viennent quelques fois par mois : un mot de passe oublié coûterait un appel à l'accueil à chaque fois.</p><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Connexion par un lien envoyé par e-mail, valable 15 minutes et à usage unique.</li></ul></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row" id="sec-03">SEC-03</th><td>Chaque rôle ne voit que ce que son rôle exige.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="sec-03"><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Un gestionnaire ne voit ni les membres ni les factures d'un autre lieu.</li><li>Un test automatisé le vérifie pour chacun des quatre rôles.</li></ul></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row" id="sec-04">SEC-04</th><td>Le membre supprime son compte.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="sec-04"><p>Les factures restent nécessaires à la comptabilité de chaque lieu ; le reste du compte n'a plus de raison d'être gardé.</p><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Ses données personnelles sont effacées sous 30 jours, sauf les factures, gardées dix ans pour la comptabilité.</li></ul></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row" id="sec-05">SEC-05</th><td>Les données sont sauvegardées chaque jour.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="sec-05"><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Une restauration complète est testée avant la mise en service, puis chaque trimestre.</li></ul><p><strong>À préciser</strong></p><ul class="k-puces"><li>La durée de conservation des sauvegardes, que le porteur de projet doit fixer avec sa comptabilité.</li></ul></td></tr>
     </tbody>
   </table>
 
   <h3 id="performance">5.2 Performance et disponibilité</h3>
   <table class="k-tableau">
     <caption class="k-tableau__legende">Exigences de performance et de disponibilité.</caption>
-    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th></tr></thead>
     <tbody>
-      <tr><th scope="row">PER-01</th><td>Les pages de réservation s'affichent vite sur un téléphone.</td><td>Indispensable</td><td><ul class="k-puces"><li>Moins de 2 secondes sur une connexion 4G simulée, mesuré sur la page des créneaux.</li></ul></td></tr>
-      <tr><th scope="row">PER-02</th><td>La plateforme est disponible aux horaires d'ouverture des lieux.</td><td>Indispensable</td><td><ul class="k-puces"><li>99,5 % du temps entre 7 h et 22 h, mesuré chaque mois.</li><li>Une maintenance prévue se fait hors de ces horaires, annoncée 48 heures avant.</li></ul></td></tr>
-      <tr><th scope="row">PER-03</th><td>La plateforme tient la charge du premier jour ouvré du mois.</td><td>Souhaitable</td><td><ul class="k-puces"><li>La préparation des factures des six lieux se termine en moins de 10 minutes.</li></ul></td></tr>
+      <tr><th scope="row" id="per-01">PER-01</th><td>Les pages de réservation s'affichent vite sur un téléphone.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="per-01"><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Moins de 2 secondes sur une connexion 4G simulée, mesuré sur la page des créneaux.</li></ul><p><strong>À préciser</strong></p><ul class="k-puces"><li>Le modèle de téléphone de référence pour la mesure, à choisir ensemble avant le lot 1.</li></ul></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row" id="per-02">PER-02</th><td>La plateforme est disponible aux horaires d'ouverture des lieux.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="per-02"><p>Les lieux ouvrent de 7 h à 22 h ; en dehors, une panne ne gêne personne et laisse le temps de la maintenance.</p><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>99,5 % du temps entre 7 h et 22 h, mesuré chaque mois.</li><li>Une maintenance prévue se fait hors de ces horaires, annoncée 48 heures avant.</li></ul></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row" id="per-03">PER-03</th><td>La plateforme tient la charge du premier jour ouvré du mois.</td><td>Souhaitable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="per-03"><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>La préparation des factures des six lieux se termine en moins de 10 minutes.</li></ul></td></tr>
     </tbody>
   </table>
 
   <h3 id="accessibilite">5.3 Accessibilité</h3>
   <table class="k-tableau">
     <caption class="k-tableau__legende">Exigences d'accessibilité.</caption>
-    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th><th scope="col">Critères d'acceptation</th></tr></thead>
+    <thead><tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th></tr></thead>
     <tbody>
-      <tr><th scope="row">ACC-01</th><td>L'application des membres est utilisable au clavier et au lecteur d'écran.</td><td>Indispensable</td><td><ul class="k-puces"><li>Le parcours de réservation (RES-01 à RES-04) se fait en entier au clavier.</li><li>Un audit selon le RGAA ne relève aucune non-conformité sur ce parcours.</li></ul></td></tr>
-      <tr><th scope="row">ACC-02</th><td>Les textes restent lisibles agrandis à 200 %.</td><td>Indispensable</td><td><ul class="k-puces"><li>Aucun texte coupé ni superposé, aucun défilement horizontal sur un écran de 320 pixels de large.</li></ul></td></tr>
+      <tr><th scope="row" id="acc-01">ACC-01</th><td>L'application des membres est utilisable au clavier et au lecteur d'écran.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="acc-01"><p>Le parcours de réservation est celui que tous les membres empruntent : c'est là que l'accessibilité compte d'abord.</p><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Le parcours de réservation (RES-01 à RES-04) se fait en entier au clavier.</li><li>Un audit selon le RGAA ne relève aucune non-conformité sur ce parcours.</li></ul></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="row" id="acc-02">ACC-02</th><td>Les textes restent lisibles agrandis à 200 %.</td><td>Indispensable</td></tr>
+      <tr><td class="k-tableau__detail" colspan="3" headers="acc-02"><p><strong>Critères d'acceptation</strong></p><ul class="k-puces"><li>Aucun texte coupé ni superposé, aucun défilement horizontal sur un écran de 320 pixels de large.</li></ul></td></tr>
     </tbody>
   </table>
 </section>
@@ -318,6 +344,7 @@
       <tr><th scope="row">FAC-05</th><td>Indispensable</td><td>2</td><td>Facture sans ressaisie</td></tr>
       <tr><th scope="row">FAC-06</th><td>Souhaitable</td><td>2</td><td>Tableau de bord par lieu</td></tr>
       <tr><th scope="row">FAC-07</th><td>Facultative</td><td>3</td><td>Facture sans ressaisie</td></tr>
+      <tr><th scope="row">FAC-08</th><td>Exclue de cette version</td><td>Aucun</td><td>Hors du projet</td></tr>
       <tr><th scope="row">ADM-01</th><td>Indispensable</td><td>1</td><td>Tableau de bord par lieu</td></tr>
       <tr><th scope="row">ADM-02</th><td>Indispensable</td><td>1</td><td>Aucune double réservation</td></tr>
       <tr><th scope="row">ADM-03</th><td>Indispensable</td><td>3</td><td>Tableau de bord par lieu</td></tr>
