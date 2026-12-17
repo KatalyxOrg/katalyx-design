@@ -27,6 +27,7 @@ Dire au lecteur à qui s'adresser pour la suite : la personne qui porte la propo
 ## Variantes
 
 - Sur l'aplat (dans un `k-aplat` ou un `k-pied`) : le rôle et les liens prennent les couleurs `sur-aplat`.
+- `k-contact--grand` : les coordonnées au corps du titre de niveau 3 du rendu, en Bricolage Grotesque grasse, lisibles de loin ; pour la [Dernière page](../modeles/derniere-page.md), en A4 comme en diapositive (#93). Le rôle garde sa taille.
 
 ## Comportement
 
@@ -57,7 +58,7 @@ Aucune interactivité, sinon les liens : à l'écran, `mailto:` ouvre la message
 
 ## Jetons consommés
 
-`texte-secondaire`, `sur-aplat`, `sur-aplat-secondaire`, `accent-texte`, `graisse-grasse`, `espace-1`, `espace-5`.
+`texte-secondaire`, `sur-aplat`, `sur-aplat-secondaire`, `accent-texte`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-1`, `espace-2`, `espace-5`.
 
 ## Balisage
 
@@ -70,5 +71,12 @@ Une personne, son rôle, puis ses coordonnées, chacune sur sa ligne.
   <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
   <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
   <p>67 cours Mirabeau, 13100 Aix-en-Provence</p>
+</address>
+
+<address class="k-contact k-contact--grand">
+  <p class="k-contact__role">Écrivez-nous ou appelez-nous</p>
+  <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+  <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+  <p><a href="https://katalyx.fr">katalyx.fr</a></p>
 </address>
 ```

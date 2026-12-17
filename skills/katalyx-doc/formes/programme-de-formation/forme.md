@@ -18,8 +18,9 @@ Un programme de formation dit à qui la formation s'adresse, ce que l'on saura f
 3. **La préparation** : un Tableau des étapes (étape, qui et durée, ce que cela permet), et des exemples de tâches.
 4. **Un programme par format** (`k-section--saut` pour commencer une page) : un Tableau des modalités (durée, groupe, public, prérequis, préparation, ce que l'on remporte), les objectifs pédagogiques en Puces, le déroulé en Frise proportionnelle, et « Horaires donnés à titre indicatif ».
 5. **Le guide et le choix du format** : une Grille des parties du guide, une Comparaison des formats, les méthodes pédagogiques et l'évaluation en Puces.
-6. **Tarifs et modalités** : un Tableau des prix, un Tableau des modalités pratiques (lieu, groupes, inscription, équipement, report, accessibilité), un Encadré « Pour aller plus loin », le Contact.
-7. **Pied de page**, logo et mention.
+6. **Tarifs et modalités** : un Tableau des prix, un Tableau des modalités pratiques (lieu, groupes, inscription, équipement, report, accessibilité), un Encadré « Pour aller plus loin ».
+7. **Dernière page** (Modèle, `data-k-modele="derniere-page"`) : une Section qui commence une page, au titre qui dit la suite, l'inscription en trois Étapes au plus et le Contact en grand (`k-contact--grand`), aux liens réels.
+8. **Pied de page**, logo et mention.
 
 Les objectifs pédagogiques et l'accessibilité sont exigés d'un programme de formation : ils ne se retirent pas. Les objectifs commencent par un verbe d'action.
 

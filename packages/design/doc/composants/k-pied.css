@@ -40,3 +40,8 @@
   background: none;
   color: var(--k-texte-secondaire);
 }
+
+/* Posé dans un Aplat plein cadre (Diapositive en une phrase sur aplat, #96) : texte clair, logo blanc. */
+.k-aplat .k-pied--diapo {
+  color: var(--k-sur-aplat-secondaire);
+}

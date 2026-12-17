@@ -432,6 +432,13 @@
     ],
     "partie": "editorial"
   },
+  "photo-hors-katalyx": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
   "pixel-de-suivi": {
     "niveau": "Floor",
     "verificateurs": [

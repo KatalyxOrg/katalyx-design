@@ -15,6 +15,13 @@
 .premiere-page__bas {
   padding: var(--k-espace-6) var(--k-marge-page) 0;
 }
+/* La disposition du Modèle « Dernière page » : les étapes et le Contact côte à côte. */
+.derniere-page__suite {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--k-espace-7);
+  align-items: start;
+}
 </style>
 </head>
 <body>
@@ -65,6 +72,7 @@
     <li><a class="k-sommaire__lien" href="#applique"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Programme 2 : Format Appliqué, 4 h 30</span></a></li>
     <li><a class="k-sommaire__lien" href="#guide"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Le guide complet et le choix du format</span></a></li>
     <li><a class="k-sommaire__lien" href="#tarifs"><span class="k-sommaire__numero">06</span><span class="k-sommaire__intitule">Tarifs et modalités</span></a></li>
+    <li><a class="k-sommaire__lien" href="#inscription"><span class="k-sommaire__numero">07</span><span class="k-sommaire__intitule">Votre inscription, en un appel</span></a></li>
   </ol>
 </nav>
 
@@ -245,12 +253,24 @@
     <p class="k-encadre__titre">Pour aller plus loin</p>
     <p>Une fois les bases en place, la Formation IA Métier forme vos équipes avec la même méthode, sur leurs propres dossiers, et mesure les heures gagnées à J+30. Lorsqu'une tâche mérite un outil dédié, Katalyx peut aussi concevoir avec vous un agent IA sur mesure.</p>
   </aside>
-  <address class="k-contact">
-    <p class="k-contact__nom">Parlons de votre agenda</p>
-    <p class="k-contact__role">Katalyx, formations IA en entreprise</p>
-    <p>contact@katalyx.fr, 04 84 49 69 80, katalyx.fr</p>
-    <p>67 cours Mirabeau, 13100 Aix-en-Provence. SIRET 941 614 927 00015</p>
-  </address>
+</section>
+
+<section class="k-section k-section--saut" id="inscription" data-k-modele="derniere-page">
+  <h2 class="k-section__titre"><span class="k-section__numero">07</span> Un appel suffit pour fixer votre format et votre date</h2>
+  <div class="derniere-page__suite">
+    <ol class="k-etapes">
+      <li><strong class="k-etapes__titre">L'appel d'inscription</strong> Avec notre équipe, nous vérifions que le format vous convient et fixons la date.</li>
+      <li><strong class="k-etapes__titre">La convention</strong> Nous vous l'envoyons, avec le lien de connexion et la convocation.</li>
+      <li><strong class="k-etapes__titre">Le cadrage</strong> Un formulaire de 10 minutes recense vos outils, vos tâches chronophages et vos questions.</li>
+    </ol>
+    <address class="k-contact k-contact--grand">
+      <p class="k-contact__role">Parlons de votre agenda</p>
+      <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+      <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+      <p><a href="https://katalyx.fr">katalyx.fr</a></p>
+    </address>
+  </div>
+  <p>Katalyx, 67 cours Mirabeau, 13100 Aix-en-Provence. SIRET 941 614 927 00015.</p>
 </section>
 
 <footer class="k-pied">

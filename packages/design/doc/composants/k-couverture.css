@@ -72,6 +72,40 @@
   color: var(--k-sur-aplat-secondaire);
 }
 
+/*
+ * La photo réelle d'une Couverture (l'équipe, une séance), à fond perdu sur la droite : une Figure,
+ * jamais une image générée. Le texte garde la gauche, et le X géant passe derrière le titre.
+ */
+.k-couverture > .k-couverture__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  margin: 0;
+}
+
+.k-couverture:has(> .k-couverture__photo) {
+  padding-right: calc(42% + var(--k-espace-8));
+}
+
+.k-couverture:has(> .k-couverture__photo)::before {
+  right: auto;
+  left: 18%;
+}
+
+/* En diapositive, la Couverture est toute la page fixe : la Diapositive d'ouverture (#92). */
+:root[data-k-format="presentation"] .k-page > .k-couverture {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: var(--k-espace-9) var(--k-marge-page);
+}
+
+:root[data-k-format="presentation"] .k-page > .k-couverture:has(> .k-couverture__photo) {
+  padding-right: calc(42% + var(--k-espace-8));
+}
+
 @media print {
   .k-couverture {
     min-height: 0;

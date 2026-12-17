@@ -15,7 +15,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 
 | Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
 |---|---|---|---|---|---|---|
-| Composant | Couverture | `k-couverture` | écran, A4 | P1 | — | `.hero`, `.a-top`, `.cover-title` ; aplat d'encre, X géant comme Temps fort |
+| Composant | Couverture | `k-couverture` | écran, A4, diapo | P1 | — | `.hero`, `.a-top`, `.cover-title` ; aplat d'encre, X géant comme Temps fort ; en diapo, la Diapositive d'ouverture (#92) |
 | Composant | Métadonnées | `k-meta` | écran, A4, diapo | P1 | — | `.hero__meta`, `.meta`, `.kv`, `.a-meta` (`<dl>`) |
 | Composant | Mention de diffusion | `k-diffusion` | écran, A4 | P1 | — | `.badge-internal` |
 | Composant | Pied de page | `k-pied` | A4, diapo | P1 | — | pieds `@page` et `::after` ; « titre · n / N » est écrit par la chaîne |
@@ -43,7 +43,11 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
-| Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` |
+| Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` ; sur le fond, ou sur un aplat d'encre plein cadre (#96) |
+| Modèle | Diapositive pleine largeur | — | diapo | P1 | — | le titre en haut sur le fond, le contenu sur toute la largeur (#91) |
+| Modèle | Diapositive d'ouverture | — | diapo | P1 | — | la Couverture en diapo, Temps fort d'une présentation, photo réelle (#92) |
+| Modèle | Diapositive avec photo | — | diapo | P1 | — | une photo de Katalyx à fond perdu sur une moitié (#95) |
+| Modèle | Dernière page | — | A4, diapo | P1 | — | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93) |
 | Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |
 | Forme | Proposition | `proposition` | écran, A4 | P1 | — | `formes/proposition.html` de l'ancien skill |
 | Forme | Mémoire technique | `memoire-technique` | écran, A4 | P1 | — | `formes/memoire-technique.html` de l'ancien skill |
@@ -65,7 +69,6 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 | Composant | Lignes | `k-lignes` | écran, A4 | P2 | — | `.lignes` |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo | P2 | — | `.tag` neutre |
 | Modèle | Page de prix | — | écran, A4 | P2 | — | page « Tarifs et modalités » des programmes |
-| Modèle | Dernière page | — | A4, diapo | P2 | — | dernière page des programmes, dernière diapositive |
 | Modèle | Diapositive de consigne | — | diapo | P2 | — | diapositive d'exercice des formations |
 | Forme | Atelier | `atelier` | écran, A4 | P2 | — | `formes/atelier.html` de l'ancien skill |
 | Forme | Préparation | `preparation` | écran, A4 | P2 | — | `formes/preparation.html` de l'ancien skill |

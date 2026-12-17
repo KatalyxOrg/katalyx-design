@@ -11,6 +11,24 @@
   height: auto;
 }
 
+/* Le point focal d'une photo recadrée (`--k-point-focal: 50% 25%`) : les visages restent dans le cadre. */
+.k-figure > img {
+  object-position: var(--k-point-focal, 50% 50%);
+}
+
+/* À fond perdu : la photo remplit tout son cadre, recadrée autour de son point focal (#95). */
+.k-figure--fond-perdu {
+  height: 100%;
+  margin: 0;
+}
+
+.k-figure--fond-perdu > img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
 .k-figure__legende {
   margin-top: var(--k-espace-2);
   font-size: var(--k-rendu-legende);

@@ -30,6 +30,8 @@ Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une captur
 - Image : `<img>` en data URI.
 - Schéma : `<svg>` en ligne.
 - Emplacement : `k-figure__emplacement`, pour un brouillon seulement.
+- `k-figure--fond-perdu` : la photo remplit tout son cadre (`object-fit: cover`), sans légende ; c'est le cadre qui en donne la taille, dans la [Diapositive avec photo](../modeles/diapositive-avec-photo.md) ou la [Couverture](couverture.md) (#95).
+- Le **point focal** d'une photo recadrée se règle par `style="--k-point-focal: 50% 25%"` sur la Figure (un `object-position`, centré par défaut) : les visages restent dans le cadre.
 
 ## Comportement
 
@@ -58,6 +60,9 @@ Aucune interactivité.
 - **À faire** · Floor · katalyx-doc `a-completer-restant` : poser un emplacement `[À compléter : …]` tant que l'image manque, et le remplacer avant de livrer.
 - **À éviter** · Floor · katalyx-doc `document-non-autonome` : lier une image par une adresse réseau au lieu de l'embarquer.
 - **À éviter** · Floor · relecture `imagerie-ia` : illustrer par un cerveau, un robot ou une étincelle.
+
+- **À faire** · Floor · relecture `photo-hors-katalyx` : ne montrer de personnes, de locaux ou de séances que sur des photos de Katalyx ou de ses clients, avec leur accord.
+- **À éviter** · Reflex · relecture : recadrer une photo à fond perdu sans régler son point focal, au risque de couper un visage.
 
 ## Jetons consommés
 

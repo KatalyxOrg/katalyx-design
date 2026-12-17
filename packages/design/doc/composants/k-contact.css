@@ -19,6 +19,18 @@
   color: var(--k-texte-secondaire);
 }
 
+/* En grand : les coordonnées lisibles de loin, sur la Dernière page (#93). */
+.k-contact--grand {
+  gap: var(--k-espace-2);
+}
+
+.k-contact--grand > :not(.k-contact__role) {
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}
+
 :is(.k-couverture, .k-aplat, .k-pied) .k-contact__role {
   color: var(--k-sur-aplat-secondaire);
 }

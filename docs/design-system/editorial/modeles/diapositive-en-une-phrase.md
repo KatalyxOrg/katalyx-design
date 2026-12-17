@@ -14,16 +14,19 @@ Une séance a des moments où une seule idée doit rester : la règle à retenir
 
 Elle revient dans la Forme présentation, au plus une fois par partie.
 
+Sa variante **sur aplat** pose la phrase sur un aplat d'encre plein cadre : elle fait l'alternance du clair et du sombre dans un deck tout en papier (#96). Ce n'est pas un Temps fort : ni X géant, ni photo.
+
 ## Composition
 
 - [Phrase-clé](../composants/phrase-cle.md) en variante `k-phrase--affiche` : la phrase seule, au corps du titre de niveau 1 du rendu.
 - Un [Surtitre](../composants/surtitre.md) facultatif au-dessus (la séance, la partie).
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`.
+- Variante sur aplat : un [Aplat](../composants/aplat.md) qui remplit la page fixe porte le Surtitre, la Phrase-clé et le Pied de page, au logo blanc.
 
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. La phrase est alignée à gauche, centrée en hauteur, avec une marge intérieure de `marge-page` ; cette disposition s'écrit dans le document, avec des rôles.
-- Sur le fond, jamais en aplat orange ; le fond reste celui du papier.
+- Sur le fond papier, ou, dans la variante sur aplat, sur l'aplat d'encre plein cadre (paire `sur-aplat` sur `aplat`) ; jamais en aplat orange.
 - **Écran** : les diapositives s'empilent, à leur taille.
 
 ## Impression
@@ -43,6 +46,9 @@ Elle revient dans la Forme présentation, au plus une fois par partie.
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : écrire une phrase de vingt mots au plus, qui se lit à voix haute.
+- **À faire** · Reflex · relecture : poser au plus une Diapositive en une phrase sur aplat par partie, pour alterner le clair et le sombre.
+- **À éviter** · Reflex · relecture : enchaîner deux Diapositives en une phrase, sur le fond ou sur aplat.
+- **À éviter** · Floor · relecture `temps-fort-unique` : poser le X géant ou une photo sur la variante sur aplat, qui n'est pas un Temps fort.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : poser la phrase sur un aplat orange (la diapositive « partage coupé », écartée).
 - **À faire** · Floor · relecture `temps-fort-unique` : garder le Temps fort de la présentation pour une seule diapositive.
 - **À éviter** · Floor · relecture `titre-colore` : mettre un mot de la phrase en orange ou en italique.

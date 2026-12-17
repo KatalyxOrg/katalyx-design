@@ -410,6 +410,42 @@ describe('katalyx-doc : les Références (#94)', () => {
   )
 })
 
+describe('katalyx-doc : la Diapositive d’ouverture et la photo à fond perdu (#92, #95)', () => {
+  it(
+    'la Couverture remplit la diapositive, sa photo prend la droite, recadrée sur son point focal',
+    async () => {
+      const photo = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#777"/></svg>').toString('base64')}`
+      const page = await ouvrir(
+        `<section class="k-page">
+  <header class="k-couverture">
+    <div class="k-couverture__haut"><img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx"></div>
+    <p class="k-surtitre">Présentation de Katalyx</p>
+    <h1 class="k-couverture__titre">Faire entrer l’IA dans votre entreprise</h1>
+    <figure class="k-figure k-figure--fond-perdu k-couverture__photo" style="--k-point-focal: 50% 20%"><img src="${photo}" alt="Les trois associés de Katalyx"></figure>
+  </header>
+</section>`,
+        'print',
+        { format: 'presentation' },
+      )
+      const boite = async (s: string) =>
+        (await page.locator(s).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+      const diapo = await boite('.k-page')
+      const couverture = await boite('.k-couverture')
+      const image = await boite('.k-couverture__photo img')
+      const titre = await boite('.k-couverture__titre')
+      expect(couverture.height).toBeCloseTo(diapo.height, 0)
+      expect(image.height).toBeCloseTo(diapo.height, 0)
+      expect(image.x + image.width).toBeCloseTo(diapo.x + diapo.width, 0)
+      expect(image.width / diapo.width).toBeCloseTo(0.42, 2)
+      expect(titre.x + titre.width).toBeLessThanOrEqual(image.x)
+      expect(await style(page, '.k-couverture__photo img', 'object-position')).toBe('50% 20%')
+      expect(await style(page, '.k-couverture__photo img', 'object-fit')).toBe('cover')
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : le Surtitre balisé (#86)', () => {
   it(
     'un passage balisé (lang, strong, lien) garde l’espace normale, et le carré reste sur la première ligne',
