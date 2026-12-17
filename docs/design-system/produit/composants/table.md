@@ -1,7 +1,7 @@
 ---
 nom: Table
 identifiant: [Table]
-statut: Prête
+statut: Spécifiée
 resume: Une liste dense en vraie table, triable au clavier, à en-tête collant, dont la ligne active porte le trait orange.
 plateformes: [react]
 orange: sélection
@@ -91,7 +91,7 @@ En sombre, le Statut d'une cellule reste lisible : il se pose sur `surface` ou `
 | Tab | passe d'un bouton de tri à l'autre, puis aux boutons des lignes |
 | Entrée, Espace | trie la colonne, ou ouvre la ligne |
 
-Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête. La variante empilée attend encore le sien (`pnpm parcours`, « Table empilée ») : la Table ordinaire est Prête, la variante empilée pas encore.
+Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête. La Table ordinaire l'a passé ; la Fiche repasse Spécifiée tant que la variante empilée n'a pas passé le sien (`pnpm parcours`, « Table empilée »).
 
 ## À faire / À éviter
 
