@@ -87,10 +87,11 @@
   .k-tableau tr {
     break-inside: avoid;
   }
-  /* Un Tableau à plusieurs <tbody> : chacun est un groupe de lignes (une exigence et son détail),
+  /* Un Tableau à plusieurs <tbody>, ou un groupe qui porte un détail : chaque groupe de lignes (une exigence et son détail)
      qui ne se coupe pas. Plus haut qu'une page, il se coupe dans sa ligne de détail, jamais entre
      la ligne précisée et le début de son détail. */
-  .k-tableau tbody:not(:only-of-type) {
+  .k-tableau tbody:not(:only-of-type),
+  .k-tableau tbody:has(.k-tableau__detail) {
     break-inside: avoid;
   }
   .k-tableau tr:has(+ tr > .k-tableau__detail) {
@@ -99,7 +100,10 @@
   .k-tableau tr:has(> .k-tableau__detail) {
     break-inside: auto;
   }
-  .k-tableau__detail > :first-child {
+  /* Le premier bloc du détail reste avec la ligne ; un libellé (« Critères d'acceptation ») reste
+     avec la liste qu'il annonce. */
+  .k-tableau__detail > :first-child,
+  .k-tableau__detail > p:has(+ ul, + ol) {
     break-after: avoid;
   }
   .k-tableau__legende {

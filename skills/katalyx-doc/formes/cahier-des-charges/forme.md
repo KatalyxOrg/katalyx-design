@@ -67,7 +67,7 @@ Le Tableau se coupe entre deux lignes et répète son en-tête en haut de chaque
 Le Tableau par groupes de la Fiche Tableau : trois colonnes (Identifiant, Intitulé, Priorité), et un `<tbody>` par exigence, qui en contient deux lignes :
 
 1. la ligne de l'exigence : l'identifiant en `<th scope="row">` avec un `id`, l'intitulé, la priorité ;
-2. sa ligne de détail : une cellule `k-tableau__detail`, `colspan="3"`, `headers` vers l'`id` de l'identifiant. Elle porte, dans cet ordre et selon ce que l'exigence a : sa description en paragraphes ; « Critères d'acceptation » en paragraphe gras, puis les critères en Puces ; « À préciser » de même, puis ce qui manque pour la construire.
+2. sa ligne de détail : une cellule `k-tableau__detail`, `colspan="2"`, sous l'intitulé et la priorité ; l'identifiant (`<th scope="row" rowspan="2">`) couvre les deux lignes. Elle porte, dans cet ordre et selon ce que l'exigence a : sa description en paragraphes ; « Critères d'acceptation » en paragraphe gras, puis les critères en Puces ; « À préciser » de même, puis ce qui manque pour la construire.
 
 Une exigence et ses critères ne sont jamais séparés : le groupe ne se coupe pas, il commence la page suivante, sous l'en-tête répété. Une exigence plus haute qu'une page se coupe dans son détail, jamais entre sa ligne et le début de ses critères. Une légende nomme le domaine, comme dans l'autre disposition.
 

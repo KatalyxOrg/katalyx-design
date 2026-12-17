@@ -24,7 +24,7 @@ Montrer des faits comparables : ce que l'on sait et son statut, un budget, un pl
 - `thead th` : l'en-tête, fond `aplat`, texte `sur-aplat`, en grasse.
 - `td`, `tbody th` : les cellules, séparées par un filet `trait` en bas ; un `th` de ligne est en grasse. Une cellule peut porter des [Puces](puces.md) (les critères d'une exigence) ou plusieurs paragraphes : son dernier bloc n'a pas de marge basse.
 - `k-tableau__nombre` : une cellule chiffrée, alignée à droite, en chiffres tabulaires et sans retour à la ligne (« 3 000 à 5 000 € »). Les autres cellules gardent des chiffres proportionnels : le réglage tabulaire élargit aussi la ponctuation (ADR 0005).
-- `k-tableau__detail` : une cellule de détail, pleine largeur (`colspan` sur toutes les colonnes), dans la ligne qui suit celle qu'elle précise. Elle porte des paragraphes et des [Puces](puces.md) (la description d'une exigence, ses critères, ce qui reste à préciser). La ligne précisée perd son filet bas : la ligne et son détail se lisent comme un bloc, que le filet du détail ferme.
+- `k-tableau__detail` : une cellule de détail, dans la ligne qui suit celle qu'elle précise, sur toutes les colonnes sauf la première (`colspan`) : l'en-tête de ligne (`<th scope="row" rowspan="2">`) couvre la ligne et son détail. Elle porte des paragraphes et des [Puces](puces.md) (la description d'une exigence, ses critères, ce qui reste à préciser). La ligne précisée perd son filet bas : la ligne et son détail se lisent comme un bloc, que le filet du détail ferme.
 - `tbody` en groupe : un Tableau peut avoir plusieurs `<tbody>`, chacun un groupe de lignes qui se lit d'un bloc, le plus souvent une ligne et sa ligne de détail.
 - `k-tableau__total` : la ligne de total (souvent dans `<tfoot>`), sous un trait d'encre, en grasse.
 - `k-tableau__legende` : la légende, un `<caption>` sous le tableau, au corps de la légende, `texte-secondaire`.
@@ -43,8 +43,8 @@ Aucune interactivité, ni tri ni filtre : un document se lit tel qu'il est impri
 - L'en-tête se répète en haut de chaque page (`thead` en `table-header-group`).
 - Une ligne ne se coupe jamais entre deux pages : `break-inside: avoid` sur `tr`.
 - Le tableau, lui, peut se couper entre deux lignes.
-- Dans un Tableau à plusieurs `<tbody>`, chaque groupe ne se coupe pas (`break-inside: avoid` sur `tbody`) : un groupe qui ne tient plus en bas d'une page commence la suivante, sous l'en-tête répété.
-- Un groupe plus haut qu'une page se coupe dans sa ligne de détail, jamais entre la ligne précisée et le début de son détail : `break-after: avoid` sur la ligne précisée, la ligne de détail se coupe (`break-inside: auto`), et son premier bloc reste avec ce qui le suit (`break-after: avoid`). Vérifié dans le Chromium de `katalyx-doc` : le groupe commence une page neuve, puis se coupe entre deux paragraphes ou deux Puces de son détail.
+- Dans un Tableau à plusieurs `<tbody>`, ou dès qu'un groupe porte une ligne de détail, chaque groupe ne se coupe pas (`break-inside: avoid` sur `tbody`), même seul dans son Tableau : un groupe qui ne tient plus en bas d'une page commence la suivante, sous l'en-tête répété.
+- Un groupe plus haut qu'une page se coupe dans sa ligne de détail, jamais entre la ligne précisée et le début de son détail : `break-after: avoid` sur la ligne précisée, la ligne de détail se coupe (`break-inside: auto`), son premier bloc reste avec ce qui le suit, et un libellé (« Critères d'acceptation ») avec la liste qu'il annonce (`break-after: avoid`). Vérifié dans le Chromium de `katalyx-doc` : le groupe commence une page neuve, puis se coupe entre deux paragraphes ou deux Puces de son détail.
 - La légende, sous le tableau, reste avec sa dernière ligne (`break-before: avoid`) : elle ne commence jamais seule une page.
 
 ## Rédaction
@@ -56,7 +56,7 @@ Aucune interactivité, ni tri ni filtre : un document se lit tel qu'il est impri
 
 - Un vrai tableau : `<thead>` et `<th scope="col">` pour l'en-tête, `<th scope="row">` pour l'en-tête de ligne. Le lecteur d'écran et le PDF balisé annoncent chaque cellule avec son en-tête.
 - La légende est un `<caption>` : elle nomme le tableau.
-- La cellule de détail porte `headers="<id du th de sa ligne>"` : le lecteur d'écran l'annonce avec l'identifiant de la ligne qu'elle précise, et non avec l'en-tête de la première colonne, qu'elle couvre par son `colspan`.
+- L'en-tête de ligne couvre la ligne et son détail (`rowspan="2"`) : le lecteur d'écran, et le PDF balisé, annoncent le détail avec l'identifiant de la ligne qu'il précise. Un attribut `headers` n'y suffirait pas : Chromium ne le reporte pas dans le PDF balisé.
 - Aucun tableau pour la mise en page.
 - `sur-aplat` sur `aplat` tient 4,5:1 (paire déclarée).
 
@@ -103,9 +103,9 @@ Par groupes : un `<tbody>` par exigence, sa ligne puis sa ligne de détail.
     <tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row" id="res-01">RES-01</th><td>Le membre voit les créneaux libres d'une salle.</td><td>Indispensable</td></tr>
+    <tr><th scope="row" rowspan="2" id="res-01">RES-01</th><td>Le membre voit les créneaux libres d'une salle.</td><td>Indispensable</td></tr>
     <tr>
-      <td class="k-tableau__detail" colspan="3" headers="res-01">
+      <td class="k-tableau__detail" colspan="2">
         <p>Les créneaux suivent les horaires d'ouverture du lieu.</p>
         <p><strong>Critères d'acceptation</strong></p>
         <ul class="k-puces"><li>Un créneau pris par un autre membre apparaît occupé en moins de 5 secondes.</li></ul>
