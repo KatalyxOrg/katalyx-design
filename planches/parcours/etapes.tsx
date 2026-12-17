@@ -10,6 +10,7 @@ import {
   PageHeader,
   Pagination,
   Panel,
+  RadioGroup,
   SegmentedControl,
   Select,
   Sidebar,
@@ -132,6 +133,40 @@ function ExempleCaseACocher() {
         onChange={(e) => setDeux(e.target.checked)}
       />
     </div>
+  )
+}
+
+function ExempleChoixUnique() {
+  const [niveau, setNiveau] = useState<string>()
+  const [envoye, setEnvoye] = useState(false)
+  return (
+    <form
+      className="flex flex-col items-start gap-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        setEnvoye(true)
+      }}
+    >
+      <RadioGroup
+        label="Votre niveau en Python"
+        name="python"
+        hint="Une seule réponse."
+        value={niveau}
+        onValueChange={setNiveau}
+        error={
+          envoye && !niveau
+            ? 'Aucun niveau choisi : choisissez celui qui vous décrit le mieux.'
+            : undefined
+        }
+        options={[
+          { value: 'decouverte', label: 'Découverte', hint: 'Je n’ai jamais pratiqué.' },
+          { value: 'pratique', label: 'Pratique' },
+          { value: 'maitrise', label: 'Maîtrise', disabled: true },
+          { value: 'expertise', label: 'Expertise' },
+        ]}
+      />
+      <Button type="submit">Valider</Button>
+    </form>
   )
 }
 
@@ -340,6 +375,65 @@ function ExempleTable() {
   )
 }
 
+/** La Table empilée (#75) : un cadre de 360 px, sous le seuil de 48rem. */
+function ExempleTableEmpilee() {
+  const [tri, setTri] = useState<TableSort>({ key: 'societe', direction: 'ascending' })
+  const [choisis, setChoisis] = useState<string[]>([])
+  const [ouvert, setOuvert] = useState<string | null>(null)
+  const lignes = [...LEADS].sort((a, b) => {
+    const ordre =
+      tri.key === 'appels' ? a.appels - b.appels : a.societe.localeCompare(b.societe, 'fr')
+    return tri.direction === 'ascending' ? ordre : -ordre
+  })
+  const lead = LEADS.find((l) => l.id === ouvert)
+  return (
+    <div className="max-w-[360px]">
+      <Table
+        stacked
+        caption="Leads de la campagne"
+        columns={[
+          { key: 'societe', header: 'Société', cell: (l) => l.societe, sortable: true },
+          { key: 'ville', header: 'Ville', cell: (l) => l.ville },
+          { key: 'appels', header: 'Appels', cell: (l) => l.appels, numeric: true, sortable: true },
+          {
+            key: 'actions',
+            header: 'Actions',
+            actions: true,
+            cell: (l) => (
+              <Button
+                size="sm"
+                icon={<Phone />}
+                aria-label={`Appeler ${l.societe}`}
+                onClick={() => toast.success(`Appel de ${l.societe}`)}
+              >
+                Appeler
+              </Button>
+            ),
+          },
+        ]}
+        rows={lignes}
+        rowKey={(l) => l.id}
+        sort={tri}
+        onSortChange={setTri}
+        activeRowKey={ouvert}
+        onRowClick={(l) => setOuvert(l.id)}
+        selection={{
+          selected: choisis,
+          onChange: setChoisis,
+          rowLabel: (l) => `Choisir ${l.societe}`,
+        }}
+      />
+      <Panel
+        modal
+        open={lead !== undefined}
+        onOpenChange={() => setOuvert(null)}
+        title={lead?.societe ?? ''}
+        description={lead?.ville}
+      />
+    </div>
+  )
+}
+
 function ExemplePagination() {
   const [page, setPage] = useState(1)
   return <Pagination page={page} pageCount={8} onPageChange={setPage} />
@@ -472,6 +566,32 @@ export const COMPOSANTS: Composant[] = [
         attendu: '« Recevoir les rappels », cochée, puis l’aide « Un e-mail chaque matin ».',
       },
       { geste: 'Espace.', attendu: 'Le nouvel état : non cochée.' },
+    ],
+  },
+  {
+    id: 'choix-unique',
+    nom: 'Choix unique',
+    Exemple: ExempleChoixUnique,
+    etapes: [
+      {
+        geste: 'Tab jusqu’à « Valider », Entrée, puis Maj+Tab pour revenir dans le groupe.',
+        attendu:
+          'Le groupe « Votre niveau en Python », son aide « Une seule réponse » et l’erreur « Aucun niveau choisi… », puis « Expertise », bouton radio, non coché, non valide, avec sa position dans le groupe.',
+      },
+      {
+        geste: 'Haut.',
+        attendu:
+          '« Pratique », bouton radio, coché : la flèche coche en sautant « Maîtrise », désactivée. Il n’est plus dit non valide.',
+      },
+      {
+        geste: 'Haut.',
+        attendu: '« Découverte », coché, puis son aide « Je n’ai jamais pratiqué ».',
+      },
+      {
+        geste: 'Tab.',
+        attendu:
+          'Le focus sort du groupe, sans passer par les autres options : « Valider, bouton ».',
+      },
     ],
   },
   {
@@ -641,6 +761,41 @@ export const COMPOSANTS: Composant[] = [
       {
         geste: 'Cliquer à la souris sur une ville, puis Échap.',
         attendu: 'Le focus revient sur la société de cette ligne (correctif #68).',
+      },
+    ],
+  },
+  {
+    id: 'table-empilee',
+    nom: 'Table empilée',
+    Exemple: ExempleTableEmpilee,
+    etapes: [
+      {
+        geste: 'Entrer dans la Table en mode lecture (T).',
+        attendu:
+          'Tableau « Leads de la campagne », avec 4 lignes et 5 colonnes : l’affichage en blocs ne l’a pas effacé.',
+      },
+      {
+        geste: 'Parcourir la première ligne de cellule en cellule (Ctrl+Alt+Droite).',
+        attendu:
+          'Chaque valeur annoncée une fois, avec l’en-tête de sa colonne (« Ville, Brest ») : le libellé affiché n’est pas lu en double.',
+      },
+      {
+        geste: 'Tab jusqu’à « Société », Entrée.',
+        attendu: 'Bouton de tri ; le tri de la colonne passe de croissant à décroissant.',
+      },
+      {
+        geste: 'Maj+Tab jusqu’à la case « tout », Espace.',
+        attendu: '« Sélectionner toutes les lignes », cochée ; puis chaque case de ligne cochée.',
+      },
+      {
+        geste: 'Tab jusqu’au nom d’une société, Entrée, puis Échap.',
+        attendu:
+          'La fiche s’ouvre avec son titre ; à la fermeture, le focus revient sur la société.',
+      },
+      {
+        geste: 'Tab jusqu’à « Appeler » d’une ligne, Entrée.',
+        attendu:
+          '« Appeler Agence immobilière, bouton » (ou la société de la ligne) ; l’appel est annoncé, la fiche ne s’ouvre pas.',
       },
     ],
   },

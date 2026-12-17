@@ -15,7 +15,7 @@ lies: [TextField, Menu]
 La Case à cocher dit oui ou non à une option (« Recevoir le compte rendu »), ou sélectionne une ligne dans une liste. Elle remplace `Checkbox`, dont l'`id` venait du libellé.
 
 - Un réglage qui prend effet tout de suite attend l'Interrupteur (P2).
-- Un choix exclusif entre deux à quatre options prend le Choix segmenté (rang 5) ou le Choix unique (P2).
+- Un choix exclusif entre deux à quatre options prend le Choix segmenté (rang 5) ou le [Choix unique](choix-unique.md).
 - Une sélection partielle (« Tout sélectionner » quand une partie l'est) prend l'état indéterminé.
 
 ## Anatomie

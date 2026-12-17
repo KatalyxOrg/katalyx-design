@@ -38,6 +38,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Figure | `k-figure` | écran, A4, diapo | P1 | — | `figure.figure`, `.capture`, `.b-photo` ; légende, `alt` exigé, emplacement visible si l'image manque |
 | Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
 | Composant | Contact | `k-contact` | écran, A4, diapo | P1 | — | `.contact` |
+| Composant | Citation | `k-citation` | écran, A4, diapo | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
 | Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` |
@@ -48,6 +49,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Forme | Compte-rendu | `compte-rendu` | écran, A4 | P1 | — | `formes/compte-rendu.html` de l'ancien skill |
 | Forme | Programme de formation | `programme-de-formation` | écran, A4 | P1 | — | les programmes des formations et du site |
 | Forme | Présentation | `presentation` | diapo | P1 | — | le diaporama des formations (`katalyx-slides.css`) |
+| Forme | Cahier des charges | `cahier-des-charges` | écran, A4 | P1 | — | le cahier des charges de kstart, remis aux prospects (#79) |
 
 ## P2
 
@@ -55,7 +57,6 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 
 | Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
 |---|---|---|---|---|---|---|
-| Composant | Citation | `k-citation` | écran, A4, diapo | P2 | — | `blockquote` des Formes |
 | Composant | Liste de contrôle | `k-controle` | écran, A4 | P2 | — | `.check`, `.options` ; interrupteurs mémorisés à l'écran, case vide à l'impression |
 | Composant | À dire | `k-a-dire` | écran, A4 | P2 | — | `.dire` de l'atelier |
 | Composant | Barres | `k-barres` | écran, A4, diapo | P2 | — | barres horizontales des rapports |

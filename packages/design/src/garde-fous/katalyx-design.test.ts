@@ -15,6 +15,8 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { MOTIF_DE_TOAST, REGLES_DE_TEXTE } from './fonctions-de-texte.ts'
+import { plugins } from './niveaux.ts'
 
 const BIN = join(import.meta.dirname, 'bin.ts')
 const FIXTURES = join(import.meta.dirname, 'fixtures')
@@ -152,6 +154,7 @@ const configuration = (racine: string) =>
   JSON.parse(readFileSync(join(racine, 'katalyx-design.json'), 'utf8')) as {
     declinaison: string
     hors?: string[]
+    fonctionsDeTexte?: string[]
     regles: string[]
     cliquet: Record<string, Record<string, number>>
   }
@@ -470,6 +473,151 @@ describe('katalyx-design verifier : les dossiers hors du Support', () => {
     const r = lancer(racine, ['verifier'])
     expect(r.code).toBe(1)
     expect(r.sortie).toContain('« hors » est une liste de chemins')
+  })
+})
+
+/** Une faute de chaque règle de texte, que seule une fonction de texte déclarée fait lire. */
+const FAUTES_DE_TEXTE: Record<string, string> = {
+  'typographie-francaise': 'Enregistrer la fiche ?',
+  'mots-creux': 'Découvrez la fiche',
+  exclamation: 'Fiche enregistrée !',
+}
+
+/** Les quatre places d'un appel : chaîne simple, gabarit littéral, prop, hors JSX. */
+const APPELS = (texte: string): Record<string, string> => ({
+  'chaine.tsx': `export const A = ({ t }: { t: (s: string) => string }) => <p>{t('${texte}')}</p>\n`,
+  'gabarit.tsx': `export const A = ({ t, n }: { t: (s: string) => string; n: string }) => (\n  <p>{t(\`\${n} ${texte}\`)}</p>\n)\n`,
+  'prop.tsx': `export const A = ({ t }: { t: (s: string) => string }) => <Champ aide={t('${texte}')} />\n`,
+  'hors-jsx.ts': `import { i18n } from './i18n'\nexport const message = i18n.t('${texte}')\n`,
+})
+
+describe('katalyx-design verifier : les fonctions de texte', () => {
+  const fichiers = () => {
+    const tous: Record<string, string> = {
+      // Ce qui reste juste : un texte sans faute, une fonction non déclarée, un argument second.
+      'src/passe.tsx': `export const A = ({ t }: { t: (s: string, o?: string) => string }) => (\n  <p>\n    {t('Enregistrer la fiche ?', 'Découvrez !')}\n    {traduire('Découvrez la fiche !')}\n    {i18n.tt('Découvrez la fiche !')}\n  </p>\n)\n`,
+    }
+    for (const [regle, texte] of Object.entries(FAUTES_DE_TEXTE))
+      for (const [nom, contenu] of Object.entries(APPELS(texte)))
+        tous[`src/${regle}/${nom}`] = contenu
+    return tous
+  }
+  let declaree = new Map<string, string[]>()
+  let sansDeclaration = ''
+
+  beforeAll(async () => {
+    const juger = async (fonctionsDeTexte?: string[]) => {
+      const racine = support(fichiers())
+      expect((await lancerEnFond(racine, ['init', '--declinaison', 'produit'])).code).toBe(0)
+      if (fonctionsDeTexte)
+        writeFileSync(
+          join(racine, 'katalyx-design.json'),
+          JSON.stringify({ ...configuration(racine), fonctionsDeTexte }),
+        )
+      return lancerEnFond(racine, ['verifier'])
+    }
+    const [avec, sans] = await Promise.all([juger(['t', 'i18n.t']), juger()])
+    expect(avec.sortie).not.toContain('Biome, hors règles du design system')
+    declaree = infractions(avec.sortie)
+    sansDeclaration = sans.sortie
+  }, 240_000)
+
+  for (const regle of Object.keys(FAUTES_DE_TEXTE))
+    for (const nom of Object.keys(APPELS('')))
+      it(`${regle} lit le premier argument d’une fonction déclarée : ${nom}`, () => {
+        expect(declaree.get(`src/${regle}/${nom}`)).toEqual([regle])
+      })
+
+  it('élargit le motif de toast() des seules règles de texte, écrit une fois chacune', () => {
+    const avecLeMotif = plugins()
+      .filter((p) => readFileSync(p.chemin, 'utf8').split(MOTIF_DE_TOAST).length === 2)
+      .map((p) => p.identifiant)
+    expect(avecLeMotif).toEqual([...REGLES_DE_TEXTE])
+  })
+
+  it('ne lit ni une fonction non déclarée, ni un autre argument', () => {
+    expect(declaree.get('src/passe.tsx') ?? []).toEqual([])
+  })
+
+  it('ne change rien sans déclaration', () => {
+    expect([...infractions(sansDeclaration).entries()]).toEqual([])
+    expect(sansDeclaration).toContain('katalyx-design verifier : ok')
+  })
+
+  it('garde « fonctionsDeTexte » quand init est relancé, et ne l’écrit pas vide', () => {
+    const racine = supportInitialise('produit')
+    expect(configuration(racine)).not.toHaveProperty('fonctionsDeTexte')
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({ ...configuration(racine), fonctionsDeTexte: ['t', 'i18n.t'] }),
+    )
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(configuration(racine)).toMatchObject({ fonctionsDeTexte: ['t', 'i18n.t'] })
+  })
+
+  it('refuse une « fonctionsDeTexte » qui n’est pas une liste de noms', () => {
+    const racine = supportInitialise('produit')
+    for (const fonctionsDeTexte of ['t', ['t('], ['i18n.'], ['a b']]) {
+      writeFileSync(
+        join(racine, 'katalyx-design.json'),
+        JSON.stringify({ ...configuration(racine), fonctionsDeTexte }),
+      )
+      const r = lancer(racine, ['verifier'])
+      expect(r.code).toBe(1)
+      expect(r.sortie).toContain('« fonctionsDeTexte » est une liste de noms de fonctions')
+    }
+  })
+
+  it('absorbe ce que révèle une déclaration ajoutée, pour les seules règles de texte', () => {
+    const racine = supportInitialise('produit', {
+      'src/a.tsx': `export const A = ({ t }: { t: (s: string) => string }) => (\n  <p className="bg-fond">\n    {t('Enregistrer la fiche ?')}\n    {t('Découvrez la fiche')}\n  </p>\n)\n`,
+    })
+    git(racine, 'checkout', '-q', '-b', 'declaration')
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({ ...configuration(racine), fonctionsDeTexte: ['t'] }),
+    )
+    const revelees = lancer(racine, ['verifier'])
+    expect(revelees.code).toBe(1)
+    expect(revelees.sortie).toContain('src/a.tsx — typographie-francaise, Floor (paire nouvelle)')
+
+    const absorbe = lancer(racine, ['verifier', '--absorber=typographie-francaise,mots-creux'])
+    expect(absorbe.code, absorbe.sortie).toBe(0)
+    expect(configuration(racine).cliquet).toEqual({
+      'src/a.tsx': { 'mots-creux': 1, 'typographie-francaise': 1 },
+    })
+    const ensuite = lancer(racine, ['verifier'])
+    expect(ensuite.code, ensuite.sortie).toBe(0)
+
+    // Une autre règle, même dans cette PR, n'absorbe rien.
+    ecrire(racine, 'src/a.tsx', CARTE(['bg-blue-500']))
+    const couleur = lancer(racine, ['verifier', '--absorber=couleur-en-dur'])
+    expect(couleur.code).toBe(1)
+    expect(couleur.sortie).toContain('src/a.tsx couleur-en-dur : 1 au Cliquet pour 0 à la base')
+  })
+
+  it('n’absorbe plus rien une fois la déclaration à la base', () => {
+    const racine = supportInitialise('produit', {
+      'src/a.tsx': `export const A = ({ t }: { t: (s: string) => string }) => <p>{t('Enregistrer ?')}</p>\n`,
+    })
+    git(racine, 'checkout', '-q', '-b', 'declaration')
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({ ...configuration(racine), fonctionsDeTexte: ['t'] }),
+    )
+    expect(lancer(racine, ['verifier', '--absorber=typographie-francaise']).code).toBe(0)
+    commiter(racine)
+    git(racine, 'checkout', '-q', 'main')
+    git(racine, 'merge', '-q', 'declaration')
+    git(racine, 'checkout', '-q', '-b', 'suite')
+    ecrire(
+      racine,
+      'src/a.tsx',
+      `export const A = ({ t }: { t: (s: string) => string }) => <p>{t('Enregistrer ?')}{t('Fermer ?')}</p>\n`,
+    )
+    const r = lancer(racine, ['verifier', '--absorber=typographie-francaise'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('src/a.tsx typographie-francaise : 2 au Cliquet pour 1 à la base')
   })
 })
 

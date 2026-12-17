@@ -1,11 +1,12 @@
 // Le Support vu par les garde-fous : sa configuration `katalyx-design.json` (sa Déclinaison, les
-// dossiers qui ne sont pas le Support, les règles actives écrites par `init`, son Cliquet), et les
-// fichiers que le lint juge.
+// dossiers qui ne sont pas le Support, ses fonctions de texte, les règles actives écrites par
+// `init`, son Cliquet), et les fichiers que le lint juge.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { baseDeLaBranche, gitDans } from './base.ts'
 import { type Cliquet, trierCliquet } from './cliquet.ts'
+import { estNomDeFonction } from './fonctions-de-texte.ts'
 import { DECLINAISONS, type Declinaison } from './niveaux.ts'
 
 export const CONFIGURATION = 'katalyx-design.json'
@@ -17,6 +18,11 @@ export interface Configuration {
    * racine : un dossier ou un fichier, jamais un motif. Écrits à la main, relus dans le diff.
    */
   hors: string[]
+  /**
+   * Les fonctions par où passe le texte affiché (`t`, `i18n.t`) : les règles de texte jugent le
+   * premier argument de leurs appels. Écrites à la main ; vide, rien ne change.
+   */
+  fonctionsDeTexte: string[]
   /** Les règles lint actives à la version du paquet qu'`init` a vue : une montée les change. */
   regles: string[]
   cliquet: Cliquet
@@ -38,19 +44,24 @@ export function lireConfiguration(racine: string): Configuration | string {
   const hors = brute.hors ?? []
   if (!Array.isArray(hors) || hors.some((h) => typeof h !== 'string' || h.trim() === ''))
     return `${CONFIGURATION} : « hors » est une liste de chemins depuis la racine (["plugin/"])`
+  const fonctionsDeTexte = brute.fonctionsDeTexte ?? []
+  if (!Array.isArray(fonctionsDeTexte) || !fonctionsDeTexte.every(estNomDeFonction))
+    return `${CONFIGURATION} : « fonctionsDeTexte » est une liste de noms de fonctions (["t", "i18n.t"])`
   return {
     declinaison: brute.declinaison as Declinaison,
     hors,
+    fonctionsDeTexte,
     regles: brute.regles ?? [],
     cliquet: brute.cliquet ?? {},
   }
 }
 
 export function ecrireConfiguration(racine: string, configuration: Configuration): void {
-  const { declinaison, hors, regles, cliquet } = configuration
+  const { declinaison, hors, fonctionsDeTexte, regles, cliquet } = configuration
   const ecrite = {
     declinaison,
     ...(hors.length > 0 ? { hors } : {}),
+    ...(fonctionsDeTexte.length > 0 ? { fonctionsDeTexte } : {}),
     regles,
     cliquet: trierCliquet(cliquet),
   }

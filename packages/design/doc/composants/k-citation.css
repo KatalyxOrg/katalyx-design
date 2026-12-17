@@ -1,0 +1,30 @@
+/*
+ * Citation (`k-citation`) : les mots d'un autre, rapportés tels quels, et leur source. Un retrait et
+ * un filet `trait` la séparent du texte ; ni fond, ni couleur, ni grand guillemet décoratif.
+ */
+.k-citation {
+  margin: var(--k-espace-5) 0;
+  padding: 0 0 0 var(--k-espace-5);
+  border-left: var(--k-epaisseur-trait) solid var(--k-trait);
+  break-inside: avoid;
+}
+
+.k-citation__texte {
+  margin: 0;
+  font-size: var(--k-rendu-chapo);
+  line-height: var(--k-interligne-ample);
+}
+
+.k-citation__texte > p {
+  margin: 0 0 var(--k-espace-3);
+}
+
+.k-citation__texte > p:last-child {
+  margin-bottom: 0;
+}
+
+.k-citation__source {
+  margin: var(--k-espace-3) 0 0;
+  font-size: var(--k-rendu-legende);
+  color: var(--k-texte-secondaire);
+}

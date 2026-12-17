@@ -6,17 +6,33 @@
 // jetons, par `valeurs.ts`, que `pnpm design:tokens` écrit.
 import { LOGO, VALEURS as V, VERSION } from './valeurs.ts'
 
+/** Un lien : un libellé qui dit où il mène, jamais « Cliquez ici », et son adresse. */
+export interface Lien {
+  libelle: string
+  url: string
+}
+
 export interface Email {
   /** L'objet de l'e-mail, repris dans le `<title>` du HTML. */
   objet: string
   /** Le titre, qui dit ce qui se passe (« Vous êtes invité à rejoindre l'espace »). */
   titre: string
-  /** Le corps, un paragraphe par entrée, en texte brut. */
+  /** Le corps, un paragraphe par entrée, en texte brut ; ses retours à la ligne sont gardés. */
   paragraphes: string[]
-  /** Le seul bouton : un libellé qui dit ce qu'il fait, jamais « Cliquez ici ». */
-  bouton?: { libelle: string; url: string }
-  /** Le pied : qui envoie, et pourquoi la personne reçoit cet e-mail. */
-  pied: { expediteur: string; raison: string }
+  /** Des listes de liens (les documents d'une formation), chacune sous un intertitre facultatif. */
+  listes?: { intertitre?: string; liens: Lien[] }[]
+  /**
+   * Le seul bouton : un libellé qui dit ce qu'il fait, jamais « Cliquez ici ». `enClair` est la
+   * phrase qui précède son adresse écrite en clair dessous, pour qui ne peut pas cliquer (« Si le
+   * bouton ne fonctionne pas, copiez ce lien dans votre navigateur : »).
+   */
+  bouton?: Lien & { enClair?: string }
+  /** Les autres actions, sous le bouton : des liens en texte orange, jamais un second bouton. */
+  liens?: Lien[]
+  /** Le nom de la personne qui signe ; le gabarit écrit « KATALYX » dessous. */
+  signature?: string
+  /** Le pied : qui envoie, pourquoi la personne reçoit cet e-mail, et un lien discret facultatif. */
+  pied: { expediteur: string; raison: string; lien?: Lien }
   /** L'URL du logo, pour la surcharger ; par défaut, le PNG du paquet servi par jsDelivr. */
   logo?: string
 }
@@ -54,6 +70,16 @@ const texteCourant = {
   color: V.encre,
 }
 
+/** Un texte reçu, échappé, dont les retours à la ligne deviennent des `<br>`. */
+const multiligne = (texte: string) => texte.split(/\r?\n/).map(echapper).join('<br>')
+
+/** Un lien en texte : orange qui tient l'AA sur le papier, souligné. */
+const lienTexte = (l: Lien, couleur: string = V.orangeTexte) =>
+  `<a href="${echapper(l.url)}" style="${style({ color: couleur, 'text-decoration': 'underline' })}">${echapper(l.libelle)}</a>`
+
+/** Un lien de la version texte : son libellé, puis son adresse. */
+const lienClair = (l: Lien) => `${l.libelle}\u00a0: ${l.url}`
+
 /** Une ligne de la colonne : une cellule, avec l'écart qui la suit. */
 const ligne = (contenu: string, ecart: number) =>
   `<tr><td style="${style({ padding: `0 0 ${ecart}px 0` })}">${contenu}</td></tr>`
@@ -61,20 +87,45 @@ const ligne = (contenu: string, ecart: number) =>
 export function email(e: Email): EmailRendu {
   const titre = `<h1 style="${style({ ...texteCourant, 'font-size': V.tailleTitre, 'line-height': String(V.interligneTitre), 'font-weight': String(V.graisseTitre) })}">${echapper(e.titre)}</h1>`
   const paragraphes = e.paragraphes.map(
-    (p) => `<p style="${style(texteCourant)}">${echapper(p)}</p>`,
+    (p) => `<p style="${style(texteCourant)}">${multiligne(p)}</p>`,
+  )
+  const listes = (e.listes ?? []).map((l) =>
+    [
+      l.intertitre
+        ? `<h2 style="${style({ ...texteCourant, 'font-weight': String(V.graisseTitre) })}">${echapper(l.intertitre)}</h2>`
+        : '',
+      `<ul style="${style({ ...texteCourant, padding: `0 0 0 ${V.retraitBoutonHorizontal}px` })}">`,
+      ...l.liens.map((lien) => `<li>${lienTexte(lien)}</li>`),
+      '</ul>',
+    ].join(''),
   )
   // Le bouton est un tableau : Outlook ne peint pas le fond d'un lien seul.
   const bouton = e.bouton
     ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${V.orange}" style="${style({ 'background-color': V.orange, 'border-radius': V.rayon })}"><a href="${echapper(e.bouton.url)}" style="${style({ display: 'inline-block', padding: `${V.retraitBoutonVertical}px ${V.retraitBoutonHorizontal}px`, 'background-color': V.orange, color: V.encre, 'border-radius': V.rayon, 'font-family': V.police, 'font-size': V.tailleTexte, 'font-weight': String(V.graisseBouton), 'line-height': String(V.interligne), 'text-decoration': 'none' })}">${echapper(e.bouton.libelle)}</a></td></tr></table>`
     : undefined
-  const pied = `<p style="${style({ ...texteCourant, 'font-size': V.taillePied, color: V.texteSecondaire })}">${echapper(e.pied.expediteur)}<br>${echapper(e.pied.raison)}</p>`
+  // L'adresse en clair passe à la ligne où il faut : une URL longue ne déborde pas de la colonne.
+  const enClair = e.bouton?.enClair
+    ? `<p style="${style({ ...texteCourant, 'font-size': V.taillePied, color: V.texteSecondaire, 'word-break': 'break-all' })}">${echapper(e.bouton.enClair)}<br>${lienTexte({ libelle: e.bouton.url, url: e.bouton.url })}</p>`
+    : undefined
+  const liens = (e.liens ?? []).map((l) => `<p style="${style(texteCourant)}">${lienTexte(l)}</p>`)
+  const signature = e.signature
+    ? `<p style="${style(texteCourant)}">${echapper(e.signature)}<br>KATALYX</p>`
+    : undefined
+  const lienDuPied = e.pied.lien ? `<br>${lienTexte(e.pied.lien, V.texteSecondaire)}` : ''
+  const pied = `<p style="${style({ ...texteCourant, 'font-size': V.taillePied, color: V.texteSecondaire })}">${echapper(e.pied.expediteur)}<br>${echapper(e.pied.raison)}${lienDuPied}</p>`
   const logo = `<img src="${echapper(e.logo ?? LOGO_EMAIL)}" width="${LOGO.largeur}" height="${LOGO.hauteur}" alt="Katalyx" style="${style({ display: 'block', border: '0', width: LOGO.largeur, height: 'auto' })}">`
 
+  // L'ordre des blocs est fixe (#77) : titre, paragraphes, listes, bouton et son adresse, autres
+  // liens, signature, pied.
   const lignes = [
     ligne(logo, V.ecartSection),
     ligne(titre, V.ecart),
     ...paragraphes.map((p) => ligne(p, V.ecart)),
+    ...listes.map((l) => ligne(l, V.ecart)),
     ...(bouton ? [ligne(bouton, V.ecart)] : []),
+    ...(enClair ? [ligne(enClair, V.ecart)] : []),
+    ...liens.map((l) => ligne(l, V.ecart)),
+    ...(signature ? [ligne(signature, V.ecart)] : []),
     `<tr><td style="${style({ padding: `${V.ecartSection - V.ecart}px 0 0 0` })}">${pied}</td></tr>`,
   ]
   const html = [
@@ -98,11 +149,26 @@ export function email(e: Email): EmailRendu {
     '',
   ].join('\n')
 
+  // La version texte dit tout ce que dit le HTML, dans le même ordre, chaque adresse en clair. Avec
+  // `enClair`, le bouton y est écrit comme dans le HTML : libellé, phrase, puis adresse.
   const texte = [
     e.titre,
     ...e.paragraphes,
-    ...(e.bouton ? [`${e.bouton.libelle} : ${e.bouton.url}`] : []),
-    `--\n${e.pied.expediteur}\n${e.pied.raison}\n`,
+    ...(e.listes ?? []).map((l) =>
+      [...(l.intertitre ? [l.intertitre] : []), ...l.liens.map((x) => `- ${lienClair(x)}`)].join(
+        '\n',
+      ),
+    ),
+    ...(e.bouton
+      ? [
+          e.bouton.enClair
+            ? `${e.bouton.libelle}\n${e.bouton.enClair}\n${e.bouton.url}`
+            : lienClair(e.bouton),
+        ]
+      : []),
+    ...(e.liens?.length ? [e.liens.map(lienClair).join('\n')] : []),
+    ...(e.signature ? [`${e.signature}\nKATALYX`] : []),
+    `--\n${e.pied.expediteur}\n${e.pied.raison}\n${e.pied.lien ? `${lienClair(e.pied.lien)}\n` : ''}`,
   ].join('\n\n')
   return { html, texte }
 }

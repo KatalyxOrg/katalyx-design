@@ -1,6 +1,6 @@
 ---
 name: katalyx-doc
-description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
+description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses douze vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
 version: 1.0.0
 ---
@@ -35,6 +35,7 @@ Une Forme est un type de document : son lecteur, son registre, son format de pag
 | `memo-d-analyse` | faire l'état d'une situation et recommander une décision | vous | A4 |
 | `proposition` | proposer une prestation, son prix et comment l'accepter | vous | A4 |
 | `memoire-technique` | répondre à un cahier des charges, exigence par exigence, sans prix | vous | A4 |
+| `cahier-des-charges` | écrire avec un porteur de projet ce que son logiciel doit faire, exigence par exigence, avec ses critères d'acceptation | vous | A4 |
 | `rapport` | rendre un audit, un diagnostic, une étude | vous | A4 |
 | `compte-rendu` | restituer une séance ou un lot de travail : décisions et actions | vous | A4 |
 | `programme-de-formation` | publier le programme d'une formation : objectifs, déroulé, tarifs | vous | A4 |
@@ -147,7 +148,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais ; dans un document, espace insécable entre les milliers et avant un symbole (« 1 800 € »). Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché, jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](../design-system/doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
+| `typographie-francaise` | Floor | lint, katalyx-doc | Typographie française : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables, jamais de guillemets droits ni anglais ; dans un document, espace insécable entre les milliers et avant un symbole (« 1 800 € »). Hors code et hors texte dans une autre langue : le lint ne lit que le texte affiché (texte JSX, props de texte, premier argument de `toast()` et des fonctions de texte déclarées dans `katalyx-design.json`), jamais le code d'un `${…}` dans un gabarit littéral, ni une entité HTML (`&lt;`). Voir [Rédaction](../design-system/doc/socle/fondations/redaction.md#typographie-française). | ADR 0010, 0012, 0015 |
 | `point-median` | Floor | katalyx-doc | Aucun point médian (U+00B7) : ni écriture inclusive abrégée, ni séparateur de gabarit. Hors code et hors texte dans une autre langue. | ADR 0012 ; hallmark 63 |
 | `mots-creux` | Floor | lint, katalyx-doc | Aucun mot de la liste fermée des mots creux et du registre IA, tenue dans [Rédaction](../design-system/doc/socle/fondations/redaction.md#mots-creux-et-registre-ia). Hors code et hors texte dans une autre langue. | ADR 0010, 0012, 0015 ; hallmark 19 |
 

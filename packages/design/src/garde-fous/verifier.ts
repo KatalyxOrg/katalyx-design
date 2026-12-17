@@ -10,7 +10,8 @@
 //   verifier --floor <fichier>      les seuls échecs Floor de ce fichier, sans réécrire le Cliquet
 //                                   ni contrôler l'accord (hook PostToolUse)
 //   verifier --absorber=<r1,r2>     fait entrer l'existant de ces règles dans le Cliquet, dans la PR
-//                                   qui active une règle ou monte le paquet
+//                                   qui active une règle ou monte le paquet, ou, pour une règle de
+//                                   texte, dans celle qui déclare une fonction de texte
 //
 // Un compte qui baisse réécrit le Cliquet de `katalyx-design.json` à la baisse : la réécriture fait
 // partie du diff. Repris de `design-lint.ts` des garde-fous de Kather.
@@ -20,6 +21,7 @@ import { verifierAccord } from './accord.ts'
 import { baseDeLaBranche, gitDans } from './base.ts'
 import { lancerBiome } from './biome.ts'
 import { appliquerCliquet, type Cliquet, entreesAjoutees, trierCliquet } from './cliquet.ts'
+import { estRegleDeTexte, fonctionsAjoutees } from './fonctions-de-texte.ts'
 import { verifierLevees } from './levees.ts'
 import { lireRegles, pluginsActifs, reglesActives } from './niveaux.ts'
 import {
@@ -51,6 +53,7 @@ function configurationDeLaBase(
       configuration: {
         declinaison: brute.declinaison ?? 'produit',
         hors: brute.hors ?? [],
+        fonctionsDeTexte: Array.isArray(brute.fonctionsDeTexte) ? brute.fonctionsDeTexte : [],
         regles: brute.regles ?? [],
         cliquet: brute.cliquet ?? {},
       },
@@ -122,7 +125,7 @@ export function verifier(
     return true
   }
   const fichiers = partiel ?? sourcesDuSupport(racine, configuration.hors)
-  const sortie = lancerBiome(racine, fichiers, plugins)
+  const sortie = lancerBiome(racine, fichiers, plugins, configuration.fonctionsDeTexte)
 
   if (floor) {
     const verdict = appliquerCliquet(sortie.diagnostics, configuration.cliquet, { fichiers })
@@ -171,18 +174,23 @@ export function verifier(
     )
 
   const base = configurationDeLaBase(racine)
+  // Une fonction de texte déclarée par la branche révèle du texte que les règles de texte ne
+  // lisaient pas : leur existant peut entrer au Cliquet, comme celui d'une règle nouvelle.
+  const textesReveles =
+    base !== undefined &&
+    fonctionsAjoutees(base.configuration.fonctionsDeTexte, configuration.fonctionsDeTexte)
   const ajoutees = base
     ? entreesAjoutees(
         base.configuration.cliquet,
         verdict.cliquet,
-        base.configuration.regles,
+        base.configuration.regles.filter((r) => !(textesReveles && estRegleDeTexte(r))),
         base.renommages,
       )
     : []
   if (ajoutees.length > 0) {
     ok = false
     ecrire(
-      `\nEntrées du Cliquet ajoutées par rapport à ${base?.ref}, refusées (seule une règle que la branche active absorbe son existant) :`,
+      `\nEntrées du Cliquet ajoutées par rapport à ${base?.ref}, refusées (seule une règle que la branche active, ou une règle de texte dans la branche qui déclare une fonction de texte, absorbe son existant) :`,
     )
     for (const a of ajoutees) ecrire(`  ${a}`)
   }
