@@ -1,7 +1,7 @@
 ---
 nom: Choix multiple
 identifiant: [CheckboxGroup]
-statut: Spécifiée
+statut: Prête
 resume: Une question à plusieurs réponses dans un formulaire, des Cases à cocher sous une légende, avec l'aide et l'erreur reliées.
 plateformes: [react]
 orange: sélection
