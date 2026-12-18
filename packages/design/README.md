@@ -136,13 +136,13 @@ Sans Chromium installé, `lancerNavigateur` lève `NavigateurIntrouvable`, dont 
 
 ### Dans une sortie `standalone` de Next
 
-La feuille, les Composants, les polices et les logos sont lus sur le disque, à côté du code du paquet. Le paquet reste donc hors du bundle du serveur, et ses fichiers sont copiés dans la sortie :
+`@katalyx/design/doc` lit sa feuille, ses Composants, ses polices et ses logos sur le disque, à côté de son code, et `playwright-core` lit `browsers.json` à l'exécution. Ce sous-chemin seul reste donc hors du bundle du serveur, et ces fichiers sont copiés dans la sortie. Le reste du paquet est empaqueté par Next : externaliser `@katalyx/design` en entier ferait perdre aux Composants leur frontière `"use client"`, et chaque page qui en pose un répondrait 500.
 
 ```js
 // next.config.mjs
 export default {
   output: 'standalone',
-  serverExternalPackages: ['@katalyx/design'],
+  serverExternalPackages: ['@katalyx/design/doc'],
   outputFileTracingIncludes: {
     // La route qui rend les documents, ou '/**' pour toutes.
     '/api/cahier/**': [
@@ -150,6 +150,7 @@ export default {
       './node_modules/@katalyx/design/doc/**/*',
       './node_modules/@katalyx/design/polices/**/*',
       './node_modules/@katalyx/design/logos/**/*',
+      './node_modules/playwright-core/browsers.json',
     ],
   },
 }
