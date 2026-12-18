@@ -5,6 +5,11 @@
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button.tsx'
 export { Card, type CardProps } from './Card.tsx'
 export { Checkbox, type CheckboxProps } from './Checkbox.tsx'
+export {
+  CheckboxGroup,
+  type CheckboxGroupProps,
+  type CheckboxOption,
+} from './CheckboxGroup.tsx'
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog.tsx'
 export { cn, focusRing } from './cn.ts'
 export {
@@ -56,7 +61,14 @@ export {
   type TableSelection,
   type TableSort,
 } from './Table.tsx'
-export { type TabItem, Tabs, type TabsProps } from './Tabs.tsx'
+export {
+  type TabItem,
+  type TabLink,
+  TabLinks,
+  type TabLinksProps,
+  Tabs,
+  type TabsProps,
+} from './Tabs.tsx'
 export { Tag, type TagProps } from './Tag.tsx'
 export { TextArea, type TextAreaProps } from './TextArea.tsx'
 export { TextField, type TextFieldProps, type TextFieldType } from './TextField.tsx'

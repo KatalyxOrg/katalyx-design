@@ -58,6 +58,29 @@ describe('Choix unique', () => {
     expect(screen.getByRole('group').hasAttribute('aria-describedby')).toBe(false)
   })
 
+  it('ligne d’une grille : relie à chaque radio l’aide et l’erreur de la question (#105)', () => {
+    render(
+      <fieldset aria-describedby="grille-erreur">
+        <legend>Évaluez chaque compétence</legend>
+        <p id="grille-erreur">Deux compétences sans réponse : choisissez un niveau.</p>
+        <RadioGroup label="Python" options={NIVEAUX} aria-describedby="grille-erreur" invalid />
+      </fieldset>,
+    )
+    const decouverte = screen.getByRole('radio', { name: 'Découverte' })
+    expect(descriptionDe(decouverte)).toBe(
+      'Deux compétences sans réponse : choisissez un niveau. Je n’ai jamais pratiqué.',
+    )
+    expect(descriptionDe(screen.getByRole('radio', { name: 'Pratique' }))).toBe(
+      'Deux compétences sans réponse : choisissez un niveau.',
+    )
+    for (const r of screen.getAllByRole('radio'))
+      expect(r.getAttribute('aria-invalid')).toBe('true')
+    // Invalide sans message : rien de neuf n’est écrit dans la ligne.
+    const groupe = screen.getByRole('group', { name: 'Python' })
+    expect(groupe.hasAttribute('aria-describedby')).toBe(false)
+    expect(groupe.querySelectorAll('p')).toHaveLength(1)
+  })
+
   it('tire ses ids et son nom de useId : deux groupes homonymes restent distincts', () => {
     render(
       <>

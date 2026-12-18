@@ -21,6 +21,7 @@ La liste des Composants et des Modèles de la Déclinaison Produit, écrite à l
 | 1 | Composant | Liste de choix | `Select` | react | P1 | focus | `<select>` natif ; l'API du Champ ; les `<select>` bruts des filtres. |
 | 1 | Composant | Case à cocher | `Checkbox` | react | P1 | sélection | `Checkbox` ; id par `useId`, aide et erreur reliées. |
 | 1 | Composant | Choix unique | `RadioGroup` | react | P1 | sélection | Les boutons radio bruts ; radios natifs dans un `fieldset`, légende obligatoire, aide et erreur reliées. Passé de P2 à P1 pour kstart, publié par la `1.1.0`. |
+| 1 | Composant | Choix multiple | `CheckboxGroup` | react | P1 | sélection | Les cases à cocher posées à la suite sous un titre ; légende obligatoire, aide et erreur reliées au groupe, `aria-invalid` sur chaque case. Ajouté pour kstart (#105). |
 | 2 | Composant | Statut | `Status` | react | P1 | — | La part statut de `Badge`, les badges de statut et les pastilles rondes. Plus d'orange en statut. |
 | 2 | Composant | Étiquette | `Tag` | react | P1 | — | La part neutre de `Badge`. |
 | 3 | Composant | Fenêtre | `Dialog` | react | P1 | — | Corrige `close()`, le focus initial et son retour, l'écouteur `cancel`, `aria-describedby` ; bouton Fermer par défaut. `DialogTrigger` et `DialogClose` disparaissent. |
@@ -28,7 +29,7 @@ La liste des Composants et des Modèles de la Déclinaison Produit, écrite à l
 | 3 | Composant | Confirmation | `ConfirmDialog` | react | P1 | action | `window.confirm` et les confirmations recodées. |
 | 4 | Composant | Menu | `Menu` | react | P1 | focus | `DropdownMenu` et les menus recodés ; porte aussi les filtres déroulants. Sur Base UI. |
 | 4 | Composant | Infobulle | `Tooltip` | react | P1 | — | Les `title` ; elle s'ouvre au focus comme au survol. Sur Base UI. |
-| 5 | Composant | Onglets | `Tabs` | react | P1 | — | La copie la plus avancée (flèches, Début et Fin) ; soulignement à l'encre. |
+| 5 | Composant | Onglets | `Tabs`, `TabLinks` | react | P1 | — | La copie la plus avancée (flèches, Début et Fin) ; soulignement à l'encre. Les Onglets à adresses (`TabLinks`), des liens au même dessin, remplacent les Boutons alignés de kstart (#99). |
 | 5 | Composant | Choix segmenté | `SegmentedControl` | react | P1 | sélection | La part bascule de `FilterBar` ; `radiogroup` aux flèches. |
 | 5 | Composant | Compteurs de statut | `StatusCounters` | react | P1 | sélection | La part statut de `FilterBar` et les barres de compteurs ; à la fois compteur et filtre. |
 | 5 | Composant | Table | `Table` | react | P1 | sélection | Tri par `<button>`, en-tête collant, chiffres tabulaires, ligne active à trait orange, ligne cliquable. |

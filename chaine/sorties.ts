@@ -141,6 +141,25 @@ const BASE = [
 ].join('\n')
 
 /**
+ * Ce qui ne se montre que dans un thème (#100) : la version noire du logo en clair, la blanche en
+ * sombre. Chaque thème pose deux variables qui s'héritent comme ses rôles, donc le bloc le plus
+ * proche l'emporte, `data-theme` compris : `none` masque, `initial` rend la variable invalide et
+ * `display` retombe à sa valeur ordinaire. Hors de toute couche, pour qu'une classe de Tailwind
+ * (`block`, `hidden`) ne rouvre jamais la version de l'autre thème.
+ */
+const SI_CLAIR = ['--k-si-sombre: none;', '--k-si-clair: initial;']
+const SI_SOMBRE = ['--k-si-clair: none;', '--k-si-sombre: initial;']
+const SELON_LE_THEME = [
+  '.si-clair {',
+  '  display: var(--k-si-clair);',
+  '}',
+  '',
+  '.si-sombre {',
+  '  display: var(--k-si-sombre);',
+  '}',
+].join('\n')
+
+/**
  * Le sombre s'applique par l'attribut `data-theme="sombre"` posé sur `<html>` (Choix du thème,
  * ADR 0011), et par `prefers-color-scheme` quand le choix est Système (pas d'attribut) : aucun flash
  * sans JavaScript. L'attribut posé sur un bloc (#52) y force son thème, quel que soit celui de la
@@ -161,16 +180,17 @@ export function produitCss(source: Source, polices: PoliceLivree[]): string {
   return assembler([
     `/* ${ENTETE} */`,
     ...fontFaces(polices, true, 'swap'),
-    regle(':root', ['color-scheme: light;', ...declarations(clair)]),
-    regle(':root[data-theme="sombre"]', ['color-scheme: dark;', ...change]),
-    `@media (prefers-color-scheme: dark) {\n${regle(':root:not([data-theme="clair"])', ['color-scheme: dark;', ...change], '  ')}\n}`,
-    regle('[data-theme="clair"]:not(:root)', ['color-scheme: light;', ...retour]),
-    regle('[data-theme="sombre"]:not(:root)', ['color-scheme: dark;', ...change]),
+    regle(':root', ['color-scheme: light;', ...declarations(clair), ...SI_CLAIR]),
+    regle(':root[data-theme="sombre"]', ['color-scheme: dark;', ...change, ...SI_SOMBRE]),
+    `@media (prefers-color-scheme: dark) {\n${regle(':root:not([data-theme="clair"])', ['color-scheme: dark;', ...change, ...SI_SOMBRE], '  ')}\n}`,
+    regle('[data-theme="clair"]:not(:root)', ['color-scheme: light;', ...retour, ...SI_CLAIR]),
+    regle('[data-theme="sombre"]:not(:root)', ['color-scheme: dark;', ...change, ...SI_SOMBRE]),
     BASE,
+    SELON_LE_THEME,
     reduites.length === 0
       ? ''
       : `@media (prefers-reduced-motion: reduce) {\n${regle(':root', reduites, '  ')}\n}`,
-    `@media print {\n${regle(':root[data-theme],\n  :root:not([data-theme]),\n  [data-theme="sombre"]:not(:root)', ['color-scheme: light;', ...retour], '  ')}\n}`,
+    `@media print {\n${regle(':root[data-theme],\n  :root:not([data-theme]),\n  [data-theme="sombre"]:not(:root)', ['color-scheme: light;', ...retour, ...SI_CLAIR], '  ')}\n}`,
   ])
 }
 

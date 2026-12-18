@@ -14,7 +14,8 @@ Les e-mails automatiques (invitation, réinitialisation, notification, relance, 
 - Il est mis en page **en tableaux**, et livré avec sa version texte.
 - Il prend **les polices du système** : Gmail et Outlook ignorent les polices web. C'est l'exception nommée à la Signature « un seul couple typographique » (ADR 0001, précision).
 - Le logo, l'orange du bouton et la sobriété du gabarit portent la reconnaissance.
-- Le gabarit tient, dans un ordre fixe : le titre, les paragraphes (leurs retours à la ligne gardés), les listes de liens sous leur intertitre, le bouton et son adresse écrite en clair, les autres liens, la signature (le nom de la personne, puis KATALYX), et le pied avec son lien discret. Tout est facultatif, sauf le titre, les paragraphes et le pied.
+- Le gabarit tient, dans un ordre fixe : le titre, les paragraphes (leurs retours à la ligne gardés) et les intertitres qui nomment leurs parties (une séance, « Vos contacts »), les listes de liens sous leur intertitre, le bouton et son adresse écrite en clair, les autres liens, la signature (le nom de la personne, puis KATALYX), et le pied avec son lien discret. Tout est facultatif, sauf le titre, les paragraphes et le pied.
+- Un intertitre du corps a le dessin de celui des listes et colle à la partie qu'il nomme ; la version texte l'écrit en tête de sa partie. Le pied garde ses retours à la ligne : un organisme de formation y écrit sa raison sociale, son numéro de déclaration d'activité, son SIRET et son adresse, une mention par ligne.
 - Elle ne fixe pas : un e-mail écrit et envoyé à la main (prospection, réponse), qui reste en texte brut, sans gabarit, et ne relève que de la [Rédaction](redaction.md). Un e-mail parti d'un programme, relance comprise, passe par le gabarit ([#77](https://github.com/KatalyxOrg/katalyx-design/issues/77)).
 
 ## Règles

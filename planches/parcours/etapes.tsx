@@ -4,6 +4,7 @@
 import {
   Button,
   Checkbox,
+  CheckboxGroup,
   ConfirmDialog,
   Dialog,
   Menu,
@@ -16,6 +17,7 @@ import {
   Sidebar,
   Status,
   StatusCounters,
+  TabLinks,
   Table,
   type TableSort,
   Tabs,
@@ -170,6 +172,40 @@ function ExempleChoixUnique() {
   )
 }
 
+function ExempleChoixMultiple() {
+  const [outils, setOutils] = useState<string[]>([])
+  const [envoye, setEnvoye] = useState(false)
+  return (
+    <form
+      className="flex flex-col items-start gap-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        setEnvoye(true)
+      }}
+    >
+      <CheckboxGroup
+        label="Les outils que vous employez"
+        name="outils"
+        hint="Plusieurs réponses possibles."
+        value={outils}
+        onValueChange={setOutils}
+        error={
+          envoye && outils.length === 0
+            ? 'Aucun outil choisi : cochez ceux que vous employez.'
+            : undefined
+        }
+        options={[
+          { value: 'excel', label: 'Excel', hint: 'Les tableaux croisés compris.' },
+          { value: 'word', label: 'Word' },
+          { value: 'access', label: 'Access', disabled: true },
+          { value: 'powerbi', label: 'Power BI' },
+        ]}
+      />
+      <Button type="submit">Valider</Button>
+    </form>
+  )
+}
+
 function ExempleStatut() {
   return (
     <p className="m-0">
@@ -300,6 +336,32 @@ function ExempleOnglets() {
         { value: 'histo', label: 'Historique', content: <p className="m-0">Trois appels.</p> },
         { value: 'notes', label: 'Notes', content: <p className="m-0">Aucune note.</p> },
       ]}
+    />
+  )
+}
+
+function ExempleOngletsAAdresses() {
+  // Les vues changent l'ancre de la page : la vue courante suit l'adresse, comme dans un Support.
+  const [vue, setVue] = useState('seances')
+  const VUES = [
+    { id: 'infos', label: 'Informations' },
+    { id: 'seances', label: 'Séances' },
+    { id: 'stagiaires', label: 'Stagiaires' },
+  ]
+  return (
+    <TabLinks
+      label="Vues de la session"
+      renderLink={({ href, ...props }) => (
+        <a
+          href={href}
+          {...props}
+          onClick={(e) => {
+            e.preventDefault()
+            setVue(href.slice(1))
+          }}
+        />
+      )}
+      links={VUES.map((v) => ({ label: v.label, href: `#${v.id}`, current: v.id === vue }))}
     />
   )
 }
@@ -595,6 +657,31 @@ export const COMPOSANTS: Composant[] = [
     ],
   },
   {
+    id: 'choix-multiple',
+    nom: 'Choix multiple',
+    Exemple: ExempleChoixMultiple,
+    etapes: [
+      {
+        geste: 'Tab jusqu’à « Valider », Entrée, puis Maj+Tab pour revenir dans le groupe.',
+        attendu:
+          'Le groupe « Les outils que vous employez », son aide « Plusieurs réponses possibles » et l’erreur « Aucun outil choisi… », puis « Power BI », case à cocher, non cochée, non valide.',
+      },
+      {
+        geste: 'Espace.',
+        attendu: '« Power BI », coché. L’erreur disparaît : la case n’est plus dite non valide.',
+      },
+      {
+        geste: 'Maj+Tab.',
+        attendu: '« Word », case à cocher, non cochée : le focus saute « Access », désactivée.',
+      },
+      {
+        geste: 'Maj+Tab.',
+        attendu:
+          '« Excel », case à cocher, non cochée, puis son aide « Les tableaux croisés compris ».',
+      },
+    ],
+  },
+  {
     id: 'statut',
     nom: 'Statut',
     Exemple: ExempleStatut,
@@ -709,6 +796,23 @@ export const COMPOSANTS: Composant[] = [
       },
       { geste: 'Droite.', attendu: '« Historique », onglet sélectionné, 2 sur 3.' },
       { geste: 'Tab.', attendu: 'Le panneau « Historique », et son contenu : « Trois appels ».' },
+    ],
+  },
+  {
+    id: 'onglets-a-adresses',
+    nom: 'Onglets à adresses',
+    Exemple: ExempleOngletsAAdresses,
+    etapes: [
+      {
+        geste: 'Tab jusqu’aux onglets.',
+        attendu:
+          'Navigation « Vues de la session » ; liste de 3 éléments ; « Informations », lien. Ni onglet ni liste d’onglets.',
+      },
+      { geste: 'Tab.', attendu: '« Séances », lien, page courante.' },
+      {
+        geste: 'Tab, puis Entrée.',
+        attendu: '« Stagiaires », lien ; après Entrée, il devient la page courante.',
+      },
     ],
   },
   {

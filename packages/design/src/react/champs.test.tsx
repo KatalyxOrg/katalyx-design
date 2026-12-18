@@ -175,6 +175,38 @@ describe('Case à cocher', () => {
     expect(coche).toHaveBeenLastCalledWith(true)
   })
 
+  it('garde l’aide et l’erreur de la question qui la porte, passées par l’appelant (#105)', () => {
+    render(
+      <>
+        <p id="question-aide">Plusieurs réponses possibles.</p>
+        <p id="question-erreur">Aucun outil choisi.</p>
+        <Checkbox
+          label="Excel"
+          hint="Les tableaux croisés compris."
+          aria-describedby="question-aide question-erreur"
+          aria-invalid
+        />
+        <Checkbox label="Word" aria-describedby="question-aide" />
+      </>,
+    )
+    const excel = screen.getByRole('checkbox', { name: 'Excel' })
+    expect(description(excel)).toEqual([
+      'Plusieurs réponses possibles.',
+      'Aucun outil choisi.',
+      'Les tableaux croisés compris.',
+    ])
+    expect(excel.getAttribute('aria-invalid')).toBe('true')
+    expect(excel.nextElementSibling?.className).toContain('border-erreur')
+    const word = screen.getByRole('checkbox', { name: 'Word' })
+    expect(description(word)).toEqual(['Plusieurs réponses possibles.'])
+    expect(word.hasAttribute('aria-invalid')).toBe(false)
+  })
+
+  it('son erreur l’emporte sur un aria-invalid="false" de l’appelant', () => {
+    render(<Checkbox label="Accepter" error="Acceptez pour continuer." aria-invalid={false} />)
+    expect(screen.getByRole('checkbox').getAttribute('aria-invalid')).toBe('true')
+  })
+
   it('porte l’état indéterminé d’une sélection partielle', () => {
     render(<Checkbox label="Tout sélectionner" indeterminate />)
     const caseACocher = screen.getByRole('checkbox') as HTMLInputElement
