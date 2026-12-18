@@ -388,3 +388,75 @@ describe('email : l’échappement des nouvelles entrées', () => {
     expect(r.html).toContain('>https://exemple.fr/?a=1&amp;b=&quot;&gt;&lt;script&gt;</a>')
   })
 })
+
+const CONVOCATION = {
+  objet: 'Convocation à la formation Excel',
+  titre: 'Votre convocation à la formation Excel',
+  paragraphes: [
+    'Bonjour Claire,\nVoici le déroulé de votre formation.',
+    { intertitre: 'Séance 1 : mardi 12 janvier 2027' },
+    '9 h à 12 h 30\nSalle Vauban, 3 rue de la Gare, Rennes',
+    { intertitre: 'Vos contacts' },
+    'Formateur : Camille Martin\nRéférent handicap : Lou Bernard',
+  ],
+  listes: [
+    {
+      intertitre: 'Les documents',
+      liens: [{ libelle: 'Programme', url: 'https://exemple.fr/programme.pdf' }],
+    },
+  ],
+  pied: {
+    expediteur:
+      'Katalyx SAS\nDéclaration d’activité 53 35 12345 35\nSIRET 123 456 789 00012\n3 rue de la Gare, 35000 Rennes',
+    raison: 'Vous recevez cet e-mail parce que vous êtes inscrite à cette formation.',
+  },
+}
+
+describe('email : les intertitres du corps et le pied sur plusieurs lignes (#101)', () => {
+  const { html, texte } = email(CONVOCATION)
+
+  it('pose un intertitre du corps au dessin de celui des listes, à sa place dans le fil', () => {
+    const intertitres = balises(html, 'h2')
+    expect(intertitres).toHaveLength(3)
+    expect(new Set(intertitres).size).toBe(1)
+    const corps = visible(html)
+    const ordre = [
+      'Voici le déroulé',
+      'Séance 1 : mardi 12 janvier 2027',
+      'Salle Vauban',
+      'Vos contacts',
+      'Formateur : Camille Martin',
+      'Les documents',
+    ].map((t) => corps.indexOf(t))
+    expect(ordre.every((p) => p >= 0)).toBe(true)
+    expect(ordre).toEqual([...ordre].sort((a, b) => a - b))
+  })
+
+  it('colle l’intertitre à la partie qu’il nomme : sa ligne n’a pas d’écart', () => {
+    expect(html).toMatch(
+      /<td style="padding: 0"><h2[^>]*>Séance 1 : mardi 12 janvier 2027<\/h2><\/td>/,
+    )
+  })
+
+  it('écrit l’intertitre dans la version texte, en tête de sa partie', () => {
+    expect(texte).toContain(
+      'Séance 1 : mardi 12 janvier 2027\n9 h à 12 h 30\nSalle Vauban, 3 rue de la Gare, Rennes',
+    )
+    expect(texte).toContain('\n\nVos contacts\nFormateur : Camille Martin')
+    // Un intertitre sans partie qui le suit reste un bloc à lui.
+    const seul = email({ ...CONVOCATION, paragraphes: ['Bonjour.', { intertitre: 'Fin' }] })
+    expect(seul.texte).toContain('Bonjour.\n\nFin\n\n')
+  })
+
+  it('échappe l’intertitre', () => {
+    const r = email({ ...CONVOCATION, paragraphes: [{ intertitre: '<b>Séance</b>' }] })
+    expect(r.html).toContain('&lt;b&gt;Séance&lt;/b&gt;')
+  })
+
+  it('garde les retours à la ligne du pied, dans le HTML comme dans le texte', () => {
+    expect(html).toContain(
+      'Katalyx SAS<br>Déclaration d’activité 53 35 12345 35<br>SIRET 123 456 789 00012<br>3 rue de la Gare, 35000 Rennes<br>Vous recevez',
+    )
+    expect(texte).toContain('--\nKatalyx SAS\nDéclaration d’activité 53 35 12345 35\nSIRET')
+  })
+})
