@@ -27,6 +27,7 @@ const COMPOSANTS_P1 = [
   'Menu',
   'Tooltip',
   'Tabs',
+  'TabLinks',
   'SegmentedControl',
   'StatusCounters',
   'Table',

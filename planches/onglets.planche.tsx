@@ -1,4 +1,4 @@
-import { Tabs } from '../packages/design/src/react/index.ts'
+import { TabLinks, Tabs } from '../packages/design/src/react/index.ts'
 import { Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
 
@@ -44,6 +44,21 @@ function Rendu() {
           </div>
         </Rangee>
       ))}
+      <Rangee
+        titre="Onglets à adresses"
+        note="des liens, au même dessin : la vue courante porte aria-current, la page rend sa vue"
+      >
+        <TabLinks
+          label="Vues de la session"
+          className="max-w-[480px]"
+          links={[
+            { label: 'Informations', href: '#infos' },
+            { label: 'Séances (4)', href: '#seances', current: true },
+            { label: 'Stagiaires', href: '#stagiaires' },
+            { label: 'Documents', href: '#documents' },
+          ]}
+        />
+      </Rangee>
     </Rangees>
   )
 }

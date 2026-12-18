@@ -3,7 +3,7 @@ import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { descriptionDe, violationsAxe } from './essai.tsx'
-import { SegmentedControl, StatusCounters, Tabs } from './index.ts'
+import { type LinkProps, SegmentedControl, StatusCounters, TabLinks, Tabs } from './index.ts'
 
 function OngletsDuLead() {
   const [onglet, setOnglet] = useState('infos')
@@ -81,6 +81,74 @@ describe('Onglets', () => {
 
   it('n’a aucune violation axe', async () => {
     render(<OngletsDuLead />)
+    expect(await violationsAxe()).toEqual([])
+  })
+})
+
+const VUES = [
+  { label: 'Informations', href: '/sessions/12?tab=infos' },
+  { label: 'Séances', href: '/sessions/12?tab=seances', current: true },
+  { label: 'Stagiaires', href: '/sessions/12?tab=stagiaires' },
+]
+
+describe('Onglets à adresses', () => {
+  it('sont des liens dans une navigation nommée, sans tablist ni panneau (#99)', () => {
+    render(<TabLinks label="Vues de la session" links={VUES} />)
+    const navigation = screen.getByRole('navigation', { name: 'Vues de la session' })
+    const liens = screen.getAllByRole('link')
+    expect(liens.map((l) => l.textContent)).toEqual(['Informations', 'Séances', 'Stagiaires'])
+    expect(liens.every((l) => navigation.contains(l))).toBe(true)
+    expect(liens[0]?.getAttribute('href')).toBe('/sessions/12?tab=infos')
+    expect(screen.queryByRole('tablist')).toBeNull()
+    expect(screen.queryByRole('tab')).toBeNull()
+    expect(screen.queryByRole('tabpanel')).toBeNull()
+  })
+
+  it('marque la vue courante aria-current="page", soulignée à l’encre et en demi-grasse', () => {
+    render(<TabLinks label="Vues de la session" links={VUES} />)
+    const courant = screen.getByRole('link', { name: 'Séances' })
+    expect(courant.getAttribute('aria-current')).toBe('page')
+    expect(courant.className).toContain('border-b-texte')
+    expect(courant.className).toContain('font-demi-grasse')
+    const autre = screen.getByRole('link', { name: 'Stagiaires' })
+    expect(autre.hasAttribute('aria-current')).toBe(false)
+    expect(autre.className).toContain('text-texte-secondaire')
+    expect(courant.className).not.toMatch(/accent/)
+  })
+
+  it('a le dessin des Onglets : même rangée, même onglet', () => {
+    render(
+      <>
+        <OngletsDuLead />
+        <TabLinks label="Vues de la session" links={VUES} />
+      </>,
+    )
+    const liste = screen.getByRole('tablist')
+    const rangee = screen.getByRole('navigation').querySelector('ul')
+    expect(rangee?.className).toBe(liste.className)
+    const choisi = screen.getByRole('tab', { selected: true })
+    expect(choisi.className).toContain(screen.getByRole('link', { name: 'Séances' }).className)
+  })
+
+  it('chaque vue est un arrêt de Tab, sans flèches', async () => {
+    render(<TabLinks label="Vues de la session" links={VUES} />)
+    await userEvent.tab()
+    expect(document.activeElement?.textContent).toBe('Informations')
+    await userEvent.keyboard('{ArrowRight}')
+    expect(document.activeElement?.textContent).toBe('Informations')
+    await userEvent.tab()
+    expect(document.activeElement?.textContent).toBe('Séances')
+  })
+
+  it('rend chaque lien par le lien du framework', () => {
+    const lienDuRouteur = vi.fn((props: LinkProps) => <a data-routeur="" {...props} />)
+    render(<TabLinks label="Vues de la session" links={VUES} renderLink={lienDuRouteur} />)
+    expect(lienDuRouteur).toHaveBeenCalledTimes(3)
+    expect(screen.getAllByRole('link').every((l) => l.hasAttribute('data-routeur'))).toBe(true)
+  })
+
+  it('n’a aucune violation axe', async () => {
+    render(<TabLinks label="Vues de la session" links={VUES} />)
     expect(await violationsAxe()).toEqual([])
   })
 })

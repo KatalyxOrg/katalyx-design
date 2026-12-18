@@ -3,9 +3,30 @@
 // qui est choisi, au patron ARIA `tablist`. Un seul arrêt de Tab (l'onglet choisi) ; les flèches,
 // Début et Fin parcourent et choisissent en passant (activation automatique, la copie la plus
 // avancée des Supports). L'onglet choisi est souligné à l'encre, jamais à l'orange.
+//
+// Les Onglets à adresses (`TabLinks`, #99) ont le même dessin, mais chaque vue est une page : des
+// liens dans une `<nav>` nommée, la vue courante marquée `aria-current="page"` par l'appelant, et
+// aucun panneau, puisque la page rend sa vue.
 import { type ReactNode, useId } from 'react'
 import { cn, focusRing } from './cn.ts'
 import { flechesChoisissent, useValeur } from './fleches.ts'
+import { lienNatif, type RenderLink } from './lien.ts'
+
+/** La rangée d'onglets : le trait du bas est une ombre intérieure, peinte sous le soulignement. */
+const RANGEE =
+  'm-0 flex shrink-0 list-none gap-2 overflow-x-auto overflow-y-hidden p-0 [box-shadow:inset_0_-1px_0_var(--k-trait)]'
+
+/** Un onglet, choisi ou non ; l'anneau se trace en dedans, la rangée défilant le couperait. */
+const onglet = (choisi: boolean) =>
+  cn(
+    'inline-flex h-controle cursor-pointer items-center whitespace-nowrap rounded-t-k border-0 border-b-2 border-solid bg-transparent px-2',
+    'font-texte text-corps leading-corps no-underline',
+    choisi
+      ? 'border-b-texte font-demi-grasse text-texte'
+      : 'border-b-transparent font-normale text-texte-secondaire hover:text-texte',
+    focusRing,
+    'focus-visible:-outline-offset-2',
+  )
 
 export interface TabItem {
   value: string
@@ -40,9 +61,8 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
         role="tablist"
         aria-label={label}
         // `shrink-0` : la liste garde sa hauteur. `overflow-y-hidden` : `overflow-x-auto` seul rend
-        // aussi l'axe vertical défilant. Le trait du bas est une ombre intérieure, peinte sous le
-        // soulignement de l'onglet choisi : rien ne déborde de la liste.
-        className="flex shrink-0 gap-2 overflow-x-auto overflow-y-hidden [box-shadow:inset_0_-1px_0_var(--k-trait)]"
+        // aussi l'axe vertical défilant. Rien ne déborde de la liste.
+        className={RANGEE}
       >
         {items.map((item, index) => {
           const selectionne = item.value === choisi
@@ -63,17 +83,7 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
                 (i) => choisir(items[i]?.value ?? choisi),
                 '[role="tab"]',
               )}
-              className={cn(
-                'inline-flex h-controle cursor-pointer items-center whitespace-nowrap rounded-t-k border-0 border-b-2 border-solid bg-transparent px-2',
-                'font-texte text-corps leading-corps',
-                'disabled:cursor-not-allowed disabled:opacity-50',
-                selectionne
-                  ? 'border-b-texte font-demi-grasse text-texte'
-                  : 'border-b-transparent font-normale text-texte-secondaire hover:text-texte',
-                // L'anneau se trace en dedans : la liste défile, et couperait un anneau au-dehors.
-                focusRing,
-                'focus-visible:-outline-offset-2',
-              )}
+              className={cn(onglet(selectionne), 'disabled:cursor-not-allowed disabled:opacity-50')}
             >
               {item.label}
             </button>
@@ -92,5 +102,43 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
         </div>
       )}
     </div>
+  )
+}
+
+export interface TabLink {
+  /** Un nom court : « Séances », « Stagiaires ». */
+  label: string
+  href: string
+  /** La vue affichée par la page. */
+  current?: boolean
+}
+
+export interface TabLinksProps {
+  /** Le nom de la navigation, pour le lecteur d'écran : « Vues de la session ». */
+  label: string
+  links: TabLink[]
+  /** Le lien du framework ; un `<a>` par défaut. */
+  renderLink?: RenderLink
+  /** La mise en page seulement. */
+  className?: string
+}
+
+/** Les vues d'une fiche qui ont chacune leur adresse : des liens, au dessin des Onglets. */
+export function TabLinks({ label, links, renderLink = lienNatif, className }: TabLinksProps) {
+  return (
+    <nav aria-label={label} className={cn('flex flex-col', className)}>
+      <ul className={RANGEE}>
+        {links.map((lien) => (
+          <li key={lien.href} className="flex">
+            {renderLink({
+              href: lien.href,
+              'aria-current': lien.current ? 'page' : undefined,
+              className: onglet(Boolean(lien.current)),
+              children: lien.label,
+            })}
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

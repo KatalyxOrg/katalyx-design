@@ -17,6 +17,7 @@ import {
   Sidebar,
   Status,
   StatusCounters,
+  TabLinks,
   Table,
   type TableSort,
   Tabs,
@@ -335,6 +336,32 @@ function ExempleOnglets() {
         { value: 'histo', label: 'Historique', content: <p className="m-0">Trois appels.</p> },
         { value: 'notes', label: 'Notes', content: <p className="m-0">Aucune note.</p> },
       ]}
+    />
+  )
+}
+
+function ExempleOngletsAAdresses() {
+  // Les vues changent l'ancre de la page : la vue courante suit l'adresse, comme dans un Support.
+  const [vue, setVue] = useState('seances')
+  const VUES = [
+    { id: 'infos', label: 'Informations' },
+    { id: 'seances', label: 'Séances' },
+    { id: 'stagiaires', label: 'Stagiaires' },
+  ]
+  return (
+    <TabLinks
+      label="Vues de la session"
+      renderLink={({ href, ...props }) => (
+        <a
+          href={href}
+          {...props}
+          onClick={(e) => {
+            e.preventDefault()
+            setVue(href.slice(1))
+          }}
+        />
+      )}
+      links={VUES.map((v) => ({ label: v.label, href: `#${v.id}`, current: v.id === vue }))}
     />
   )
 }
@@ -769,6 +796,23 @@ export const COMPOSANTS: Composant[] = [
       },
       { geste: 'Droite.', attendu: '« Historique », onglet sélectionné, 2 sur 3.' },
       { geste: 'Tab.', attendu: 'Le panneau « Historique », et son contenu : « Trois appels ».' },
+    ],
+  },
+  {
+    id: 'onglets-a-adresses',
+    nom: 'Onglets à adresses',
+    Exemple: ExempleOngletsAAdresses,
+    etapes: [
+      {
+        geste: 'Tab jusqu’aux onglets.',
+        attendu:
+          'Navigation « Vues de la session » ; liste de 3 éléments ; « Informations », lien. Ni onglet ni liste d’onglets.',
+      },
+      { geste: 'Tab.', attendu: '« Séances », lien, page courante.' },
+      {
+        geste: 'Tab, puis Entrée.',
+        attendu: '« Stagiaires », lien ; après Entrée, il devient la page courante.',
+      },
     ],
   },
   {

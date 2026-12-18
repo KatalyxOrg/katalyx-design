@@ -29,7 +29,7 @@ La liste des Composants et des Modèles de la Déclinaison Produit, écrite à l
 | 3 | Composant | Confirmation | `ConfirmDialog` | react | P1 | action | `window.confirm` et les confirmations recodées. |
 | 4 | Composant | Menu | `Menu` | react | P1 | focus | `DropdownMenu` et les menus recodés ; porte aussi les filtres déroulants. Sur Base UI. |
 | 4 | Composant | Infobulle | `Tooltip` | react | P1 | — | Les `title` ; elle s'ouvre au focus comme au survol. Sur Base UI. |
-| 5 | Composant | Onglets | `Tabs` | react | P1 | — | La copie la plus avancée (flèches, Début et Fin) ; soulignement à l'encre. |
+| 5 | Composant | Onglets | `Tabs`, `TabLinks` | react | P1 | — | La copie la plus avancée (flèches, Début et Fin) ; soulignement à l'encre. Les Onglets à adresses (`TabLinks`), des liens au même dessin, remplacent les Boutons alignés de kstart (#99). |
 | 5 | Composant | Choix segmenté | `SegmentedControl` | react | P1 | sélection | La part bascule de `FilterBar` ; `radiogroup` aux flèches. |
 | 5 | Composant | Compteurs de statut | `StatusCounters` | react | P1 | sélection | La part statut de `FilterBar` et les barres de compteurs ; à la fois compteur et filtre. |
 | 5 | Composant | Table | `Table` | react | P1 | sélection | Tri par `<button>`, en-tête collant, chiffres tabulaires, ligne active à trait orange, ligne cliquable. |
