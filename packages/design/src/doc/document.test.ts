@@ -17,7 +17,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { rendreDocument } from './index.ts'
+import { lancerNavigateur, rendreDocument } from './index.ts'
 
 // Chrome est lancé à chaque rendu : les délais par défaut ne suffisent pas.
 const DELAI = 60_000
@@ -161,6 +161,36 @@ describe('rendreDocument', () => {
 
 const PAQUET = join(import.meta.dirname, '..', '..')
 
+describe('lancerNavigateur (#102)', () => {
+  it(
+    'lance le Chromium du paquet, qui imprime un autre PDF avec un pied numéroté',
+    async () => {
+      const navigateur = await lancerNavigateur()
+      try {
+        const page = await navigateur.newPage()
+        await page.setContent(
+          '<!doctype html><html lang="fr"><body><p>Feuille d’émargement</p><p style="break-before: page">Suite</p></body></html>',
+        )
+        const pdf = await page.pdf({
+          format: 'A4',
+          displayHeaderFooter: true,
+          headerTemplate: '<span></span>',
+          footerTemplate:
+            '<p style="font-size: 9px">Page <span class="pageNumber"></span> sur <span class="totalPages"></span></p>',
+          margin: { top: '20mm', bottom: '20mm' },
+        })
+        const texte = texteDuPdf(new Uint8Array(pdf))
+        expect(texte).toContain('Feuille d’émargement')
+        expect(texte).toContain('Page 1 sur 2')
+        expect(texte).toContain('Page 2 sur 2')
+      } finally {
+        await navigateur.close()
+      }
+    },
+    DELAI,
+  )
+})
+
 describe('@katalyx/design/doc, depuis le paquet empaqueté', () => {
   it(
     'pnpm pack livre l’export et ses types ; installé ailleurs, il rend un document',
@@ -202,18 +232,24 @@ describe('@katalyx/design/doc, depuis le paquet empaqueté', () => {
           )
         const types = readFileSync(join(installe, 'dist/doc/index.d.ts'), 'utf8')
         expect(types).toContain('rendreDocument')
+        expect(types).toContain('lancerNavigateur')
         expect(
           JSON.parse(readFileSync(join(installe, 'package.json'), 'utf8')).exports['./doc'],
         ).toEqual({ types: './dist/doc/index.d.ts', default: './dist/doc/index.js' })
 
         writeFileSync(
           join(support, 'rendre.mjs'),
-          `import { rendreDocument } from '@katalyx/design/doc'
+          `import { lancerNavigateur, rendreDocument } from '@katalyx/design/doc'
 const rendu = await rendreDocument({
   html: '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cahier</title></head><body><p>Juste.</p></body></html>',
   nom: 'cahier',
 })
-console.log(JSON.stringify({ ok: rendu.ok, etats: rendu.verifications.map((v) => v.etat), debut: rendu.ok ? Buffer.from(rendu.pdf.subarray(0, 5)).toString() : rendu.erreur }))
+const navigateur = await lancerNavigateur()
+const page = await navigateur.newPage()
+await page.setContent('<p>Attestation</p>')
+const autre = await page.pdf({ format: 'A4' })
+await navigateur.close()
+console.log(JSON.stringify({ ok: rendu.ok, etats: rendu.verifications.map((v) => v.etat), debut: rendu.ok ? Buffer.from(rendu.pdf.subarray(0, 5)).toString() : rendu.erreur, autre: Buffer.from(autre.subarray(0, 5)).toString() }))
 `,
         )
         const sortie = execFileSync(process.execPath, [join(support, 'rendre.mjs')], {
@@ -224,6 +260,7 @@ console.log(JSON.stringify({ ok: rendu.ok, etats: rendu.verifications.map((v) =>
           ok: true,
           etats: Array.from({ length: 13 }, () => 'ok'),
           debut: '%PDF-',
+          autre: '%PDF-',
         })
       } finally {
         rmSync(essai, { recursive: true, force: true })

@@ -28,11 +28,12 @@ import {
 import { tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { type Browser, type CDPSession, chromium, type Page } from 'playwright-core'
+import type { Browser, CDPSession, Page } from 'playwright-core'
 import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
 import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
+import { lancerNavigateur, NavigateurIntrouvable } from './navigateur.ts'
 import { verifierLaPage } from './page.ts'
 import {
   type Format,
@@ -102,14 +103,10 @@ const VIEWPORTS: Record<Format, { width: number; height: number }> = {
 
 async function lancerChrome(): Promise<Browser | string> {
   try {
-    return await chromium.launch()
+    return await lancerNavigateur()
   } catch (e) {
-    const message = e instanceof Error ? e.message : String(e)
-    if (!/Executable doesn't exist/i.test(message)) throw e
-    const { version } = JSON.parse(
-      readFileSync(fileURLToPath(import.meta.resolve('playwright-core/package.json')), 'utf8'),
-    ) as { version: string }
-    return `le Chromium de Playwright est introuvable : katalyx-doc imprime avec la version épinglée par le paquet. Installez-le : \`npx playwright-core@${version} install chromium-headless-shell\`.`
+    if (e instanceof NavigateurIntrouvable) return e.message
+    throw e
   }
 }
 

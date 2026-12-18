@@ -10,7 +10,7 @@ Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit
 - `@katalyx/design/email` : la fonction `email({ objet, titre, paragraphes, listes?, bouton?, liens?, signature?, pied, logo? })` (un paragraphe peut être un `{ intertitre }`, et le pied garde ses retours à la ligne), sans dépendance, qui renvoie le HTML (tableaux, toujours en clair, polices du système, un seul bouton orange, les autres actions en liens) et le texte d'un e-mail automatique ; le logo est servi par jsDelivr à la version du paquet, et `logo` remplace son URL ;
 - la commande `katalyx-design` : les garde-fous d'un Support (voir plus bas) ;
 - la commande `katalyx-doc <document.html> [--sortie <dossier>] [--corriger]` : rend un document Éditorial (un HTML autonome) en HTML livré et en PDF, après treize vérifications qui bloquent le rendu ; une présentation reçoit en plus des avertissements de densité et de rythme, qui ne le bloquent pas. Elle a besoin de poppler (`pdffonts`, `pdfinfo`) et du Chromium de Playwright (`npx playwright-core@<version> install chromium-headless-shell`, la version étant celle dont dépend le paquet).
-- `@katalyx/design/doc` : le même rendu appelé depuis un serveur, `rendreDocument({ html, nom, corriger? })`, qui renvoie le PDF en octets ou chaque faute avec son passage (voir plus bas). Mêmes besoins que la commande.
+- `@katalyx/design/doc` : le même rendu appelé depuis un serveur, `rendreDocument({ html, nom, corriger? })`, qui renvoie le PDF en octets ou chaque faute avec son passage (voir plus bas), et `lancerNavigateur()`, le même Chromium pour imprimer d'autres PDF. Mêmes besoins que la commande.
 - `doc/` : la feuille (`document.css`, `composants/k-*.css`) et le JavaScript d'interactivité (`interactivite.js`) des Composants Éditoriaux `k-`, que `katalyx-doc` injecte dans chaque document avec les logos posés par `<img data-k-logo="logo-blanc">` (ADR 0016). Un document n'a donc qu'à employer les classes `k-` décrites par les Fiches d'Éditorial.
 
 Tout est généré depuis la source des jetons du dépôt [KatalyxOrg/katalyx-design](https://github.com/KatalyxOrg/katalyx-design). Le code est sous licence MIT ; le nom et le logo Katalyx sont réservés (`TRADEMARKS.md`) ; les polices gardent leur licence OFL.
@@ -110,6 +110,29 @@ for (const v of rendu.verifications.filter((v) => v.etat === 'echec'))
 `corriger: true` pose d'abord dans le HTML reçu les espaces insécables qui manquent, comme `--corriger` ; `rendu.corrections` en donne le nombre. Le `passage` d'une faute manque quand elle tient au document entier (`lang`, une requête réseau, les polices ou le format du PDF) ; son `extrait` manque quand elle tient à l'élément seul (une image sans `alt`).
 
 Le rendu lance Chromium et poppler à chaque appel (une à quelques secondes) : il se fait dans une route ou une tâche du serveur, jamais dans le rendu d'une page.
+
+### Imprimer un autre PDF avec le même Chromium
+
+Un PDF qui n'est pas un document Éditorial (une feuille d'émargement, une attestation au texte imposé, un pied numéroté par Chromium) ne passe pas par `rendreDocument`. `lancerNavigateur()` lance le Chromium du paquet, celui de la version de Playwright qu'il épingle, de la même façon que `rendreDocument` ; il renvoie le `Browser` de Playwright, dont le type est réexporté. Le Support ne déclare pas `playwright-core` : une montée du paquet change les deux ensemble.
+
+```ts
+import { lancerNavigateur } from '@katalyx/design/doc'
+
+const navigateur = await lancerNavigateur()
+try {
+  const page = await navigateur.newPage()
+  await page.setContent(html)
+  const pdf = await page.pdf({
+    format: 'A4',
+    displayHeaderFooter: true,
+    footerTemplate: '<p style="font-size: 9px">Page <span class="pageNumber"></span> sur <span class="totalPages"></span></p>',
+  })
+} finally {
+  await navigateur.close()
+}
+```
+
+Sans Chromium installé, `lancerNavigateur` lève `NavigateurIntrouvable`, dont le message donne la commande d'installation. Aucune des treize vérifications ne passe sur ce PDF : il reste à la charge du Support.
 
 ### Dans une sortie `standalone` de Next
 

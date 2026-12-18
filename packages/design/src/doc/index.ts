@@ -2,11 +2,14 @@
 // serveur sur un HTML reçu en mémoire. Les mêmes treize vérifications que la commande, sans option
 // pour en désactiver une ; le PDF revient en octets, rien n'est écrit hors du dossier temporaire
 // propre à chaque appel. Chromium (celui de `playwright-core`) et poppler doivent être installés
-// sur la machine (README).
+// sur la machine (README). `lancerNavigateur` donne le même Chromium à un Support qui imprime
+// d'autres PDF que des documents Éditoriaux (#102).
 import { corrigerLesEspaces } from './corriger.ts'
 import { rendreEnMemoire } from './rendre.ts'
 import type { Faute, Verification } from './verifications.ts'
 
+export type { Browser } from 'playwright-core'
+export { lancerNavigateur, NavigateurIntrouvable } from './navigateur.ts'
 export type { Etat, Faute, Passage, Verification } from './verifications.ts'
 
 export interface DocumentARendre {
