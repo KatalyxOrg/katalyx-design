@@ -21,6 +21,7 @@ Le Logo est une **Signature** (ADR 0001) : il fait reconnaître Katalyx sur tout
 - **Règle** · Floor · relecture `logo-trop-petit` : le logotype fait au moins `dimension.logo-largeur-minimale` de large, le symbole `dimension.symbole-largeur-minimale`, à l'écran comme à l'impression (37 mm de large en A4).
 - **Règle** · Floor · relecture `logo-sans-zone` : la zone de protection reste libre.
 - **Règle** · Reflex · relecture : la version noire va sur un fond clair, la blanche sur l'aplat ou un fond sombre ; jamais sur un fond qui ne tient pas l'AA avec le texte du logo.
+- **Règle** · Reflex · relecture : sur un écran de Produit qui suit le thème, les deux versions sont posées avec `k-si-clair` et `k-si-sombre`, et la feuille montre celle du thème affiché.
 - **Règle** · Reflex · relecture : le X géant d'une couverture Éditoriale (le Temps fort, ADR 0004) est le symbole blanc, ton sur ton dans l'aplat d'encre : c'est la seule opacité permise, nommée par l'ADR 0004.
 
 ## Échelle ou valeurs
@@ -36,6 +37,22 @@ Le Logo est une **Signature** (ADR 0001) : il fait reconnaître Katalyx sur tout
 | `logos/logo-email.png` | rendu du logo noir sur le papier, 320 px de large | e-mails ([E-mails](e-mails.md)) |
 
 Les SVG du paquet préfixent leurs identifiants internes (`k-<nom>-`), pour qu'un logo et un symbole posés dans la même page ne se marchent pas dessus. Il n'y a pas de version monochrome : la charte la réserve à l'impression en une couleur, qu'aucun Support ne fait.
+
+### Selon le thème
+
+Sur un écran de Produit, le fond suit le thème : la préférence du système, le Choix du thème (`data-theme` sur `<html>`) ou un bloc au thème forcé. `produit.css` livre deux classes qui suivent exactement ces règles, le bloc le plus proche l'emportant, et l'impression en clair :
+
+| Classe | Montrée | Pour |
+|---|---|---|
+| `k-si-clair` | dans un thème clair, et à l'impression | `logo-noir.svg`, `symbole-noir.svg` |
+| `k-si-sombre` | dans un thème sombre | `logo-blanc.svg`, `symbole-blanc.svg` |
+
+```html
+<img class="k-si-clair" src="/logos/logo-noir.svg" alt="Katalyx" width="140">
+<img class="k-si-sombre" src="/logos/logo-blanc.svg" alt="Katalyx" width="140">
+```
+
+Le Support sert les fichiers du paquet (exports `@katalyx/design/logos/*`) à l'adresse de son choix ; la classe ne touche que l'affichage. L'image masquée est `display: none` : le lecteur d'écran n'entend qu'un « Katalyx ». La classe tient contre une classe de Tailwind (`block`, `hidden`) : pour placer le logo, envelopper les deux images. Éditorial n'a pas de thème sombre : la version y est choisie par le fond, sans classe.
 
 ### Les mesures
 
@@ -69,6 +86,8 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 - **À éviter** · Floor · relecture `logo-deforme` : redessiner le logotype en JSX, l'incliner ou le poser dans une boîte.
 - **À faire** · Floor · relecture `logo-sans-zone` : laisser la zone de protection libre autour du logo de couverture.
 - **À éviter** · Floor · relecture `logo-trop-petit` : réduire le logotype sous 140 px de large dans un pied de page.
+- **À faire** · Reflex · relecture : poser les deux versions avec `k-si-clair` et `k-si-sombre` sur un écran qui suit le thème.
+- **À éviter** · Reflex · relecture : recopier dans le Support les sélecteurs du thème (`prefers-color-scheme`, `data-theme`) pour choisir la version du logo.
 
 ## Jetons
 

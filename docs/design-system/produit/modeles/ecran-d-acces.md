@@ -15,7 +15,7 @@ Il vit hors de l'[Enveloppe](enveloppe.md) : la personne n'est pas encore connec
 
 ## Composition
 
-- Le nom ou le logo du Support, au-dessus (le logo Katalyx suit la Fondation Logo).
+- Le nom ou le logo du Support, au-dessus (le logo Katalyx suit la Fondation Logo : ses deux versions posées avec `k-si-clair` et `k-si-sombre`, pour suivre le Choix du thème).
 - Une [Carte](../composants/carte.md) `section`, nommée par son titre `h1`.
 - Des [Champs](../composants/champ.md), au plus trois ou quatre, chacun avec son libellé et son `autocomplete`.
 - Un [Bouton](../composants/bouton.md) principal, sur toute la largeur de la Carte, qui reprend le titre (« Se connecter »).
