@@ -91,6 +91,38 @@ describe('Choix multiple', () => {
     expect(changer).toHaveBeenLastCalledWith(['excel'])
   })
 
+  it('non contrôlé : la réinitialisation du formulaire revient à defaultValue, sans état périmé', async () => {
+    const changer = vi.fn()
+    let envoye: string[] = []
+    render(
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          envoye = new FormData(e.currentTarget).getAll('outils') as string[]
+        }}
+      >
+        <CheckboxGroup
+          label="Outils"
+          name="outils"
+          options={OUTILS}
+          defaultValue={['excel']}
+          onValueChange={changer}
+        />
+        <button type="reset">Effacer</button>
+        <button type="submit">Envoyer</button>
+      </form>,
+    )
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Word' }))
+    expect(cochees()).toEqual(['excel', 'word'])
+    await userEvent.click(screen.getByRole('button', { name: 'Effacer' }))
+    expect(cochees()).toEqual(['excel'])
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Excel' }))
+    expect(cochees()).toEqual([])
+    expect(changer).toHaveBeenLastCalledWith([])
+    await userEvent.click(screen.getByRole('button', { name: 'Envoyer' }))
+    expect(envoye).toEqual([])
+  })
+
   it('contrôlé : suit value, et ne bouge pas sans mise à jour', async () => {
     const changer = vi.fn()
     function Controle() {

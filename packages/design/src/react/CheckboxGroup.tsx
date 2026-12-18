@@ -4,11 +4,10 @@
 // unique : l'aide et l'erreur de la question sont reliées au `<fieldset>`, chaque case porte
 // `aria-invalid` en erreur, et l'aide d'une option est reliée à sa case. Les cases partagent un
 // `name` : le formulaire envoie une valeur par case cochée.
-import type { Ref } from 'react'
+import type { ChangeEvent, Ref } from 'react'
 import { Checkbox } from './Checkbox.tsx'
 import { cn } from './cn.ts'
 import { AideEtErreur, type FieldOwnProps, LIBELLE, useField } from './Field.tsx'
-import { useValeur } from './fleches.ts'
 
 export interface CheckboxOption {
   value: string
@@ -55,13 +54,18 @@ export function CheckboxGroup({
 }: CheckboxGroupProps) {
   const groupe = useField(id, { label, hint, error })
   const nom = name ?? `${groupe.id}-choix`
-  const [cochees, cocher] = useValeur(value, defaultValue, onValueChange)
-  const basculer = (valeur: string, coche: boolean) => {
-    const suivantes = new Set(cochees)
-    if (coche) suivantes.add(valeur)
-    else suivantes.delete(valeur)
-    // L'ordre des options, pas celui des clics : la valeur rendue ne dépend que de ce qui est coché.
-    cocher(options.map((o) => o.value).filter((v) => suivantes.has(v)))
+  const controle = value !== undefined
+  // Non contrôlé, le navigateur tient les cases (`defaultChecked`) : la réinitialisation du
+  // formulaire les ramène à `defaultValue` sans état React périmé. Dans les deux cas, la valeur
+  // rendue est lue dans les cases du groupe, dans l'ordre des options, jamais dans celui des clics.
+  const basculer = (e: ChangeEvent<HTMLInputElement>) => {
+    const groupe = e.currentTarget.closest('fieldset')
+    const cochees = new Set(
+      [...(groupe?.querySelectorAll<HTMLInputElement>(`input[name="${CSS.escape(nom)}"]`) ?? [])]
+        .filter((c) => c.checked)
+        .map((c) => c.value),
+    )
+    onValueChange?.(options.map((o) => o.value).filter((v) => cochees.has(v)))
   }
   return (
     <fieldset
@@ -89,8 +93,10 @@ export function CheckboxGroup({
               hint={option.hint}
               name={nom}
               value={option.value}
-              checked={cochees.includes(option.value)}
-              onChange={(e) => basculer(option.value, e.target.checked)}
+              {...(controle
+                ? { checked: value.includes(option.value) }
+                : { defaultChecked: defaultValue.includes(option.value) })}
+              onChange={basculer}
               disabled={disabled || option.disabled}
               aria-invalid={error ? true : undefined}
               className="min-w-0"

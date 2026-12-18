@@ -49,7 +49,7 @@ La bascule de `horizontal` dépend de la largeur du conteneur, jamais de celle d
 ## Comportement
 
 - Chaque case est un arrêt de Tab, dans l'ordre des options ; une case désactivée est sautée. Espace coche et décoche, un clic sur le libellé aussi.
-- Contrôlé (`value`, `onValueChange`) ou non (`defaultValue`) ; `onValueChange` reçoit les valeurs cochées dans l'ordre des options, jamais dans l'ordre des clics.
+- Contrôlé (`value`, `onValueChange`) ou non (`defaultValue`, tenu par le navigateur : la réinitialisation du formulaire y revient) ; `onValueChange` reçoit les valeurs cochées dans l'ordre des options, jamais dans l'ordre des clics.
 - Dans un formulaire, chaque case cochée envoie sa valeur sous `name` ; sans `name`, un nom tiré de `useId` tient le groupe.
 - Le message d'erreur est dit une fois, sous la légende : une case n'en porte pas à elle.
 
@@ -123,7 +123,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `hint` | `string` | — | l'aide de la question, reliée |
 | `error` | `string` | — | l'erreur de la question, reliée, qui pose `aria-invalid` sur chaque case |
 | `value`, `onValueChange` | `string[]`, `(value) => void` | — | les valeurs cochées, tenues par l'appelant |
-| `defaultValue` | `string[]` | `[]` | les valeurs cochées au départ, tenues par le Composant |
+| `defaultValue` | `string[]` | `[]` | les valeurs cochées au départ, tenues par le navigateur |
 | `name` | `string` | tiré de `useId` | le nom envoyé avec le formulaire |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | la disposition des options |
 | `disabled` | `boolean` | `false` | désactive tout le groupe |
