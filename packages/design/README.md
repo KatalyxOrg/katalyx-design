@@ -2,7 +2,7 @@
 
 Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit. Ce paquet livre ce qui en sort :
 
-- `@katalyx/design/produit.css` : les variables `--k-*` de Produit, en clair puis en sombre (attribut `data-theme="sombre"` sur `<html>`, ou réglage du système en l'absence d'attribut), avec les polices, et les classes `k-si-clair` et `k-si-sombre`, qui montrent la version du logo du thème affiché (Fondation Logo) ;
+- `@katalyx/design/produit.css` : les variables `--k-*` de Produit, en clair puis en sombre (attribut `data-theme="sombre"` sur `<html>`, ou réglage du système en l'absence d'attribut), avec les polices, et les classes `si-clair` et `si-sombre`, qui montrent la version du logo du thème affiché (Fondation Logo) ;
 - `@katalyx/design/tailwind.css` : la feuille d'un Support Produit, seule à importer : elle porte Tailwind v4, `produit.css` et le pont ;
 - `@katalyx/design/editorial.css` : la feuille autonome des documents Éditoriaux ;
 - `@katalyx/design/react` : les Composants de Produit, publiés par rang d'inventaire (les 29 Composants P1 de l'inventaire, du Bouton à la Carte, et la mécanique du Choix du thème : `themeFromCookies`, `themeAttributes`, `THEME_SCRIPT`). Ils demandent `react`, `react-dom`, `lucide-react` et `sonner` (pour l'Annonce, dont `toast` est réexporté) ; leur style est en classes Tailwind, que la ligne `@source` de `tailwind.css` fait générer. `className` ne sert qu'à la mise en page, les variantes passent par les props, et un lien passe par `render` (`<Button render={<Link href="/leads" />}>`) ;

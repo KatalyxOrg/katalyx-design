@@ -208,11 +208,11 @@
   }
 }
 
-.k-si-clair {
+.si-clair {
   display: var(--k-si-clair);
 }
 
-.k-si-sombre {
+.si-sombre {
   display: var(--k-si-sombre);
 }
 

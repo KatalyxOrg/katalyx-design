@@ -150,11 +150,11 @@ const BASE = [
 const SI_CLAIR = ['--k-si-sombre: none;', '--k-si-clair: initial;']
 const SI_SOMBRE = ['--k-si-clair: none;', '--k-si-sombre: initial;']
 const SELON_LE_THEME = [
-  '.k-si-clair {',
+  '.si-clair {',
   '  display: var(--k-si-clair);',
   '}',
   '',
-  '.k-si-sombre {',
+  '.si-sombre {',
   '  display: var(--k-si-sombre);',
   '}',
 ].join('\n')

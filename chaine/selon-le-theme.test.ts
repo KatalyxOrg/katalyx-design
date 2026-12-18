@@ -1,4 +1,4 @@
-// Les versions du logo selon le thème (#100) : `k-si-clair` et `k-si-sombre` de `produit.css`,
+// Les versions du logo selon le thème (#100) : `si-clair` et `si-sombre` de `produit.css`,
 // jugées dans Chromium sur la feuille livrée, pour chaque façon dont Produit choisit son thème :
 // préférence du système, `data-theme` sur `<html>`, bloc au thème forcé, impression.
 import { readFileSync } from 'node:fs'
@@ -39,7 +39,7 @@ async function visibles(
   }
 }
 
-const LOGOS = '<img class="k-si-clair" alt="noir"><img class="k-si-sombre" alt="blanc">'
+const LOGOS = '<img class="si-clair" alt="noir"><img class="si-sombre" alt="blanc">'
 
 describe('le logo selon le thème (#100)', () => {
   it('suit la préférence du système quand aucun thème n’est choisi', async () => {
@@ -83,7 +83,7 @@ describe('le logo selon le thème (#100)', () => {
   })
 
   it('une classe de Tailwind, dans sa couche, ne rouvre pas la version de l’autre thème', async () => {
-    const corps = `<style>@layer utilities { .block { display: block } }</style><img class="k-si-clair block" alt="noir"><img class="k-si-sombre block" alt="blanc">`
+    const corps = `<style>@layer utilities { .block { display: block } }</style><img class="si-clair block" alt="noir"><img class="si-sombre block" alt="blanc">`
     expect(await visibles(' data-theme="sombre"', corps, { colorScheme: 'light' })).toEqual([
       'blanc',
     ])
@@ -94,7 +94,7 @@ describe('le logo selon le thème (#100)', () => {
     await page.setContent(
       `<!doctype html><html lang="fr" data-theme="clair"><head><style>${FEUILLE}</style></head><body>${LOGOS}<div style="display:flex">${LOGOS}</div></body></html>`,
     )
-    const affichages = await page.$$eval('img.k-si-clair', (images) =>
+    const affichages = await page.$$eval('img.si-clair', (images) =>
       images.map((i) => getComputedStyle(i).display),
     )
     await page.close()
