@@ -31,9 +31,22 @@ export function Checkbox({
   id,
   className,
   ref,
+  'aria-describedby': decritParAppelant,
+  'aria-invalid': invalideParAppelant,
   ...props
 }: CheckboxProps) {
   const champ = useField(id, { label, hint, error })
+  // Une case posée dans une question à plusieurs contrôles (#105) : l'aide et l'erreur de la
+  // question, passées par l'appelant, s'ajoutent aux siennes au lieu d'être écrasées.
+  const decrit =
+    [decritParAppelant, champ.aria['aria-describedby']].filter(Boolean).join(' ') || undefined
+  const invalide =
+    champ.aria['aria-invalid'] ??
+    (invalideParAppelant === undefined ||
+    invalideParAppelant === false ||
+    invalideParAppelant === 'false'
+      ? undefined
+      : invalideParAppelant)
   const interne = useRef<HTMLInputElement | null>(null)
   useEffect(() => {
     if (interne.current) interne.current.indeterminate = indeterminate
@@ -49,7 +62,8 @@ export function Checkbox({
         <span className="relative inline-flex size-cible shrink-0 items-center justify-center">
           <input
             {...props}
-            {...champ.aria}
+            aria-describedby={decrit}
+            aria-invalid={invalide}
             ref={relier}
             id={champ.id}
             type="checkbox"
@@ -62,7 +76,7 @@ export function Checkbox({
               'peer-checked:border-accent peer-checked:bg-accent peer-indeterminate:border-accent peer-indeterminate:bg-accent',
               'peer-focus-visible:outline-solid peer-focus-visible:outline-(length:--k-focus-epaisseur) peer-focus-visible:outline-offset-(--k-focus-decalage) peer-focus-visible:outline-focus',
               'peer-disabled:opacity-50',
-              error && 'border-erreur',
+              invalide && 'border-erreur',
             )}
           />
           <Check

@@ -5,7 +5,7 @@ statut: Prête
 resume: Une question à une seule réponse dans un formulaire, des boutons radio natifs sous une légende, avec l'aide et l'erreur reliées.
 plateformes: [react]
 orange: sélection
-lies: [Checkbox, SegmentedControl, Select]
+lies: [Checkbox, CheckboxGroup, SegmentedControl, Select]
 ---
 
 # Choix unique
@@ -14,10 +14,10 @@ lies: [Checkbox, SegmentedControl, Select]
 
 Le Choix unique pose une question à une seule réponse dans un formulaire : un niveau (« Découverte », « Pratique », « Maîtrise »), un format de session, une réponse d'un questionnaire public. Il remplace les boutons radio bruts. Toutes les options restent visibles, et chacune peut porter une aide.
 
-- Une grille d'évaluation (une ligne par compétence, une échelle de niveaux) assemble un Choix unique par ligne, dans le Support : la grille n'est pas un Composant.
+- Une grille d'évaluation (une ligne par compétence, une échelle de niveaux) assemble un Choix unique par ligne, dans le `<fieldset>` de la question posé par le Support : la grille n'est pas un Composant. Chaque ligne reçoit l'aide et l'erreur de la question par `aria-describedby`, et `invalid` la marque invalide sans répéter le message.
 - Un choix qui prend effet tout de suite, entre deux et cinq mots courts : le [Choix segmenté](choix-segmente.md).
 - Plus de sept options, ou une liste qui dépend des données : la [Liste de choix](liste-de-choix.md).
-- Plusieurs réponses possibles : une [Case à cocher](case-a-cocher.md) par option.
+- Plusieurs réponses possibles : le [Choix multiple](choix-multiple.md).
 
 ## Anatomie
 
@@ -45,7 +45,7 @@ La bascule de `horizontal` dépend de la largeur du conteneur, jamais de celle d
 | Non coché | rond `surface`, contour `trait-controle` |
 | Coché | rond `accent`, point `sur-accent` |
 | Focus | anneau `focus` autour du rond, instantané |
-| Erreur | contour `erreur` des ronds non cochés, message sous la légende, `aria-invalid` sur chaque radio |
+| Erreur | contour `erreur` des ronds non cochés, message sous la légende, `aria-invalid` sur chaque radio ; par `invalid`, les mêmes sans message |
 | Désactivé | opacité 50 % de l'option (tout le groupe par `disabled`, ou une option) |
 
 ## Comportement
@@ -65,7 +65,7 @@ La bascule de `horizontal` dépend de la largeur du conteneur, jamais de celle d
 ## Accessibilité
 
 - Rôle `group` natif du `<fieldset>`, nommé par sa `<legend>` ; l'aide et l'erreur du groupe sont reliées au `<fieldset>` par `aria-describedby`.
-- Chaque option est un `radio` natif, nommé par son libellé ; son aide lui est reliée par `aria-describedby`. En erreur, chaque radio porte `aria-invalid`.
+- Chaque option est un `radio` natif, nommé par son libellé ; son aide lui est reliée par `aria-describedby`, après l'aide et l'erreur de la question passées par `aria-describedby`. En erreur ou `invalid`, chaque radio porte `aria-invalid`.
 - Les ids viennent de `useId` : deux groupes homonymes restent distincts.
 - La cible fait 24 px de haut sur toute la ligne de l'option, et 24 × 24 px au radio (WCAG 2.5.8) ; le rond tient 3:1 par son contour (WCAG 1.4.11) ; le point à l'encre tient 5,1:1 sur l'orange.
 - L'option cochée se lit par le point, pas par l'orange seul (WCAG 1.4.1).
@@ -126,6 +126,8 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `options` | `{ value, label, hint?, disabled? }[]` | exigé | les options |
 | `hint` | `string` | — | l'aide du groupe, reliée |
 | `error` | `string` | — | l'erreur du groupe, reliée, qui pose `aria-invalid` |
+| `invalid` | `boolean` | `false` | invalide sans message : l'erreur est dite par la question qui porte le groupe |
+| `aria-describedby` | `string` | — | les ids de l'aide et de l'erreur de la question, reliés à chaque radio |
 | `value`, `onValueChange` | `string`, `(value) => void` | — | le choix, tenu par l'appelant |
 | `defaultValue` | `string` | aucun | le choix au départ, tenu par le navigateur |
 | `name` | `string` | tiré de `useId` | le nom envoyé avec le formulaire |

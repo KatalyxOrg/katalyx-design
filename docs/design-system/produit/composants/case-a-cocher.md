@@ -5,7 +5,7 @@ statut: Prête
 resume: Un oui ou non, ou une sélection dans une liste, avec son libellé, son aide et son erreur reliés.
 plateformes: [react]
 orange: sélection
-lies: [TextField, Menu]
+lies: [TextField, Menu, CheckboxGroup]
 ---
 
 # Case à cocher
@@ -17,6 +17,7 @@ La Case à cocher dit oui ou non à une option (« Recevoir le compte rendu »),
 - Un réglage qui prend effet tout de suite attend l'Interrupteur (P2).
 - Un choix exclusif entre deux à quatre options prend le Choix segmenté (rang 5) ou le [Choix unique](choix-unique.md).
 - Une sélection partielle (« Tout sélectionner » quand une partie l'est) prend l'état indéterminé.
+- Une question à plusieurs réponses prend le [Choix multiple](choix-multiple.md), qui pose les cases sous une légende.
 
 ## Anatomie
 
@@ -59,6 +60,7 @@ La Case à cocher dit oui ou non à une option (« Recevoir le compte rendu »),
 ## Accessibilité
 
 - Rôle `checkbox` natif, nommé par son libellé ; `aria-checked="mixed"` vient de `indeterminate` ; aide et erreur par `aria-describedby`.
+- Posée dans une question à plusieurs contrôles, la case garde le `aria-describedby` et le `aria-invalid` de l'appelant : les ids de l'aide et de l'erreur de la question passent avant les siens, et `aria-invalid` la marque invalide sans message à elle.
 - L'`id` vient de `useId` : deux cases homonymes restent distinctes.
 - La cible fait 24 × 24 px, la case visible 16 px (WCAG 2.5.8) ; le contour tient 3:1 (WCAG 1.4.11) ; la coche à l'encre tient 5,1:1 sur l'orange.
 
@@ -110,4 +112,4 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 | `className` | `string` | — | la mise en page du bloc |
 | `ref` | `Ref<HTMLInputElement>` | — | l'`<input>` |
 
-Les autres attributs d'`<input>` passent à la case, sauf `type`.
+Les autres attributs d'`<input>` passent à la case, sauf `type` ; `aria-describedby` s'ajoute à son aide et à son erreur au lieu de les remplacer.

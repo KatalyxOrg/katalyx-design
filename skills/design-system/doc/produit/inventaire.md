@@ -21,6 +21,7 @@ La liste des Composants et des Modèles de la Déclinaison Produit, écrite à l
 | 1 | Composant | Liste de choix | `Select` | react | P1 | focus | `<select>` natif ; l'API du Champ ; les `<select>` bruts des filtres. |
 | 1 | Composant | Case à cocher | `Checkbox` | react | P1 | sélection | `Checkbox` ; id par `useId`, aide et erreur reliées. |
 | 1 | Composant | Choix unique | `RadioGroup` | react | P1 | sélection | Les boutons radio bruts ; radios natifs dans un `fieldset`, légende obligatoire, aide et erreur reliées. Passé de P2 à P1 pour kstart, publié par la `1.1.0`. |
+| 1 | Composant | Choix multiple | `CheckboxGroup` | react | P1 | sélection | Les cases à cocher posées à la suite sous un titre ; légende obligatoire, aide et erreur reliées au groupe, `aria-invalid` sur chaque case. Ajouté pour kstart (#105). |
 | 2 | Composant | Statut | `Status` | react | P1 | — | La part statut de `Badge`, les badges de statut et les pastilles rondes. Plus d'orange en statut. |
 | 2 | Composant | Étiquette | `Tag` | react | P1 | — | La part neutre de `Badge`. |
 | 3 | Composant | Fenêtre | `Dialog` | react | P1 | — | Corrige `close()`, le focus initial et son retour, l'écouteur `cancel`, `aria-describedby` ; bouton Fermer par défaut. `DialogTrigger` et `DialogClose` disparaissent. |

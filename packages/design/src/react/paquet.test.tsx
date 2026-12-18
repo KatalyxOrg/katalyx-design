@@ -18,6 +18,7 @@ const COMPOSANTS_P1 = [
   'Select',
   'Checkbox',
   'RadioGroup',
+  'CheckboxGroup',
   'Status',
   'Tag',
   'Dialog',

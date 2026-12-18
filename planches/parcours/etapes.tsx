@@ -4,6 +4,7 @@
 import {
   Button,
   Checkbox,
+  CheckboxGroup,
   ConfirmDialog,
   Dialog,
   Menu,
@@ -163,6 +164,40 @@ function ExempleChoixUnique() {
           { value: 'pratique', label: 'Pratique' },
           { value: 'maitrise', label: 'Maîtrise', disabled: true },
           { value: 'expertise', label: 'Expertise' },
+        ]}
+      />
+      <Button type="submit">Valider</Button>
+    </form>
+  )
+}
+
+function ExempleChoixMultiple() {
+  const [outils, setOutils] = useState<string[]>([])
+  const [envoye, setEnvoye] = useState(false)
+  return (
+    <form
+      className="flex flex-col items-start gap-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        setEnvoye(true)
+      }}
+    >
+      <CheckboxGroup
+        label="Les outils que vous employez"
+        name="outils"
+        hint="Plusieurs réponses possibles."
+        value={outils}
+        onValueChange={setOutils}
+        error={
+          envoye && outils.length === 0
+            ? 'Aucun outil choisi : cochez ceux que vous employez.'
+            : undefined
+        }
+        options={[
+          { value: 'excel', label: 'Excel', hint: 'Les tableaux croisés compris.' },
+          { value: 'word', label: 'Word' },
+          { value: 'access', label: 'Access', disabled: true },
+          { value: 'powerbi', label: 'Power BI' },
         ]}
       />
       <Button type="submit">Valider</Button>
@@ -591,6 +626,31 @@ export const COMPOSANTS: Composant[] = [
         geste: 'Tab.',
         attendu:
           'Le focus sort du groupe, sans passer par les autres options : « Valider, bouton ».',
+      },
+    ],
+  },
+  {
+    id: 'choix-multiple',
+    nom: 'Choix multiple',
+    Exemple: ExempleChoixMultiple,
+    etapes: [
+      {
+        geste: 'Tab jusqu’à « Valider », Entrée, puis Maj+Tab pour revenir dans le groupe.',
+        attendu:
+          'Le groupe « Les outils que vous employez », son aide « Plusieurs réponses possibles » et l’erreur « Aucun outil choisi… », puis « Power BI », case à cocher, non cochée, non valide.',
+      },
+      {
+        geste: 'Espace.',
+        attendu: '« Power BI », coché. L’erreur disparaît : la case n’est plus dite non valide.',
+      },
+      {
+        geste: 'Maj+Tab.',
+        attendu: '« Word », case à cocher, non cochée : le focus saute « Access », désactivée.',
+      },
+      {
+        geste: 'Maj+Tab.',
+        attendu:
+          '« Excel », case à cocher, non cochée, puis son aide « Les tableaux croisés compris ».',
       },
     ],
   },

@@ -27,6 +27,16 @@ export interface RadioGroupProps extends Omit<FieldOwnProps, 'hideLabel'> {
   orientation?: 'vertical' | 'horizontal'
   required?: boolean
   disabled?: boolean
+  /**
+   * Une ligne d'une grille, dans la question qui la porte (#105) : les ids de l'aide et de l'erreur
+   * de la question, reliés à chaque radio en plus de l'aide de son option.
+   */
+  'aria-describedby'?: string
+  /**
+   * Invalide sans message : l'erreur est dite une fois pour toute la question qui porte le groupe.
+   * `error` rend aussi le groupe invalide, avec son message.
+   */
+  invalid?: boolean
   /** L'id du `<fieldset>`. */
   id?: string
   /** La mise en page seulement. */
@@ -49,11 +59,14 @@ export function RadioGroup({
   orientation = 'vertical',
   required,
   disabled,
+  'aria-describedby': decritParAppelant,
+  invalid = false,
   id,
   className,
   ref,
 }: RadioGroupProps) {
   const groupe = useField(id, { label, hint, error })
+  const invalide = Boolean(error) || invalid
   const nom = name ?? `${groupe.id}-choix`
   const controle = value !== undefined
   const choisir = (e: ChangeEvent<HTMLInputElement>) => {
@@ -102,8 +115,11 @@ export function RadioGroup({
                         ? { checked: option.value === value }
                         : { defaultChecked: option.value === defaultValue })}
                       onChange={choisir}
-                      aria-describedby={option.hint ? idAide : undefined}
-                      aria-invalid={error ? true : undefined}
+                      aria-describedby={
+                        [decritParAppelant, option.hint && idAide].filter(Boolean).join(' ') ||
+                        undefined
+                      }
+                      aria-invalid={invalide || undefined}
                       className="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-not-allowed"
                     />
                     <span
@@ -112,7 +128,7 @@ export function RadioGroup({
                         'pointer-events-none size-4 rounded-full border border-solid border-trait-controle bg-surface',
                         'peer-checked:border-accent peer-checked:bg-accent',
                         'peer-focus-visible:outline-solid peer-focus-visible:outline-(length:--k-focus-epaisseur) peer-focus-visible:outline-offset-(--k-focus-decalage) peer-focus-visible:outline-focus',
-                        error && 'border-erreur',
+                        invalide && 'border-erreur',
                       )}
                     />
                     <span
