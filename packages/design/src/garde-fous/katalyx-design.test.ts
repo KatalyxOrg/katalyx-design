@@ -611,6 +611,12 @@ describe('katalyx-design verifier : les fonctions de texte', () => {
     const r = lancer(racine, ['verifier'])
     expect(r.code).toBe(1)
     expect(r.sortie).toContain('« t » est à la fois une fonction de texte et de citation')
+    // init ne réécrit pas à vide une configuration qu'il ne sait pas lire.
+    const avant = readFileSync(join(racine, 'katalyx-design.json'), 'utf8')
+    const init = lancer(racine, ['init', '--declinaison', 'produit'])
+    expect(init.code).toBe(1)
+    expect(init.sortie).toContain('« t » est à la fois une fonction de texte et de citation')
+    expect(readFileSync(join(racine, 'katalyx-design.json'), 'utf8')).toBe(avant)
   })
 
   it('ne change rien sans déclaration', () => {

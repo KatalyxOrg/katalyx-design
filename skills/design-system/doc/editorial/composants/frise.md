@@ -57,7 +57,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - **Règle** · Reflex · relecture : l'heure ou la période est écrite en clair dans `k-frise__quand` (« 9 h 00 », « Semaines 1 à 3 ») ; les attributs ne servent qu'à la barre.
 - **Règle** · Reflex · relecture : l'intitulé d'une étape dit ce qui s'y fait, d'un verbe ou d'un nom (« Panorama des outils »), suivi au besoin d'une phrase.
-- **Règle** · Floor · relecture `fleche-de-gabarit` : un passage d'une étape à l'autre peut s'écrire avec la flèche de suite, précédée d'une espace insécable (« Jour 1 → Jour 2 ») ; jamais une flèche collée à un lien.
+- **Règle** · Floor · relecture `fleche-de-gabarit` : un passage d'une étape à l'autre peut s'écrire avec la flèche de suite, précédée d'une espace insécable (« Jour 1 → Jour 2 ») ; jamais une flèche collée à un lien.
 - **Règle** · Reflex · relecture `frise-disproportionnee` : les durées des attributs sont les vraies durées, et leur somme tient dans `data-total`.
 
 ## Accessibilité

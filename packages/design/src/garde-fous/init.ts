@@ -85,14 +85,19 @@ export function init(
     ecrire('usage : katalyx-design init --declinaison <editorial|produit>')
     return false
   }
+  // Une configuration illisible arrête tout : la réécrire à vide effacerait le Cliquet et les
+  // déclarations du Support.
+  const lue = existsSync(join(racine, CONFIGURATION)) ? lireConfiguration(racine) : undefined
+  if (typeof lue === 'string') {
+    ecrire(`katalyx-design init : ${lue}`)
+    return false
+  }
   const faute = script(racine)
   if (faute) {
     ecrire(`katalyx-design init : ${faute}`)
     return false
   }
   hooks(racine)
-  const existante = existsSync(join(racine, CONFIGURATION)) ? lireConfiguration(racine) : undefined
-  const lue = existante && typeof existante !== 'string' ? existante : undefined
   const regles = reglesActives(declinaison)
   ecrireConfiguration(racine, {
     declinaison,
