@@ -1,0 +1,6 @@
+/* PROTOTYPE : le cadre d'un exemple Produit, monté comme dans un Support Produit (Q11). */
+@import "@katalyx/design/tailwind.css";
+@source "../../packages/design/src/react";
+@source "../app/(cadre)";
+
+html, body { margin: 0; background: transparent; }

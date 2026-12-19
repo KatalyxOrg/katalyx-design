@@ -1,0 +1,21 @@
+/* PROTOTYPE : le site est un Support Éditorial web (Q6) ; une seule feuille, le pont. */
+@import "@katalyx/design/tailwind-editorial.css";
+@source "../app";
+@source "../components";
+
+html { scroll-behavior: auto; }
+.prose-fiche p { margin-block: var(--k-espace-3); max-width: 68ch; }
+.prose-fiche ul { margin-block: var(--k-espace-3); padding-left: 0; list-style: none; max-width: 68ch; }
+.prose-fiche ul > li { position: relative; padding-left: var(--k-espace-5); margin-block: var(--k-espace-2); }
+.prose-fiche ul > li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.45em; height: 0.45em; background: var(--k-accent); }
+.prose-fiche ol { margin-block: var(--k-espace-3); padding-left: var(--k-espace-5); max-width: 68ch; }
+.prose-fiche ol > li { margin-block: var(--k-espace-2); }
+.prose-fiche a { color: var(--k-accent-texte); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose-fiche code { font-family: var(--k-police-code); font-size: 0.9em; background: var(--k-fond-discret); padding: 0 0.25em; }
+.prose-fiche table { border-collapse: collapse; width: 100%; font-size: var(--k-taille-cellule-web); margin-block: var(--k-espace-4); }
+.prose-fiche th { text-align: left; font-weight: var(--k-graisse-grasse); border-bottom: 2px solid var(--k-texte); padding: var(--k-espace-2) var(--k-espace-3) var(--k-espace-2) 0; }
+.prose-fiche td { border-bottom: 1px solid var(--k-trait); padding: var(--k-espace-2) var(--k-espace-3) var(--k-espace-2) 0; vertical-align: top; }
+.prose-fiche strong { font-weight: var(--k-graisse-grasse); }
+.prose-fiche h3 { font-family: var(--k-police-titre); font-weight: var(--k-graisse-grasse); font-size: var(--k-taille-titre-3-web); margin-top: var(--k-espace-6); }
+.sur-aplat .prose-fiche a, .sur-aplat a { color: var(--k-sur-aplat); }
+.sur-aplat .prose-fiche code { background: transparent; border: 1px solid var(--k-sur-aplat-secondaire); }

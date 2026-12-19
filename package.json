@@ -20,7 +20,8 @@
     "lint": "biome check .",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p packages/design/tsconfig.json && tsc --noEmit -p planches/tsconfig.json",
     "test": "vitest run --testTimeout=15000 --hookTimeout=15000",
-    "knip": "knip --no-progress"
+    "knip": "knip --no-progress",
+    "prototype:site": "pnpm --filter prototype-site dev"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
