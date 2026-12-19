@@ -1,6 +1,6 @@
 # Inventaire d'Éditorial
 
-La liste des Composants, des Modèles et des Formes de la Déclinaison Éditorial, et leur priorité. Elle a la forme de l'inventaire de Produit, avec deux colonnes propres à Éditorial : **Rendus** (`écran`, `A4`, `diapo`, `web`) et **Orange** (`chiffre` : le chiffre décisif et le Billet ; `repère` : le carré orange des Puces et du Surtitre ; `—`). Décidé au ticket [Inventaire des Composants et Modèles Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/17), consigné dans l'[ADR 0016](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0016-inventaire-editorial.md).
+La liste des Composants, des Modèles et des Formes de la Déclinaison Éditorial, et leur priorité. Elle a la forme de l'inventaire de Produit, avec deux colonnes propres à Éditorial : **Rendus** (`écran`, `A4`, `diapo`, `web`) et **Orange** (`chiffre` : le chiffre décisif, le Billet et la barre décisive des Barres ; `repère` : le carré orange des Puces et du Surtitre ; `—`). Décidé au ticket [Inventaire des Composants et Modèles Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/17), consigné dans l'[ADR 0016](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0016-inventaire-editorial.md).
 
 - **Chaque Forme est un Support Éditorial** : un élément présent dans deux Formes remplit la règle du deuxième Support. katalyx.fr en est un de plus ; ce qui n'appartient qu'à lui reste dans son dépôt.
 - **P1** : présente dans deux Supports, ou nécessaire à la preuve du Pilote `katalyx-doc` (un mémo réel reproduit en « Aplats »). L'ordre des P1 est celui de la migration des Formes du Pilote : le mémo d'abord, puis la proposition.
@@ -41,6 +41,8 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
 | Composant | Références | `k-references` | écran, A4, diapo, web | P1 | — | le bandeau des logos clients de katalyx.fr et des présentations commerciales ; clients réels, accord noté (#94) |
 | Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
+| Composant | Barres | `k-barres` | écran, A4, diapo, web | P1 | chiffre | barres horizontales des rapports, `ImpactReport` de katalyx.fr ; promu au deuxième Support (#109) |
+| Composant | Étiquette | `k-etiquette` | écran, A4, diapo, web | P1 | — | `.tag` neutre, `ExampleTag` de katalyx.fr ; promue au deuxième Support (#109) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
 | Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` ; sur le fond, ou sur un aplat d'encre plein cadre (#96) |
@@ -66,9 +68,7 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 |---|---|---|---|---|---|---|
 | Composant | Liste de contrôle | `k-controle` | écran, A4 | P2 | — | `.check`, `.options` ; interrupteurs mémorisés à l'écran, case vide à l'impression |
 | Composant | À dire | `k-a-dire` | écran, A4 | P2 | — | `.dire` de l'atelier |
-| Composant | Barres | `k-barres` | écran, A4, diapo | P2 | — | barres horizontales des rapports |
 | Composant | Lignes | `k-lignes` | écran, A4 | P2 | — | `.lignes` |
-| Composant | Étiquette | `k-etiquette` | écran, A4, diapo | P2 | — | `.tag` neutre |
 | Modèle | Page de prix | — | écran, A4 | P2 | — | page « Tarifs et modalités » des programmes |
 | Modèle | Diapositive de consigne | — | diapo | P2 | — | diapositive d'exercice des formations |
 | Forme | Atelier | `atelier` | écran, A4 | P2 | — | `formes/atelier.html` de l'ancien skill |

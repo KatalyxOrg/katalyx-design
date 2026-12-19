@@ -40,8 +40,11 @@ function rubriqueBrute(md: string, titre: string): string {
   return lignes.slice(debut + 1, fin < 0 ? undefined : fin).join('\n')
 }
 
-/** Les Composants dont l'orange est un fond : le chiffre décisif, le Billet, et le carré des repères (Puces, Surtitre, repère du Schéma). */
-const ORANGE_EN_FOND = ['k-chiffres', 'k-billet', 'k-puces', 'k-surtitre', 'k-schema']
+/**
+ * Les Composants dont l'orange est un fond : le chiffre décisif, le Billet, la barre décisive des
+ * Barres, et le carré des repères (Puces, Surtitre, repère du Schéma).
+ */
+const ORANGE_EN_FOND = ['k-chiffres', 'k-billet', 'k-barres', 'k-puces', 'k-surtitre', 'k-schema']
 
 /**
  * Les règles d'`editorial/regles.md` que la feuille du paquet peut tenir par construction : la

@@ -109,6 +109,8 @@
   --k-espace-9: 64px;
   --k-intervalle-section: clamp(3rem, 1.8261rem + 5.2174vw, 6rem);
   --k-intervalle-section-ample: clamp(4rem, 2.4348rem + 6.9565vw, 8rem);
+  --k-duree-lente: 280ms;
+  --k-courbe-entree: cubic-bezier(0.2, 0, 0, 1);
   --k-marge-page: 68px;
   --k-epaisseur-trait: 1px;
   --k-epaisseur-indicateur: 3px;
@@ -125,5 +127,11 @@
     font-family: var(--k-police-texte);
     font-size: var(--k-taille-texte-web);
     line-height: var(--k-interligne-corps);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --k-duree-lente: 0s;
   }
 }

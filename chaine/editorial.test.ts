@@ -130,8 +130,19 @@ describe('editorial-web.css : Éditorial sur le web (#109)', () => {
     )
   })
 
+  it('le mouvement du web : la seule entrée des Barres, coupée en mouvement réduit', async () => {
+    const css = await feuille('editorial-web.css')
+    expect(css).toContain('--k-duree-lente: 280ms;')
+    expect(css).toContain('--k-courbe-entree: cubic-bezier(')
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*:root \{\s*--k-duree-lente: 0s;/,
+    )
+    const pont = await feuille('tailwind-editorial.css')
+    expect(pont).toContain('--ease-entree: var(--k-courbe-entree);')
+  })
+
   it('editorial.css, la feuille de katalyx-doc, ne prend aucun rôle web', async () => {
     const css = await feuille('editorial.css')
-    expect(css).not.toMatch(/-web:|intervalle-section|clamp\(|-chargee/)
+    expect(css).not.toMatch(/-web:|intervalle-section|clamp\(|-chargee|duree|courbe/)
   })
 })

@@ -11,7 +11,7 @@ resume: Trois durées et deux courbes pour les transitions d'interface, ce qui p
 Le Mouvement fixe comment une interface change d'état : trois durées, deux courbes, et ce qu'une transition a le droit d'animer. Le mouvement sert à **suivre un changement** (un Menu qui s'ouvre, une Fenêtre qui arrive), jamais à décorer une arrivée sur la page.
 
 - **Produit** anime ses changements d'état, brièvement.
-- **Éditorial** ne bouge pas : un document se lit et s'imprime. Seules les variantes interactives permises à l'écran (frise en direct, détails dépliés, ADR 0016) changent d'état, sans animation d'entrée.
+- **Éditorial** ne bouge pas : un document se lit et s'imprime. Seules les variantes interactives permises à l'écran (frise en direct, détails dépliés, ADR 0016) changent d'état, sans animation d'entrée. Une exception, sur le web seulement (#109) : les Barres croissent une fois, à leur entrée dans la vue, en `duree-lente` sur `courbe-entree`, et pas du tout en mouvement réduit.
 - Elle ne fixe pas : le Temps fort du footer de katalyx.fr, qui relève de son Support.
 
 **Aucune durée, aucune courbe ni aucune transition ne figure dans les deux prototypes.** Les valeurs ci-dessous viennent du design system de Kather (référence de méthode de ce dépôt), comparées au rapport hallmark, et ont été arbitrées en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
@@ -66,4 +66,4 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 
 ## Jetons
 
-Les primitives vivent dans `tokens/socle.tokens.json` (`duree.*`, `courbe.*`). Elles ne sortent jamais en variable : Produit les choisit par ses rôles `duree-rapide`, `duree-moyenne`, `duree-lente`, `courbe-entree` et `courbe-sortie` (`--k-duree-*`, `--k-courbe-*`). Un rôle de durée marqué `mouvement-reduit` dans la source tombe à `0s` sous `@media (prefers-reduced-motion: reduce)`. Le pont Tailwind vide `ease` et `animate` et n'expose que `ease-entree` et `ease-sortie` ; une durée s'écrit `duration-(--k-duree-moyenne)`. Éditorial n'a aucun rôle de mouvement.
+Les primitives vivent dans `tokens/socle.tokens.json` (`duree.*`, `courbe.*`). Elles ne sortent jamais en variable : Éditorial prend `duree-lente` et `courbe-entree` pour la seule entrée de ses Barres, dans `editorial-web.css` (#109). Produit les choisit par ses rôles `duree-rapide`, `duree-moyenne`, `duree-lente`, `courbe-entree` et `courbe-sortie` (`--k-duree-*`, `--k-courbe-*`). Un rôle de durée marqué `mouvement-reduit` dans la source tombe à `0s` sous `@media (prefers-reduced-motion: reduce)`. Le pont Tailwind vide `ease` et `animate` et n'expose que `ease-entree` et `ease-sortie` ; une durée s'écrit `duration-(--k-duree-moyenne)`. Éditorial n'a aucun rôle de mouvement.

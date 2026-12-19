@@ -138,6 +138,19 @@ function fontFaces(polices: PoliceLivree[], variable: boolean, affichage: string
     )
 }
 
+/**
+ * Le mouvement réduit (MOU-3) : les durées marquées `mouvement-reduit` tombent à 0, sans
+ * modificateur de plus dans le resolver (ADR 0009).
+ */
+function mouvementReduit(jetons: Map<string, Jeton>): string {
+  const reduites = [...jetons.values()]
+    .filter((j) => !estPrimitif(j.nom) && j.type === 'duration' && j.katalyx['mouvement-reduit'])
+    .map((j) => `--k-${j.nom}: 0s;`)
+  return reduites.length === 0
+    ? ''
+    : `@media (prefers-reduced-motion: reduce) {\n${regle(':root', reduites, '  ')}\n}`
+}
+
 // --- produit.css -----------------------------------------------------------------------------------
 
 /**
@@ -193,11 +206,6 @@ export function produitCss(source: Source, polices: PoliceLivree[]): string {
   const change = declarations(sombre, clair)
   const redefinis = new Set(change.map((l) => l.slice(0, l.indexOf(':'))))
   const retour = declarations(clair).filter((l) => redefinis.has(l.slice(0, l.indexOf(':'))))
-  // Le mouvement réduit (MOU-3) : les durées marquées `mouvement-reduit` tombent à 0, sans
-  // modificateur de plus dans le resolver (ADR 0009).
-  const reduites = [...clair.values()]
-    .filter((j) => !estPrimitif(j.nom) && j.type === 'duration' && j.katalyx['mouvement-reduit'])
-    .map((j) => `--k-${j.nom}: 0s;`)
   return assembler([
     `/* ${ENTETE} */`,
     ...fontFaces(polices, true, 'swap'),
@@ -208,9 +216,7 @@ export function produitCss(source: Source, polices: PoliceLivree[]): string {
     regle('[data-theme="sombre"]:not(:root)', ['color-scheme: dark;', ...change, ...SI_SOMBRE]),
     BASE,
     SELON_LE_THEME,
-    reduites.length === 0
-      ? ''
-      : `@media (prefers-reduced-motion: reduce) {\n${regle(':root', reduites, '  ')}\n}`,
+    mouvementReduit(clair),
     `@media print {\n${regle(':root[data-theme],\n  :root:not([data-theme]),\n  [data-theme="sombre"]:not(:root)', ['color-scheme: light;', ...retour, ...SI_CLAIR], '  ')}\n}`,
   ])
 }
@@ -261,6 +267,7 @@ export function editorialWebCss(source: Source, polices: PoliceLivree[]): string
     ...fontFaces(polices, true, 'swap'),
     regle(':root', ['color-scheme: light;', ...declarations(clair, undefined, valeur)]),
     BASE_WEB,
+    mouvementReduit(clair),
   ])
 }
 

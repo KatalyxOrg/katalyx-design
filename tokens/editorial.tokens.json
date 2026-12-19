@@ -939,6 +939,31 @@
       }
     }
   },
+  "duree-lente": {
+    "$type": "duration",
+    "$value": "{duree.lente}",
+    "$description": "La durée de la seule animation d’Éditorial : la croissance des Barres sur le web.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la croissance des Barres à leur entrée dans la vue, sur le web",
+        "eviter": "une autre animation d’entrée : Éditorial ne bouge pas",
+        "rendu": "web",
+        "mouvement-reduit": true
+      }
+    }
+  },
+  "courbe-entree": {
+    "$type": "cubicBezier",
+    "$value": "{courbe.entree}",
+    "$description": "La courbe de la croissance des Barres : elle décélère.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la croissance des Barres, sur le web",
+        "eviter": "un rebond, un dépassement",
+        "rendu": "web"
+      }
+    }
+  },
   "marge-page": {
     "$type": "dimension",
     "$value": "{dimension.marge-page}",

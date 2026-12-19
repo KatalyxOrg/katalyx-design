@@ -78,5 +78,6 @@
   --spacing-9: var(--k-espace-9);
   --spacing-section: var(--k-intervalle-section);
   --spacing-section-ample: var(--k-intervalle-section-ample);
+  --ease-entree: var(--k-courbe-entree);
   --spacing-cible: var(--k-cible-minimale);
 }

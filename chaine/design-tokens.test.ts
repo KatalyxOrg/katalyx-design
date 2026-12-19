@@ -335,9 +335,12 @@ describe('pnpm design:tokens : les sorties', () => {
 })
 
 describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)', () => {
-  /** Les rôles d'Éditorial qu'aucun utilitaire ne porte : ceux de l'impression et de la diapositive. */
+  /**
+   * Les rôles d'Éditorial qu'aucun utilitaire ne porte : ceux de l'impression et de la diapositive,
+   * et la durée, que Tailwind n'a pas en thème (Produit ne l'expose pas non plus).
+   */
   const HORS_DU_PONT =
-    /^(taille-.*-(a4|diapo|ecran)|marge-page|epaisseur-.*|logo-largeur|focus-(epaisseur|decalage))$/
+    /^(taille-.*-(a4|diapo|ecran)|marge-page|epaisseur-.*|logo-largeur|focus-(epaisseur|decalage)|duree-.*)$/
 
   it('expose chaque rôle Éditorial, sauf ceux de l’impression et de la diapositive', async () => {
     const racine = essai()

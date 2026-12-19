@@ -1,0 +1,64 @@
+/* Barres (`k-barres`) : des valeurs comparées, une barre à l'encre par valeur sur une piste discrète, la valeur écrite à côté ; une seule barre décisive en orange. */
+.k-barres {
+  margin: 0 0 var(--k-espace-5);
+  break-inside: avoid;
+  print-color-adjust: exact;
+}
+
+.k-barres__titre {
+  margin: 0 0 var(--k-espace-3);
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}
+
+.k-barres__liste {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: var(--k-espace-2) var(--k-espace-4);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-barres__ligne {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.k-barres__libelle {
+  overflow-wrap: anywhere;
+}
+
+.k-barres__piste {
+  display: block;
+  height: 0.75em;
+  background: var(--k-fond-discret);
+}
+
+.k-barres__barre {
+  display: block;
+  width: calc(var(--k-part, 0) * 100%);
+  height: 100%;
+  background: var(--k-aplat);
+}
+
+.k-barres__ligne--decisive .k-barres__barre {
+  background: var(--k-accent);
+}
+
+.k-barres__valeur {
+  font-weight: var(--k-graisse-grasse);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.k-barres__legende {
+  margin-top: var(--k-espace-3);
+  font-size: var(--k-rendu-legende);
+  color: var(--k-texte-secondaire);
+}

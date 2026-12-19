@@ -1,0 +1,18 @@
+/* Étiquette (`k-etiquette`) : un libellé court dans un cadre de trait, sans couleur ni état. */
+.k-etiquette {
+  display: inline-block;
+  padding: var(--k-espace-1) var(--k-espace-2);
+  border: var(--k-epaisseur-trait) solid var(--k-trait);
+  font-family: var(--k-police-texte);
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-serre);
+  color: var(--k-texte-secondaire);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.k-aplat .k-etiquette {
+  border-color: var(--k-sur-aplat-secondaire);
+  color: var(--k-sur-aplat-secondaire);
+}
