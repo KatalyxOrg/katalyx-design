@@ -164,7 +164,7 @@ export const texte = localFont({
 // app/layout.tsx : <html lang="fr" className={`${titre.variable} ${texte.variable}`}>
 ```
 
-- Les classes restent `font-titre`, `font-texte`, `font-code` : la variable chargée ne se lit jamais directement.
+- Les classes restent `font-titre`, `font-texte`, `font-code` avec le pont ; sans Tailwind, `font-family: var(--k-police-titre)` (et `-texte`, `-code`). La variable chargée ne se lit jamais directement.
 - `next/font/local` passe `police-hors-design-system` : il charge un fichier du paquet, sans `next/font/google`, sans `@fontsource` ni `fontFamily` écrite.
 - JetBrains Mono, réservée au code, peut se passer de préchargement : `editorial-web.css` la charge à la demande.
 

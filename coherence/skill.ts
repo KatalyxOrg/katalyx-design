@@ -58,9 +58,9 @@ function verifierKatalyxDoc(doc: Doc, attendue?: string): string[] {
 
   // L'installation du skill, épinglée au tag de sa version.
   const tagVoulu = `#v${attendue}`
-  const tags = [
-    ...contenu.matchAll(/KatalyxOrg\/katalyx-design(#v\d+\.\d+\.\d+(?:-rc\.\d+)?)/g),
-  ].map((m) => m[1])
+  const tags = [...contenu.matchAll(/KatalyxOrg\/katalyx-design(#v[0-9A-Za-z.-]+)/g)].map(
+    (m) => m[1],
+  )
   for (const tag of new Set(tags.filter((t) => t !== tagVoulu)))
     fautes.push(
       `${SKILL_KATALYX_DOC} : installation à « ${tag} » au lieu de « ${tagVoulu} », la version du skill (pnpm release les aligne)`,

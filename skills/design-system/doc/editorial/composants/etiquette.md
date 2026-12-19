@@ -25,7 +25,7 @@ Qualifier un contenu d'un mot, sans le mettre en avant : signaler qu'un cas, une
 
 ## Variantes
 
-Aucune. Sur un [Aplat](aplat.md), le cadre et le libellé passent en `sur-aplat-secondaire`.
+Aucune. Sur une surface en aplat ([Aplat](aplat.md), [Couverture](couverture.md), [Pied de page](pied-de-page.md), option recommandée d'une [Comparaison](comparaison.md)), le cadre et le libellé passent en `sur-aplat-secondaire`.
 
 ## Comportement
 

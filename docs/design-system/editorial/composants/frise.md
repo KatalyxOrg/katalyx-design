@@ -35,9 +35,10 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 
 ## Comportement
 
-- La Frise en direct est calculée par le JavaScript du paquet à l'ouverture, puis au retour sur la page (`visibilitychange`) : jamais pendant la lecture, rien ne change seul sous les yeux du lecteur. L'étape marquée reçoit `aria-current="step"`.
+- La Frise en direct est calculée par le JavaScript que `katalyx-doc` inclut dans le document, à l'ouverture, puis au retour sur la page (`visibilitychange`) : jamais pendant la lecture, rien ne change seul sous les yeux du lecteur. L'étape marquée reçoit `aria-current="step"`.
 - À l'impression, la marque en direct disparaît (elle n'existe que sous `@media screen`) : le PDF ne dépend pas de l'heure du rendu. Une étape `--en-cours` écrite dans la source reste marquée.
 - Sous 40 rem de large à l'écran, la barre passe sous l'étape.
+- Sur le web, ce script n'est pas livré : un Support qui emploie `k-frise--direct` calcule lui-même l'étape en cours, aux mêmes moments, et pose `aria-current="step"`.
 
 ## Impression
 

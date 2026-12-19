@@ -12,7 +12,8 @@
   vertical-align: middle;
 }
 
-.k-aplat .k-etiquette {
+/* Sur l'aplat : les surfaces sombres que nomme `document.css`. */
+:is(.k-couverture, .k-aplat, .k-pied, .k-comparaison__option--recommandee) .k-etiquette {
   border-color: var(--k-sur-aplat-secondaire);
   color: var(--k-sur-aplat-secondaire);
 }

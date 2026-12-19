@@ -49,7 +49,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - La Figure prend toute la largeur de la colonne ; l'image garde son rapport, et une photo à fond perdu garde son point focal (`--k-point-focal`).
 - La légende reste sous l'image.
-- Une image web déclare ses tailles (`sizes="100vw"` sous 48 rem), pour que l'écran étroit ne charge pas la version large.
+- Une image web propose plusieurs largeurs (`srcset` avec des descripteurs `w`) et dit sa largeur affichée (`sizes="(max-width: 48rem) 100vw, …"`), pour que l'écran étroit ne charge pas la version large. Un document de `katalyx-doc` garde son image unique en data URI.
 
 ## Rédaction
 

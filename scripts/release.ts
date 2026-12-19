@@ -22,7 +22,9 @@ const lire = (bin: string, args: string[]) =>
 const version = process.argv[2] ?? ''
 // Une pré-version (`1.4.0-rc.1`) est publiée sous le dist-tag `next` : un Support l'installe en la
 // nommant, sans qu'elle devienne la `latest`.
-const VERSION = String.raw`\d+\.\d+\.\d+(?:-rc\.\d+)?`
+// Sans zéro en tête (`rc.01`) : npm normaliserait la version publiée, qui ne serait plus celle du tag.
+const NOMBRE = '(?:0|[1-9]\\d*)'
+const VERSION = `${NOMBRE}\\.${NOMBRE}\\.${NOMBRE}(?:-rc\\.${NOMBRE})?`
 if (!new RegExp(`^${VERSION}$`).test(version))
   arreter('usage : pnpm release <x.y.z> ou <x.y.z-rc.N>, par exemple 1.4.0 ou 1.4.0-rc.1')
 const tag = `v${version}`
