@@ -10,7 +10,7 @@ resume: Les fichiers du logo livrés par le paquet, leurs fonds, leur taille min
 
 Le Logo est une **Signature** (ADR 0001) : il fait reconnaître Katalyx sur tout Support. Le design system reprend les fichiers et les règles de l'ancienne charte graphique, qu'il remplace (ADR 0002) : tailles minimales, zone de protection ×1,618, fonds, interdits.
 
-- Le logotype (« KATALYX » et « Digital Performance ») et le symbole (le X) existent en deux versions : **noire**, pour un fond clair, et **blanche**, pour un fond sombre ou un aplat. Le X et les points restent orange dans les deux.
+- Le logotype (« KATALYX » et « AI & Digital Performance ») et le symbole (le X) existent en deux versions : **noire**, pour un fond clair, et **blanche**, pour un fond sombre ou un aplat. Le X et les points restent orange dans les deux.
 - Les fichiers gardent leurs couleurs d'origine (`#1B1B1E` et `#FFFFFF` pour le texte, `#E85431` pour l'orange) : on ne recolore pas une Signature. La règle `noir-ou-blanc-purs` vise la source des jetons, pas les fichiers de marque.
 - Produit n'affiche pas le logo dans la barre latérale (le nom du Support y suffit, PR:l.92 à 93) : seulement sur l'écran d'accès et dans les e-mails.
 - Elle ne fixe pas : le PNG des e-mails, décrit dans [E-mails](e-mails.md).

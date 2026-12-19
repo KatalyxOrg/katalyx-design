@@ -4,7 +4,7 @@ Le code et les sorties de ce dépôt sont sous licence MIT (`LICENSE`). Cette li
 
 ## Ce qui est réservé
 
-- **Le nom « Katalyx »**, seul ou dans un nom composé, et la mention « Digital Performance » qui l'accompagne.
+- **Le nom « Katalyx »**, seul ou dans un nom composé, et la mention « AI & Digital Performance » qui l'accompagne.
 - **Le logo Katalyx** : le logotype, le symbole (le X et ses points orange), dans toutes leurs versions, dont les fichiers de `assets/logos/` et de `packages/design/logos/`.
 
 Ils restent la propriété de Katalyx. La licence MIT n'accorde aucun droit de les utiliser.
