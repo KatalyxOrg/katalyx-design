@@ -43,7 +43,7 @@ const PREMIER_LOT = [
   'typographie-francaise',
 ]
 /** Les règles lint entrées après le premier lot. */
-const APRES_LE_PREMIER_LOT = ['element-deprecie']
+const APRES_LE_PREMIER_LOT = ['element-deprecie', 'point-median']
 /** Toutes les règles lint, dans l'ordre où `init` les écrit. */
 const REGLES_LINT = [...PREMIER_LOT, ...APRES_LE_PREMIER_LOT].sort()
 /** Celles de `produit/regles.md`, qu'un Support Éditorial n'active pas. */

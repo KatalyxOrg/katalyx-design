@@ -5,7 +5,12 @@
 // au motif de `toast` élargi aux fonctions déclarées, est écrite dans le dossier temporaire de Biome.
 
 /** Les règles qui jugent un texte d'interface, et lisent le premier argument de `toast()`. */
-export const REGLES_DE_TEXTE = ['exclamation', 'mots-creux', 'typographie-francaise'] as const
+export const REGLES_DE_TEXTE = [
+  'exclamation',
+  'mots-creux',
+  'point-median',
+  'typographie-francaise',
+] as const
 
 /** Le motif de l'appelé dans les règles de texte, écrit une fois par plugin. */
 export const MOTIF_DE_TOAST = 'r"toast(?:\\.[a-z]+)?"'

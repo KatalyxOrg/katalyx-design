@@ -1,0 +1,40 @@
+// point-median (Floor) : aucun point médian (U+00B7), ni écriture inclusive abrégée (« client·e·s »)
+// ni séparateur de gabarit (« Agents IA · Marseille ») (#112).
+// Le texte d'interface : le texte JSX, les props de texte (`title`, `aria-label`, `placeholder`,
+// `alt`, `label`) et le premier argument de `toast()`, et nulle part ailleurs (ADR 0015). D'un
+// gabarit littéral, seules les parties texte comptent.
+language js
+
+or {
+  JsxText() as $t,
+  JsxAttribute(name=$n, initializer=JsxAttributeInitializerClause(value=$v)) where {
+    $n <: r"title|aria-label|placeholder|alt|label",
+    $v <: or {
+      JsxString() as $t,
+      JsxExpressionAttributeValue(expression=$t)
+    },
+    $t <: or {
+      JsxString(),
+      JsStringLiteralExpression(),
+      JsTemplateExpression()
+    }
+  },
+  JsCallExpression(callee=$f, arguments=JsCallArguments(args=$args)) where {
+    $f <: r"toast(?:\.[a-z]+)?",
+    $args <: [$t, ...],
+    $t <: or {
+      JsStringLiteralExpression(),
+      JsTemplateExpression()
+    }
+  }
+} where {
+  or {
+    and { not $t <: JsTemplateExpression(), $t <: r"(?s).*·.*" },
+    // Les parties texte directes du gabarit, jamais celles d'un gabarit imbriqué dans un `${…}`.
+    and {
+      $t <: JsTemplateExpression(elements=$morceaux),
+      $morceaux <: some JsTemplateChunkElement() as $morceau where { $morceau <: r"(?s).*·.*" }
+    }
+  },
+  register_diagnostic(span=$t, message="point-median : aucun point médian, ni écriture inclusive abrégée ni séparateur de gabarit ; écrire la phrase ou séparer les éléments, voir doc/socle/regles.md", severity="error")
+}

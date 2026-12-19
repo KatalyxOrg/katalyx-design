@@ -20,7 +20,7 @@ La liste des mots interdits est une **source** : la vérification 12 de `katalyx
 ## Règles
 
 - **Règle** · Floor · lint, katalyx-doc `typographie-francaise` : espace insécable avant « ; : ! ? », guillemets « » avec espaces insécables ; dans un document, autour des nombres et des unités de temps (« 4 h 30 »).
-- **Règle** · Floor · katalyx-doc `point-median` : aucun point médian, ni écriture inclusive abrégée, ni séparateur.
+- **Règle** · Floor · lint, katalyx-doc `point-median` : aucun point médian, ni écriture inclusive abrégée, ni séparateur.
 - **Règle** · Floor · lint, katalyx-doc `mots-creux` : aucun mot de la liste fermée ci-dessous.
 - **Règle** · Reflex · relecture `cadence-creuse` : pas de cadence du registre IA (« Pas une fonctionnalité. Une plateforme. ») ; elle ne se détecte pas par un mot.
 - **Règle** · Reflex · relecture `registre` : on vouvoie ; le tutoiement est réservé aux documents internes (atelier, préparation) ; Katalyx écrit « nous », jamais « je ».
@@ -45,6 +45,16 @@ La liste des mots interdits est une **source** : la vérification 12 de `katalyx
 | `→` (U+2192) | flèche de suite seulement : elle dit un ordre de A à B dans une frise ou un parcours, précédée d'une espace insécable ; dans une phrase, « de A à B » ; jamais après un libellé de lien ni en puce (`fleche-de-gabarit`) | « Jour 1 → Jour 2 » |
 
 Le texte dans `code`, `pre` et dans un élément dont la `lang` n'est pas le français est hors de ces règles et de la liste ci-dessous (ADR 0010, amendement).
+
+### Le titre d'une page web
+
+Le point médian ne sépare jamais deux éléments d'un titre (`point-median`, [#112](https://github.com/KatalyxOrg/katalyx-design/issues/112)). Selon la place :
+
+| Place | Au lieu de | Écrire |
+|---|---|---|
+| `<title>` | « Katalyx — Agents IA · Aix-en-Provence » | la phrase, puis le nom du site après un tiret cadratin : « Agents IA à Aix-en-Provence — Katalyx » |
+| titre, surtitre | « Agents IA · Marseille », « FAQ · Aix-en-Provence » | la phrase (« Agents IA à Marseille »), ou, dans Éditorial, un Surtitre au-dessus du titre (« Marseille », puis « Agents IA ») |
+| ligne de réassurance, de métadonnées | « Réponse sous 24 h · 67 Cours Mirabeau » | des éléments séparés : le Composant Éditorial Métadonnées, ou une ligne par élément |
 
 ### Mots creux et registre IA
 
@@ -103,7 +113,7 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 - **À faire** · Reflex · relecture `registre` : écrire « Nous vous proposons » dans une proposition.
 - **À éviter** · Floor · lint, katalyx-doc `mots-creux` : ouvrir par « Dans le paysage actuel » ou promettre une solution « puissante ».
 - **À faire** · Floor · lint, katalyx-doc `typographie-francaise` : écrire « Délai : 3 semaines », avec une espace insécable.
-- **À éviter** · Floor · katalyx-doc `point-median` : écrire « les client·e·s ».
+- **À éviter** · Floor · lint, katalyx-doc `point-median` : écrire « les client·e·s ».
 - **À faire** · Reflex · relecture : titrer « Le coût de l'outil baisse de 40 % en un an » plutôt que « Analyse des coûts ».
 - **À éviter** · Reflex · lint `exclamation` : écrire « C'est enregistré ! ».
 

@@ -449,6 +449,7 @@
   "point-median": {
     "niveau": "Floor",
     "verificateurs": [
+      "lint",
       "katalyx-doc"
     ],
     "partie": "socle"
