@@ -87,7 +87,7 @@ describe('inventaires : chaque Fiche suit sa ligne d’inventaire', () => {
       ),
     })
     expect(verifierInventaires(doc, vide)).toEqual([
-      'editorial/inventaire.md:3 : rendu « A5 » inconnu (écran, A4, diapo)',
+      'editorial/inventaire.md:3 : rendu « A5 » inconnu (écran, A4, diapo, web)',
       'editorial/inventaire.md:3 : orange « action » inconnu (chiffre, repère, —)',
       'editorial/inventaire.md:3 : « Billet » est P1 mais editorial/composants/billet.md n’existe pas',
     ])

@@ -3,7 +3,7 @@ nom: Billet
 identifiant: [k-billet]
 statut: Prête
 resume: Le prix que Katalyx propose, en aplat orange, pour le trouver sans chercher.
-rendus: [écran, A4]
+rendus: [écran, A4, web]
 orange: chiffre
 lies: [Chiffres clés, Comparaison]
 ---
@@ -39,6 +39,15 @@ Aucune interactivité.
 
 - Le Billet ne se coupe jamais : `break-inside: avoid`.
 - L'aplat orange s'imprime (`print-color-adjust: exact`) ; en noir et blanc, il reste un aplat gris, le prix à l'encre.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Le Billet prend toute la largeur de la colonne.
+- Le talon passe sous le corps, séparé par un filet pointillé horizontal à l'encre au lieu du filet vertical.
+- Le Billet d'offre (`k-billet--offre`) garde son ordre : prix, données une par ligne, action en dernier, pleine largeur, d'au moins `cible-minimale` de haut.
+- Le prix prend `taille-chiffre-web`, qui descend à 32 px.
 
 ## Rédaction
 

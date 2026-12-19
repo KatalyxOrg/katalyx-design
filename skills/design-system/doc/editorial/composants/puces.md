@@ -3,7 +3,7 @@ nom: Puces
 identifiant: [k-puces]
 statut: Prête
 resume: Une liste sans ordre, dont la seule puce est le carré orange.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: repère
 lies: [Étapes, Surtitre]
 ---
@@ -35,6 +35,13 @@ Aucune interactivité.
 ## Impression
 
 Un élément de liste se coupe comme un paragraphe ; les veuves et orphelines suivent la base du document (trois lignes).
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Rien ne change, sauf la taille, qui suit le texte courant web.
+- Le retrait de 1,3 em et le carré orange suivent la taille du texte.
 
 ## Rédaction
 

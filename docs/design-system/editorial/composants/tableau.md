@@ -3,7 +3,7 @@ nom: Tableau
 identifiant: [k-tableau]
 statut: Prête
 resume: Des données en lignes et en colonnes, sous un en-tête en aplat, avec des chiffres tabulaires dans ses colonnes de nombres.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Statut, Barre des statuts]
 ---
@@ -46,6 +46,14 @@ Aucune interactivité, ni tri ni filtre : un document se lit tel qu'il est impri
 - Dans un Tableau à plusieurs `<tbody>`, ou dès qu'un groupe porte une ligne de détail, chaque groupe ne se coupe pas (`break-inside: avoid` sur `tbody`), même seul dans son Tableau : un groupe qui ne tient plus en bas d'une page commence la suivante, sous l'en-tête répété.
 - Un groupe plus haut qu'une page se coupe dans sa ligne de détail, jamais entre la ligne précisée et le début de son détail : `break-after: avoid` sur la ligne précisée, la ligne de détail se coupe (`break-inside: auto`), son premier bloc reste avec ce qui le suit, et un libellé (« Critères d'acceptation ») avec la liste qu'il annonce (`break-after: avoid`). Vérifié dans le Chromium de `katalyx-doc` : le groupe commence une page neuve, puis se coupe entre deux paragraphes ou deux Puces de son détail.
 - La légende, sous le tableau, reste avec sa dernière ligne (`break-before: avoid`) : elle ne commence jamais seule une page.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Le Tableau ne s'empile pas : il garde ses colonnes et défile à l'horizontale dans son propre conteneur (`overflow-x: auto`), jamais la page.
+- Ce conteneur est atteignable au clavier (`tabindex="0"`) et porte un nom (`role="region"` et `aria-labelledby` vers la légende).
+- Un Tableau de plus de quatre colonnes se scinde, ou passe ses colonnes de détail dans une ligne `k-tableau__detail`.
 
 ## Rédaction
 

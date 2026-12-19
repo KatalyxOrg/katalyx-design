@@ -3,7 +3,7 @@ nom: Citation
 identifiant: [k-citation]
 statut: Prête
 resume: Les mots d'un autre, rapportés tels quels entre guillemets, en retrait sous un filet, avec leur source.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Phrase-clé, Encadré]
 ---
@@ -36,6 +36,13 @@ Aucune interactivité. Un passage dans une autre langue porte sa `lang` : la Cit
 
 - La Citation ne se coupe pas : `break-inside: avoid`. Un passage plus long qu'un tiers de page se résume, ou se cite en annexe.
 - Le filet et le retrait s'impriment tels quels, sans fond.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- La Citation prend toute la largeur ; son retrait derrière le filet passe à `espace-4`.
+- Le texte cité prend `taille-chapo-web`, qui descend à 16 px.
 
 ## Rédaction
 

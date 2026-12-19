@@ -3,7 +3,7 @@ nom: Section
 identifiant: [k-section]
 statut: Prête
 resume: Une partie numérotée du document, dont le numéro se lit dans un carré noir.
-rendus: [écran, A4]
+rendus: [écran, A4, web]
 orange: —
 lies: [Sommaire, Surtitre]
 ---
@@ -38,6 +38,14 @@ Aucune interactivité. À l'écran, les Sections se suivent dans la colonne de l
 - Une Section se coupe entre ses blocs, jamais à l'intérieur d'un Composant qui l'interdit (Tableau ligne à ligne, Chiffres clés, Aplat, Encadré).
 - `k-section--saut` pose `break-before: page`.
 - Le titre de chaque Section devient un signet du PDF (les `h2`, par `outline` de la chaîne).
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Le numéro dans son carré reste à gauche du titre, qui passe à la ligne à côté de lui.
+- Le titre prend `taille-titre-2-web`, qui descend à 28 px.
+- Les variantes `k-section--discret` et `k-section--aplat` gardent leur fond à fond perdu ; leur marge latérale passe à `espace-4`, et l'intervalle vertical suit `intervalle-section`, déjà fluide.
 
 ## Rédaction
 

@@ -3,7 +3,7 @@ nom: Frise
 identifiant: [k-frise]
 statut: Prête
 resume: Un déroulé, une ligne par étape, chacune avec une barre proportionnelle à sa durée ; minutée ou par phases.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Étapes, Tableau, Puces]
 ---
@@ -43,6 +43,14 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 
 - Une étape ne se coupe jamais : `break-inside: avoid` sur `k-frise__etape`.
 - La Frise, elle, peut se couper entre deux étapes ; une Frise courte se garde d'un bloc en la plaçant en début de page.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Une étape par ligne, comme au-dessus du seuil ; la barre quitte sa troisième colonne et passe sous le contenu, sur toute la largeur de l'étape.
+- `k-frise__quand` reste au-dessus de l'intitulé, au corps de la légende.
+- La page ne défile jamais à l'horizontale : aucune largeur fixe de colonne.
 
 ## Rédaction
 

@@ -3,7 +3,7 @@ nom: Encadré
 identifiant: [k-encadre]
 statut: Prête
 resume: Une remarque à part, sur le fond discret, sans filet ni pastel ; repliable à l'écran, toujours dépliée à l'impression.
-rendus: [écran, A4]
+rendus: [écran, A4, web]
 orange: —
 lies: [Aplat, Statut]
 ---
@@ -39,6 +39,13 @@ Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, 
 - Un Encadré peut se couper entre deux pages, avec au moins trois lignes d'un paragraphe de chaque côté (`orphans`, `widows`) ; il garde ses marges intérieures des deux côtés (`box-decoration-break: clone`). Il ne laisse donc plus un grand blanc en bas de page (#41). Son titre ne se sépare pas de la suite, ni son dernier bloc de ce qui le précède.
 - Un Encadré plus haut qu'une demi-page A4 passe au texte courant.
 - Replié à l'écran, déplié sur le papier.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- L'Encadré prend toute la largeur de la colonne ; sa marge intérieure passe de `espace-5` à `espace-4`.
+- Le « + » de la variante repliable reste à droite du titre, dans une cible d'au moins `cible-minimale`.
 
 ## Rédaction
 

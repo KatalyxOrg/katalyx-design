@@ -3,7 +3,7 @@ nom: Figure
 identifiant: [k-figure]
 statut: Prête
 resume: Une image ou un schéma et sa légende, avec un emplacement visible tant que l'image manque.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Section]
 ---
@@ -41,6 +41,14 @@ Aucune interactivité.
 
 - Une Figure ne se coupe jamais, légende comprise : `break-inside: avoid`.
 - Une Figure plus haute qu'une demi-page A4 se réduit, ou passe sur une Section qui commence une page (`k-section--saut`).
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- La Figure prend toute la largeur de la colonne ; l'image garde son rapport, et une photo à fond perdu garde son point focal (`--k-point-focal`).
+- La légende reste sous l'image.
+- Une image web déclare ses tailles (`sizes="100vw"` sous 48 rem), pour que l'écran étroit ne charge pas la version large.
 
 ## Rédaction
 

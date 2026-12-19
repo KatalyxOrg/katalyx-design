@@ -3,7 +3,7 @@ nom: Grille
 identifiant: [k-grille]
 statut: Prête
 resume: Deux à quatre colonnes de contenu égales, sans cadre ni rayon.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Comparaison, Aplat]
 ---
@@ -37,6 +37,13 @@ Aucune interactivité. À l'écran, sous 40 rem de large, la Grille passe à une
 
 - Une cellule ne se coupe jamais : `break-inside: avoid` sur `k-grille__cellule`.
 - La Grille garde son nombre de colonnes en A4 ; une rangée peut passer à la page suivante entière.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- `k-grille` et `k-grille--2` passent à une colonne, `k-grille--4` à deux.
+- L'écart entre les lignes reste `espace-5`.
 
 ## Rédaction
 

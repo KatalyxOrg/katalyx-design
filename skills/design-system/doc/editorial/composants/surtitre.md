@@ -3,7 +3,7 @@ nom: Surtitre
 identifiant: [k-surtitre]
 statut: Prête
 resume: Ce qui précède un titre et le situe, en casse normale, après un carré orange.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: repère
 lies: [Puces, Section]
 ---
@@ -34,6 +34,12 @@ Aucune interactivité.
 ## Impression
 
 Le Surtitre tient sur une ligne ; il précède son titre, qui ne reste pas seul en bas de page (`break-after: avoid` sur les titres).
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Rien ne change : le Surtitre passe à la ligne comme un paragraphe, sans troncature ni points de suspension.
 
 ## Rédaction
 
