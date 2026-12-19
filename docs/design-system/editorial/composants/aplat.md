@@ -3,7 +3,7 @@ nom: Aplat
 identifiant: [k-aplat]
 statut: Prête
 resume: Un bloc d'encre qui porte la hiérarchie : ce qu'il faut voir d'abord, en texte clair sur le noir.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Couverture, Phrase-clé, Chiffres clés, Encadré]
 ---
@@ -36,6 +36,12 @@ Aucune interactivité. À l'écran comme à l'impression, l'aplat est imprimé (
 - Un Aplat peut se couper entre deux pages, avec au moins trois lignes d'un paragraphe de chaque côté (`orphans`, `widows`) ; il garde ses marges intérieures des deux côtés (`box-decoration-break: clone`). Il ne laisse donc plus un grand blanc en bas de page (#41).
 - Le dernier enfant perd sa marge basse, pour que le bloc se ferme sur son contenu.
 - Un Aplat plus haut qu'une demi-page A4 se découpe en deux blocs, ou passe au texte courant.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- L'Aplat prend toute la largeur de la colonne, ou de l'écran s'il porte une section ; sa marge intérieure passe de `espace-6` à `espace-5`.
 
 ## Rédaction
 

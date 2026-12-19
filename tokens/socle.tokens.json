@@ -339,6 +339,20 @@
       },
       "$description": "Grand retrait : couverture, colonne d’une diapositive."
     },
+    "intervalle-section-1": {
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "L’intervalle entre deux sections d’une page web, au plus large ; hors de l’échelle des crans (#109)."
+    },
+    "intervalle-section-2": {
+      "$value": {
+        "value": 128,
+        "unit": "px"
+      },
+      "$description": "L’intervalle ample entre deux sections d’une page web, au plus large ; hors de l’échelle des crans (#109)."
+    },
     "marge-page": {
       "$value": {
         "value": 68,

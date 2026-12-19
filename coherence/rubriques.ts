@@ -6,9 +6,10 @@ import {
   fiches,
   frontMatter,
   GABARITS,
+  liste,
   type Partie,
-  RUBRIQUES,
   rubriques,
+  rubriquesAttendues,
   STATUTS,
   STATUTS_FINIS,
   type TypeFiche,
@@ -44,7 +45,7 @@ function verifierFiche({
     return [`${chemin} : statut « ${statut} » inconnu (Brouillon, Spécifiée, Prête ou Dépréciée)`]
 
   // Une sorte de Fiche absente de sa partie (un Composant du Socle) relève de la frontière.
-  const attendues = RUBRIQUES[partie][type]
+  const attendues = rubriquesAttendues(partie, type, liste(enTete.champs, 'rendus'))
   if (!attendues) return []
   const trouvees = rubriques(enTete.corps)
   for (const [i, attendue] of attendues.entries()) {

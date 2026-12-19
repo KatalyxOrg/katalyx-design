@@ -53,9 +53,21 @@ export interface Jeton {
      * multiplie par `1em`.
      */
     unite?: 'rem'
+    /** Un rôle qui ne vaut que sur le web (#109) : hors de `editorial.css`, la feuille de `katalyx-doc`. */
+    rendu?: 'web'
+    /**
+     * Le primitif d'où part une taille fluide (#109) : sa valeur au plus étroit, la `$value` étant
+     * celle au plus large. Le rôle sort en `clamp()`.
+     */
+    fluide?: string
   }
   /** Le jeton dont il est l'alias (`couleur.neutre.950`), s'il en est un. */
   alias?: string
+  /**
+   * La valeur au plus étroit d'un rôle fluide : celle du primitif que nomme `fluide`, telle que la
+   * source l'écrit. Les contrôles vérifient qu'elle est une dimension en px, sous la `$value`.
+   */
+  min?: { value: number; unit: string }
 }
 
 export interface Source {
@@ -134,18 +146,23 @@ export async function lireSource(dossier: string): Promise<Source> {
         (rang.get(a.id) ?? Infinity) - (rang.get(b.id) ?? Infinity) || a.id.localeCompare(b.id),
     )
     const resultat = new Map(
-      tries.map((t) => [
-        t.id,
-        {
-          nom: t.id,
-          type: t.$type,
-          valeur: t.$value,
-          description: t.$description,
-          katalyx: ((t.$extensions as Record<string, unknown> | undefined)?.[EXTENSION] ??
-            {}) as Jeton['katalyx'],
-          alias: typeof t.aliasOf === 'string' ? t.aliasOf : undefined,
-        },
-      ]),
+      tries.map((t) => {
+        const katalyx = ((t.$extensions as Record<string, unknown> | undefined)?.[EXTENSION] ??
+          {}) as Jeton['katalyx']
+        const depart = katalyx.fluide === undefined ? undefined : jetons[katalyx.fluide]
+        return [
+          t.id,
+          {
+            nom: t.id,
+            type: t.$type,
+            valeur: t.$value,
+            description: t.$description,
+            katalyx,
+            alias: typeof t.aliasOf === 'string' ? t.aliasOf : undefined,
+            ...(depart ? { min: depart.$value as Jeton['min'] } : {}),
+          },
+        ]
+      }),
     )
     cache.set(cle, resultat)
     return resultat

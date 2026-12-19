@@ -62,6 +62,40 @@ describe('rubriques : la forme des Fiches et des gabarits', () => {
     ])
   })
 
+  it('une Fiche Éditoriale rendue sur le web a sa rubrique « Écran étroit », après « Impression » (#109)', () => {
+    const avecEcranEtroit = (rubriques: string[]) =>
+      rubriques.flatMap((r) => (r === 'Impression' ? [r, 'Écran étroit'] : [r]))
+    const MODELE_EDITORIAL = RUBRIQUES.editorial.modele ?? []
+    const doc = docDe({
+      'editorial/composants/billet.md': ficheDe(
+        'nom: Billet\nstatut: Prête\nrendus: [écran, A4, web]',
+        avecEcranEtroit(COMPOSANT_EDITORIAL),
+      ),
+      'editorial/modeles/ouverture.md': ficheDe(
+        'nom: Ouverture\nstatut: Brouillon\nrendus: [web]',
+        avecEcranEtroit(MODELE_EDITORIAL),
+      ),
+      'editorial/composants/frise.md': ficheDe(
+        'nom: Frise\nstatut: Prête\nrendus: [écran, A4, web]',
+        COMPOSANT_EDITORIAL,
+      ),
+      'editorial/composants/pied.md': ficheDe(
+        'nom: Pied\nstatut: Prête\nrendus: [A4, diapo]',
+        avecEcranEtroit(COMPOSANT_EDITORIAL),
+      ),
+      'editorial/composants/etapes.md': ficheDe(
+        'nom: Étapes\nstatut: Prête\nrendus: [écran, web]',
+        avecEcranEtroit(COMPOSANT_EDITORIAL),
+        { 'Écran étroit': '' },
+      ),
+    })
+    expect(verifierRubriques(doc)).toEqual([
+      'editorial/composants/etapes.md : rubrique « Écran étroit » vide alors que la Fiche est Prête',
+      'editorial/composants/frise.md : rubrique n° 6 « Rédaction » au lieu de « Écran étroit »',
+      'editorial/composants/pied.md : rubrique n° 6 « Écran étroit » au lieu de « Rédaction »',
+    ])
+  })
+
   it('exige les gabarits de la doc dès qu’une partie a des Fiches de leur sorte', () => {
     const doc = docDe({
       'socle/fondations/rayon.md': ficheDe('nom: Rayon\nstatut: Brouillon', FONDATION),

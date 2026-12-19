@@ -3,7 +3,7 @@ nom: Comparaison
 identifiant: [k-comparaison]
 statut: Prête
 resume: Des options côte à côte, dont la recommandée se lit en aplat.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Grille, Aplat, Billet]
 ---
@@ -38,6 +38,13 @@ Aucune interactivité. À l'écran, les options passent les unes sous les autres
 
 - Une Comparaison ne se coupe jamais : `break-inside: avoid` sur `k-comparaison`. Au-delà d'une demi-page A4, la raccourcir.
 - L'aplat de l'option recommandée s'imprime (`print-color-adjust: exact`) et se reconnaît en noir et blanc.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Les options s'empilent dans l'ordre de la source, chacune sur toute la largeur, séparées par un filet horizontal.
+- L'option recommandée garde son aplat et sa place : elle n'est pas remontée en tête, l'ordre de lecture reste celui de la source.
 
 ## Rédaction
 

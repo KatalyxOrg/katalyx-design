@@ -1,7 +1,7 @@
 # Le workflow `publier` (récit 6, ADR 0006 et 0014), déclenché par un tag vX.Y.Z posé par
 # `pnpm release` : il relance `verifier`, contrôle que le tag est la version du paquet, publie
 # @katalyx/design sur npmjs en trusted publishing (OIDC, avec provenance, sans aucun jeton npm),
-# sous `next` en 0.x et `latest` à partir de la v1, puis crée la Release.
+# sous `next` en 0.x et pour une pré-version (`v1.4.0-rc.1`), `latest` sinon, puis crée la Release.
 # La première 0.x est publiée à la main ; le paquet est ensuite relié à ce workflow sur npmjs.
 name: publier
 
@@ -41,7 +41,8 @@ jobs:
             exit 1
           fi
           case "$version" in
-            0.*) echo "dist-tag=next" >> "$GITHUB_OUTPUT" ;;
+            # Une 0.x ou une pré-version (`1.4.0-rc.1`, #109) ne devient jamais la latest.
+            0.* | *-*) echo "dist-tag=next" >> "$GITHUB_OUTPUT" ;;
             *) echo "dist-tag=latest" >> "$GITHUB_OUTPUT" ;;
           esac
       # Le trusted publishing demande npm 11.5.1 ou plus récent.

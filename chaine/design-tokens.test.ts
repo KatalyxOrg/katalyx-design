@@ -30,18 +30,24 @@ function fausser(racine: string, fichier: string, modifier: (json: any) => void)
   writeFileSync(chemin, JSON.stringify(json))
 }
 
-const SORTIES = ['produit.css', 'tailwind.css', 'editorial.css'].map((f) => `packages/design/${f}`)
+const SORTIES = [
+  'produit.css',
+  'tailwind.css',
+  'editorial.css',
+  'editorial-web.css',
+  'tailwind-editorial.css',
+].map((f) => `packages/design/${f}`)
 
 /**
  * Compile `tailwind.css` tel quel, comme la feuille unique d'un Support (récit 68) : `tailwindcss`
  * se résout vers le paquet installé, un chemin relatif vers le dossier de la feuille. Le `@source`
  * est retiré : les classes à produire sont données à `build`.
  */
-async function compilerLePont(racine: string) {
+async function compilerLePont(racine: string, pont = 'tailwind.css') {
   const { compile } = await import('tailwindcss')
   const tailwind = join(DEPOT, 'node_modules/tailwindcss')
   const dossier = join(racine, 'packages/design')
-  const feuille = lire(racine, 'packages/design/tailwind.css').replace(/@source[^;]*;/, '')
+  const feuille = lire(racine, `packages/design/${pont}`).replace(/@source[^;]*;/, '')
   return compile(feuille, {
     base: dossier,
     loadStylesheet: async (id: string, depuis: string) => {
@@ -328,6 +334,83 @@ describe('pnpm design:tokens : les sorties', () => {
   })
 })
 
+describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)', () => {
+  /**
+   * Les rôles d'Éditorial qu'aucun utilitaire ne porte : ceux de l'impression et de la diapositive,
+   * et la durée, que Tailwind n'a pas en thème (Produit ne l'expose pas non plus).
+   */
+  const HORS_DU_PONT =
+    /^(taille-.*-(a4|diapo|ecran)|marge-page|epaisseur-.*|logo-largeur|focus-(epaisseur|decalage)|duree-.*)$/
+
+  it('expose chaque rôle Éditorial, sauf ceux de l’impression et de la diapositive', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const pont = lire(racine, 'packages/design/tailwind-editorial.css')
+    const roles = [
+      ...lire(racine, 'packages/design/editorial-web.css').matchAll(/^\s+--k-([a-z0-9-]+):/gm),
+    ].map((m) => m[1] as string)
+    expect(roles.length).toBeGreaterThan(40)
+    const absents = roles.filter((r) => !HORS_DU_PONT.test(r) && !pont.includes(`var(--k-${r})`))
+    expect(absents).toEqual([])
+    // Ni rendu d'impression, ni rôle de Produit.
+    expect(pont).not.toMatch(/--k-taille-[a-z0-9-]+-(a4|diapo|ecran)\)/)
+    expect(pont).toContain('@import "./editorial-web.css";')
+    expect(pont).not.toContain('produit.css')
+  })
+
+  it('compilé : les noms du pont Produit, l’échelle web, l’intervalle de section et les crans', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = (await compilerLePont(racine, 'tailwind-editorial.css')).build([
+      'bg-fond',
+      'bg-aplat',
+      'text-sur-aplat',
+      'bg-fond-discret',
+      'text-texte',
+      'rounded-k',
+      'font-titre',
+      'font-extra-grasse',
+      'text-corps',
+      'text-titre-1',
+      'text-chiffre',
+      'text-cellule',
+      'leading-ample',
+      'tracking-affiche',
+      'p-5',
+      'p-10',
+      'py-section',
+      'py-section-ample',
+      'outline-focus',
+      'bg-blue-500',
+      'text-5xl',
+      'rounded-lg',
+    ])
+    expect(css).toMatch(/\.bg-aplat \{\s*background-color: var\(--k-aplat\)/)
+    expect(css).toMatch(/\.bg-fond-discret \{/)
+    expect(css).toMatch(/\.rounded-k \{\s*border-radius: var\(--k-rayon\)/)
+    expect(css).toMatch(/\.font-extra-grasse \{[^}]*font-weight: var\(--k-graisse-extra-grasse\)/)
+    // Le texte courant prend le nom de Produit : `text-corps`.
+    expect(css).toMatch(
+      /\.text-corps \{\s*font-size: var\(--k-taille-texte-web\);\s*line-height: var\(--tw-leading, var\(--k-interligne-corps\)\)/,
+    )
+    expect(css).toMatch(
+      /\.text-titre-1 \{\s*font-size: var\(--k-taille-titre-1-web\);\s*line-height: var\(--tw-leading, var\(--k-interligne-serre\)\)/,
+    )
+    expect(css).toMatch(/\.text-chiffre \{\s*font-size: var\(--k-taille-chiffre-web\)/)
+    expect(css).toMatch(/\.text-cellule \{\s*font-size: var\(--k-taille-cellule-web\)/)
+    expect(css).toMatch(/\.tracking-affiche \{[^}]*calc\(var\(--k-crenage-affiche\) \* 1em\)/)
+    // L'espacement par cran, comme en Produit : `p-10` ne produit rien.
+    expect(css).toMatch(/\.p-5 \{\s*padding: var\(--k-espace-5\)/)
+    expect(css).not.toMatch(/\.p-10/)
+    expect(css).toMatch(/\.py-section \{\s*padding-block: var\(--k-intervalle-section\)/)
+    expect(css).toMatch(
+      /\.py-section-ample \{\s*padding-block: var\(--k-intervalle-section-ample\)/,
+    )
+    expect(css).toMatch(/\.outline-focus \{\s*outline-color: var\(--k-focus\)/)
+    expect(css).not.toMatch(/\.bg-blue-500|\.text-5xl|\.rounded-lg/)
+  })
+})
+
 describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
   async function refuse(racine: string, faute: RegExp) {
     const resultat = await designTokens(racine)
@@ -351,6 +434,30 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
       delete j.texte.$extensions['fr.katalyx.design'].eviter
     })
     await refuse(racine, /fond : \$description absente[\s\S]*texte : eviter absent/)
+  })
+
+  it('un rôle fluide qui ne va pas d’un primitif du Socle à un autre (#109)', async () => {
+    const racine = essai()
+    fausser(racine, 'editorial.tokens.json', (j) => {
+      j['taille-titre-1-web'].$extensions['fr.katalyx.design'].fluide = 'taille-titre-1-ecran'
+      j['taille-titre-2-web'].$value = { value: 60, unit: 'px' }
+    })
+    await refuse(
+      racine,
+      /taille-titre-2-web : un rôle fluide va d’un primitif[\s\S]*taille-titre-1-web : un rôle fluide va d’un primitif/,
+    )
+  })
+
+  it('un rôle fluide dont les bornes ne sont pas deux dimensions en px, croissantes (#109)', async () => {
+    const racine = essai()
+    fausser(racine, 'editorial.tokens.json', (j) => {
+      j['taille-titre-1-web'].$extensions['fr.katalyx.design'].fluide = 'couleur.orange.aplat'
+      j['taille-titre-2-web'].$extensions['fr.katalyx.design'].fluide = 'dimension.taille-texte-12'
+    })
+    await refuse(
+      racine,
+      /taille-titre-2-web : un rôle fluide va d’une dimension en px[\s\S]*taille-titre-1-web : un rôle fluide va d’une dimension en px/,
+    )
   })
 
   it('une couleur hors sRGB ou sans hex', async () => {

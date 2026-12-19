@@ -20,7 +20,7 @@ Un workspace pnpm (ADR 0014) : la racine, privée, est l'usine (`tokens/`, `chai
 - `pnpm design:tokens` : après toute modification de `tokens/`, d'une Fiche de `docs/design-system/` ou de `assets/logos/`. Régénère les feuilles et les logos du paquet, les colonnes de valeurs des Fiches et `skills/design-system/doc/`. N'écrit rien si un contrôle échoue.
 - `pnpm polices` : seulement quand une police de `assets/polices/` ou `chaine/polices/polices.py` change (demande `uv`).
 - `pnpm parcours` : sert la page du passage au lecteur d'écran (les Composants interactifs de Produit, leurs gestes et l'annonce attendue). À relancer pour chaque Fiche de Composant interactif avant de la passer Prête.
-- `pnpm release <x.y.z>` : aligne la version, régénère, vérifie, commite `🔖 vX.Y.Z` et pose le tag, sans rien pousser.
+- `pnpm release <x.y.z>` : aligne la version, régénère, vérifie, commite `🔖 vX.Y.Z` et pose le tag, sans rien pousser. `pnpm release <x.y.z-rc.N>` pose une pré-version, publiée sous le dist-tag `next`.
 
 Les sorties générées (`packages/design/*.css`, `polices/`, `logos/`, la copie de la doc) ne se modifient jamais à la main : le test de dérive les refuse.
 

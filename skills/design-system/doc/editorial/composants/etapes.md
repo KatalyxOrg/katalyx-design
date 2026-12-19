@@ -3,7 +3,7 @@ nom: Étapes
 identifiant: [k-etapes]
 statut: Prête
 resume: Une suite ordonnée d'actions ou d'objectifs, chaque numéro dans un carré noir.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Puces, Frise, Section]
 ---
@@ -35,6 +35,13 @@ Aucune interactivité.
 
 - Une étape ne se coupe jamais : `break-inside: avoid` sur chaque `<li>`.
 - La liste peut se couper entre deux étapes.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Une seule colonne, `k-etapes--colonnes` compris.
+- Le carré du numéro garde 1,9 em ; le titre et sa phrase suivent la taille du texte courant web.
 
 ## Rédaction
 

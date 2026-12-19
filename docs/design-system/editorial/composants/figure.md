@@ -3,7 +3,7 @@ nom: Figure
 identifiant: [k-figure]
 statut: Prête
 resume: Une image ou un schéma et sa légende, avec un emplacement visible tant que l'image manque.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Section]
 ---
@@ -31,6 +31,7 @@ Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une captur
 - Schéma : `<svg>` en ligne.
 - Emplacement : `k-figure__emplacement`, pour un brouillon seulement.
 - `k-figure--fond-perdu` : la photo remplit tout son cadre (`object-fit: cover`), sans légende ; c'est le cadre qui en donne la taille, dans la [Diapositive avec photo](../modeles/diapositive-avec-photo.md) ou la [Couverture](couverture.md) (#95).
+- **Photo de reportage** (#109) : une photo réelle de Katalyx (une séance, l'équipe, les locaux) dont la légende dit la scène (qui, où, quand) au lieu de ce qu'il faut retenir. Une précision (le crédit, la date, l'accord) va dans `k-figure__note`, sous la légende, en `texte-secondaire`. C'est la photo légendée de katalyx.fr : la légende n'y prend ni carré orange ni autre repère.
 - Le **point focal** d'une photo recadrée se règle par `style="--k-point-focal: 50% 25%"` sur la Figure (un `object-position`, centré par défaut) : les visages restent dans le cadre.
 
 ## Comportement
@@ -42,8 +43,17 @@ Aucune interactivité.
 - Une Figure ne se coupe jamais, légende comprise : `break-inside: avoid`.
 - Une Figure plus haute qu'une demi-page A4 se réduit, ou passe sur une Section qui commence une page (`k-section--saut`).
 
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- La Figure prend toute la largeur de la colonne ; l'image garde son rapport, et une photo à fond perdu garde son point focal (`--k-point-focal`).
+- La légende reste sous l'image.
+- Une image web propose plusieurs largeurs (`srcset` avec des descripteurs `w`) et dit sa largeur affichée (`sizes="(max-width: 48rem) 100vw, …"`), pour que l'écran étroit ne charge pas la version large. Un document de `katalyx-doc` garde son image unique en data URI.
+
 ## Rédaction
 
+- **Règle** · Reflex · relecture : la légende d'une photo de reportage dit qui, où et quand (« Séance du Format Appliqué, Marseille, octobre 2026 ») ; jamais une ambiance.
 - **Règle** · Reflex · relecture : la légende dit ce que la Figure montre et ce qu'il faut en retenir (« La chaîne : un HTML en entrée, un HTML et un PDF vérifiés en sortie »), pas « Figure 1 ».
 - **Règle** · Floor · relecture `rien-d-invente` : aucune image générée pour illustrer, aucune capture retouchée ; une image qui manque reste un emplacement `[À compléter : …]`.
 
@@ -81,6 +91,11 @@ Une image, un schéma, ou l'emplacement d'une image à venir ; chacun avec sa l�
 <figure class="k-figure">
   <svg viewBox="0 0 600 120" role="img" aria-label="Un HTML entre dans katalyx-doc, qui livre un HTML et un PDF vérifiés">…</svg>
   <figcaption class="k-figure__legende">La chaîne : une source, deux livrables vérifiés.</figcaption>
+</figure>
+
+<figure class="k-figure">
+  <img src="data:image/jpeg;base64,…" alt="Cinq dirigeants autour d'une table, ordinateurs ouverts, pendant l'atelier">
+  <figcaption class="k-figure__legende">Séance du Format Appliqué, à Marseille, en octobre 2026.<span class="k-figure__note">Photo Katalyx, publiée avec l'accord des participants.</span></figcaption>
 </figure>
 
 <figure class="k-figure">

@@ -105,6 +105,23 @@ const FONDATION = [
  * « Impression » (les règles de saut de page) et décrit son « Balisage » ; Produit, son « Contrat
  * d'API ». Le Socle n'a ni Composant ni Modèle.
  */
+/**
+ * La rubrique d'une Fiche Éditoriale rendue sur le web (#109), juste après « Impression » : ce qui
+ * change sur l'écran étroit, sous 48 rem.
+ */
+export const ECRAN_ETROIT = 'Écran étroit'
+
+/** Les rubriques attendues d'une Fiche, selon sa partie, sa sorte et ses rendus. */
+export function rubriquesAttendues(
+  partie: Partie,
+  type: TypeFiche,
+  rendus: string[],
+): string[] | undefined {
+  const base = RUBRIQUES[partie][type]
+  if (!base || partie !== 'editorial' || !rendus.includes('web')) return base
+  return base.flatMap((r) => (r === 'Impression' ? [r, ECRAN_ETROIT] : [r]))
+}
+
 export const RUBRIQUES: Record<Partie, Partial<Record<TypeFiche, string[]>>> = {
   socle: { fondation: FONDATION },
   editorial: {

@@ -3,7 +3,7 @@ nom: Contact
 identifiant: [k-contact]
 statut: Prête
 resume: À qui écrire, et comment, à la fin d'un document ou d'une diapositive.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Pied de page, Aplat]
 ---
@@ -37,6 +37,12 @@ Aucune interactivité, sinon les liens : à l'écran, `mailto:` ouvre la message
 
 - Le Contact ne se coupe jamais : `break-inside: avoid`.
 - Les liens restent cliquables dans le PDF ; leur texte est l'adresse elle-même, lisible sur le papier.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Rien ne change : les coordonnées s'empilent déjà en colonne ; chaque lien `mailto:` et `tel:` garde une cible d'au moins `cible-minimale` de haut.
 
 ## Rédaction
 

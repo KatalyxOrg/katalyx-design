@@ -2,7 +2,7 @@
 nom: Nom du Modèle
 statut: Brouillon
 resume: Une phrase qui dit quel problème le Modèle résout.
-rendus: [écran, A4]
+rendus: [écran, A4, web]
 orange: —
 ---
 
@@ -27,6 +27,10 @@ Recopier ce fichier dans `editorial/modeles/<nom-en-ascii>.md`, au statut **Brou
 ## Impression
 
 <!-- Les sauts de page et ce qui reste ensemble. -->
+
+## Écran étroit
+
+<!-- Seulement si `rendus` contient `web` : comment la disposition se replie sous 48 rem (l'écran étroit). -->
 
 ## Accessibilité
 

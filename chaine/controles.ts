@@ -37,6 +37,13 @@ export function permutations(source: Source): Permutation[] {
 const clair = (source: Source, declinaison: Declinaison) =>
   source.appliquer({ declinaison, theme: 'clair' })
 
+/** Les bornes d'un rôle fluide : deux dimensions en px, la plus étroite d'abord (#109). */
+function bornesFluides(min: unknown, max: unknown): boolean {
+  const px = (m: unknown): m is { value: number; unit: 'px' } =>
+    typeof m === 'object' && m !== null && (m as { unit?: unknown }).unit === 'px'
+  return px(min) && px(max) && min.value < max.value
+}
+
 export function verifierSource(source: Source): string[] {
   const fautes = new Set<string>()
   for (const declinaison of ['editorial', 'produit'] as const)
@@ -52,6 +59,21 @@ export function verifierSource(source: Source): string[] {
       else if (j.type === 'color' && /^#(000000|ffffff)$/.test(v.hex ?? ''))
         fautes.add(`${j.nom} : noir ou blanc purs (noir-ou-blanc-purs)`)
       if (estPrimitif(j.nom)) continue
+      // Une taille fluide part d'un primitif du Socle, et finit à un autre (#109).
+      if (
+        j.katalyx.fluide !== undefined &&
+        (j.min === undefined ||
+          !estPrimitif(j.katalyx.fluide) ||
+          j.alias === undefined ||
+          !estPrimitif(j.alias))
+      )
+        fautes.add(
+          `${j.nom} : un rôle fluide va d’un primitif de la source à un autre (source-des-jetons)`,
+        )
+      else if (j.katalyx.fluide !== undefined && !bornesFluides(j.min, j.valeur))
+        fautes.add(
+          `${j.nom} : un rôle fluide va d’une dimension en px à une plus grande (source-des-jetons)`,
+        )
       if (!j.description) fautes.add(`${j.nom} : $description absente (source-des-jetons)`)
       for (const champ of ['usage', 'eviter'] as const)
         if (!j.katalyx[champ])

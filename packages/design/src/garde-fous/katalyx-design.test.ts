@@ -15,6 +15,7 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { verifierAccord } from './accord.ts'
 import { MOTIF_DE_TOAST, REGLES_DE_TEXTE } from './fonctions-de-texte.ts'
 import { plugins } from './niveaux.ts'
 
@@ -675,6 +676,20 @@ describe('katalyx-design verifier : l’accord du skill et du paquet', () => {
     const r = lancer(racine, ['verifier'])
     expect(r.code).toBe(1)
     expect(r.sortie).toContain(`le skill design-system est en 9.9.9, @katalyx/design en ${VERSION}`)
+  })
+
+  it('lit une pré-version dans le tag du verrou (#109)', () => {
+    const racine = mkdtempSync(join(tmpdir(), 'katalyx-accord-'))
+    const verrou = (ref: string) =>
+      JSON.stringify({
+        version: 2,
+        skills: { 'design-system': { source: 'KatalyxOrg/katalyx-design', ref } },
+      })
+    writeFileSync(join(racine, 'skills-lock.json'), verrou('v1.4.0-rc.1'))
+    expect(verifierAccord(racine, '1.4.0-rc.1')).toEqual([])
+    expect(verifierAccord(racine, '1.4.0')).toEqual([
+      expect.stringContaining('le skill design-system est en 1.4.0-rc.1, @katalyx/design en 1.4.0'),
+    ])
   })
 
   it('refuse un Support sans skills-lock.json', () => {

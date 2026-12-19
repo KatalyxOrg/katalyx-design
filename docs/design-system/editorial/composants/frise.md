@@ -3,7 +3,7 @@ nom: Frise
 identifiant: [k-frise]
 statut: Prête
 resume: Un déroulé, une ligne par étape, chacune avec une barre proportionnelle à sa durée ; minutée ou par phases.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Étapes, Tableau, Puces]
 ---
@@ -35,14 +35,23 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 
 ## Comportement
 
-- La Frise en direct est calculée par le JavaScript du paquet à l'ouverture, puis au retour sur la page (`visibilitychange`) : jamais pendant la lecture, rien ne change seul sous les yeux du lecteur. L'étape marquée reçoit `aria-current="step"`.
+- La Frise en direct est calculée par le JavaScript que `katalyx-doc` inclut dans le document, à l'ouverture, puis au retour sur la page (`visibilitychange`) : jamais pendant la lecture, rien ne change seul sous les yeux du lecteur. L'étape marquée reçoit `aria-current="step"`.
 - À l'impression, la marque en direct disparaît (elle n'existe que sous `@media screen`) : le PDF ne dépend pas de l'heure du rendu. Une étape `--en-cours` écrite dans la source reste marquée.
 - Sous 40 rem de large à l'écran, la barre passe sous l'étape.
+- Sur le web, ce script n'est pas livré : un Support qui emploie `k-frise--direct` calcule lui-même l'étape en cours, aux mêmes moments, et pose `aria-current="step"`.
 
 ## Impression
 
 - Une étape ne se coupe jamais : `break-inside: avoid` sur `k-frise__etape`.
 - La Frise, elle, peut se couper entre deux étapes ; une Frise courte se garde d'un bloc en la plaçant en début de page.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Une étape par ligne, comme au-dessus du seuil ; la barre quitte sa troisième colonne et passe sous le contenu, sur toute la largeur de l'étape.
+- `k-frise__quand` reste au-dessus de l'intitulé, au corps de la légende.
+- La page ne défile jamais à l'horizontale : aucune largeur fixe de colonne.
 
 ## Rédaction
 

@@ -3,7 +3,7 @@ nom: Phrase-clé
 identifiant: [k-phrase]
 statut: Prête
 resume: Le document dit en une phrase, sous un trait d'encre, à lire avant tout le reste.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Aplat, Couverture]
 ---
@@ -36,6 +36,13 @@ Aucune interactivité. À l'écran, sous 40 rem de large, les deux colonnes se s
 
 - La Phrase-clé ne se coupe jamais : `break-inside: avoid`.
 - Elle ne commence pas en bas de page loin de ce qu'elle résume : la placer juste après le bloc qu'elle conclut.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- L'intitulé passe au-dessus du texte : la grille à deux colonnes devient une seule colonne, sous le même trait d'encre.
+- La variante `k-phrase--affiche` prend `taille-titre-1-web`, qui descend à 32 px.
 
 ## Rédaction
 

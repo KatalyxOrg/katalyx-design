@@ -85,3 +85,64 @@ describe('editorial.css : les rôles des Composants Éditoriaux', () => {
     expect(css).toContain('--k-focus-decalage: 2px;')
   })
 })
+
+async function feuille(nom: string): Promise<string> {
+  const racine = mkdtempSync(join(tmpdir(), 'katalyx-usine-'))
+  cpSync(join(DEPOT, 'tokens'), join(racine, 'tokens'), { recursive: true })
+  const { fautes } = await designTokens(racine)
+  expect(fautes).toEqual([])
+  return readFileSync(join(racine, `packages/design/${nom}`), 'utf8')
+}
+
+describe('editorial-web.css : Éditorial sur le web (#109)', () => {
+  it('l’échelle web : fixe pour le texte, fluide entre deux crans du Socle pour les titres et les chiffres', async () => {
+    const css = await feuille('editorial-web.css')
+    // De 360 à 1280 px de large : `min` au plus étroit, `max` au plus large, en rem.
+    for (const ligne of [
+      '--k-taille-texte-web: 1rem;',
+      '--k-taille-legende-web: 0.8125rem;',
+      '--k-taille-cellule-web: 0.9375rem;',
+      '--k-taille-chapo-web: clamp(1rem, 0.9022rem + 0.4348vw, 1.25rem);',
+      '--k-taille-titre-3-web: clamp(1.25rem, 1.1522rem + 0.4348vw, 1.5rem);',
+      '--k-taille-titre-2-web: clamp(1.75rem, 1.3587rem + 1.7391vw, 2.75rem);',
+      '--k-taille-titre-1-web: clamp(2rem, 1.413rem + 2.6087vw, 3.5rem);',
+      '--k-taille-chiffre-web: clamp(2rem, 1.413rem + 2.6087vw, 3.5rem);',
+    ])
+      expect(css).toContain(ligne)
+  })
+
+  it('l’intervalle de section, en deux crans fluides hors de l’échelle d’espacement', async () => {
+    const css = await feuille('editorial-web.css')
+    expect(css).toContain('--k-intervalle-section: clamp(3rem, 1.8261rem + 5.2174vw, 6rem);')
+    expect(css).toContain('--k-intervalle-section-ample: clamp(4rem, 2.4348rem + 6.9565vw, 8rem);')
+  })
+
+  it('les woff2 variables en swap, et des rôles de police que next/font/local peut remplacer', async () => {
+    const css = await feuille('editorial-web.css')
+    expect(css).not.toContain('truetype')
+    expect(css).not.toContain('font-display: block')
+    expect(css).toContain('--k-police-titre: var(--k-police-titre-chargee, "Bricolage Grotesque");')
+    expect(css).toContain('--k-police-texte: var(--k-police-texte-chargee, "Schibsted Grotesk");')
+    expect(css).toContain('--k-police-code: var(--k-police-code-chargee, "JetBrains Mono");')
+    expect(css).toContain('--k-fond: #fdfcfc;')
+    expect(css).toMatch(
+      /@layer base \{\s*body \{[^}]*font-family: var\(--k-police-texte\);[^}]*font-size: var\(--k-taille-texte-web\);/,
+    )
+  })
+
+  it('le mouvement du web : la seule entrée des Barres, coupée en mouvement réduit', async () => {
+    const css = await feuille('editorial-web.css')
+    expect(css).toContain('--k-duree-lente: 280ms;')
+    expect(css).toContain('--k-courbe-entree: cubic-bezier(')
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*:root \{\s*--k-duree-lente: 0s;/,
+    )
+    const pont = await feuille('tailwind-editorial.css')
+    expect(pont).toContain('--ease-entree: var(--k-courbe-entree);')
+  })
+
+  it('editorial.css, la feuille de katalyx-doc, ne prend aucun rôle web', async () => {
+    const css = await feuille('editorial.css')
+    expect(css).not.toMatch(/-web:|intervalle-section|clamp\(|-chargee|duree|courbe/)
+  })
+})

@@ -1,6 +1,6 @@
 {
   "name": "@katalyx/design",
-  "version": "1.3.0",
+  "version": "1.4.0-rc.1",
   "description": "Le design system Katalyx : jetons, polices, logos et feuilles des Déclinaisons Éditorial et Produit.",
   "license": "MIT",
   "type": "module",
@@ -16,6 +16,8 @@
     "./produit.css": "./produit.css",
     "./tailwind.css": "./tailwind.css",
     "./editorial.css": "./editorial.css",
+    "./editorial-web.css": "./editorial-web.css",
+    "./tailwind-editorial.css": "./tailwind-editorial.css",
     "./react": {
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"

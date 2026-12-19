@@ -2,7 +2,7 @@
 name: katalyx-doc
 description: Rend un document Katalyx (mémo d'analyse, proposition, mémoire technique, cahier des charges, rapport, compte-rendu, programme de formation, présentation, présentation commerciale, atelier, préparation, guide d'équipe, fiche, plan formateur, guide stagiaire, évaluation, aide-mémoire) en un HTML autonome et son PDF, avec les Composants Éditoriaux du paquet @katalyx/design et sa commande katalyx-doc, qui refuse de livrer tant qu'une de ses treize vérifications échoue.
 argument-hint: "<forme> <sujet ou fichier source>, par exemple « rapport audit des Supports » ou « fiche notes/katalyx-doc.md »"
-version: 1.3.0
+version: 1.4.0-rc.1
 ---
 
 <!--
@@ -21,7 +21,7 @@ Un document Katalyx est **un seul fichier HTML**, écrit avec les Composants `k-
 Le skill `design-system`, installé avec lui au même tag, porte la doc : les Fiches des Composants (`../design-system/doc/editorial/composants/`), des Modèles et les règles. Les deux s'installent ensemble :
 
 ```bash
-npx skills add KatalyxOrg/katalyx-design#v1.3.0 --skill katalyx-doc --skill design-system
+npx skills add KatalyxOrg/katalyx-design#v1.4.0-rc.1 --skill katalyx-doc --skill design-system
 ```
 
 La commande a besoin de poppler (`pdffonts`, `pdfinfo`, `pdftotext` : `sudo apt install poppler-utils`, `brew install poppler`) et du Chromium de Playwright, dont elle donne la ligne d'installation s'il manque.
@@ -74,7 +74,7 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 ## 4. Rendre et vérifier
 
 ```bash
-npx --yes --package @katalyx/design@1.3.0 katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
+npx --yes --package @katalyx/design@1.4.0-rc.1 katalyx-doc <document.html> [--sortie <dossier>] [--corriger]
 ```
 
 Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <document.html>`. La sortie va par défaut dans `livrable/`, à côté du document ; le livrable précédent est gardé si le rendu est refusé, et un aperçu marqué « refusé » s'écrit dans son sous-dossier `apercu-refuse/` : le regarder pour comprendre une page qui déborde, ne jamais le livrer. La source n'est modifiée que par `--corriger`, qui y pose les espaces insécables manquantes (ponctuation, guillemets, nombres, unités de temps) et resserre un jalon (« J + 30 » devient « J+30 ») : le lancer dès que la vérification 11 relève des espaces ; un guillemet droit ou un point médian se réécrit à la main. Code de sortie : 0 si le livrable est écrit, 1 si le rendu est refusé, 2 si la commande est mal appelée.
@@ -177,10 +177,10 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 |---|---|---|---|---|
 | `puces-rondes` | Floor | test, relecture | La seule puce est le carré orange des [Puces](../design-system/doc/editorial/composants/puces.md) : ni puce ronde, ni tiret, ni icône en guise de puce. | ADR 0004, 0012, 0016 |
 | `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](../design-system/doc/editorial/composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
-| `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](../design-system/doc/editorial/composants/billet.md), et un carré pour les repères. | ADR 0016 |
+| `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif, le [Billet](../design-system/doc/editorial/composants/billet.md) et la barre décisive des [Barres](../design-system/doc/editorial/composants/barres.md), et un carré pour les repères. | ADR 0016 |
 | `photo-hors-katalyx` | Floor | relecture | Une photo de personnes, de locaux ou de séances est une photo de Katalyx ou de ses clients, prise avec leur accord : jamais une photo de banque d'images, qui laisserait croire à de vraies séances, ni une image générée. Voir la [Diapositive avec photo](../design-system/doc/editorial/modeles/diapositive-avec-photo.md). | #95 ; règle `rien-d-invente` |
 | `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](../design-system/doc/editorial/composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
-| `billet-hors-prix` | Floor | relecture | Le [Billet](../design-system/doc/editorial/composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document, quelle que soit sa Forme ; jamais une durée, un gain ni un budget estimé. | ADR 0004, 0016 |
+| `billet-hors-prix` | Floor | relecture | Le [Billet](../design-system/doc/editorial/composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document ou par page web, quelle que soit sa Forme ; une durée ou un groupe seulement dans les données d'un Billet d'offre ; jamais un gain ni un budget estimé. | ADR 0004, 0016 |
 
 ### Vérifications de `katalyx-doc`
 

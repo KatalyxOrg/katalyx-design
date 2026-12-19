@@ -3,7 +3,7 @@ nom: Références
 identifiant: [k-references]
 statut: Prête
 resume: Une rangée de logos de clients réels qui ont accepté d'y figurer, entre deux filets, en niveaux de gris.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Chiffres clés, Citation]
 ---
@@ -35,6 +35,12 @@ Aucune interactivité.
 
 - La rangée ne se coupe jamais : `break-inside: avoid`.
 - Les logos gardent leur hauteur à l'impression ; un logo trop clair une fois en gris se remplace par sa version monochrome, fournie par le client.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Les logos passent sur deux colonnes, à hauteur égale, entre les deux filets ; aucun défilement automatique ni carrousel.
 
 ## Rédaction
 

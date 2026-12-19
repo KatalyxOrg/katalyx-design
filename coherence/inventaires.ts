@@ -37,7 +37,12 @@ const COLONNES: Record<Declinaison, Colonnes> = {
     couches: { Composant: 'composants', Modèle: 'modeles' },
   },
   editorial: {
-    cible: { colonne: 'Rendus', champ: 'rendus', mot: 'rendu', valeurs: ['écran', 'A4', 'diapo'] },
+    cible: {
+      colonne: 'Rendus',
+      champ: 'rendus',
+      mot: 'rendu',
+      valeurs: ['écran', 'A4', 'diapo', 'web'],
+    },
     oranges: ['chiffre', 'repère', '—'],
     couches: { Composant: 'composants', Modèle: 'modeles', Forme: undefined },
   },

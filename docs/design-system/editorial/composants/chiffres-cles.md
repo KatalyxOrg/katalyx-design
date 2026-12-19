@@ -3,7 +3,7 @@ nom: Chiffres clés
 identifiant: [k-chiffres]
 statut: Prête
 resume: Une rangée de chiffres, chacun avec son libellé ; seul le chiffre décisif est en orange, texte encre.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: chiffre
 lies: [Billet, Couverture]
 ---
@@ -38,6 +38,14 @@ Aucune interactivité. Les colonnes se replient selon la largeur.
 ## Impression
 
 La rangée ne se coupe jamais : `break-inside: avoid`. Le fond orange s'imprime (`print-color-adjust: exact`), et le chiffre décisif se lit encore en noir et blanc, par son aplat.
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- La grille garde ses colonnes d'au moins 9 rem : deux chiffres par ligne au plus, un chiffre seul prend la ligne entière.
+- Les filets verticaux entre deux lignes de chiffres deviennent un filet horizontal `trait`.
+- Le chiffre décisif reste à sa place dans la source ; la valeur prend `taille-chiffre-web` (32 px au plus étroit, 56 px au plus large).
 
 ## Rédaction
 
