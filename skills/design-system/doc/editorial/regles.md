@@ -22,7 +22,7 @@ Les treize vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont de
 | `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif et le [Billet](composants/billet.md), et un carré pour les repères. | ADR 0016 |
 | `photo-hors-katalyx` | Floor | relecture | Une photo de personnes, de locaux ou de séances est une photo de Katalyx ou de ses clients, prise avec leur accord : jamais une photo de banque d'images, qui laisserait croire à de vraies séances, ni une image générée. Voir la [Diapositive avec photo](modeles/diapositive-avec-photo.md). | #95 ; règle `rien-d-invente` |
 | `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
-| `billet-hors-prix` | Floor | relecture | Le [Billet](composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document, quelle que soit sa Forme ; jamais une durée, un gain ni un budget estimé. | ADR 0004, 0016 |
+| `billet-hors-prix` | Floor | relecture | Le [Billet](composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document ou par page web, quelle que soit sa Forme ; une durée ou un groupe seulement dans les données d'un Billet d'offre ; jamais un gain ni un budget estimé. | ADR 0004, 0016 |
 
 ### Vérifications de `katalyx-doc`
 

@@ -1,4 +1,4 @@
-/* Billet (`k-billet`) : le prix d'une proposition, en aplat orange, texte encre ; rien d'autre. */
+/* Billet (`k-billet`) : le prix d'une proposition, en aplat orange, texte encre ; en offre, sa durée, son groupe et son action. */
 .k-billet {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -47,4 +47,47 @@
 .k-billet__note {
   margin: 0;
   font-size: var(--k-rendu-legende);
+}
+
+/* Billet d'offre (#109) : le prix, la durée et le groupe qu'il paie, puis l'action. Sans talon. */
+.k-billet--offre {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.k-billet__donnees {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--k-espace-1) var(--k-espace-4);
+  margin: var(--k-espace-4) 0 0;
+  padding-top: var(--k-espace-4);
+  border-top: var(--k-epaisseur-trait) dashed var(--k-sur-accent);
+  font-size: var(--k-rendu-legende);
+}
+
+.k-billet__donnees dt {
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-billet__donnees dd {
+  margin: 0;
+}
+
+.k-billet__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--k-cible-minimale);
+  margin-top: var(--k-espace-5);
+  padding: var(--k-espace-3) var(--k-espace-5);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  font-weight: var(--k-graisse-grasse);
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Le focus orange ne se verrait pas sur l'orange : un contour à l'encre. */
+.k-billet__action:focus-visible {
+  outline: var(--k-focus-epaisseur) solid var(--k-sur-accent);
+  outline-offset: var(--k-focus-decalage);
 }
