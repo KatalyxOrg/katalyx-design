@@ -1,0 +1,15 @@
+/* La feuille des cadres Produit : celle d'un Support Produit (le pont, qui porte Tailwind et
+   produit.css), avec pour sources les Composants du paquet, les scènes des Planches, les exemples
+   des Modèles et les bacs à sable. Elle ne se mêle jamais à la feuille Éditoriale des pages. */
+@import "../../packages/design/tailwind.css";
+@source "../../packages/design/src/react";
+@source "../../planches";
+@source "../bacs";
+@source "./";
+
+body {
+  margin: 0;
+  background: var(--k-fond);
+  color: var(--k-texte);
+  font-family: var(--k-police-texte);
+}

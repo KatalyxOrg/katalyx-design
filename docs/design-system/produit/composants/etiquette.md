@@ -18,6 +18,10 @@ L'Étiquette classe : un type de prestation, une origine, un thème. Elle rempla
 - Plusieurs Étiquettes se suivent, séparées par `espace-2`.
 - Elle ne se clique pas : un filtre passe par une Liste de choix ou un Menu.
 
+<!-- exemple etiquette:etiquettes -->
+
+<!-- exemple etiquette:avec-un-statut -->
+
 ## Anatomie
 
 1. **Fond** : `surface-relevee`, rayon `rayon`, marge `espace-2` de chaque côté.

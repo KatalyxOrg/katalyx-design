@@ -9,7 +9,7 @@ export function monter(planches: Record<string, Planche>) {
   const scene = parametres.get('scene')
   document.documentElement.dataset.theme = parametres.get('theme') === 'sombre' ? 'sombre' : 'clair'
   const planche = planches[id]
-  const Rendu = scene ? planche?.scenes?.find((s) => s.nom === scene)?.Rendu : planche?.Rendu
+  const Rendu = scene ? planche?.flottants?.find((s) => s.nom === scene)?.Rendu : planche?.Rendu
   const racine = document.getElementById('planche')
   if (!racine) return
   racine.dataset.planches = Object.keys(planches).join(' ')

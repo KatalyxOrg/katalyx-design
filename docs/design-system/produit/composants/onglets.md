@@ -20,6 +20,8 @@ Les Onglets partagent une même fiche en vues de même niveau : les informations
 - Pour la navigation principale entre les pages du Support, prendre la [Barre latérale](barre-laterale.md) : les Onglets ne partagent qu'une fiche, sous son titre et ses actions.
 - De deux à six onglets ; au-delà, la fiche est à découper.
 
+<!-- exemple onglets:fiche-du-lead -->
+
 ## Anatomie
 
 1. **Liste d'onglets** : une rangée de libellés, posée sur un filet `trait` qui la sépare du panneau. Elle défile à l'horizontale si l'écran est étroit.
@@ -34,6 +36,8 @@ Un seul dessin, dense. L'onglet choisi n'est jamais orange (l'orange marque la s
 |---|---|---|---|
 | `Tabs` | un bouton, `role="tab"` | le panneau rendu par le Composant | les vues sont chargées avec la page, et l'adresse ne change pas |
 | `TabLinks` (Onglets à adresses) | un lien, `aria-current="page"` sur la vue courante | la page, rendue pour l'adresse de sa vue (`?tab=seances`) | chaque vue a son adresse, et charge ses seules données |
+
+<!-- exemple onglets:onglets-a-adresses -->
 
 ## États
 

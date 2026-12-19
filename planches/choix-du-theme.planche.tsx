@@ -1,6 +1,15 @@
 import { ThemeChoice } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Exemple, Exemples, Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
+
+/** Dans une Carte de Préférences : Système suit le réglage de l’appareil. */
+export function DansLesPreferences() {
+  return (
+    <div className="w-[320px] rounded-k border border-trait bg-surface p-4">
+      <ThemeChoice defaultValue="systeme" />
+    </div>
+  )
+}
 
 function Rendu() {
   return (
@@ -28,6 +37,11 @@ function Rendu() {
           </div>
         </Rangee>
       ))}
+      <Rangee titre="Dans les Préférences">
+        <Plateau>
+          <DansLesPreferences />
+        </Plateau>
+      </Rangee>
     </Rangees>
   )
 }

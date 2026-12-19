@@ -1,8 +1,28 @@
 import { Status, Tag } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
 
-const ETIQUETTES = ['Formation', 'Conseil', 'Salon 2026', 'Recommandation']
+/** Des Étiquettes : une marque neutre, qui classe. */
+export function Etiquettes() {
+  return (
+    <>
+      <Tag>Formation</Tag>
+      <Tag>Conseil</Tag>
+      <Tag>Salon 2026</Tag>
+      <Tag>Recommandation</Tag>
+    </>
+  )
+}
+
+/** À côté d’un Statut : le Statut dit où en est le lead, l’Étiquette le classe. */
+export function AvecUnStatut() {
+  return (
+    <span className="inline-flex items-center gap-3">
+      <Status tone="success">Signé</Status>
+      <Tag>Formation</Tag>
+    </span>
+  )
+}
 
 function Rendu() {
   return (
@@ -12,19 +32,10 @@ function Rendu() {
           <div
             className={fond === 'surface' ? 'rounded-k border border-trait bg-surface p-4' : 'p-4'}
           >
-            <Exemples>
-              {ETIQUETTES.map((e) => (
-                <Exemple key={e} nom={e}>
-                  <Tag>{e}</Tag>
-                </Exemple>
-              ))}
-              <Exemple nom="à côté d’un Statut">
-                <span className="inline-flex items-center gap-3">
-                  <Status tone="success">Signé</Status>
-                  <Tag>Formation</Tag>
-                </span>
-              </Exemple>
-            </Exemples>
+            <Plateau>
+              <Etiquettes />
+              <AvecUnStatut />
+            </Plateau>
           </div>
         </Rangee>
       ))}

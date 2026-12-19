@@ -18,6 +18,8 @@ Le Menu regroupe des actions secondaires derrière un Bouton (« Actions » d'un
 - Un choix de valeur dans un formulaire prend la [Liste de choix](liste-de-choix.md).
 - Un Menu de plus d'une dizaine de lignes se découpe en groupes, ou devient un écran.
 
+<!-- exemple menu:actions -->
+
 ## Anatomie
 
 1. **Déclencheur** : un [Bouton](bouton.md), qui reçoit `aria-haspopup` et `aria-expanded`.

@@ -39,6 +39,8 @@ La Zone de texte recueille un texte libre de plusieurs lignes : une note d'appel
 | Erreur | contour `erreur`, message dessous, `aria-invalid` |
 | Désactivé | `disabled` natif, opacité 50 % |
 
+<!-- exemple zone-de-texte:etats -->
+
 ## Comportement
 
 - Entrée passe à la ligne ; elle n'envoie jamais le formulaire.

@@ -28,3 +28,4 @@ Décidé à la spec [Un site de documentation humain du design system](https://g
 - Une Fiche et son rendu changent dans la même PR ; une Fiche que le module ne sait pas lire fait échouer les tests.
 - Les identifiants de lint, les vérificateurs et la provenance restent dans la Fiche source, à un lien « Lire la Fiche source sur GitHub » de chaque page.
 - Le README du dépôt, réécrit pour une personne, renvoie vers le site ; CLAUDE.md, AGENTS.md et le skill `design-system` ne changent pas.
+- Une Fiche appelle ses exemples par des Balises d'exemple ; les Scènes vivent dans les Planches (et dans les exemples des Modèles de la page de démonstration), que les captures et le site montent tous deux ([#119](https://github.com/KatalyxOrg/katalyx-design/issues/119)). Le cadre Produit est une page statique à part, construite comme les Planches (esbuild et Tailwind) avant `next build` et servie sous `/cadres/produit/` : la feuille Éditoriale des pages ne l'atteint jamais.

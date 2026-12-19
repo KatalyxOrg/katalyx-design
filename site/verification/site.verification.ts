@@ -105,7 +105,8 @@ test('aucun lien interne n’est mort, ancre comprise', () => {
       const href = brut.replace(/&amp;/g, '&')
       if (/^[a-z][a-z+.-]*:/i.test(href)) continue
       const i = href.indexOf('#')
-      const chemin = i < 0 ? href : href.slice(0, i)
+      // Une requête (`?composant=…`) ne change pas le fichier servi.
+      const chemin = (i < 0 ? href : href.slice(0, i)).replace(/\?.*$/, '')
       const ancre = i < 0 ? '' : decodeURIComponent(href.slice(i + 1))
       const cible = chemin === '' ? join(SORTIE, fichier) : fichierDe(posix.resolve(ici, chemin))
       if (!cible) morts.push(`${fichier} : ${href} ne mène à aucune page`)

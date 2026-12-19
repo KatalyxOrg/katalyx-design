@@ -46,6 +46,10 @@ Il vit hors de l'[Enveloppe](enveloppe.md) : la personne n'est pas encore connec
 
 L'exemple assemblé est `planches/demonstration/ecran-d-acces.exemple.tsx` (la connexion), monté par la page de démonstration avec et sans l'Avis d'erreur (`?variante=erreur`), capturé en clair et en sombre.
 
+<!-- exemple ecran-d-acces:connexion -->
+
+<!-- exemple ecran-d-acces:connexion-refusee -->
+
 ```tsx
 <main className="grid min-h-dvh place-items-center bg-fond px-4 py-8">
   <Card as="section" aria-labelledby="titre" className="w-full max-w-[400px] gap-5 p-6">

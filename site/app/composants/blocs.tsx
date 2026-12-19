@@ -3,8 +3,9 @@
 //
 // Ajouter une sorte de bloc : un `case` de plus dans `RenduBloc`. Les visuels des Fondations (#121)
 // s'accrochent au bloc `jetons`, par sa famille.
-import { terme } from '../../lib/donnees.ts'
-import type { Bloc, Niveau, Regle, Tableau } from '../../lib/fiche.ts'
+import { fondationDuJeton, terme } from '../../lib/donnees.ts'
+import type { Bloc, Niveau, Partie, Regle, Tableau } from '../../lib/fiche.ts'
+import { ExempleFixe } from './exemples.tsx'
 
 /** La pastille d'un niveau, sa définition du Glossaire au survol (récits 21 et 22). */
 export function Pastille({ niveau, surAplat = false }: { niveau: Niveau; surAplat?: boolean }) {
@@ -67,7 +68,16 @@ export function Regles({ regles }: { regles: Regle[] }) {
   )
 }
 
-function TableauHtml({ tableau, famille }: { tableau: Tableau; famille?: string }) {
+function TableauHtml({
+  tableau,
+  famille,
+  liens = [],
+}: {
+  tableau: Tableau
+  famille?: string
+  /** Le lien de la première cellule de chaque ligne, s'il en a un. */
+  liens?: (string | undefined)[]
+}) {
   return (
     // Un tableau large défile sur l'écran étroit ; il se prend au clavier pour défiler.
     <div className="prose-fiche my-4 overflow-x-auto" tabIndex={0} data-famille={famille}>
@@ -82,9 +92,15 @@ function TableauHtml({ tableau, famille }: { tableau: Tableau; famille?: string 
         <tbody>
           {tableau.lignes.map((ligne, i) => (
             <tr key={i}>
-              {ligne.map((c, j) => (
-                <td key={j} dangerouslySetInnerHTML={{ __html: c }} />
-              ))}
+              {ligne.map((c, j) =>
+                j === 0 && liens[i] ? (
+                  <td key={j}>
+                    <a href={liens[i]} dangerouslySetInnerHTML={{ __html: c }} />
+                  </td>
+                ) : (
+                  <td key={j} dangerouslySetInnerHTML={{ __html: c }} />
+                ),
+              )}
             </tr>
           ))}
         </tbody>
@@ -93,7 +109,11 @@ function TableauHtml({ tableau, famille }: { tableau: Tableau; famille?: string 
   )
 }
 
-export function RenduBloc({ bloc }: { bloc: Bloc }) {
+/**
+ * Un bloc de la page. `partie` est celle de la Fiche : un jeton consommé par un Composant mène à sa
+ * Fondation, et un exemple se monte dans le cadre de sa Déclinaison.
+ */
+export function RenduBloc({ bloc, partie }: { bloc: Bloc; partie: Partie }) {
   switch (bloc.type) {
     case 'html':
       return <div className="prose-fiche" dangerouslySetInnerHTML={{ __html: bloc.html }} />
@@ -106,7 +126,13 @@ export function RenduBloc({ bloc }: { bloc: Bloc }) {
     case 'regles':
       return <Regles regles={bloc.regles} />
     case 'jetons':
-      return <TableauHtml tableau={bloc.tableau} famille={bloc.famille} />
+      return (
+        <TableauHtml
+          tableau={bloc.tableau}
+          famille={bloc.famille}
+          liens={bloc.tableau.brut.map((l) => fondationDuJeton(partie, l[0] ?? ''))}
+        />
+      )
     case 'tableau':
       return <TableauHtml tableau={bloc.tableau} />
     case 'code':
@@ -115,5 +141,7 @@ export function RenduBloc({ bloc }: { bloc: Bloc }) {
           <code className="font-code">{bloc.code}</code>
         </pre>
       )
+    case 'exemple':
+      return <ExempleFixe composant={bloc.composant} scene={bloc.scene} />
   }
 }

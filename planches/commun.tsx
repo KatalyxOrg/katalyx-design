@@ -1,6 +1,7 @@
 // Les pièces communes des Planches : une rangée titrée, des exemples nommés. Leur style n'est pas
 // celui d'un Composant : il ne sert qu'à ranger les états sur la Planche.
 import type { ReactNode } from 'react'
+import { DISPOSITION } from './scenes.ts'
 
 export function Rangees({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-6 p-6">{children}</div>
@@ -50,4 +51,9 @@ export function Exemple({
 /** Une scène : un fond d'écran neutre, sous ce qui flotte. */
 export function Ecran({ children }: { children: ReactNode }) {
   return <div className="min-h-[800px] p-6">{children}</div>
+}
+
+/** Une scène partagée (`scenes.ts`) posée sur la Planche, dans la disposition que le site lui donne. */
+export function Plateau({ children }: { children: ReactNode }) {
+  return <div className={DISPOSITION}>{children}</div>
 }

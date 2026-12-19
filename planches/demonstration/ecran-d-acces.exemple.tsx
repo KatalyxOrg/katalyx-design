@@ -3,7 +3,7 @@
 // prennent la même disposition. Rien de ce fichier n'est livré par le paquet.
 import { Button, Card, Notice, TextField } from '@katalyx/design/react'
 
-export default function ExempleEcranDAcces({ erreur = false }: { erreur?: boolean }) {
+function ExempleEcranDAcces({ erreur = false }: { erreur?: boolean }) {
   return (
     <main className="grid min-h-dvh place-items-center bg-fond px-4 py-8 text-texte">
       <div className="flex w-full max-w-[400px] flex-col gap-5">
@@ -53,4 +53,14 @@ export default function ExempleEcranDAcces({ erreur = false }: { erreur?: boolea
       </div>
     </main>
   )
+}
+
+/** La connexion, centrée sur le fond, hors de l’Enveloppe. */
+export function Connexion() {
+  return <ExempleEcranDAcces />
+}
+
+/** La connexion refusée : l’Avis d’erreur dit quoi faire, l’adresse saisie reste. */
+export function ConnexionRefusee() {
+  return <ExempleEcranDAcces erreur />
 }

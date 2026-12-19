@@ -36,6 +36,8 @@ Le Statut dit où en est une fiche : à rappeler, rendez-vous pris, signé, num�
 
 Aucun ton n'est orange : le typage refuse `tone="accent"`.
 
+<!-- exemple statut:tons -->
+
 ## États
 
 Le Statut n'a pas d'état interactif. En sombre, chaque ton prend sa valeur sombre ; il se pose sur `fond`, `surface` ou `selection`, jamais sur `surface-relevee`, où les couleurs d'état sombres tombent sous l'AA.

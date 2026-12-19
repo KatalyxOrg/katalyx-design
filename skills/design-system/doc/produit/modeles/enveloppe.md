@@ -44,6 +44,8 @@ Elle enveloppe toutes les pages d'un Support une fois connecté ; l'[Écran d'ac
 
 L'exemple assemblé est `planches/demonstration/enveloppe.exemple.tsx` (la page Préférences) : il est monté par la page de démonstration des Planches, capturé en clair, en sombre et sur mobile, et vérifie que `tailwind.css` seul suffit au Support.
 
+<!-- exemple enveloppe:preferences -->
+
 ```tsx
 <div className="min-h-dvh bg-fond text-texte lg:grid lg:grid-cols-[240px_1fr]">
   <a href="#contenu" className="sr-only focus:not-sr-only">Aller au contenu</a>

@@ -28,6 +28,8 @@ La Barre de progression montre où en est une tâche longue (un import) ou un ob
 
 Aucune : le remplissage est toujours à l'encre. Ni orange (l'orange marque l'action), ni couleur d'état.
 
+<!-- exemple barre-de-progression:valeurs -->
+
 ## États
 
 | État | Rendu |

@@ -9,8 +9,8 @@
 // valeurs) et réécrit les liens (une Fiche vers sa page, le reste vers GitHub). Le texte reste
 // celui de la Fiche : le site ajoute la mise en scène, jamais un second texte (ADR 0018).
 //
-// Ajouter une sorte de bloc (les exemples de #119, par exemple) : un membre de plus dans `Bloc`,
-// reconnu dans `decouper`, puis rendu par `site/app/composants/blocs.tsx`.
+// Ajouter une sorte de bloc : un membre de plus dans `Bloc`, reconnu dans `decouper`, puis rendu
+// par `site/app/composants/blocs.tsx`.
 import { posix } from 'node:path'
 import { Marked, type Token, type Tokens } from 'marked'
 import {
@@ -27,6 +27,7 @@ import {
   type TypeFiche,
   texte,
 } from '../../coherence/doc.ts'
+import { lireBalise } from '../../coherence/exemples.ts'
 import { lireInventaire } from '../../coherence/inventaires.ts'
 import paquet from '../../packages/design/package.json' with { type: 'json' }
 
@@ -67,6 +68,14 @@ export type Bloc =
   | { type: 'jetons'; famille: string; tableau: Tableau }
   | { type: 'tableau'; tableau: Tableau }
   | { type: 'code'; langue: string; code: string }
+  /** Une balise `<!-- exemple <composant>:<scène> -->` : l'exemple vivant, à sa place. */
+  | { type: 'exemple'; composant: string; scene: string }
+
+/** Un contrôle du bac à sable, tiré d'une ligne du tableau du Contrat d'API (récit 36). */
+export type Controle =
+  | { prop: string; sorte: 'choix'; valeurs: string[]; defaut?: string }
+  | { prop: string; sorte: 'case'; defaut: boolean }
+  | { prop: string; sorte: 'champ'; defaut?: string }
 
 export interface Rubrique {
   /** `01`, `02`… dans l'ordre de la Fiche. */
@@ -98,6 +107,8 @@ export interface PageDeFiche {
   /** Le nom de la remplaçante d'une Fiche Dépréciée (champ `remplacant` de l'en-tête). */
   remplacant?: string
   rubriques: Rubrique[]
+  /** Les props du Contrat d'API qu'un contrôle sait régler, dans l'ordre du tableau. */
+  controles: Controle[]
   /** Les règles Floor de la Fiche, pour l'Aplat « Ce qui ne se négocie pas ». */
   floor: { aFaire: Regle[]; aEviter: Regle[] }
 }
@@ -277,6 +288,11 @@ function decouper(corps: string, chemin: string, github: string): Rubrique[] {
     }
     if (!courante || masque || t.type === 'space') continue
     if (t.type === 'html') {
+      const balise = lireBalise(t.raw)
+      if (balise) {
+        courante.blocs.push({ type: 'exemple', ...balise })
+        continue
+      }
       const debut = /jetons:debut\s+([\w-]+)/.exec(t.raw)
       if (debut) famille = debut[1]
       else if (/jetons:fin/.test(t.raw)) famille = undefined
@@ -339,11 +355,54 @@ export function lireFiche(
     lies: liste(champs, 'lies'),
     ...(remplacant ? { remplacant } : {}),
     rubriques,
+    controles: lireControles(rubriques),
     floor: {
       aFaire: floor.filter((r) => r.sorte !== 'À éviter'),
       aEviter: floor.filter((r) => r.sorte === 'À éviter'),
     },
   }
+}
+
+// --- Le Contrat d'API ----------------------------------------------------------------------------
+
+const CONTRAT = "Contrat d'API"
+const LITTERAL = /^'([^']*)'$/
+
+/**
+ * Les contrôles du bac à sable, lus dans le tableau du Contrat d'API : une union de littéraux
+ * devient un choix, un `boolean` une case, une `string` un champ. Les autres props (un élément,
+ * une fonction, un tableau d'objets) n'ont pas de contrôle : le fichier du bac à sable du
+ * Composant les déclare s'il le faut.
+ */
+function lireControles(rubriques: Rubrique[]): Controle[] {
+  const tableau = rubriques
+    .find((r) => r.titre === CONTRAT)
+    ?.blocs.flatMap((b) => (b.type === 'tableau' ? [b.tableau] : []))
+    .find((t) => ['Prop', 'Type', 'Défaut'].every((h) => t.entetes.includes(h)))
+  if (!tableau) return []
+  const [prop, type, defaut] = ['Prop', 'Type', 'Défaut'].map((h) => tableau.entetes.indexOf(h))
+  return tableau.brut.flatMap((ligne): Controle[] => {
+    const nom = ligne[prop ?? 0] ?? ''
+    const sorte = (ligne[type ?? 0] ?? '').replace(/\\\|/g, '|').trim()
+    const parDefaut = (ligne[defaut ?? 0] ?? '').trim()
+    if (!/^[a-zA-Z][\w-]*$/.test(nom)) return []
+    const litteral = LITTERAL.exec(parDefaut)?.[1]
+    if (sorte === 'boolean') return [{ prop: nom, sorte: 'case', defaut: parDefaut === 'true' }]
+    if (sorte === 'string')
+      return [
+        { prop: nom, sorte: 'champ', ...(litteral !== undefined ? { defaut: litteral } : {}) },
+      ]
+    const valeurs = sorte.split('|').map((v) => LITTERAL.exec(v.trim())?.[1])
+    if (valeurs.length < 2 || valeurs.some((v) => v === undefined)) return []
+    return [
+      {
+        prop: nom,
+        sorte: 'choix',
+        valeurs: valeurs as string[],
+        ...(litteral !== undefined ? { defaut: litteral } : {}),
+      },
+    ]
+  })
 }
 
 // --- L'inventaire ---------------------------------------------------------------------------------

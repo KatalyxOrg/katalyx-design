@@ -18,6 +18,8 @@ Le Panneau montre une fiche ou une tâche le long du bord droit. Il remplace `Sh
 - **Non modal** (défaut) : un `<aside>` étiqueté, posé dans la mise en page de l'appelant, sans voile ni ombre : la fiche toujours ouverte à côté d'une liste compacte, pour traiter les fiches à la chaîne (variante du Modèle Liste et sa fiche).
 - Une tâche courte au centre de l'écran prend la [Fenêtre](fenetre.md).
 
+<!-- exemple panneau:prendre-rendez-vous -->
+
 ## Anatomie
 
 1. **Voile** (modal seulement) : `voile`, comme la Fenêtre.
@@ -37,6 +39,8 @@ Le Panneau montre une fiche ou une tâche le long du bord droit. Il remplace `Sh
 | `framed` | non modal seulement | le trait sur les quatre côtés et le rayon des conteneurs : le Panneau posé en bloc dans une grille, à côté d'une Table (fiche toujours ouverte). Sans `framed`, un seul trait à gauche, pour un bord de page |
 | `ongoingTask` | modal seulement | une tâche en cours (la barre d'un appel : couper le micro, raccrocher), gardée utilisable dans le Panneau, puisque le reste de l'écran est inerte. Non modal, elle n'est pas rendue : la barre de l'écran reste utilisable |
 | `className` | non modal seulement | sa place et sa largeur dans la grille de l'appelant |
+
+<!-- exemple panneau:a-cote-de-la-liste -->
 
 ## États
 

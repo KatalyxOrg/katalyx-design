@@ -1,7 +1,65 @@
 import { Download, Plus, Trash2 } from 'lucide-react'
 import { Button, type ButtonVariant } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Exemple, Exemples, Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
+
+/** Les quatre variantes, au repos : une seule action principale par vue. */
+export function Variantes() {
+  return (
+    <>
+      <Button variant="primary">Enregistrer</Button>
+      <Button>Annuler</Button>
+      <Button variant="ghost">Répondre</Button>
+      <Button variant="danger">Supprimer</Button>
+    </>
+  )
+}
+
+/** Les deux tailles, avec un libellé, une icône, ou une icône seule. */
+export function Tailles() {
+  return (
+    <>
+      <Button size="sm">Filtrer</Button>
+      <Button size="sm" variant="primary" icon={<Plus />}>
+        Ajouter
+      </Button>
+      <Button size="sm" variant="ghost" icon={<Trash2 />} aria-label="Supprimer le lead" />
+      <Button>Filtrer</Button>
+      <Button variant="primary" icon={<Plus />}>
+        Ajouter
+      </Button>
+      <Button icon={<Trash2 />} aria-label="Supprimer le lead" />
+    </>
+  )
+}
+
+/** Désactivé, puis en chargement : le Bouton en chargement reste atteignable au clavier. */
+export function Etats() {
+  return (
+    <>
+      <Button variant="primary" disabled>
+        Enregistrer
+      </Button>
+      <Button variant="primary" loading loadingLabel="Enregistrement de la fiche">
+        Enregistrer
+      </Button>
+    </>
+  )
+}
+
+/** Un lien à l’allure d’un Bouton, par `render` : l’élément du framework, au gabarit du Bouton. */
+export function Lien() {
+  return (
+    <>
+      <Button variant="primary" render={<a href="#leads" />}>
+        Voir les leads
+      </Button>
+      <Button render={<a href="#export" />} icon={<Download />}>
+        Télécharger l’export
+      </Button>
+    </>
+  )
+}
 
 const VARIANTES: { variante: ButtonVariant; libelle: string }[] = [
   { variante: 'primary', libelle: 'Enregistrer' },
@@ -13,6 +71,11 @@ const VARIANTES: { variante: ButtonVariant; libelle: string }[] = [
 function Rendu() {
   return (
     <Rangees>
+      <Rangee titre="Variantes">
+        <Plateau>
+          <Variantes />
+        </Plateau>
+      </Rangee>
       {VARIANTES.map(({ variante, libelle }) => (
         <Rangee key={variante} titre={variante}>
           <Exemples>
@@ -56,42 +119,20 @@ function Rendu() {
         </Rangee>
       ))}
       <Rangee titre="Tailles" note="sm : 24 px (cible minimale) ; md : 32 px (hauteur de contrôle)">
-        <Exemples>
-          <Exemple nom="sm">
-            <Button size="sm">Filtrer</Button>
-          </Exemple>
-          <Exemple nom="md">
-            <Button>Filtrer</Button>
-          </Exemple>
-          <Exemple nom="sm, principal, icône">
-            <Button size="sm" variant="primary" icon={<Plus />}>
-              Ajouter
-            </Button>
-          </Exemple>
-          <Exemple nom="sm, icône seule">
-            <Button size="sm" variant="ghost" icon={<Trash2 />} aria-label="Supprimer" />
-          </Exemple>
-          <Exemple nom="md, icône seule">
-            <Button icon={<Trash2 />} aria-label="Supprimer" />
-          </Exemple>
-        </Exemples>
+        <Plateau>
+          <Tailles />
+        </Plateau>
+      </Rangee>
+      <Rangee titre="États">
+        <Plateau>
+          <Etats />
+        </Plateau>
       </Rangee>
       <Rangee titre="Lien" note="render : l’élément du framework, au gabarit du Bouton">
-        <Exemples>
-          <Exemple nom="principal">
-            <Button variant="primary" render={<a href="#leads" />}>
-              Voir les leads
-            </Button>
-          </Exemple>
-          <Exemple nom="secondaire, icône">
-            <Button render={<a href="#export" />} icon={<Download />}>
-              Télécharger l’export
-            </Button>
-          </Exemple>
-          <Exemple nom="focus">
-            <Button render={<a href="#leads" data-forcer="focus-visible" />}>Voir les leads</Button>
-          </Exemple>
-        </Exemples>
+        <Plateau>
+          <Lien />
+          <Button render={<a href="#leads" data-forcer="focus-visible" />}>Voir les leads</Button>
+        </Plateau>
       </Rangee>
     </Rangees>
   )

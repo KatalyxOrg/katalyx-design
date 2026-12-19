@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 4321",
-    "build": "next build && pagefind --site out --output-subdir pagefind",
+    "dev": "node cadres/construire.ts && next dev --port 4321",
+    "cadres": "node cadres/construire.ts",
+    "build": "node cadres/construire.ts && next build && pagefind --site out --output-subdir pagefind",
     "design:check": "node ../packages/design/src/garde-fous/bin.ts verifier"
   },
   "dependencies": {
