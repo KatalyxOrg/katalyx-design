@@ -31,7 +31,7 @@ Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce
 |---|---|---|
 | Un SaaS (écran, formulaire, liste) | Produit | [règles du Socle](doc/socle/regles.md), [règles de Produit](doc/produit/regles.md), puis `doc/produit/inventaire.md` et les Fiches des Composants employés dans `doc/produit/composants/` |
 | Une app Flutter | Produit | idem ; le paquet Dart n'existe pas encore, appliquer les Fiches à la main |
-| katalyx.fr | Éditorial | [règles du Socle](doc/socle/regles.md), [règles d'Éditorial](doc/editorial/regles.md), puis `doc/editorial/inventaire.md` et les Fiches employées dans `doc/editorial/composants/` |
+| katalyx.fr, ou tout Support Éditorial web | Éditorial | [règles du Socle](doc/socle/regles.md), [règles d'Éditorial](doc/editorial/regles.md), puis `doc/editorial/inventaire.md`, les Fiches au rendu `web` employées dans `doc/editorial/composants/` et `doc/editorial/modeles/` (leur rubrique « Écran étroit » dit ce qui change sous 48 rem), et la section [Éditorial sur le web](#éditorial-sur-le-web) ci-dessous |
 | Un document (mémo, proposition, programme, présentation) | Éditorial | le skill `katalyx-doc`, qui rend le document ; ce skill pour une règle ou une Fiche |
 | Un e-mail transactionnel | Socle | [E-mails](doc/socle/fondations/e-mails.md) |
 
@@ -51,6 +51,17 @@ Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce
 | Relecture avant PR | [relecteur.md](relecteur.md) |
 
 Pour une règle qui échoue, chercher son identifiant dans les trois `regles.md` : il est unique dans tout le design system.
+
+## Éditorial sur le web
+
+Un Support Éditorial web (katalyx.fr) n'a pas de Composants React : il code ses Composants à partir des Fiches, avec des classes Tailwind sur le pont (ADR 0016, 0017).
+
+- **Importer une seule feuille** : `@import "@katalyx/design/tailwind-editorial.css";`. Elle porte Tailwind, `editorial-web.css` (les rôles, les woff2 en `swap`, la base de `body`) et le pont : `bg-fond`, `bg-aplat`, `text-sur-aplat`, `bg-fond-discret`, `rounded-k`, `font-titre`, `font-extra-grasse`, `tracking-affiche`, `outline-focus`. Sans Tailwind, `@katalyx/design/editorial-web.css`.
+- **Les tailles du rendu web**, fluides, sous les noms du pont Produit : `text-corps`, `text-legende`, `text-cellule`, `text-chapo`, `text-titre-3`, `text-titre-2`, `text-titre-1` (le `h1` d'une Ouverture de page), `text-chiffre`. Jamais un `clamp()` écrit à la main ni un `text-5xl` : ils ne produisent rien. La colonne « Web » de [Typographie](doc/socle/fondations/typographie.md) les donne.
+- **L'espacement suit les crans** : `p-5` vaut 24 px et `p-10` ne produit rien ; un `p-10` de l'ancienne échelle Tailwind change de valeur sans erreur, à réécrire cran par cran ([Espacement](doc/socle/fondations/espacement.md)). Deux sections se séparent par `py-section` ou `py-section-ample`.
+- **Un seul seuil, l'écran étroit** : sous 48 rem (`md:` pour ce qui vaut au-dessus). Chaque Fiche au rendu `web` a sa rubrique « Écran étroit ».
+- **Les polices** se chargent par `next/font/local` sur les woff2 du paquet, passées aux rôles par `--k-police-<rôle>-chargee` : la recette est dans [Typographie](doc/socle/fondations/typographie.md#charger-les-polices-sur-le-web). Jamais `next/font/google`.
+- **Le Temps fort** de la page est le footer : son halo et son grain vivent dans `src/components/layout/site-footer.*`, seul fichier que `degrade-ou-halo` exempte. Aucune Ouverture de page ne porte de X ni de dégradé.
 
 ## La boucle de vérification
 

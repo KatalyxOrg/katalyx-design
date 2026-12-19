@@ -62,6 +62,14 @@ _Avoid_: template, gabarit (réservé au patron d'une Fiche), pattern
 Un type de document Éditorial (mémo d'analyse, programme de formation, proposition, présentation…), avec son format de page et son document d'exemple. Une Forme assemble des Modèles et des Composants. Chaque Forme est un Support Éditorial : un élément présent dans deux Formes remplit la règle du deuxième Support.
 _Avoid_: template, type de document, gabarit
 
+**Rendu**:
+L'une des surfaces où s'affiche un élément Éditorial : `écran` (un document de `katalyx-doc` lu à l'écran), `A4`, `diapo` et `web` (une page d'un site, katalyx.fr). Chaque rendu choisit ses tailles dans l'échelle unique ; celles du web sont fluides.
+_Avoid_: média, format (réservé au format de page d'une Forme), breakpoint
+
+**Écran étroit**:
+Le seul seuil du rendu web : sous 48 rem de large. La rubrique « Écran étroit » d'une Fiche au rendu `web` dit ce qui change en dessous.
+_Avoid_: mobile, responsive, breakpoint
+
 **Fiche**:
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, écrite depuis un gabarit et portant un statut : Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
