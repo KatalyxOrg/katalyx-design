@@ -130,6 +130,19 @@ describe('editorial-web.css : Éditorial sur le web (#109)', () => {
     )
   })
 
+  // Les feuilles livrées : celles d'un dépôt d'essai n'ont pas le manifeste des polices.
+  it('les woff2 du web en deux moitiés par unicode-range, sans la chasse (#115)', () => {
+    for (const nom of ['editorial-web.css', 'produit.css']) {
+      const css = readFileSync(join(DEPOT, 'packages/design', nom), 'utf8')
+      expect(css).toContain('url("./polices/bricolage-grotesque-latin.woff2")')
+      expect(css).toContain('url("./polices/bricolage-grotesque-reste.woff2")')
+      expect(css).toContain('url("./polices/schibsted-grotesk-italique-latin.woff2")')
+      expect(css).not.toContain('url("./polices/bricolage-grotesque.woff2")')
+      expect(css).not.toContain('font-stretch')
+      expect(css).toMatch(/unicode-range: U\+0020-007E, [^;]*U\+2191-2193, [^;]*U\+2248;/)
+    }
+  })
+
   it('le mouvement du web : la seule entrée des Barres, coupée en mouvement réduit', async () => {
     const css = await feuille('editorial-web.css')
     expect(css).toContain('--k-duree-lente: 280ms;')

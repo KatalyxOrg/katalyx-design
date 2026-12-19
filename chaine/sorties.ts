@@ -24,6 +24,10 @@ export interface PoliceLivree {
   /** `75% 100%` pour une police variable qui a l'axe `wdth`. */
   etirement?: string
   variable: boolean
+  /** Le woff2 complet, tous axes et tous glyphes, livré sans `@font-face` (#115). */
+  complet?: boolean
+  /** Le `unicode-range` d'une moitié du web, `-latin` ou `-reste` (#115). */
+  plage?: string
 }
 
 // --- Valeurs ---------------------------------------------------------------------------------------
@@ -123,9 +127,13 @@ const regle = (selecteur: string, lignes: string[], retrait = '') =>
 
 const assembler = (blocs: string[]) => `${blocs.filter(Boolean).join('\n\n')}\n`
 
+/**
+ * Les `@font-face` : sur le web, les deux moitiés de chaque woff2 par `unicode-range` (le texte
+ * français ne charge que `-latin`) ; à l'impression, les TTF statiques. Le woff2 complet n'en a pas.
+ */
 function fontFaces(polices: PoliceLivree[], variable: boolean, affichage: string): string[] {
   return polices
-    .filter((p) => p.variable === variable)
+    .filter((p) => p.variable === variable && !p.complet)
     .map((p) =>
       regle('@font-face', [
         `font-family: "${p.famille}";`,
@@ -133,6 +141,7 @@ function fontFaces(polices: PoliceLivree[], variable: boolean, affichage: string
         `font-style: ${p.style};`,
         `font-weight: ${p.graisse};`,
         ...(p.etirement ? [`font-stretch: ${p.etirement};`] : []),
+        ...(p.plage ? [`unicode-range: ${p.plage};`] : []),
         `font-display: ${affichage};`,
       ]),
     )
