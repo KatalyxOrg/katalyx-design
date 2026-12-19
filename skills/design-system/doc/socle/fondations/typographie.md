@@ -42,7 +42,7 @@ Les valeurs relevées viennent des deux prototypes de direction (voir [Provenanc
 | `police.code` | `"JetBrains Mono"` | le code et les identifiants seulement |
 <!-- jetons:fin -->
 
-Les instances statiques de Bricolage Grotesque sont figées à la chasse 100 et à la taille optique 96 (celle du prototype validé) ; les woff2 variables gardent tous leurs axes. La pile de repli d'un document Éditorial est Bricolage Grotesque, puis Schibsted Grotesk, puis JetBrains Mono, sans police système (ADR 0010).
+Les instances statiques de Bricolage Grotesque sont figées à la chasse 100 et à la taille optique 96 (celle du prototype validé) ; les woff2 variables du web sont figés à la chasse 100, et gardent la taille optique et la graisse ([#115](https://github.com/KatalyxOrg/katalyx-design/issues/115)) : aucun Support n'emploie la chasse étroite sur le web. La pile de repli d'un document Éditorial est Bricolage Grotesque, puis Schibsted Grotesk, puis JetBrains Mono, sans police système (ADR 0010).
 
 ### L'échelle des tailles
 
@@ -139,31 +139,45 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 
 ### Charger les polices sur le web
 
-Un Support Éditorial web importe `@katalyx/design/tailwind-editorial.css` (ou `editorial-web.css` sans Tailwind) : ses `@font-face` pointent les woff2 variables du paquet, en `font-display: swap`, et le texte s'affiche pendant le chargement. Un framework qui sait précharger une police et calculer sa police de repli (`size-adjust`, pour un CLS nul) la charge lui-même, depuis les mêmes fichiers. Il passe la famille qu'il a renommée au rôle par une variable `--k-police-<rôle>-chargee`, que `editorial-web.css` préfère à la famille de ses `@font-face`. Avec Next.js :
+Un Support Éditorial web importe `@katalyx/design/tailwind-editorial.css` (ou `editorial-web.css` sans Tailwind) : ses `@font-face` pointent les woff2 variables du paquet, en `font-display: swap`, et le texte s'affiche pendant le chargement. Chaque police web est livrée en deux moitiés, déclarées par `unicode-range` ([#115](https://github.com/KatalyxOrg/katalyx-design/issues/115)) :
+
+| Fichier | Contenu | Bricolage Grotesque | Schibsted Grotesk |
+|---|---|---|---|
+| `<police>-latin.woff2` | la plage latin de Google Fonts, plus « → » et « ≈ » : tout le texte français | 90 Ko | 49 Ko |
+| `<police>-reste.woff2` | tous les autres glyphes, chargés seulement si la page en affiche | 43 Ko | 29 Ko |
+| `<police>.woff2` | la police complète, tous axes, gardée pour la 1.x, sans `@font-face` | 205 Ko | 70 Ko |
+
+Un framework qui sait précharger une police et calculer sa police de repli (`size-adjust`, pour un CLS nul) la charge lui-même, depuis les mêmes fichiers. Il passe la famille qu'il a renommée au rôle par une variable `--k-police-<rôle>-chargee`, que `editorial-web.css` préfère à la famille de ses `@font-face`. Avec Next.js :
 
 ```tsx
 // app/polices.ts
 import localFont from 'next/font/local'
 
 export const titre = localFont({
-  src: '../node_modules/@katalyx/design/polices/bricolage-grotesque.woff2',
+  src: '../node_modules/@katalyx/design/polices/bricolage-grotesque-latin.woff2',
   variable: '--k-police-titre-chargee',
   weight: '200 800',
   display: 'swap',
+  adjustFontFallback: false,
 })
 export const texte = localFont({
   src: [
-    { path: '../node_modules/@katalyx/design/polices/schibsted-grotesk.woff2', style: 'normal' },
-    { path: '../node_modules/@katalyx/design/polices/schibsted-grotesk-italique.woff2', style: 'italic' },
+    { path: '../node_modules/@katalyx/design/polices/schibsted-grotesk-latin.woff2', style: 'normal' },
+    { path: '../node_modules/@katalyx/design/polices/schibsted-grotesk-italique-latin.woff2', style: 'italic' },
   ],
   variable: '--k-police-texte-chargee',
   weight: '400 900',
   display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
 })
 
 // app/layout.tsx : <html lang="fr" className={`${titre.variable} ${texte.variable}`}>
 ```
 
+- Le framework charge la moitié `-latin` : le texte français y tient tout entier. Dans le rôle, la famille du paquet suit toujours la famille chargée (`var(--k-police-titre-chargee, …), "Bricolage Grotesque"`) : un glyphe hors de `-latin` (une lettre d'Europe centrale, « ≠ ») y trouve `-reste`, que les `@font-face` du paquet chargent à la demande.
+- `adjustFontFallback: false` : la police de repli que Next.js calcule (`size-adjust` sur une police système) se glisserait dans la famille chargée, avant celle du paquet, et dessinerait ces glyphes à la place de `-reste`. Sans elle, le texte attend sa police le temps du `swap` sur la pile du navigateur ; garder le repli calculé (pour un CLS nul) est permis à un Support qui n'affiche que du français, en sachant qu'un glyphe hors de `-latin` sera alors dessiné par la police système.
+- Seul le titre est préchargé : il est souvent dans le plus grand élément de la page (le LCP), et le texte courant ne lui prend pas la bande passante. Sur katalyx.fr, le Lighthouse mobile passe de 82 à 89 sur l'accueil, et de 85 à 90 sur une offre ([#115](https://github.com/KatalyxOrg/katalyx-design/issues/115)).
 - Les classes restent `font-titre`, `font-texte`, `font-code` avec le pont ; sans Tailwind, `font-family: var(--k-police-titre)` (et `-texte`, `-code`). La variable chargée ne se lit jamais directement.
 - `next/font/local` passe `police-hors-design-system` : il charge un fichier du paquet, sans `next/font/google`, sans `@fontsource` ni `fontFamily` écrite.
 - JetBrains Mono, réservée au code, peut se passer de préchargement : `editorial-web.css` la charge à la demande.

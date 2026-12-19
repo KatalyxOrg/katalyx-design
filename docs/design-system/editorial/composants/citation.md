@@ -48,6 +48,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - **Règle** · Floor · relecture `rien-d-invente` : le passage est cité mot pour mot, depuis sa source ; une coupure s'écrit « […] ».
 - **Règle** · Floor · lint, katalyx-doc `typographie-francaise` : le passage s'ouvre et se ferme par des guillemets « » avec insécables, écrits dans le texte.
+- **Règle** · Floor · lint, katalyx-doc `mots-creux` : le passage ne se corrige ni dans ses mots ni dans ses signes (un avis client garde son « ! », un mot creux de son auteur reste) ; seule sa typographie se corrige. `katalyx-doc` ne juge pas les mots ni le point médian de `k-citation__texte` ; sur le web, le passage passe par une fonction de citation (voir la Fondation [Rédaction](../../socle/fondations/redaction.md#citer)).
 - **Règle** · Reflex · relecture : la source nomme l'auteur ou le texte, puis le lieu ou la date (« Règlement (UE) 2016/679, article 5 ») ; une personne interrogée est nommée par son rôle, jamais sans son accord.
 
 ## Accessibilité

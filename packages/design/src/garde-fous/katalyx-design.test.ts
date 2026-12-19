@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { verifierAccord } from './accord.ts'
-import { MOTIF_DE_TOAST, REGLES_DE_TEXTE } from './fonctions-de-texte.ts'
+import { MOTIF_DE_TOAST, REGLES_DE_TEXTE, reglesRevelees } from './fonctions-de-texte.ts'
 import { plugins } from './niveaux.ts'
 
 const BIN = join(import.meta.dirname, 'bin.ts')
@@ -43,7 +43,7 @@ const PREMIER_LOT = [
   'typographie-francaise',
 ]
 /** Les règles lint entrées après le premier lot. */
-const APRES_LE_PREMIER_LOT = ['element-deprecie']
+const APRES_LE_PREMIER_LOT = ['element-deprecie', 'point-median']
 /** Toutes les règles lint, dans l'ordre où `init` les écrit. */
 const REGLES_LINT = [...PREMIER_LOT, ...APRES_LE_PREMIER_LOT].sort()
 /** Celles de `produit/regles.md`, qu'un Support Éditorial n'active pas. */
@@ -156,6 +156,7 @@ const configuration = (racine: string) =>
     declinaison: string
     hors?: string[]
     fonctionsDeTexte?: string[]
+    fonctionsDeCitation?: string[]
     regles: string[]
     cliquet: Record<string, Record<string, number>>
   }
@@ -482,6 +483,7 @@ const FAUTES_DE_TEXTE: Record<string, string> = {
   'typographie-francaise': 'Enregistrer la fiche ?',
   'mots-creux': 'Découvrez la fiche',
   exclamation: 'Fiche enregistrée !',
+  'point-median': 'Agents IA · Marseille',
 }
 
 /** Les quatre places d'un appel : chaîne simple, gabarit littéral, prop, hors JSX. */
@@ -501,25 +503,37 @@ describe('katalyx-design verifier : les fonctions de texte', () => {
     for (const [regle, texte] of Object.entries(FAUTES_DE_TEXTE))
       for (const [nom, contenu] of Object.entries(APPELS(texte)))
         tous[`src/${regle}/${nom}`] = contenu
+    // Un avis cité mot pour mot (#111) : ses « ! » et ses mots restent, sa typographie se corrige.
+    tous['src/citation/avis.tsx'] =
+      `export const A = ({ cite }: { cite: (s: string) => string }) => (\n  <blockquote>{cite('Super expérience\u00a0! Découvrez Katalyx, je recommande vivement\u00a0!')}</blockquote>\n)\n`
+    tous['src/citation/typographie.tsx'] =
+      `export const A = ({ cite }: { cite: (s: string) => string }) => (\n  <blockquote>{cite('Merci à toute l’équipe !')}</blockquote>\n)\n`
     return tous
   }
   let declaree = new Map<string, string[]>()
+  let citee = new Map<string, string[]>()
   let sansDeclaration = ''
 
   beforeAll(async () => {
-    const juger = async (fonctionsDeTexte?: string[]) => {
+    const juger = async (declaration?: Record<string, string[]>) => {
       const racine = support(fichiers())
       expect((await lancerEnFond(racine, ['init', '--declinaison', 'produit'])).code).toBe(0)
-      if (fonctionsDeTexte)
+      if (declaration)
         writeFileSync(
           join(racine, 'katalyx-design.json'),
-          JSON.stringify({ ...configuration(racine), fonctionsDeTexte }),
+          JSON.stringify({ ...configuration(racine), ...declaration }),
         )
       return lancerEnFond(racine, ['verifier'])
     }
-    const [avec, sans] = await Promise.all([juger(['t', 'i18n.t']), juger()])
+    const [avec, sans, avecCitation] = await Promise.all([
+      juger({ fonctionsDeTexte: ['t', 'i18n.t'] }),
+      juger(),
+      juger({ fonctionsDeTexte: ['t', 'i18n.t'], fonctionsDeCitation: ['cite'] }),
+    ])
     expect(avec.sortie).not.toContain('Biome, hors règles du design system')
+    expect(avecCitation.sortie).not.toContain('Biome, hors règles du design system')
     declaree = infractions(avec.sortie)
+    citee = infractions(avecCitation.sortie)
     sansDeclaration = sans.sortie
   }, 240_000)
 
@@ -538,6 +552,65 @@ describe('katalyx-design verifier : les fonctions de texte', () => {
 
   it('ne lit ni une fonction non déclarée, ni un autre argument', () => {
     expect(declaree.get('src/passe.tsx') ?? []).toEqual([])
+    expect(declaree.get('src/citation/avis.tsx') ?? []).toEqual([])
+    expect(declaree.get('src/citation/typographie.tsx') ?? []).toEqual([])
+  })
+
+  it('juge un texte cité par la seule typographie (#111)', () => {
+    expect(citee.get('src/citation/avis.tsx') ?? []).toEqual([])
+    expect(citee.get('src/citation/typographie.tsx')).toEqual(['typographie-francaise'])
+    expect(citee.get('src/exclamation/chaine.tsx')).toEqual(['exclamation'])
+  })
+
+  it('ne révèle aux règles que ce qu’une fonction ajoutée leur fait lire', () => {
+    const vide = { fonctionsDeTexte: [], fonctionsDeCitation: [] }
+    expect(reglesRevelees(vide, vide)).toEqual([])
+    expect(reglesRevelees(vide, { ...vide, fonctionsDeCitation: ['cite'] })).toEqual([
+      'typographie-francaise',
+    ])
+    expect(reglesRevelees(vide, { ...vide, fonctionsDeTexte: ['t'] })).toEqual([...REGLES_DE_TEXTE])
+    // Une fonction qui passe de texte à citation ne révèle rien : elle était déjà lue.
+    expect(
+      reglesRevelees(
+        { ...vide, fonctionsDeTexte: ['cite'] },
+        { ...vide, fonctionsDeCitation: ['cite'] },
+      ),
+    ).toEqual([])
+  })
+
+  it('garde « fonctionsDeCitation » quand init est relancé', () => {
+    const racine = supportInitialise('produit')
+    expect(configuration(racine)).not.toHaveProperty('fonctionsDeCitation')
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({ ...configuration(racine), fonctionsDeCitation: ['cite'] }),
+    )
+    expect(lancer(racine, ['init', '--declinaison', 'produit']).code).toBe(0)
+    expect(configuration(racine)).toMatchObject({ fonctionsDeCitation: ['cite'] })
+  })
+
+  it('refuse une « fonctionsDeCitation » mal formée, ou un nom déclaré deux fois', () => {
+    const racine = supportInitialise('produit')
+    for (const fonctionsDeCitation of ['cite', ['cite(']]) {
+      writeFileSync(
+        join(racine, 'katalyx-design.json'),
+        JSON.stringify({ ...configuration(racine), fonctionsDeCitation }),
+      )
+      const r = lancer(racine, ['verifier'])
+      expect(r.code).toBe(1)
+      expect(r.sortie).toContain('« fonctionsDeCitation » est une liste de noms de fonctions')
+    }
+    writeFileSync(
+      join(racine, 'katalyx-design.json'),
+      JSON.stringify({
+        ...configuration(racine),
+        fonctionsDeTexte: ['t'],
+        fonctionsDeCitation: ['t'],
+      }),
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(r.sortie).toContain('« t » est à la fois une fonction de texte et de citation')
   })
 
   it('ne change rien sans déclaration', () => {
