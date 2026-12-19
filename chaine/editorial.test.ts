@@ -121,9 +121,16 @@ describe('editorial-web.css : Éditorial sur le web (#109)', () => {
     const css = await feuille('editorial-web.css')
     expect(css).not.toContain('truetype')
     expect(css).not.toContain('font-display: block')
-    expect(css).toContain('--k-police-titre: var(--k-police-titre-chargee, "Bricolage Grotesque");')
-    expect(css).toContain('--k-police-texte: var(--k-police-texte-chargee, "Schibsted Grotesk");')
-    expect(css).toContain('--k-police-code: var(--k-police-code-chargee, "JetBrains Mono");')
+    // La famille du paquet suit la chargée : un glyphe hors de `-latin` y trouve `-reste` (#115).
+    expect(css).toContain(
+      '--k-police-titre: var(--k-police-titre-chargee, "Bricolage Grotesque"), "Bricolage Grotesque";',
+    )
+    expect(css).toContain(
+      '--k-police-texte: var(--k-police-texte-chargee, "Schibsted Grotesk"), "Schibsted Grotesk";',
+    )
+    expect(css).toContain(
+      '--k-police-code: var(--k-police-code-chargee, "JetBrains Mono"), "JetBrains Mono";',
+    )
     expect(css).toContain('--k-fond: #fdfcfc;')
     expect(css).toMatch(
       /@layer base \{\s*body \{[^}]*font-family: var\(--k-police-texte\);[^}]*font-size: var\(--k-taille-texte-web\);/,

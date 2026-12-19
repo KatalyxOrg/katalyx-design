@@ -158,6 +158,7 @@ export const titre = localFont({
   variable: '--k-police-titre-chargee',
   weight: '200 800',
   display: 'swap',
+  adjustFontFallback: false,
 })
 export const texte = localFont({
   src: [
@@ -168,12 +169,14 @@ export const texte = localFont({
   weight: '400 900',
   display: 'swap',
   preload: false,
+  adjustFontFallback: false,
 })
 
 // app/layout.tsx : <html lang="fr" className={`${titre.variable} ${texte.variable}`}>
 ```
 
-- Le framework charge la moitié `-latin` : le texte français y tient tout entier. Un glyphe hors de cette moitié (une lettre d'Europe centrale, « ≠ ») s'affiche dans la police de repli du framework. Un Support qui en affiche garde les `@font-face` du paquet, qui chargent `-reste` à la demande.
+- Le framework charge la moitié `-latin` : le texte français y tient tout entier. Dans le rôle, la famille du paquet suit toujours la famille chargée (`var(--k-police-titre-chargee, …), "Bricolage Grotesque"`) : un glyphe hors de `-latin` (une lettre d'Europe centrale, « ≠ ») y trouve `-reste`, que les `@font-face` du paquet chargent à la demande.
+- `adjustFontFallback: false` : la police de repli que Next.js calcule (`size-adjust` sur une police système) se glisserait dans la famille chargée, avant celle du paquet, et dessinerait ces glyphes à la place de `-reste`. Sans elle, le texte attend sa police le temps du `swap` sur la pile du navigateur ; garder le repli calculé (pour un CLS nul) est permis à un Support qui n'affiche que du français, en sachant qu'un glyphe hors de `-latin` sera alors dessiné par la police système.
 - Seul le titre est préchargé : il est souvent dans le plus grand élément de la page (le LCP), et le texte courant ne lui prend pas la bande passante. Sur katalyx.fr, le Lighthouse mobile passe de 82 à 89 sur l'accueil, et de 85 à 90 sur une offre ([#115](https://github.com/KatalyxOrg/katalyx-design/issues/115)).
 - Les classes restent `font-titre`, `font-texte`, `font-code` avec le pont ; sans Tailwind, `font-family: var(--k-police-titre)` (et `-texte`, `-code`). La variable chargée ne se lit jamais directement.
 - `next/font/local` passe `police-hors-design-system` : il charge un fichier du paquet, sans `next/font/google`, sans `@fontsource` ni `fontFamily` écrite.

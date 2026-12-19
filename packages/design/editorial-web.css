@@ -87,9 +87,9 @@
   --k-succes: #2f6b3a;
   --k-attention: #92600b;
   --k-info: #1e4ea0;
-  --k-police-titre: var(--k-police-titre-chargee, "Bricolage Grotesque");
-  --k-police-texte: var(--k-police-texte-chargee, "Schibsted Grotesk");
-  --k-police-code: var(--k-police-code-chargee, "JetBrains Mono");
+  --k-police-titre: var(--k-police-titre-chargee, "Bricolage Grotesque"), "Bricolage Grotesque";
+  --k-police-texte: var(--k-police-texte-chargee, "Schibsted Grotesk"), "Schibsted Grotesk";
+  --k-police-code: var(--k-police-code-chargee, "JetBrains Mono"), "JetBrains Mono";
   --k-rayon: 0;
   --k-fond-discret: #f0edec;
   --k-sur-aplat-secondaire: #cbc6c5;

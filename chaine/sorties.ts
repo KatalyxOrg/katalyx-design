@@ -252,7 +252,8 @@ export function editorialCss(source: Source, polices: PoliceLivree[]): string {
  * La feuille d'un Support Éditorial web (#109) : les rôles d'Éditorial, rendu web compris, et les
  * woff2 variables en `swap`, comme `produit.css`. Une police chargée par le framework
  * (`next/font/local`, qui renomme la famille) prend la place du rôle par `--k-police-<rôle>-chargee`,
- * posée sur `<html>` ; sans elle, le rôle retombe sur la famille des `@font-face`. Comme
+ * posée sur `<html>` ; sans elle, le rôle retombe sur la famille des `@font-face`. La famille du
+ * paquet suit toujours la chargée : un glyphe hors de `-latin` y trouve `-reste` (#115). Comme
  * `produit.css`, elle pose sur `body` le fond, le texte, la police, la taille et l'interligne.
  */
 const BASE_WEB = [
@@ -270,7 +271,9 @@ const BASE_WEB = [
 export function editorialWebCss(source: Source, polices: PoliceLivree[]): string {
   const clair = source.appliquer({ declinaison: 'editorial', theme: 'clair' })
   const valeur = (j: Jeton) =>
-    j.type === 'fontFamily' ? `var(--k-${j.nom}-chargee, ${valeurCss(j)})` : valeurCss(j)
+    j.type === 'fontFamily'
+      ? `var(--k-${j.nom}-chargee, ${valeurCss(j)}), ${valeurCss(j)}`
+      : valeurCss(j)
   return assembler([
     `/* ${ENTETE} */`,
     ...fontFaces(polices, true, 'swap'),
