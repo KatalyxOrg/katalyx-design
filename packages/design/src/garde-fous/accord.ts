@@ -21,7 +21,8 @@ interface EntreeDuVerrou {
   skillPath?: string
 }
 
-const VERSION = /^v?(\d+\.\d+\.\d+)$/
+/** Une version, ou une pré-version (`v1.4.0-rc.1`, #109), avec ou sans son `v`. */
+const VERSION = /^v?(\d+\.\d+\.\d+(?:-rc\.\d+)?)$/
 
 function versionInstallee(racine: string): string | undefined {
   for (const dossier of ['.agents/skills', '.claude/skills']) {

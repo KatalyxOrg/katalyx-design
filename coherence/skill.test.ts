@@ -138,6 +138,22 @@ describe('skill : le skill katalyx-doc', () => {
     ])
   })
 
+  it('accepte une pré-version alignée partout : en-têtes, commande et tag d’installation (#109)', () => {
+    const doc = docDe(
+      {},
+      {
+        'skills/design-system/SKILL.md': DS.replace(/version: .*/, 'version: 1.4.0-rc.1'),
+        'packages/design/package.json': paquet('1.4.0-rc.1'),
+        'skills/katalyx-doc/SKILL.md': kdoc(
+          '1.4.0-rc.1',
+          'npx skills add KatalyxOrg/katalyx-design#v1.4.0-rc.1 --skill katalyx-doc\nnpx @katalyx/design@1.4.0-rc.1 katalyx-doc m.html',
+        ),
+        ...formes,
+      },
+    )
+    expect(verifierSkill(doc)).toEqual([])
+  })
+
   it('refuse un asset recopié : le skill ne garde que ses instructions, ses Formes et leurs exemples', () => {
     const doc = docDe(
       {},
