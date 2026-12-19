@@ -239,6 +239,26 @@ describe('ce qui est masqué au lecteur', () => {
       },
     ])
   })
+  it('une colonne masquée l’est aussi avec une précision entre parenthèses', () => {
+    const page = bouton(
+      'Échelle ou valeurs',
+      [
+        '| Jeton | Valeur | Écartée (hallmark) | Relevés repris (px) | Emploi |',
+        '|---|---|---|---|---|',
+        '| `duree.rapide` | 100 ms | 120 ms | 12 | survol |',
+      ].join('\n'),
+    )
+    expect(blocs(page)).toEqual([
+      {
+        type: 'tableau',
+        tableau: {
+          entetes: ['Jeton', 'Valeur', 'Emploi'],
+          lignes: [['<code>duree.rapide</code>', '100 ms', 'survol']],
+          brut: [['duree.rapide', '100 ms', 'survol']],
+        },
+      },
+    ])
+  })
 })
 
 describe('les liens', () => {

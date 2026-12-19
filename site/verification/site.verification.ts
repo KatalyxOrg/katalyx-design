@@ -153,3 +153,117 @@ test.describe('l’écran étroit', () => {
     expect(await violationsAxe(page)).toEqual([])
   })
 })
+
+test.describe('les visuels des Fondations, générés depuis les jetons', () => {
+  test('la Couleur : un nuancier par rampe, les paires rendues, à la place de leur tableau', async ({
+    page,
+  }) => {
+    await page.goto('/socle/couleur/')
+    await expect(page.locator('[data-visuel="nuancier"]')).toHaveCount(4)
+    await expect(page.locator('[data-famille^="couleur-"] table')).toHaveCount(0)
+    const neutres = page.locator('[data-famille="couleur-neutres"]')
+    await expect(neutres.getByText('couleur.neutre.950', { exact: true })).toBeVisible()
+    // La valeur écrite sous l'échantillon est celle qui le peint.
+    const premier = neutres.locator('li').first()
+    const valeur = (await premier.locator('p').nth(1).textContent()) ?? ''
+    const peinte = await premier.locator('div').evaluate((e) => getComputedStyle(e).backgroundColor)
+    const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(valeur.slice(i, i + 2), 16))
+    expect(peinte.match(/\d+/g)?.map(Number)).toEqual([r, g, b])
+    const paires = page.locator('[data-visuel="paires"]')
+    await expect(paires.locator('li').first()).toContainText('18,28:1')
+    await expect(paires.getByText('Ne tient pas son seuil de 4,5:1').first()).toBeVisible()
+  })
+
+  test('le vérificateur de contraste calcule le ratio et dit si la paire est déclarée', async ({
+    page,
+  }) => {
+    await page.goto('/socle/couleur/')
+    const verificateur = page.getByRole('region', { name: 'Vérifier une paire' })
+    await verificateur.getByLabel('Texte').selectOption('couleur.orange.aplat')
+    await verificateur.getByLabel('Fond').selectOption('couleur.neutre.0')
+    await expect(verificateur).toContainText('3,57:1')
+    await expect(verificateur).toContainText('paire déclarée')
+    await verificateur.getByLabel('Fond').selectOption('couleur.erreur.clair')
+    await expect(verificateur).toContainText('Paire non déclarée')
+  })
+
+  test('la Typographie : l’échelle dans les trois polices, par rendu, avec les tailles fluides', async ({
+    page,
+  }) => {
+    await page.goto('/socle/typographie/')
+    const echelle = page.locator('[data-visuel="echelle"]')
+    await expect(echelle.getByText(/^Cran \d+$/)).toHaveCount(12)
+    await expect(echelle.getByText('Diapositive :').first()).toBeVisible()
+    const mono = echelle.getByRole('button', { name: 'JetBrains Mono' })
+    await mono.click()
+    await expect(mono).toHaveAttribute('aria-pressed', 'true')
+    await expect(echelle.getByText('Les tailles fluides du web')).toBeVisible()
+    // Un rôle fluide suit la fenêtre : plus étroit, plus petit.
+    const titre = echelle.locator('[style*="--k-taille-titre-1-web"]')
+    const large = await titre.evaluate((e) => getComputedStyle(e).fontSize)
+    await page.setViewportSize({ width: 400, height: 800 })
+    expect(await titre.evaluate((e) => getComputedStyle(e).fontSize)).not.toBe(large)
+  })
+
+  test('l’Espacement, le Rayon, l’Élévation et les Icônes sont rendus', async ({ page }) => {
+    for (const [adresse, visuels] of [
+      ['/socle/espacement/', ['reglette', 'reglette']],
+      ['/socle/rayon/', ['rayons']],
+      ['/socle/elevation/', ['elevation']],
+      ['/socle/icones/', ['icones']],
+    ] as const) {
+      await page.goto(adresse)
+      const rendus = await page
+        .locator('[data-visuel]')
+        .evaluateAll((l) => l.map((e) => e.getAttribute('data-visuel')))
+      expect(rendus, adresse).toEqual(visuels)
+    }
+    await expect(page.locator('[data-visuel="icones"] svg')).toHaveCount(9)
+  })
+
+  test('le Mouvement ne joue qu’à la demande', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/socle/mouvement/')
+    const repere = page.locator('[data-visuel="mouvement"] li').first().locator('.absolute')
+    await expect(repere).toHaveCSS('left', '0px')
+    await page.getByRole('button', { name: 'Jouer duree.rapide' }).click()
+    await expect(repere).not.toHaveCSS('left', '0px')
+    await expect(page.getByText('Le mouvement réduit est demandé')).toHaveCount(0)
+  })
+
+  test('le Mouvement est coupé en mouvement réduit', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/socle/mouvement/')
+    await expect(page.getByText('Le mouvement réduit est demandé')).toBeVisible()
+    const repere = page.locator('[data-visuel="mouvement"] li').first().locator('.absolute')
+    await expect(repere).toHaveCSS('transition-property', 'none')
+  })
+
+  test('le Logo : ses fichiers sur leurs fonds, à leur largeur minimale, et sa zone', async ({
+    page,
+  }) => {
+    await page.goto('/socle/logo/')
+    const visuel = page.locator('[data-visuel="logo"]')
+    await expect(visuel.getByRole('img', { name: 'Katalyx' })).toHaveCount(4)
+    await expect(visuel.getByRole('img', { name: 'Katalyx' }).first()).toHaveAttribute(
+      'width',
+      '140',
+    )
+    await expect(visuel.getByText('La zone de protection')).toBeVisible()
+  })
+
+  for (const adresse of [
+    '/socle/typographie/',
+    '/socle/espacement/',
+    '/socle/rayon/',
+    '/socle/elevation/',
+    '/socle/mouvement/',
+    '/socle/logo/',
+    '/socle/icones/',
+    '/socle/accessibilite/',
+  ])
+    test(`axe ne trouve rien sur ${adresse}`, async ({ page }) => {
+      await page.goto(adresse)
+      expect(await violationsAxe(page)).toEqual([])
+    })
+})

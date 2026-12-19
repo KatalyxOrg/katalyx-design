@@ -2,9 +2,11 @@
 // Fiches, converti au build : le site n'en écrit pas d'autre.
 //
 // Ajouter une sorte de bloc : un `case` de plus dans `RenduBloc`. Les visuels des Fondations (#121)
-// s'accrochent au bloc `jetons`, par sa famille.
+// s'accrochent au bloc `jetons`, par sa famille (`site/app/composants/fondations/`).
 import { terme } from '../../lib/donnees.ts'
 import type { Bloc, Niveau, Regle, Tableau } from '../../lib/fiche.ts'
+import { visuelDe } from '../../lib/fondations.ts'
+import { VisuelDeJetons } from './fondations/visuel.tsx'
 
 /** La pastille d'un niveau, sa définition du Glossaire au survol (récits 21 et 22). */
 export function Pastille({ niveau, surAplat = false }: { niveau: Niveau; surAplat?: boolean }) {
@@ -106,7 +108,12 @@ export function RenduBloc({ bloc }: { bloc: Bloc }) {
     case 'regles':
       return <Regles regles={bloc.regles} />
     case 'jetons':
-      return <TableauHtml tableau={bloc.tableau} famille={bloc.famille} />
+      // Un visuel prend la place du tableau qu'il illustre, choisi par sa famille (#121).
+      return visuelDe(bloc.famille) ? (
+        <VisuelDeJetons famille={bloc.famille} tableau={bloc.tableau} />
+      ) : (
+        <TableauHtml tableau={bloc.tableau} famille={bloc.famille} />
+      )
     case 'tableau':
       return <TableauHtml tableau={bloc.tableau} />
     case 'code':
