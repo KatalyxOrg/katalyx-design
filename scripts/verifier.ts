@@ -26,6 +26,9 @@ const ETAPES: Etape[] = [
   // Les Planches des Composants de Produit, comparées à leurs captures dans l'image Docker de
   // Playwright (récits 91 et 92). Le premier passage tire l'image.
   { nom: 'planches', commande: ['pnpm', 'planches'], delaiMs: 15 * 60_000 },
+  // Le site de documentation, construit depuis les Fiches puis vérifié par Playwright et axe
+  // (spec #117, récit 60).
+  { nom: 'site', commande: ['pnpm', 'site:verifier'], delaiMs: 10 * 60_000 },
   // Le code mort : fichiers et dépendances inutilisés.
   { nom: 'knip', commande: ['pnpm', 'knip'] },
 ]

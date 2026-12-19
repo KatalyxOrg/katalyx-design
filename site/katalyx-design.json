@@ -1,0 +1,18 @@
+{
+  "declinaison": "editorial",
+  "regles": [
+    "bouton-icone-sans-nom",
+    "couleur-en-dur",
+    "degrade-ou-halo",
+    "emoji-comme-icone",
+    "exclamation",
+    "icone-sur-pastille",
+    "mots-creux",
+    "orange-en-statut",
+    "point-median",
+    "police-hors-design-system",
+    "rayon-en-dur",
+    "typographie-francaise"
+  ],
+  "cliquet": {}
+}

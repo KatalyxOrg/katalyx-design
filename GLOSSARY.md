@@ -74,6 +74,10 @@ _Avoid_: mobile, responsive, breakpoint
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, écrite depuis un gabarit et portant un statut : Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
 
+**Site de documentation**:
+Le site qui montre le design system à une personne, sur `design.katalyx.fr`, Fiche par Fiche. Il est généré depuis la doc du même commit : il ajoute la mise en scène (exemples, visuels, navigation), jamais un second texte. C'est un Support Éditorial web.
+_Avoid_: portail, storybook, doc en ligne
+
 **Floor**:
 Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, tics du Socle, emploi d'un élément Déprécié.
 _Avoid_: règle critique, obligatoire
