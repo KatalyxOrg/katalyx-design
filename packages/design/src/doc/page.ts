@@ -278,6 +278,8 @@ export async function verifierLaPage({
   }
 
   // 11. La Rédaction, sur le texte français hors code (amendement ADR 0015).
+  // Le passage d'une Citation, dans sa structure (#111) : une classe seule n'exempte pas un texte.
+  const CITATION = 'figure.k-citation > blockquote.k-citation__texte'
   const francais = (texte: Text) => {
     const parent = texte.parentElement
     if (!parent || parent.closest('code, pre, kbd, samp')) return false
@@ -292,6 +294,8 @@ export async function verifierLaPage({
     const valeur = texte.data
     const verifie = francais(texte)
     const ou = chemin(texte.parentElement)
+    // Le texte d'une Citation (#111) : ses signes sont ceux de son auteur, seule sa typographie se juge.
+    const cite = texte.parentElement?.closest(CITATION) != null
     if (verifie) {
       if (guillemetOuvert && valeur.length > 0) {
         if (!insecables.includes(valeur[0] ?? ''))
@@ -350,7 +354,7 @@ export async function verifierLaPage({
               `espace insécable manquante avant » : ${ou}, ${extrait(valeur, i)}`,
               { chemin: ou, extrait: autour(valeur, i) },
             )
-        } else if (c === '·') {
+        } else if (c === '·' && !cite) {
           faute(
             11,
             'point-median',
@@ -417,8 +421,10 @@ export async function verifierLaPage({
         { chemin: chemin(bloc), extrait: autour(valeur, m.index ?? 0) },
       )
     }
+    // Le texte d'une Citation est cité mot pour mot (#111) : sa typographie se corrige, ses mots non.
+    const cite = bloc.closest(CITATION) !== null
     const minuscule = valeur.toLowerCase().replace(/[’ʼ]/g, "'")
-    for (const expression of mots) {
+    for (const expression of cite ? [] : mots) {
       const motif = new RegExp(
         `(?<![\\p{L}\\p{N}])${expression.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`,
         'gu',

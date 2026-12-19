@@ -3,7 +3,7 @@
 import localFont from 'next/font/local'
 
 export const titre = localFont({
-  src: '../node_modules/@katalyx/design/polices/bricolage-grotesque.woff2',
+  src: '../node_modules/@katalyx/design/polices/bricolage-grotesque-latin.woff2',
   variable: '--k-police-titre-chargee',
   weight: '200 800',
   display: 'swap',

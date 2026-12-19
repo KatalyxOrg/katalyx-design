@@ -580,7 +580,10 @@ ${logo('alt="" data-accord="2026-11"')}
     async () => {
       const { chemin, sortie } = documentDEssai({
         corps:
-          '<p>Découvrez notre offre.</p><p><code>decouvrez()</code> et <code>découvrez</code> passent.</p>',
+          '<p>Découvrez notre offre.</p><p><code>decouvrez()</code> et <code>découvrez</code> passent.</p>' +
+          '<p>Un commercial qui découvre après vingt minutes qu’un lead n’est pas qualifié.</p>' +
+          // Un avis cité mot pour mot garde ses mots (#111).
+          '<figure class="k-citation"><blockquote class="k-citation__texte"><p>«\u00a0Découvrez Katalyx, une équipe puissante, à l’écoute des client·e·s.\u00a0»</p></blockquote><figcaption class="k-citation__source">Avis Google</figcaption></figure>',
       })
       const rendu = await rendre(chemin, { sortie })
       expect(fautesDe(rendu, 12)).toEqual([
@@ -591,6 +594,7 @@ ${logo('alt="" data-accord="2026-11"')}
           passage: { chemin: 'body > p:nth-of-type(1)', extrait: 'Découvrez notre offre.' },
         },
       ])
+      expect(fautesDe(rendu, 11)).toEqual([])
     },
     DELAI,
   )

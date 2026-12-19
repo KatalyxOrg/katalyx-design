@@ -24,6 +24,10 @@ export interface PoliceLivree {
   /** `75% 100%` pour une police variable qui a l'axe `wdth`. */
   etirement?: string
   variable: boolean
+  /** Le woff2 complet, tous axes et tous glyphes, livré sans `@font-face` (#115). */
+  complet?: boolean
+  /** Le `unicode-range` d'une moitié du web, `-latin` ou `-reste` (#115). */
+  plage?: string
 }
 
 // --- Valeurs ---------------------------------------------------------------------------------------
@@ -123,9 +127,13 @@ const regle = (selecteur: string, lignes: string[], retrait = '') =>
 
 const assembler = (blocs: string[]) => `${blocs.filter(Boolean).join('\n\n')}\n`
 
+/**
+ * Les `@font-face` : sur le web, les deux moitiés de chaque woff2 par `unicode-range` (le texte
+ * français ne charge que `-latin`) ; à l'impression, les TTF statiques. Le woff2 complet n'en a pas.
+ */
 function fontFaces(polices: PoliceLivree[], variable: boolean, affichage: string): string[] {
   return polices
-    .filter((p) => p.variable === variable)
+    .filter((p) => p.variable === variable && !p.complet)
     .map((p) =>
       regle('@font-face', [
         `font-family: "${p.famille}";`,
@@ -133,6 +141,7 @@ function fontFaces(polices: PoliceLivree[], variable: boolean, affichage: string
         `font-style: ${p.style};`,
         `font-weight: ${p.graisse};`,
         ...(p.etirement ? [`font-stretch: ${p.etirement};`] : []),
+        ...(p.plage ? [`unicode-range: ${p.plage};`] : []),
         `font-display: ${affichage};`,
       ]),
     )
@@ -243,7 +252,8 @@ export function editorialCss(source: Source, polices: PoliceLivree[]): string {
  * La feuille d'un Support Éditorial web (#109) : les rôles d'Éditorial, rendu web compris, et les
  * woff2 variables en `swap`, comme `produit.css`. Une police chargée par le framework
  * (`next/font/local`, qui renomme la famille) prend la place du rôle par `--k-police-<rôle>-chargee`,
- * posée sur `<html>` ; sans elle, le rôle retombe sur la famille des `@font-face`. Comme
+ * posée sur `<html>` ; sans elle, le rôle retombe sur la famille des `@font-face`. La famille du
+ * paquet suit toujours la chargée : un glyphe hors de `-latin` y trouve `-reste` (#115). Comme
  * `produit.css`, elle pose sur `body` le fond, le texte, la police, la taille et l'interligne.
  */
 const BASE_WEB = [
@@ -261,7 +271,9 @@ const BASE_WEB = [
 export function editorialWebCss(source: Source, polices: PoliceLivree[]): string {
   const clair = source.appliquer({ declinaison: 'editorial', theme: 'clair' })
   const valeur = (j: Jeton) =>
-    j.type === 'fontFamily' ? `var(--k-${j.nom}-chargee, ${valeurCss(j)})` : valeurCss(j)
+    j.type === 'fontFamily'
+      ? `var(--k-${j.nom}-chargee, ${valeurCss(j)}), ${valeurCss(j)}`
+      : valeurCss(j)
   return assembler([
     `/* ${ENTETE} */`,
     ...fontFaces(polices, true, 'swap'),

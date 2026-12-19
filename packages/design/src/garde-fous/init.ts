@@ -4,7 +4,7 @@
 //   - le script `"design:check": "katalyx-design verifier"` du `package.json` ;
 //   - les hooks PostToolUse et Stop dans `.claude/settings.json`, fusionnés avec ceux du Support ;
 //   - `katalyx-design.json` : la Déclinaison, les règles actives de cette version ; `hors`,
-//     `fonctionsDeTexte` et le Cliquet, gardés tels quels.
+//     `fonctionsDeTexte`, `fonctionsDeCitation` et le Cliquet, gardés tels quels.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { DECLINAISONS, type Declinaison, reglesActives } from './niveaux.ts'
@@ -85,19 +85,25 @@ export function init(
     ecrire('usage : katalyx-design init --declinaison <editorial|produit>')
     return false
   }
+  // Une configuration illisible arrête tout : la réécrire à vide effacerait le Cliquet et les
+  // déclarations du Support.
+  const lue = existsSync(join(racine, CONFIGURATION)) ? lireConfiguration(racine) : undefined
+  if (typeof lue === 'string') {
+    ecrire(`katalyx-design init : ${lue}`)
+    return false
+  }
   const faute = script(racine)
   if (faute) {
     ecrire(`katalyx-design init : ${faute}`)
     return false
   }
   hooks(racine)
-  const existante = existsSync(join(racine, CONFIGURATION)) ? lireConfiguration(racine) : undefined
-  const lue = existante && typeof existante !== 'string' ? existante : undefined
   const regles = reglesActives(declinaison)
   ecrireConfiguration(racine, {
     declinaison,
     hors: lue?.hors ?? [],
     fonctionsDeTexte: lue?.fonctionsDeTexte ?? [],
+    fonctionsDeCitation: lue?.fonctionsDeCitation ?? [],
     regles,
     cliquet: lue?.cliquet ?? {},
   })

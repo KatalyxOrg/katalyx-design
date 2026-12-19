@@ -58,6 +58,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - **À faire** · Floor · test, relecture `puces-rondes` : prendre `k-puces` pour toute liste sans ordre.
 - **À éviter** · Floor · test, relecture `puces-rondes` : garder la puce ronde du navigateur ou dessiner une pastille.
+- **À éviter** · Floor · relecture `fleche-de-gabarit` : écrire des puces en « → » à la main.
 - **À faire** · Reflex · relecture : passer aux Étapes dès que l'ordre compte.
 - **À éviter** · Floor · lint `emoji-comme-icone` : remplacer le carré par un émoji ou une icône.
 

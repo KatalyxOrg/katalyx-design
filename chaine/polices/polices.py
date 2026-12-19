@@ -3,7 +3,11 @@
 Part des TTF variables versionnés dans `assets/polices/` (dépôt google/fonts, commit épinglé dans
 `assets/polices/SOURCES.md`) et écrit dans `packages/design/polices/` :
 
-- les woff2 variables, tous axes gardés, pour le web (`produit.css`) ;
+- les woff2 variables du web (`produit.css`, `editorial-web.css`), coupés en deux par `unicode-range`
+  (#115) : `-latin`, la plage latin de Google Fonts avec « → » et « ≈ », que le texte français
+  charge seule, et `-reste`, tous les autres glyphes, chargés au besoin. Bricolage Grotesque y est
+  figée à la chasse 100 : aucun Support n'emploie la chasse étroite sur le web ;
+- les woff2 variables complets, tous axes gardés, que la 1.x a livrés et garde ;
 - les instances statiques en TTF, pour l'impression (`editorial.css`) et, plus tard, Flutter ;
 - les licences OFL, que la redistribution impose de joindre ;
 - `couverture.json`, les points de code de chaque police livrée, que la vérification n° 2 de
@@ -11,13 +15,14 @@ Part des TTF variables versionnés dans `assets/polices/` (dépôt google/fonts,
 - `manifeste.json`, les empreintes des sources, de ce script et de chaque sortie : le test de dérive
   le vérifie sans relancer fontTools.
 
-Aucun sous-ensemble : un sous-ensemble latin retirait « ≈ » et les flèches, présents dans les trois
-polices complètes (note 08). On ne relance ce script que si une police source ou ce script change.
+La couverture reste entière : un sous-ensemble latin seul retirait « ≈ » et les flèches (note 08),
+c'est pourquoi le web a ses deux moitiés, et `-reste` tout ce que `-latin` n'a pas. On ne relance ce script que si une police source ou ce script change.
 fontTools et brotli sont épinglés dans le script `polices` du `package.json` : leurs sorties ne sont
 pas identiques d'une version à l'autre.
 """
 
 import hashlib
+import io
 import json
 import shutil
 import sys
@@ -25,6 +30,7 @@ from pathlib import Path
 
 import brotli
 import fontTools
+from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -47,6 +53,40 @@ POLICES = [
     ("jetbrains-mono.ttf", "jetbrains-mono", "JetBrains Mono", "normal",
      "OFL-jetbrains-mono.txt", {}),
 ]
+
+
+# La plage `latin` de Google Fonts, plus « → » (la flèche de suite, #113) et « ≈ » : le texte
+# français d'une page tient dans ce fichier.
+LATIN = [
+    (0x0000, 0x00FF), (0x0131, 0x0131), (0x0152, 0x0153), (0x02BB, 0x02BC), (0x02C6, 0x02C6),
+    (0x02DA, 0x02DA), (0x02DC, 0x02DC), (0x0304, 0x0304), (0x0308, 0x0308), (0x0329, 0x0329),
+    (0x2000, 0x206F), (0x20AC, 0x20AC), (0x2122, 0x2122), (0x2191, 0x2193), (0x2212, 0x2212),
+    (0x2215, 0x2215), (0x2248, 0x2248), (0xFEFF, 0xFEFF), (0xFFFD, 0xFFFD),
+]
+
+
+def dans_latin(point: int) -> bool:
+    return any(debut <= point <= fin for debut, fin in LATIN)
+
+
+def unicode_range(plages_hex: list[str]) -> str:
+    """Des plages `0020-007e` en descripteur CSS : `U+0020-007E, U+00A0`."""
+    return ", ".join(f"U+{p.upper()}" for p in plages_hex)
+
+
+def sous_ensemble(police: TTFont, points: list[int], chemin: Path) -> None:
+    """Le woff2 de ces seuls points de code, axes, fonctionnalités OpenType et hinting gardés."""
+    options = subset.Options()
+    options.layout_features = ["*"]
+    options.name_IDs = ["*"]
+    options.name_languages = ["*"]
+    options.notdef_outline = True
+    options.flavor = "woff2"
+    decoupe = subset.Subsetter(options)
+    decoupe.populate(unicodes=points)
+    decoupe.subset(police)
+    police.flavor = "woff2"
+    police.save(chemin)
 
 
 def empreinte(chemin: Path) -> str:
@@ -134,7 +174,33 @@ def main() -> None:
         }
         if "wdth" in axes:
             entree["etirement"] = f"{axes['wdth'].minValue:g}% {axes['wdth'].maxValue:g}%"
+        entree["complet"] = True
         sorties.append(entree)
+
+        # Le web : la chasse figée à 100, puis deux moitiés par `unicode-range`.
+        points = sorted(ouvrir(source).getBestCmap().keys())
+        moities = {
+            "latin": [p for p in points if dans_latin(p)],
+            "reste": [p for p in points if not dans_latin(p)],
+        }
+        for moitie, retenus in moities.items():
+            web = ouvrir(source)
+            if "wdth" in axes:
+                # Relue depuis ses octets : le sous-ensemble ne lit pas une instance encore en mémoire.
+                tampon = io.BytesIO()
+                instantiateVariableFont(web, {"wdth": 100}, updateFontNames=False).save(tampon)
+                tampon.seek(0)
+                web = TTFont(tampon, recalcTimestamp=False)
+            nom = f"{slug}-{moitie}.woff2"
+            sous_ensemble(web, retenus, SORTIES / nom)
+            sorties.append({
+                "fichier": nom,
+                "famille": famille,
+                "style": style,
+                "graisse": entree["graisse"],
+                "variable": True,
+                "plage": unicode_range(plages(retenus)),
+            })
 
         for graisse in GRAISSES:
             if not wght.minValue <= graisse <= wght.maxValue:
