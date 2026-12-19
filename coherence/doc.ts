@@ -8,7 +8,8 @@ import { join, posix } from 'node:path'
 /** La racine de la doc, depuis la racine du dépôt. */
 export const RACINE_DOC = 'docs/design-system'
 
-export const DEPOT = join(import.meta.dirname, '..')
+// Turbopack ne donne pas `import.meta.dirname` au build du site, qui passe le dépôt à `lireDoc`.
+export const DEPOT = import.meta.dirname === undefined ? '' : join(import.meta.dirname, '..')
 
 export interface Doc {
   /** Les fichiers Markdown de la doc, par chemin POSIX relatif à `docs/design-system/`. */

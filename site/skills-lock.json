@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "skills": {
+    "design-system": {
+      "source": "KatalyxOrg/katalyx-design",
+      "skillPath": "skills/design-system/SKILL.md"
+    }
+  }
+}

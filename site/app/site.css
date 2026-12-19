@@ -1,0 +1,78 @@
+/* Le site est un Support Éditorial web (ADR 0017, 0018) : une seule feuille, le pont. Le reste ne
+   met en forme que le HTML que le module de lecture tire des Fiches (`.prose-fiche`). */
+@import "@katalyx/design/tailwind-editorial.css";
+
+.prose-fiche p,
+.prose-fiche ul,
+.prose-fiche ol {
+  margin-block: var(--k-espace-3);
+  max-width: 68ch;
+}
+.prose-fiche ul {
+  padding-left: 0;
+  list-style: none;
+}
+/* La seule puce est le carré orange des Puces (`puces-rondes`). */
+.prose-fiche ul > li {
+  position: relative;
+  padding-left: var(--k-espace-5);
+  margin-block: var(--k-espace-2);
+}
+.prose-fiche ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.45em;
+  height: 0.45em;
+  background: var(--k-accent);
+}
+.prose-fiche ol {
+  padding-left: var(--k-espace-5);
+  list-style: decimal;
+}
+.prose-fiche ol > li {
+  margin-block: var(--k-espace-2);
+}
+.prose-fiche a {
+  color: var(--k-accent-texte);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.prose-fiche code {
+  font-family: var(--k-police-code);
+  font-size: 0.9em;
+  background: var(--k-fond-discret);
+  padding: 0 0.25em;
+}
+.prose-fiche strong {
+  font-weight: var(--k-graisse-grasse);
+}
+.prose-fiche table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--k-taille-cellule-web);
+}
+.prose-fiche th {
+  text-align: left;
+  font-weight: var(--k-graisse-grasse);
+  border-bottom: 2px solid var(--k-texte);
+  padding: var(--k-espace-2) var(--k-espace-3) var(--k-espace-2) 0;
+  vertical-align: bottom;
+}
+.prose-fiche td {
+  border-bottom: 1px solid var(--k-trait);
+  padding: var(--k-espace-2) var(--k-espace-3) var(--k-espace-2) 0;
+  vertical-align: top;
+}
+.sur-aplat .prose-fiche a {
+  color: var(--k-sur-aplat);
+}
+.sur-aplat .prose-fiche code {
+  background: transparent;
+  border: 1px solid var(--k-sur-aplat-secondaire);
+}
+:focus-visible {
+  outline: var(--k-focus-epaisseur) solid var(--k-focus);
+  outline-offset: var(--k-focus-decalage);
+}

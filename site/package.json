@@ -1,0 +1,25 @@
+{
+  "name": "katalyx-design-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 4321",
+    "build": "next build && pagefind --site out --output-subdir pagefind",
+    "design:check": "node ../packages/design/src/garde-fous/bin.ts verifier"
+  },
+  "dependencies": {
+    "@katalyx/design": "workspace:*",
+    "marked": "18.4.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "pagefind": "1.6.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

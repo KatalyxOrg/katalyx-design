@@ -15,10 +15,12 @@
     "exemples": "node scripts/exemples.ts",
     "planches": "node scripts/planches.ts",
     "parcours": "node scripts/parcours.ts",
+    "site": "pnpm --filter katalyx-design-site dev",
+    "site:verifier": "node scripts/site-verifier.ts",
     "release": "node scripts/release.ts",
     "format": "biome check --write .",
     "lint": "biome check .",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p packages/design/tsconfig.json && tsc --noEmit -p planches/tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p packages/design/tsconfig.json && tsc --noEmit -p planches/tsconfig.json && tsc --noEmit -p site/tsconfig.json",
     "test": "vitest run --testTimeout=15000 --hookTimeout=15000",
     "knip": "knip --no-progress"
   },

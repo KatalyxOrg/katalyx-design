@@ -17,6 +17,14 @@ export default defineConfig({
           ],
         },
       },
+      // Le site de documentation (spec #117) : le module de lecture de Fiche, sur des Fiches en
+      // mémoire et sur toutes les vraies Fiches.
+      {
+        test: {
+          name: 'site',
+          include: ['site/lib/**/*.test.ts'],
+        },
+      },
       // La commande `katalyx-doc` : chaque test lance Chrome (Playwright) et poppler.
       // Les tests du paquet lancent de vrais processus (Biome, Chromium, tsc) : 5 s par défaut ne
       // tiennent pas sur une machine chargée.
