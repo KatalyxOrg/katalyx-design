@@ -1,6 +1,7 @@
 // Les données du site, lues une fois au build dans le dépôt du même commit (récit 56) : les Fiches
 // de `docs/design-system/`, leur inventaire, le Glossaire et le logo du paquet. Le build se lance
-// depuis `site/` : le dépôt est son parent.
+// depuis `site/` : le dépôt est son parent. Seules les Nouveautés viennent d'ailleurs, des Releases
+// de GitHub, avec leur repli hors ligne (`nouveautes.ts`).
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fiches, lireDoc } from '../../coherence/doc.ts'
@@ -13,7 +14,9 @@ import {
   type PageDeFiche,
   type Partie,
   type Terme,
+  VERSION,
 } from './fiche.ts'
+import { chargerNouveautes, type Nouveautes } from './nouveautes.ts'
 
 const DEPOT = join(process.cwd(), '..')
 const doc = lireDoc(DEPOT)
@@ -28,6 +31,13 @@ const PAGES = new Map<string, PageDeFiche>(
 )
 export const TERMES: Terme[] = lireGlossaire(glossaireSource)
 export const INTRODUCTION: string = introductionDuGlossaire(glossaireSource)
+
+/** Les Nouveautés, lues une fois par build. Le workflow `publier` les exige (pas de repli). */
+export const NOUVEAUTES: Nouveautes = await chargerNouveautes({
+  version: VERSION,
+  jeton: process.env.GITHUB_TOKEN,
+  exigees: process.env.KATALYX_NOUVEAUTES_EXIGEES === '1',
+})
 
 export const pageDe = (partie: string, slug: string) => PAGES.get(`/${partie}/${slug}/`)
 export const toutesLesPages = () => [...PAGES.values()]
