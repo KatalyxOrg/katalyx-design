@@ -1,0 +1,129 @@
+/* Généré par `pnpm design:tokens` depuis tokens/ (ADR 0009) : ne pas modifier à la main. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./polices/bricolage-grotesque.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./polices/schibsted-grotesk-italique.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./polices/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --k-fond: #fdfcfc;
+  --k-aplat: #161110;
+  --k-sur-aplat: #fdfcfc;
+  --k-texte: #161110;
+  --k-texte-secondaire: #6b6463;
+  --k-trait: #cbc6c5;
+  --k-accent: #e85431;
+  --k-sur-accent: #161110;
+  --k-accent-texte: #b53a1c;
+  --k-erreur: #b1243b;
+  --k-succes: #2f6b3a;
+  --k-attention: #92600b;
+  --k-info: #1e4ea0;
+  --k-police-titre: var(--k-police-titre-chargee, "Bricolage Grotesque");
+  --k-police-texte: var(--k-police-texte-chargee, "Schibsted Grotesk");
+  --k-police-code: var(--k-police-code-chargee, "JetBrains Mono");
+  --k-rayon: 0;
+  --k-fond-discret: #f0edec;
+  --k-sur-aplat-secondaire: #cbc6c5;
+  --k-focus: #e85431;
+  --k-taille-texte-a4: 13px;
+  --k-taille-texte-diapo: 16px;
+  --k-taille-texte-ecran: 16px;
+  --k-taille-legende-a4: 10px;
+  --k-taille-legende-diapo: 16px;
+  --k-taille-legende-ecran: 13px;
+  --k-taille-cellule-a4: 11px;
+  --k-taille-cellule-diapo: 16px;
+  --k-taille-cellule-ecran: 15px;
+  --k-taille-chapo-a4: 15px;
+  --k-taille-chapo-diapo: 20px;
+  --k-taille-chapo-ecran: 20px;
+  --k-taille-titre-3-a4: 15px;
+  --k-taille-titre-3-diapo: 24px;
+  --k-taille-titre-3-ecran: 20px;
+  --k-taille-titre-2-a4: 28px;
+  --k-taille-titre-2-diapo: 44px;
+  --k-taille-titre-2-ecran: 28px;
+  --k-taille-titre-1-a4: 44px;
+  --k-taille-titre-1-diapo: 56px;
+  --k-taille-titre-1-ecran: 44px;
+  --k-taille-chiffre-a4: 32px;
+  --k-taille-chiffre-diapo: 44px;
+  --k-taille-chiffre-ecran: 32px;
+  --k-taille-couverture-a4: 56px;
+  --k-taille-couverture-ecran: 44px;
+  --k-taille-texte-web: 1rem;
+  --k-taille-legende-web: 0.8125rem;
+  --k-taille-cellule-web: 0.9375rem;
+  --k-taille-chapo-web: clamp(1rem, 0.9022rem + 0.4348vw, 1.25rem);
+  --k-taille-titre-3-web: clamp(1.25rem, 1.1522rem + 0.4348vw, 1.5rem);
+  --k-taille-titre-2-web: clamp(1.75rem, 1.3587rem + 1.7391vw, 2.75rem);
+  --k-taille-titre-1-web: clamp(2rem, 1.413rem + 2.6087vw, 3.5rem);
+  --k-taille-chiffre-web: clamp(2rem, 1.413rem + 2.6087vw, 3.5rem);
+  --k-interligne-serre: 1;
+  --k-interligne-titre: 1.15;
+  --k-interligne-corps: 1.45;
+  --k-interligne-ample: 1.5;
+  --k-graisse-normale: 400;
+  --k-graisse-grasse: 700;
+  --k-graisse-extra-grasse: 800;
+  --k-crenage-titre: -0.02;
+  --k-crenage-affiche: -0.025;
+  --k-espace-1: 4px;
+  --k-espace-2: 8px;
+  --k-espace-3: 12px;
+  --k-espace-4: 16px;
+  --k-espace-5: 24px;
+  --k-espace-6: 32px;
+  --k-espace-7: 40px;
+  --k-espace-8: 48px;
+  --k-espace-9: 64px;
+  --k-intervalle-section: clamp(3rem, 1.8261rem + 5.2174vw, 6rem);
+  --k-intervalle-section-ample: clamp(4rem, 2.4348rem + 6.9565vw, 8rem);
+  --k-marge-page: 68px;
+  --k-epaisseur-trait: 1px;
+  --k-epaisseur-indicateur: 3px;
+  --k-cible-minimale: 24px;
+  --k-logo-largeur: 140px;
+  --k-focus-epaisseur: 2px;
+  --k-focus-decalage: 2px;
+}
+
+@layer base {
+  body {
+    background-color: var(--k-fond);
+    color: var(--k-texte);
+    font-family: var(--k-police-texte);
+    font-size: var(--k-taille-texte-web);
+    line-height: var(--k-interligne-corps);
+  }
+}

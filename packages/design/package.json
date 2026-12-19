@@ -16,6 +16,8 @@
     "./produit.css": "./produit.css",
     "./tailwind.css": "./tailwind.css",
     "./editorial.css": "./editorial.css",
+    "./editorial-web.css": "./editorial-web.css",
+    "./tailwind-editorial.css": "./tailwind-editorial.css",
     "./react": {
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"

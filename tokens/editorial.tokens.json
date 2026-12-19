@@ -604,6 +604,115 @@
       }
     }
   },
+  "taille-texte-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-6}",
+    "$description": "La taille du texte courant sur le web.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte courant, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-legende-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-4}",
+    "$description": "La taille du texte secondaire et la légende sur le web.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte secondaire et la légende, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-cellule-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-5}",
+    "$description": "La taille la cellule de table sur le web.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la cellule de table, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem"
+      }
+    }
+  },
+  "taille-chapo-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du chapo sur le web, fluide de la page la plus étroite à la plus large.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chapo, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem",
+        "fluide": "dimension.taille-texte-6"
+      }
+    }
+  },
+  "taille-titre-3-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "La taille du titre de niveau 3 sur le web, fluide de la page la plus étroite à la plus large.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 3, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem",
+        "fluide": "dimension.taille-texte-7"
+      }
+    }
+  },
+  "taille-titre-2-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-11}",
+    "$description": "La taille du titre de niveau 2 sur le web, fluide de la page la plus étroite à la plus large.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 2, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem",
+        "fluide": "dimension.taille-texte-9"
+      }
+    }
+  },
+  "taille-titre-1-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-12}",
+    "$description": "La taille du titre de niveau 1, celui d’une Ouverture de page sur le web, fluide de la page la plus étroite à la plus large.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 1, celui d’une Ouverture de page, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem",
+        "fluide": "dimension.taille-texte-10"
+      }
+    }
+  },
+  "taille-chiffre-web": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-12}",
+    "$description": "La taille du chiffre clé sur le web, fluide de la page la plus étroite à la plus large.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chiffre clé, sur le web",
+        "eviter": "une taille prise à un autre rendu, ou un clamp() écrit par le Support",
+        "rendu": "web",
+        "unite": "rem",
+        "fluide": "dimension.taille-texte-10"
+      }
+    }
+  },
   "interligne-serre": {
     "$type": "number",
     "$value": "{interligne.serre}",
@@ -799,6 +908,34 @@
       "fr.katalyx.design": {
         "usage": "marges, écarts et retraits des Composants",
         "eviter": "une marge écrite en px ou en mm"
+      }
+    }
+  },
+  "intervalle-section": {
+    "$type": "dimension",
+    "$value": "{dimension.intervalle-section-1}",
+    "$description": "L’intervalle entre deux sections d’une page web, fluide de 48 à 96 px.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "séparer deux sections d’une page web",
+        "eviter": "un écart dans une section : un cran espace-*",
+        "rendu": "web",
+        "unite": "rem",
+        "fluide": "dimension.espace-8"
+      }
+    }
+  },
+  "intervalle-section-ample": {
+    "$type": "dimension",
+    "$value": "{dimension.intervalle-section-2}",
+    "$description": "L’intervalle ample entre deux sections d’une page web, fluide de 64 à 128 px.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "isoler une section qui change de fond, ou ouvrir la page après son Ouverture",
+        "eviter": "séparer deux sections ordinaires : intervalle-section",
+        "rendu": "web",
+        "unite": "rem",
+        "fluide": "dimension.espace-9"
       }
     }
   },

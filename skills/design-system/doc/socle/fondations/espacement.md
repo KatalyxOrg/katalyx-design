@@ -1,7 +1,7 @@
 ---
 nom: Espacement
 statut: Prête
-resume: L'échelle d'espacement unique en neuf crans, la marge de page, les hauteurs de contrôle et la cible minimale.
+resume: L'échelle d'espacement unique en neuf crans, l'intervalle de section du web, la marge de page, les hauteurs de contrôle et la cible minimale.
 ---
 
 # Espacement
@@ -21,6 +21,7 @@ Les valeurs ont été relevées dans les deux prototypes, puis arbitrées en [#2
 - **Règle** · Floor · test `cible-trop-petite` : toute cible fait au moins `dimension.cible-minimale` de côté, par son dessin ou par une zone élargie.
 - **Règle** · Reflex · relecture : un contrôle de Produit (bouton, champ, liste de choix) prend la hauteur `dimension.hauteur-controle` ; une ligne de table dense, `dimension.hauteur-ligne`.
 - **Règle** · Reflex · relecture : une page A4 et une diapositive gardent la marge latérale `dimension.marge-page`.
+- **Règle** · Reflex · relecture `espacement-en-dur` : deux sections d'une page web sont séparées par un intervalle de section, jamais par un cran `espace-*` ni par une valeur écrite.
 
 ## Échelle ou valeurs
 
@@ -41,6 +42,23 @@ Neuf crans sur une grille stricte de 4 px, sans demi-cran : la densité de Produ
 | `dimension.espace-8` | 48 px | — | ED 13 mm = 49 px (haut de la bande de programme) | ED:l.108 |
 | `dimension.espace-9` | 64 px | — | ED 15 et 16 mm = 57 et 60 px (couverture, colonne de diapositive) | ED:l.70, 134, 137 |
 <!-- jetons:fin -->
+
+### L'intervalle de section
+
+Une page web (katalyx.fr, #109) sépare ses sections de bien plus que 64 px : le site employait 80 à 112 px. Ces deux primitives ne prolongent pas l'échelle (aucun `espace-10`) : elles ne servent qu'entre deux sections d'une page web, jamais dans un Composant.
+
+<!-- jetons:debut intervalle -->
+| Jeton | Valeur | Emploi |
+|---|---|---|
+| `dimension.intervalle-section-1` | 96 px | l'intervalle de section, au plus large |
+| `dimension.intervalle-section-2` | 128 px | l'intervalle ample, au plus large |
+<!-- jetons:fin -->
+
+Éditorial en fait deux rôles fluides, comme les tailles de son rendu web ([Typographie](typographie.md)) : `intervalle-section` va de `espace-8` (48 px) sur l'écran le plus étroit à 96 px sur le plus large, et `intervalle-section-ample` de `espace-9` (64 px) à 128 px. Le premier sépare deux sections ; l'ample isole une section qui change de fond ou ouvre la page après son Ouverture de page d'Éditorial.
+
+### L'écran étroit
+
+Le web n'a qu'un seuil : l'**écran étroit**, sous 48 rem (768 px), le `md` de Tailwind. La rubrique « Écran étroit » des Fiches Éditoriales dit ce qui change en dessous ; au-dessus, le Composant suit sa Fiche. Le pont ne touche pas aux points de rupture de Tailwind : un Support écrit `md:` pour ce qui vaut au-delà de l'écran étroit, et ne règle pas d'autre seuil qu'une Fiche ne nomme.
 
 ### La page et les contrôles
 
@@ -80,4 +98,6 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 
 ## Jetons
 
-Les primitives vivent dans `tokens/socle.tokens.json`, sous `dimension.espace-*`, `dimension.marge-page`, `dimension.hauteur-*` et `dimension.cible-minimale`. Elles ne sortent jamais en variable : chaque Déclinaison les choisit par des rôles, qui entrent dans la source avec les Composants qui les emploient. Éditorial les émet depuis ses Composants (#28 : `espace-1` à `espace-9`, `marge-page`, `cible-minimale`, `epaisseur-trait`, `epaisseur-indicateur`). Produit a les siens depuis ses premiers Composants ([#31](https://github.com/KatalyxOrg/katalyx-design/issues/31)) : `espace-1` à `espace-9`, `hauteur-controle`, `hauteur-ligne` et `cible-minimale`, en px. Le pont Tailwind remplace le `--spacing` de Tailwind par l'échelle, cran pour cran : `p-4` vaut `espace-4` (16 px), `gap-9` vaut `espace-9` (64 px), et aucune classe n'existe au-delà du neuvième cran (`p-10` ne produit rien). Seules trois hauteurs ont un nom, parce qu'un nom `--spacing-<nom>` crée une classe dans chaque utilitaire d'espacement : `h-controle`, `h-ligne`, `min-h-cible`.
+Les primitives vivent dans `tokens/socle.tokens.json`, sous `dimension.espace-*`, `dimension.intervalle-section-*`, `dimension.marge-page`, `dimension.hauteur-*` et `dimension.cible-minimale`. Elles ne sortent jamais en variable : chaque Déclinaison les choisit par des rôles, qui entrent dans la source avec les Composants qui les emploient. Éditorial les émet depuis ses Composants (#28 : `espace-1` à `espace-9`, `marge-page`, `cible-minimale`, `epaisseur-trait`, `epaisseur-indicateur`). Produit a les siens depuis ses premiers Composants ([#31](https://github.com/KatalyxOrg/katalyx-design/issues/31)) : `espace-1` à `espace-9`, `hauteur-controle`, `hauteur-ligne` et `cible-minimale`, en px. Le pont Tailwind remplace le `--spacing` de Tailwind par l'échelle, cran pour cran : `p-4` vaut `espace-4` (16 px), `gap-9` vaut `espace-9` (64 px), et aucune classe n'existe au-delà du neuvième cran (`p-10` ne produit rien). Seules trois hauteurs ont un nom, parce qu'un nom `--spacing-<nom>` crée une classe dans chaque utilitaire d'espacement : `h-controle`, `h-ligne`, `min-h-cible`.
+
+Le pont Éditorial (`tailwind-editorial.css`, #109) suit la même règle : `p-5` vaut 24 px, et `p-10` ne produit plus rien. **Piège** pour un Support qui migre depuis l'échelle de Tailwind, où `p-5` valait 20 px et `p-10` 40 px : chaque classe d'espacement change de valeur sans erreur. Il les réécrit toutes, cran par cran. L'intervalle de section y a deux noms : `py-section` et `py-section-ample` (`intervalle-section`, `intervalle-section-ample`, en rem).

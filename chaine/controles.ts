@@ -52,6 +52,17 @@ export function verifierSource(source: Source): string[] {
       else if (j.type === 'color' && /^#(000000|ffffff)$/.test(v.hex ?? ''))
         fautes.add(`${j.nom} : noir ou blanc purs (noir-ou-blanc-purs)`)
       if (estPrimitif(j.nom)) continue
+      // Une taille fluide part d'un primitif du Socle, et finit à un autre (#109).
+      if (
+        j.katalyx.fluide !== undefined &&
+        (j.min === undefined ||
+          !estPrimitif(j.katalyx.fluide) ||
+          j.alias === undefined ||
+          !estPrimitif(j.alias))
+      )
+        fautes.add(
+          `${j.nom} : un rôle fluide va d’un primitif de la source à un autre (source-des-jetons)`,
+        )
       if (!j.description) fautes.add(`${j.nom} : $description absente (source-des-jetons)`)
       for (const champ of ['usage', 'eviter'] as const)
         if (!j.katalyx[champ])

@@ -46,6 +46,22 @@ interface Ombre {
 const ombreCss = (o: Ombre) =>
   `${o.inset ? 'inset ' : ''}${[o.offsetX, o.offsetY, o.blur, o.spread].map(mesure).join(' ')} ${couleurCss(o.color)}`
 
+/**
+ * La plage d'une taille fluide (#109) : sa valeur au plus étroit à 360 px de large, au plus large à
+ * 1280 px, et une droite entre les deux. La Fiche Typographie la documente.
+ */
+export const PLAGE_FLUIDE = { de: 360, a: 1280 }
+
+const arrondi = (n: number) => Number(n.toFixed(4))
+
+/** `clamp(min, a + b·vw, max)` en rem, d'après deux mesures en px. */
+function clampFluide(min: Mesure, max: Mesure): string {
+  const pente = (max.value - min.value) / (PLAGE_FLUIDE.a - PLAGE_FLUIDE.de)
+  const origine = min.value - pente * PLAGE_FLUIDE.de
+  const rem = (px: number) => `${arrondi(px / 16)}rem`
+  return `clamp(${rem(min.value)}, ${rem(origine)} + ${arrondi(pente * 100)}vw, ${rem(max.value)})`
+}
+
 /** La valeur CSS d'un jeton, ou `undefined` s'il ne sort pas en variable. */
 export function valeurCss(j: Jeton): string | undefined {
   const v = j.valeur
@@ -54,6 +70,7 @@ export function valeurCss(j: Jeton): string | undefined {
       return couleurCss(v as { hex: string; alpha?: number })
     case 'dimension': {
       const m = v as Mesure
+      if (j.min !== undefined) return clampFluide(j.min as Mesure, m)
       // 16 px font 1 rem : la taille de texte de base du navigateur.
       return j.katalyx.unite === 'rem' && m.unit === 'px'
         ? mesure({ value: m.value / 16, unit: 'rem' })
@@ -82,11 +99,15 @@ export function valeurCss(j: Jeton): string | undefined {
 }
 
 /** Les déclarations `--k-*` des rôles ; avec `avant`, seulement celles qui en diffèrent. */
-function declarations(jetons: Map<string, Jeton>, avant?: Map<string, Jeton>): string[] {
+function declarations(
+  jetons: Map<string, Jeton>,
+  avant?: Map<string, Jeton>,
+  valeurDe: (j: Jeton) => string | undefined = valeurCss,
+): string[] {
   const lignes: string[] = []
   for (const j of jetons.values()) {
     if (estPrimitif(j.nom)) continue
-    const valeur = valeurCss(j)
+    const valeur = valeurDe(j)
     if (valeur === undefined) continue
     const precedente = avant?.get(j.nom)
     if (precedente && valeurCss(precedente) === valeur) continue
@@ -196,13 +217,50 @@ export function produitCss(source: Source, polices: PoliceLivree[]): string {
 
 // --- editorial.css ---------------------------------------------------------------------------------
 
-/** Autonome : les rôles d'Éditorial en clair et les instances statiques, sans `@page` ni mise en page. */
+/**
+ * La feuille de `katalyx-doc`, autonome : les rôles d'Éditorial en clair et les instances statiques,
+ * sans `@page` ni mise en page. Les rôles qui ne valent que sur le web n'y entrent pas.
+ */
 export function editorialCss(source: Source, polices: PoliceLivree[]): string {
   const clair = source.appliquer({ declinaison: 'editorial', theme: 'clair' })
+  const imprimables = new Map([...clair].filter(([, j]) => j.katalyx.rendu !== 'web'))
   return assembler([
     `/* ${ENTETE} */`,
     ...fontFaces(polices, false, 'block'),
-    regle(':root', ['color-scheme: light;', ...declarations(clair)]),
+    regle(':root', ['color-scheme: light;', ...declarations(imprimables)]),
+  ])
+}
+
+// --- editorial-web.css -----------------------------------------------------------------------------
+
+/**
+ * La feuille d'un Support Éditorial web (#109) : les rôles d'Éditorial, rendu web compris, et les
+ * woff2 variables en `swap`, comme `produit.css`. Une police chargée par le framework
+ * (`next/font/local`, qui renomme la famille) prend la place du rôle par `--k-police-<rôle>-chargee`,
+ * posée sur `<html>` ; sans elle, le rôle retombe sur la famille des `@font-face`. Comme
+ * `produit.css`, elle pose sur `body` le fond, le texte, la police, la taille et l'interligne.
+ */
+const BASE_WEB = [
+  '@layer base {',
+  '  body {',
+  '    background-color: var(--k-fond);',
+  '    color: var(--k-texte);',
+  '    font-family: var(--k-police-texte);',
+  '    font-size: var(--k-taille-texte-web);',
+  '    line-height: var(--k-interligne-corps);',
+  '  }',
+  '}',
+].join('\n')
+
+export function editorialWebCss(source: Source, polices: PoliceLivree[]): string {
+  const clair = source.appliquer({ declinaison: 'editorial', theme: 'clair' })
+  const valeur = (j: Jeton) =>
+    j.type === 'fontFamily' ? `var(--k-${j.nom}-chargee, ${valeurCss(j)})` : valeurCss(j)
+  return assembler([
+    `/* ${ENTETE} */`,
+    ...fontFaces(polices, true, 'swap'),
+    regle(':root', ['color-scheme: light;', ...declarations(clair, undefined, valeur)]),
+    BASE_WEB,
   ])
 }
 
@@ -289,6 +347,41 @@ const ROTATION = [
   '}',
 ]
 
+/** Les alias `@theme inline` d'un pont : le nom Tailwind de chaque rôle, et l'interligne de sa taille. */
+function alias(
+  jetons: Map<string, Jeton>,
+  nommer: (j: Jeton) => string | undefined,
+  interligneDe: Record<string, string>,
+): string[] {
+  return [...jetons.values()]
+    .filter((j) => !estPrimitif(j.nom))
+    .flatMap((j) => {
+      const nom = nommer(j)
+      if (!nom) return []
+      // Le crénage est un nombre sans unité, comme dans la source et dans Éditorial : `em` n'est
+      // posé qu'ici, au pont, pour que `tracking-titre` reste relatif à la taille du texte.
+      const valeur = nom.startsWith('--tracking-')
+        ? `calc(var(--k-${j.nom}) * 1em)`
+        : `var(--k-${j.nom})`
+      const interligne = nom.startsWith('--text-')
+        ? interligneDe[nom.slice('--text-'.length)]
+        : undefined
+      if (nom.startsWith('--text-') && !interligne)
+        throw new Error(`${j.nom} : aucun interligne pour sa taille (#51)`)
+      return [
+        `${nom}: ${valeur};`,
+        ...(interligne ? [`${nom}--line-height: var(--k-interligne-${interligne});`] : []),
+      ]
+    })
+}
+
+const THEME_VIDE = [
+  '--spacing: initial;',
+  ...NAMESPACES_VIDES.map((n) => `--${n}-*: initial;`),
+  // Le cran zéro, hors de l'échelle : sans lui, `m-0`, `p-0` et `inset-0` ne produisent rien.
+  '--spacing-0: 0px;',
+]
+
 /**
  * La feuille unique d'un Support Produit (récit 68, ADR 0014) : elle importe Tailwind et
  * `produit.css`, puis pose le pont `@theme inline` vers les variables `--k-*`. Le sombre passe par
@@ -297,38 +390,66 @@ const ROTATION = [
  */
 export function tailwindCss(source: Source): string {
   const clair = source.appliquer({ declinaison: 'produit', theme: 'clair' })
-  const alias = [...clair.values()]
-    .filter((j) => !estPrimitif(j.nom))
-    .flatMap((j) => {
-      const nom = nomTailwind(j)
-      if (!nom) return []
-      // Le crénage est un nombre sans unité, comme dans la source et dans Éditorial : `em` n'est
-      // posé qu'ici, au pont, pour que `tracking-titre` reste relatif à la taille du texte.
-      const valeur = nom.startsWith('--tracking-')
-        ? `calc(var(--k-${j.nom}) * 1em)`
-        : `var(--k-${j.nom})`
-      const interligne = nom.startsWith('--text-')
-        ? INTERLIGNE_DE_LA_TAILLE[nom.slice('--text-'.length)]
-        : undefined
-      if (nom.startsWith('--text-') && !interligne)
-        throw new Error(`${j.nom} : aucun interligne dans INTERLIGNE_DE_LA_TAILLE (#51)`)
-      return [
-        `${nom}: ${valeur};`,
-        ...(interligne ? [`${nom}--line-height: var(--k-interligne-${interligne});`] : []),
-      ]
-    })
   return assembler([
     `/* ${ENTETE} La seule feuille qu'un Support Produit importe : elle porte Tailwind et produit.css. */`,
     '@import "tailwindcss";',
     '@import "./produit.css";',
     '@source "./dist/react";',
     regle('@theme inline', [
-      '--spacing: initial;',
-      ...NAMESPACES_VIDES.map((n) => `--${n}-*: initial;`),
-      // Le cran zéro, hors de l'échelle : sans lui, `m-0`, `p-0` et `inset-0` ne produisent rien.
-      '--spacing-0: 0px;',
-      ...alias,
+      ...THEME_VIDE,
+      ...alias(clair, nomTailwind, INTERLIGNE_DE_LA_TAILLE),
       ...ROTATION,
+    ]),
+  ])
+}
+
+// --- tailwind-editorial.css ------------------------------------------------------------------------
+
+/**
+ * L'interligne de chaque taille web d'Éditorial, d'après la colonne « Web » de la Fiche
+ * Typographie. Le texte courant prend le nom de Produit, `text-corps`.
+ */
+const INTERLIGNE_DE_LA_TAILLE_WEB: Record<string, string> = {
+  legende: 'corps',
+  corps: 'corps',
+  cellule: 'corps',
+  chapo: 'corps',
+  'titre-3': 'titre',
+  'titre-2': 'titre',
+  'titre-1': 'serre',
+  chiffre: 'serre',
+}
+
+/**
+ * Le nom Tailwind d'un rôle Éditorial (#109) : ceux du pont Produit ; les tailles du seul rendu web,
+ * sans leur suffixe ; l'intervalle de section en `section` et `section-ample`. Les tailles de
+ * l'impression et de la diapositive, la marge de page, les épaisseurs et la largeur du logo n'ont
+ * pas d'utilitaire : la feuille de `katalyx-doc` les emploie.
+ */
+function nomTailwindEditorial(j: Jeton): string | undefined {
+  if (j.type === 'dimension' && j.nom.startsWith('taille-'))
+    return j.katalyx.rendu === 'web'
+      ? `--text-${j.nom.slice(7, -'-web'.length).replace(/^texte$/, 'corps')}`
+      : undefined
+  if (j.type === 'dimension' && j.nom.startsWith('intervalle-'))
+    return `--spacing-${j.nom.slice('intervalle-'.length)}`
+  return nomTailwind(j)
+}
+
+/**
+ * La feuille unique d'un Support Éditorial web (#109) : Tailwind, `editorial-web.css`, puis le pont
+ * `@theme inline`, avec les namespaces vidés et l'espacement par cran comme en Produit. Sans
+ * `@source` : aucun Composant React Éditorial (ADR 0016).
+ */
+export function tailwindEditorialCss(source: Source): string {
+  const clair = source.appliquer({ declinaison: 'editorial', theme: 'clair' })
+  return assembler([
+    `/* ${ENTETE} La seule feuille qu'un Support Éditorial web importe : elle porte Tailwind et editorial-web.css. */`,
+    '@import "tailwindcss";',
+    '@import "./editorial-web.css";',
+    regle('@theme inline', [
+      ...THEME_VIDE,
+      ...alias(clair, nomTailwindEditorial, INTERLIGNE_DE_LA_TAILLE_WEB),
     ]),
   ])
 }

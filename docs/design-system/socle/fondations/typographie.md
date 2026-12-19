@@ -1,14 +1,14 @@
 ---
 nom: Typographie
 statut: Prête
-resume: Le couple typographique et la mono, une échelle de tailles unique pour tous les rendus, les interlignes, les graisses et le crénage.
+resume: Le couple typographique et la mono, une échelle de tailles unique pour tous les rendus, web compris, les interlignes, les graisses, le crénage et le chargement des polices sur le web.
 ---
 
 # Typographie
 
 ## Rôle
 
-La Typographie fixe les polices de Katalyx et une **seule échelle** de tailles, d'interlignes, de graisses et de crénages, dans laquelle chaque rendu choisit : l'interface dense de Produit, la page A4, la diapositive de 1280 × 720 px (960 × 540 pt) et l'écran continu d'Éditorial.
+La Typographie fixe les polices de Katalyx et une **seule échelle** de tailles, d'interlignes, de graisses et de crénages, dans laquelle chaque rendu choisit : l'interface dense de Produit, la page A4, la diapositive de 1280 × 720 px (960 × 540 pt), l'écran continu d'Éditorial (un document de `katalyx-doc` lu à l'écran) et le web d'Éditorial (une page de katalyx.fr, #109).
 
 - **Un seul couple typographique** pour tous les Supports, c'est une Signature (ADR 0001, amendement) : Bricolage Grotesque pour les titres, Schibsted Grotesk pour le texte. JetBrains Mono ne sert qu'au code et aux identifiants. Produit peut se contenter de Schibsted.
 - Les chiffres d'une cellule ou d'un compteur sont en **Schibsted Grotesk tabulaire**, jamais en mono (ADR 0005).
@@ -106,18 +106,20 @@ En em, négatif : il resserre les titres.
 
 Chaque Déclinaison donne ces rôles à ses Composants et à ses Formes. Une ligne se lit : cran (taille en px) / interligne, graisse. Les graisses employées sont 400, 600 et 700 dans Produit, 400, 700 et 800 dans chaque rendu d'Éditorial.
 
-| Rôle | Interface dense (Produit) | A4 (Éditorial) | Diapositive (Éditorial) | Écran continu (Éditorial) |
-|---|---|---|---|---|
-| texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
-| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 6 (16) / corps, normale | 4 (13) / corps, normale |
-| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 6 (16) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
-| bouton | 4 (13) / corps, demi-grasse | — | — | — |
-| chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 7 (20) / titre, normale | 7 (20) / corps, normale |
-| titre de niveau 3 | 5 (15) / sous-titre, demi-grasse | 5 (15) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse |
-| titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 11 (44) / serre, grasse | 9 (28) / titre, grasse |
-| titre de niveau 1 | 9 (28) / titre, grasse | 11 (44) / serre, grasse | 12 (56) / serre, grasse | 11 (44) / serre, grasse |
-| chiffre clé, compteur | 8 (24) / serre, demi-grasse, tabulaire | 10 (32) / serre, extra-grasse | 11 (44) / serre, extra-grasse | 10 (32) / serre, extra-grasse |
-| titre de couverture | — | 12 (56) / serre, extra-grasse, affiche | — | 11 (44) / serre, extra-grasse, affiche |
+| Rôle | Interface dense (Produit) | A4 (Éditorial) | Diapositive (Éditorial) | Écran continu (Éditorial) | Web (Éditorial) |
+|---|---|---|---|---|---|
+| texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
+| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 6 (16) / corps, normale | 4 (13) / corps, normale | 4 (13) / corps, normale |
+| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 6 (16) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
+| bouton | 4 (13) / corps, demi-grasse | — | — | — | — |
+| chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 7 (20) / titre, normale | 7 (20) / corps, normale | 6 → 7 (16 → 20) / corps, normale |
+| titre de niveau 3 | 5 (15) / sous-titre, demi-grasse | 5 (15) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse | 7 → 8 (20 → 24) / titre, grasse |
+| titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 11 (44) / serre, grasse | 9 (28) / titre, grasse | 9 → 11 (28 → 44) / titre, grasse |
+| titre de niveau 1 | 9 (28) / titre, grasse | 11 (44) / serre, grasse | 12 (56) / serre, grasse | 11 (44) / serre, grasse | 10 → 12 (32 → 56) / serre, grasse |
+| chiffre clé, compteur | 8 (24) / serre, demi-grasse, tabulaire | 10 (32) / serre, extra-grasse | 11 (44) / serre, extra-grasse | 10 (32) / serre, extra-grasse | 10 → 12 (32 → 56) / serre, extra-grasse |
+| titre de couverture | — | 12 (56) / serre, extra-grasse, affiche | — | 11 (44) / serre, extra-grasse, affiche | — |
+
+La colonne « Web » (#109) est **fluide** : « 10 → 12 » se lit « du cran 10 sur l'écran le plus étroit au cran 12 sur le plus large ». La taille suit une droite entre 360 et 1280 px de large et sort en `clamp()` en rem, que la chaîne calcule à partir des deux crans : aucun Support n'écrit de `clamp()`. Le texte courant, la légende et la cellule ne varient pas. Le titre de niveau 1 est celui d'une Ouverture de page d'Éditorial : 56 px au plus, pas 60, écarté en #26. Le web n'a pas de titre de couverture, et le mot-symbole géant du footer de katalyx.fr reste son Temps fort, hors de l'échelle.
 
 La colonne « Écran continu » n'a **aucun relevé** : les prototypes ne montrent qu'une page A4 et une diapositive. Ses valeurs partent de la base web de 16 px.
 
@@ -134,6 +136,37 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 | **TYP-3** Les crans 5, 8, 9, 11 et 12 | 15, 24, 28, 44 et 56 px |
 | **TYP-4** Le crénage −.015em des titres d'Éditorial | ramené à `crenage.titre` (−0.02) ; pas de `crenage.sous-titre` |
 | **TYP-5** La taille optique des instances statiques de Bricolage Grotesque | 96 seulement, à la chasse 100 |
+
+### Charger les polices sur le web
+
+Un Support Éditorial web importe `@katalyx/design/tailwind-editorial.css` (ou `editorial-web.css` sans Tailwind) : ses `@font-face` pointent les woff2 variables du paquet, en `font-display: swap`, et le texte s'affiche pendant le chargement. Un framework qui sait précharger une police et calculer sa police de repli (`size-adjust`, pour un CLS nul) la charge lui-même, depuis les mêmes fichiers. Il passe la famille qu'il a renommée au rôle par une variable `--k-police-<rôle>-chargee`, que `editorial-web.css` préfère à la famille de ses `@font-face`. Avec Next.js :
+
+```tsx
+// app/polices.ts
+import localFont from 'next/font/local'
+
+export const titre = localFont({
+  src: '../node_modules/@katalyx/design/polices/bricolage-grotesque.woff2',
+  variable: '--k-police-titre-chargee',
+  weight: '200 800',
+  display: 'swap',
+})
+export const texte = localFont({
+  src: [
+    { path: '../node_modules/@katalyx/design/polices/schibsted-grotesk.woff2', style: 'normal' },
+    { path: '../node_modules/@katalyx/design/polices/schibsted-grotesk-italique.woff2', style: 'italic' },
+  ],
+  variable: '--k-police-texte-chargee',
+  weight: '400 900',
+  display: 'swap',
+})
+
+// app/layout.tsx : <html lang="fr" className={`${titre.variable} ${texte.variable}`}>
+```
+
+- Les classes restent `font-titre`, `font-texte`, `font-code` : la variable chargée ne se lit jamais directement.
+- `next/font/local` passe `police-hors-design-system` : il charge un fichier du paquet, sans `next/font/google`, sans `@fontsource` ni `fontFamily` écrite.
+- JetBrains Mono, réservée au code, peut se passer de préchargement : `editorial-web.css` la charge à la demande.
 
 ## Accessibilité
 
@@ -152,4 +185,4 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 
 ## Jetons
 
-Les primitives vivent dans `tokens/socle.tokens.json` : `police.*`, `dimension.taille-texte-*`, `interligne.*`, `graisse.*`, `crenage.*`. Elles ne sortent jamais en variable : chaque Déclinaison les choisit par des rôles. Les deux Déclinaisons ont les rôles `police-titre`, `police-texte` et `police-code` (`--k-police-*`, classes Tailwind `font-titre`, `font-texte`, `font-code`). Éditorial émet en plus les rôles par rendu du tableau ci-dessus (#28) : une taille par rôle et par rendu (`taille-<rôle>-<a4|diapo|ecran>`, `taille-couverture-a4`, `taille-couverture-ecran`), `interligne-*`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `crenage-titre` et `crenage-affiche` ; la feuille des Composants choisit le rendu courant. Produit prend la colonne « Interface dense » par ses rôles `taille-*` (`legende`, `corps`, `chapo`, `titre-3`, `titre-2`, `titre-1`, `chiffre`), `interligne-*`, `graisse-*` et `crenage-*`, entrés avec ses premiers Composants ([#31](https://github.com/KatalyxOrg/katalyx-design/issues/31)) : les tailles sortent en `rem`, le crénage sans unité comme dans Éditorial (le pont le multiplie par `1em` : `--tracking-titre: calc(var(--k-crenage-titre) * 1em)`), et le pont les expose seuls dans ses namespaces (`text-corps`, `leading-corps`, `font-demi-grasse`, `tracking-titre`). Chaque classe de taille pose aussi l'interligne de son rôle dans la colonne « Interface dense » (`text-corps` → `interligne-corps`, `text-titre-3` → `interligne-sous-titre`, `text-chiffre` → `interligne-serre`), et `produit.css` pose l'interligne du corps sur `body`. Les `@font-face` sont écrits par la chaîne dans `produit.css` (woff2, `swap`) et `editorial.css` (TTF statiques, `block`).
+Les primitives vivent dans `tokens/socle.tokens.json` : `police.*`, `dimension.taille-texte-*`, `interligne.*`, `graisse.*`, `crenage.*`. Elles ne sortent jamais en variable : chaque Déclinaison les choisit par des rôles. Les deux Déclinaisons ont les rôles `police-titre`, `police-texte` et `police-code` (`--k-police-*`, classes Tailwind `font-titre`, `font-texte`, `font-code`). Éditorial émet en plus les rôles par rendu du tableau ci-dessus (#28) : une taille par rôle et par rendu (`taille-<rôle>-<a4|diapo|ecran>`, `taille-couverture-a4`, `taille-couverture-ecran`), `interligne-*`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `crenage-titre` et `crenage-affiche` ; la feuille des Composants choisit le rendu courant. Produit prend la colonne « Interface dense » par ses rôles `taille-*` (`legende`, `corps`, `chapo`, `titre-3`, `titre-2`, `titre-1`, `chiffre`), `interligne-*`, `graisse-*` et `crenage-*`, entrés avec ses premiers Composants ([#31](https://github.com/KatalyxOrg/katalyx-design/issues/31)) : les tailles sortent en `rem`, le crénage sans unité comme dans Éditorial (le pont le multiplie par `1em` : `--tracking-titre: calc(var(--k-crenage-titre) * 1em)`), et le pont les expose seuls dans ses namespaces (`text-corps`, `leading-corps`, `font-demi-grasse`, `tracking-titre`). Chaque classe de taille pose aussi l'interligne de son rôle dans la colonne « Interface dense » (`text-corps` → `interligne-corps`, `text-titre-3` → `interligne-sous-titre`, `text-chiffre` → `interligne-serre`), et `produit.css` pose l'interligne du corps sur `body`. Éditorial émet aussi les rôles du rendu web (#109) : `taille-<rôle>-web`, fluides pour le chapo, les titres et le chiffre (l'extension `fluide` de la source nomme le cran du plus étroit), seulement dans `editorial-web.css`. Le pont Éditorial (`tailwind-editorial.css`) les expose sans leur suffixe, sous les noms du pont Produit : `text-corps` (le texte courant), `text-legende`, `text-cellule`, `text-chapo`, `text-titre-3`, `text-titre-2`, `text-titre-1`, `text-chiffre`, chacune avec l'interligne de la colonne « Web ». Les `@font-face` sont écrits par la chaîne dans `produit.css` et `editorial-web.css` (woff2, `swap`), et dans `editorial.css` (TTF statiques, `block`, pour l'impression de `katalyx-doc`).

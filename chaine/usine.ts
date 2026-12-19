@@ -4,7 +4,8 @@
 // compare `produire` aux fichiers versionnés.
 //
 // Ce que l'usine produit, en chemins relatifs à la racine du dépôt :
-// - `packages/design/produit.css`, `tailwind.css`, `editorial.css` ;
+// - `packages/design/produit.css`, `tailwind.css`, `editorial.css`, `editorial-web.css` et
+//   `tailwind-editorial.css` ;
 // - `packages/design/logos/*` (logos déclinés, dont le PNG des e-mails) ;
 // - `packages/design/src/email/valeurs.ts`, les valeurs du gabarit des e-mails et la version ;
 // - `packages/design/src/garde-fous/niveaux.json`, le niveau de chaque règle des trois `regles.md`,
@@ -30,7 +31,14 @@ import { BALISE, reecrireFiche } from './fondations.ts'
 import { lireSource } from './lire.ts'
 import { logosDeclines } from './logos.ts'
 import { niveauxDesRegles } from './niveaux.ts'
-import { editorialCss, type PoliceLivree, produitCss, tailwindCss } from './sorties.ts'
+import {
+  editorialCss,
+  editorialWebCss,
+  type PoliceLivree,
+  produitCss,
+  tailwindCss,
+  tailwindEditorialCss,
+} from './sorties.ts'
 
 export const PAQUET = 'packages/design'
 export const DOC = 'docs/design-system'
@@ -82,6 +90,8 @@ export async function produire(racine: string): Promise<Production> {
   fichiers.set(`${PAQUET}/produit.css`, produitCss(source, polices))
   fichiers.set(`${PAQUET}/tailwind.css`, tailwindCss(source))
   fichiers.set(`${PAQUET}/editorial.css`, editorialCss(source, polices))
+  fichiers.set(`${PAQUET}/editorial-web.css`, editorialWebCss(source, polices))
+  fichiers.set(`${PAQUET}/tailwind-editorial.css`, tailwindEditorialCss(source))
   const logos = logosDeclines(join(racine, 'assets/logos'))
   for (const [chemin, contenu] of logos) fichiers.set(`${PAQUET}/${chemin}`, contenu)
   // Les valeurs de l'e-mail : seulement avec son logo (un dépôt d'essai sans logos n'en a pas).
