@@ -21,7 +21,7 @@ import { verifierAccord } from './accord.ts'
 import { baseDeLaBranche, gitDans } from './base.ts'
 import { lancerBiome } from './biome.ts'
 import { appliquerCliquet, type Cliquet, entreesAjoutees, trierCliquet } from './cliquet.ts'
-import { estRegleDeTexte, fonctionsAjoutees } from './fonctions-de-texte.ts'
+import { reglesRevelees } from './fonctions-de-texte.ts'
 import { verifierLevees } from './levees.ts'
 import { lireRegles, pluginsActifs, reglesActives } from './niveaux.ts'
 import {
@@ -54,6 +54,9 @@ function configurationDeLaBase(
         declinaison: brute.declinaison ?? 'produit',
         hors: brute.hors ?? [],
         fonctionsDeTexte: Array.isArray(brute.fonctionsDeTexte) ? brute.fonctionsDeTexte : [],
+        fonctionsDeCitation: Array.isArray(brute.fonctionsDeCitation)
+          ? brute.fonctionsDeCitation
+          : [],
         regles: brute.regles ?? [],
         cliquet: brute.cliquet ?? {},
       },
@@ -125,7 +128,7 @@ export function verifier(
     return true
   }
   const fichiers = partiel ?? sourcesDuSupport(racine, configuration.hors)
-  const sortie = lancerBiome(racine, fichiers, plugins, configuration.fonctionsDeTexte)
+  const sortie = lancerBiome(racine, fichiers, plugins, configuration)
 
   if (floor) {
     const verdict = appliquerCliquet(sortie.diagnostics, configuration.cliquet, { fichiers })
@@ -174,23 +177,21 @@ export function verifier(
     )
 
   const base = configurationDeLaBase(racine)
-  // Une fonction de texte déclarée par la branche révèle du texte que les règles de texte ne
-  // lisaient pas : leur existant peut entrer au Cliquet, comme celui d'une règle nouvelle.
-  const textesReveles =
-    base !== undefined &&
-    fonctionsAjoutees(base.configuration.fonctionsDeTexte, configuration.fonctionsDeTexte)
+  // Une fonction de texte ou de citation déclarée par la branche révèle du texte que des règles de
+  // texte ne lisaient pas : leur existant peut entrer au Cliquet, comme celui d'une règle nouvelle.
+  const revelees = base ? reglesRevelees(base.configuration, configuration) : []
   const ajoutees = base
     ? entreesAjoutees(
         base.configuration.cliquet,
         verdict.cliquet,
-        base.configuration.regles.filter((r) => !(textesReveles && estRegleDeTexte(r))),
+        base.configuration.regles.filter((r) => !revelees.includes(r)),
         base.renommages,
       )
     : []
   if (ajoutees.length > 0) {
     ok = false
     ecrire(
-      `\nEntrées du Cliquet ajoutées par rapport à ${base?.ref}, refusées (seule une règle que la branche active, ou une règle de texte dans la branche qui déclare une fonction de texte, absorbe son existant) :`,
+      `\nEntrées du Cliquet ajoutées par rapport à ${base?.ref}, refusées (seule une règle que la branche active, ou une règle de texte dans la branche qui lui fait lire une fonction nouvelle, absorbe son existant) :`,
     )
     for (const a of ajoutees) ecrire(`  ${a}`)
   }

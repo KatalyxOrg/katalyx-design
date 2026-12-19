@@ -4,7 +4,7 @@
 //   - le script `"design:check": "katalyx-design verifier"` du `package.json` ;
 //   - les hooks PostToolUse et Stop dans `.claude/settings.json`, fusionnés avec ceux du Support ;
 //   - `katalyx-design.json` : la Déclinaison, les règles actives de cette version ; `hors`,
-//     `fonctionsDeTexte` et le Cliquet, gardés tels quels.
+//     `fonctionsDeTexte`, `fonctionsDeCitation` et le Cliquet, gardés tels quels.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { DECLINAISONS, type Declinaison, reglesActives } from './niveaux.ts'
@@ -98,6 +98,7 @@ export function init(
     declinaison,
     hors: lue?.hors ?? [],
     fonctionsDeTexte: lue?.fonctionsDeTexte ?? [],
+    fonctionsDeCitation: lue?.fonctionsDeCitation ?? [],
     regles,
     cliquet: lue?.cliquet ?? {},
   })

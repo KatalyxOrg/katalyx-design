@@ -23,6 +23,11 @@ export interface Configuration {
    * premier argument de leurs appels. Écrites à la main ; vide, rien ne change.
    */
   fonctionsDeTexte: string[]
+  /**
+   * Les fonctions par où passe un texte cité mot pour mot (`cite`, #111) : seules les règles de
+   * typographie jugent leur premier argument. Écrites à la main ; vide, rien ne change.
+   */
+  fonctionsDeCitation: string[]
   /** Les règles lint actives à la version du paquet qu'`init` a vue : une montée les change. */
   regles: string[]
   cliquet: Cliquet
@@ -47,21 +52,30 @@ export function lireConfiguration(racine: string): Configuration | string {
   const fonctionsDeTexte = brute.fonctionsDeTexte ?? []
   if (!Array.isArray(fonctionsDeTexte) || !fonctionsDeTexte.every(estNomDeFonction))
     return `${CONFIGURATION} : « fonctionsDeTexte » est une liste de noms de fonctions (["t", "i18n.t"])`
+  const fonctionsDeCitation = brute.fonctionsDeCitation ?? []
+  if (!Array.isArray(fonctionsDeCitation) || !fonctionsDeCitation.every(estNomDeFonction))
+    return `${CONFIGURATION} : « fonctionsDeCitation » est une liste de noms de fonctions (["cite"])`
+  const deuxFois = fonctionsDeCitation.find((f) => fonctionsDeTexte.includes(f))
+  if (deuxFois !== undefined)
+    return `${CONFIGURATION} : « ${deuxFois} » est à la fois une fonction de texte et de citation ; un texte cité passe par sa seule fonction de citation`
   return {
     declinaison: brute.declinaison as Declinaison,
     hors,
     fonctionsDeTexte,
+    fonctionsDeCitation,
     regles: brute.regles ?? [],
     cliquet: brute.cliquet ?? {},
   }
 }
 
 export function ecrireConfiguration(racine: string, configuration: Configuration): void {
-  const { declinaison, hors, fonctionsDeTexte, regles, cliquet } = configuration
+  const { declinaison, hors, fonctionsDeTexte, fonctionsDeCitation, regles, cliquet } =
+    configuration
   const ecrite = {
     declinaison,
     ...(hors.length > 0 ? { hors } : {}),
     ...(fonctionsDeTexte.length > 0 ? { fonctionsDeTexte } : {}),
+    ...(fonctionsDeCitation.length > 0 ? { fonctionsDeCitation } : {}),
     regles,
     cliquet: trierCliquet(cliquet),
   }
