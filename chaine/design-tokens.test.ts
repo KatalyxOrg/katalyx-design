@@ -448,6 +448,18 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
     )
   })
 
+  it('un rôle fluide dont les bornes ne sont pas deux dimensions en px, croissantes (#109)', async () => {
+    const racine = essai()
+    fausser(racine, 'editorial.tokens.json', (j) => {
+      j['taille-titre-1-web'].$extensions['fr.katalyx.design'].fluide = 'couleur.orange.aplat'
+      j['taille-titre-2-web'].$extensions['fr.katalyx.design'].fluide = 'dimension.taille-texte-12'
+    })
+    await refuse(
+      racine,
+      /taille-titre-2-web : un rôle fluide va d’une dimension en px[\s\S]*taille-titre-1-web : un rôle fluide va d’une dimension en px/,
+    )
+  })
+
   it('une couleur hors sRGB ou sans hex', async () => {
     const racine = essai()
     fausser(racine, 'socle.tokens.json', (j) => {

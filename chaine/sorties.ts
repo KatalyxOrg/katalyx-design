@@ -70,7 +70,7 @@ export function valeurCss(j: Jeton): string | undefined {
       return couleurCss(v as { hex: string; alpha?: number })
     case 'dimension': {
       const m = v as Mesure
-      if (j.min !== undefined) return clampFluide(j.min as Mesure, m)
+      if (j.min !== undefined) return clampFluide(j.min, m)
       // 16 px font 1 rem : la taille de texte de base du navigateur.
       return j.katalyx.unite === 'rem' && m.unit === 'px'
         ? mesure({ value: m.value / 16, unit: 'rem' })

@@ -63,8 +63,11 @@ export interface Jeton {
   }
   /** Le jeton dont il est l'alias (`couleur.neutre.950`), s'il en est un. */
   alias?: string
-  /** La valeur au plus étroit d'un rôle fluide : celle du primitif que nomme `fluide`. */
-  min?: unknown
+  /**
+   * La valeur au plus étroit d'un rôle fluide : celle du primitif que nomme `fluide`, telle que la
+   * source l'écrit. Les contrôles vérifient qu'elle est une dimension en px, sous la `$value`.
+   */
+  min?: { value: number; unit: string }
 }
 
 export interface Source {
@@ -156,7 +159,7 @@ export async function lireSource(dossier: string): Promise<Source> {
             description: t.$description,
             katalyx,
             alias: typeof t.aliasOf === 'string' ? t.aliasOf : undefined,
-            ...(depart ? { min: depart.$value } : {}),
+            ...(depart ? { min: depart.$value as Jeton['min'] } : {}),
           },
         ]
       }),
