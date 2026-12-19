@@ -27,6 +27,9 @@ Découper un document en parties qu'on cite par leur numéro (« voir la section
 ## Variantes
 
 - `k-section--saut` : la Section commence une nouvelle page A4 (une annexe, une partie longue). Sans effet à l'écran.
+- `k-section--discret` (web seulement, #109) : la Section pleine largeur sur `fond-discret`, à fond perdu jusqu'aux bords de la page, son contenu dans la colonne de lecture. Pour alterner deux Sections longues qui se suivent.
+- `k-section--aplat` (web seulement, #109) : la Section pleine largeur en `aplat`, texte `sur-aplat`, le carré du numéro inversé (`sur-aplat` sur `aplat` devient `aplat` sur `sur-aplat`). Deux fois par page au plus, comme l'[Aplat](aplat.md), pour une Section courte qui porte une seule idée : une preuve chiffrée, un appel final.
+- Sur le web, deux Sections se séparent par `intervalle-section` (`py-section`) ; une Section `--discret` ou `--aplat` prend `intervalle-section-ample` en marge intérieure haute et basse. Aucune Section n'est orange : l'appel final en dégradé orange de l'ancien site devient une Section `--aplat`.
 
 ## Comportement
 
@@ -49,6 +52,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Rédaction
 
+- **Règle** · Reflex · relecture : sur le web, deux Sections `--aplat` ne se suivent jamais, et une page n'en a pas plus de deux.
 - **Règle** · Reflex · relecture : le titre d'une Section dit ce qu'elle établit (« Trois chaînes pour un seul métier »), pas son thème (« Contexte »), sauf dans une Forme dont l'ordre des sections est fixé.
 - **Règle** · Finish · relecture : un titre de Section tient sur une ligne en A4.
 
@@ -68,7 +72,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `taille-titre-2-a4`, `taille-titre-2-ecran` (par `--k-rendu-titre-2`), `espace-4`, `espace-5`, `espace-8`.
+`aplat`, `sur-aplat`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `taille-titre-2-a4`, `taille-titre-2-ecran` (par `--k-rendu-titre-2`), `espace-4`, `espace-5`, `espace-8` ; sur le web, `taille-titre-2-web`, `fond-discret`, `intervalle-section` et `intervalle-section-ample`.
 
 ## Balisage
 

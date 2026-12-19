@@ -148,7 +148,10 @@ export function verifierComposantsEditoriaux(doc: Doc): string[] {
       fautes.push(
         `${inventaire}:${e.ligne} : « ${e.nom} » (${id}) ne figure dans aucun exemple de ${FORMES}/`,
       )
-  for (const e of p1.filter((e) => e.couche === 'Modèle')) {
+  // Un Modèle du seul web (#109) n'a pas de Forme : katalyx.fr le montre, pas katalyx-doc.
+  const duSeulWeb = (e: { cibles: string[] }) =>
+    e.cibles.length > 0 && e.cibles.every((c) => c === 'web')
+  for (const e of p1.filter((e) => e.couche === 'Modèle' && !duSeulWeb(e))) {
     const modele = nomDeFichier(e.nom)
     if (!exemples.includes(`data-k-modele="${modele}"`))
       fautes.push(

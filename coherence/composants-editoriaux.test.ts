@@ -120,6 +120,15 @@ describe('Composants Éditoriaux : le code du paquet, les Fiches et les exemples
     ])
   })
 
+  it('dispense d’exemple un Modèle du seul web : aucune Forme de katalyx-doc ne le rend (#109)', () => {
+    const inventaire = `${INVENTAIRE}\n| Modèle | Ouverture de page | — | web | P1 | — | — |\n| Modèle | Bandeau | — | écran, web | P1 | — | — |`
+    expect(
+      verifierComposantsEditoriaux(doc(juste(), { 'editorial/inventaire.md': inventaire })),
+    ).toEqual([
+      'editorial/inventaire.md:9 : le Modèle « Bandeau » ne figure dans aucun exemple (data-k-modele="bandeau")',
+    ])
+  })
+
   it('refuse, dans un exemple de Forme, une classe `k-` que le paquet ne définit pas : les seuls Composants P1', () => {
     const fautes = verifierComposantsEditoriaux(
       doc(

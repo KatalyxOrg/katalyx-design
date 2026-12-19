@@ -35,6 +35,11 @@
   color: var(--k-texte-secondaire);
 }
 
+.k-figure__note {
+  display: block;
+  margin-top: var(--k-espace-1);
+}
+
 .k-figure__emplacement {
   display: grid;
   place-items: center;

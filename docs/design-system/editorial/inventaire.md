@@ -19,7 +19,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Métadonnées | `k-meta` | écran, A4, diapo | P1 | — | `.hero__meta`, `.meta`, `.kv`, `.a-meta` (`<dl>`) |
 | Composant | Mention de diffusion | `k-diffusion` | écran, A4 | P1 | — | `.badge-internal` |
 | Composant | Pied de page | `k-pied` | A4, diapo | P1 | — | pieds `@page` et `::after` ; « titre · n / N » est écrit par la chaîne |
-| Composant | Section | `k-section` | écran, A4, web | P1 | — | `.bloc` ; numéro dans un carré noir |
+| Composant | Section | `k-section` | écran, A4, web | P1 | — | `.bloc`, `BlockSection` de katalyx.fr ; numéro dans un carré noir ; sur le web, fond discret ou aplat (#109) |
 | Composant | Surtitre | `k-surtitre` | écran, A4, diapo, web | P1 | repère | `.eyebrow`, `.kicker` |
 | Composant | Puces | `k-puces` | écran, A4, diapo, web | P1 | repère | `ul.sq`, `.puces` ; les puces rondes disparaissent |
 | Composant | Sommaire | `k-sommaire` | écran, A4 | P1 | — | `.toc`, panneau `recap` ; cliquable, sans numéros de page |
@@ -35,7 +35,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Grille | `k-grille` | écran, A4, diapo, web | P1 | — | `.cards`, `.grid2/3`, `.cols2/3`, `.cards3` ; sans cadre ni rayon |
 | Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | — | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat |
 | Composant | Billet | `k-billet` | écran, A4, web | P1 | chiffre | `OfferTicket`, `.prices`, `.scen .price` ; uniquement pour un prix |
-| Composant | Figure | `k-figure` | écran, A4, diapo, web | P1 | — | `figure.figure`, `.capture`, `.b-photo` ; légende, `alt` exigé, emplacement visible si l'image manque |
+| Composant | Figure | `k-figure` | écran, A4, diapo, web | P1 | — | `figure.figure`, `.capture`, `.b-photo`, `Photo` et `Caption` de katalyx.fr (photo de reportage, #109) ; légende, `alt` exigé, emplacement visible si l'image manque |
 | Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
 | Composant | Contact | `k-contact` | écran, A4, diapo, web | P1 | — | `.contact` |
 | Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
@@ -50,6 +50,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Modèle | Diapositive d'ouverture | — | diapo | P1 | — | la Couverture en diapo, Temps fort d'une présentation, photo réelle (#92) |
 | Modèle | Diapositive avec photo | — | diapo | P1 | — | une photo de Katalyx à fond perdu sur une moitié (#95) |
 | Modèle | Dernière page | — | A4, diapo | P1 | — | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93) |
+| Modèle | Ouverture de page | — | web | P1 | — | les heros de katalyx.fr (`OfferPageHero`, `*-hero-section`) ; sur le fond, sans Temps fort, photo ou Billet d'offre à droite (#109) |
 | Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |
 | Forme | Proposition | `proposition` | écran, A4 | P1 | — | `formes/proposition.html` de l'ancien skill |
 | Forme | Mémoire technique | `memoire-technique` | écran, A4 | P1 | — | `formes/memoire-technique.html` de l'ancien skill |
