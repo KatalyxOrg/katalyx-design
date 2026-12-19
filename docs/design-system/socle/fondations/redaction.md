@@ -42,6 +42,7 @@ La liste des mots interdits est une **source** : la vérification 12 de `katalyx
 | nombres | espace insécable entre les milliers et avant l'unité ou le symbole | « 12 500 € », « 40 % » |
 | unités de temps | espace insécable entre le nombre et l'unité, en lettres comme en symbole (h, min, s, j, jours, semaines, mois, ans), et entre l'heure et ses minutes | « 4 h 30 », « 2 jours », « 90 j » |
 | jalons | sans espace autour du signe | « J+30 », « J-7 » |
+| `→` (U+2192) | flèche de suite seulement : elle dit un ordre de A à B dans une frise ou un parcours, précédée d'une espace insécable ; dans une phrase, « de A à B » ; jamais après un libellé de lien ni en puce (`fleche-de-gabarit`) | « Jour 1 → Jour 2 » |
 
 Le texte dans `code`, `pre` et dans un élément dont la `lang` n'est pas le français est hors de ces règles et de la liste ci-dessous (ADR 0010, amendement).
 

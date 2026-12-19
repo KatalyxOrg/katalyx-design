@@ -93,7 +93,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 | `kit-de-cartes` | Floor | relecture | Ni carte dans une carte, ni rangée de cartes égales faites d'une icône au-dessus d'un titre : la hiérarchie passe par l'Aplat, la table et la grille sans cadre. | ADR 0004, 0013 ; hallmark 3, 4 |
 | `emoji-comme-icone` | Floor | lint | Aucun émoji en guise d'icône : une icône vient de Lucide. | ADR 0012, 0015 ; hallmark 30a |
 | `icone-sur-pastille` | Floor | lint | Aucune icône posée sur une pastille orange clair (ronde ou carrée). | ADR 0013, 0015 ; hallmark F (« icône dans une pastille colorée ») |
-| `fleche-de-gabarit` | Floor | relecture | Pas de flèche collée à un libellé (« Voir → ») ni de chaîne de métadonnées en séparateurs (`A / B / C`, et le point médian, que `point-median` refuse) : un lien se nomme par ce qu'il ouvre. | hallmark 10, 63 |
+| `fleche-de-gabarit` | Floor | relecture | Pas de flèche d'action : ni flèche collée à un libellé (« Voir → », « Contactez-nous → »), ni icône `ArrowRight` dans un lien ou un bouton Éditorial ; un lien se nomme par ce qu'il ouvre. La flèche de suite, qui dit un ordre de A à B, est permise dans une frise ou un parcours, avec une espace insécable avant (« Jour 1 → Jour 2 ») ; dans une phrase, on écrit « de A à B ». Ni puce en « → » (une liste est une liste à puces), ni chaîne de métadonnées en séparateurs (`A / B / C`, et le point médian, que `point-median` refuse). | hallmark 10, 63 ; #113 |
 | `fondu-d-apparition` | Floor | relecture | Aucun bloc qui apparaît en fondu ou en glissant à son entrée dans l'écran : le contenu est là. | hallmark 12 ; [Mouvement](fondations/mouvement.md) |
 
 ### Rédaction
