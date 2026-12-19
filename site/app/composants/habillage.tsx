@@ -15,6 +15,14 @@ const NAVIGATION: [string, string][] = [
   ['Socle', '/socle/'],
   ['Éditorial', '/editorial/'],
   ['Produit', '/produit/'],
+  ['Bien démarrer', '/bien-demarrer/'],
+]
+
+/** Le pied de page mène aux pages écrites à la main et au Glossaire. */
+const PAGES_DU_PIED: [string, string][] = [
+  ['Principes', '/principes/'],
+  ['Contribuer', '/contribuer/'],
+  ['Nouveautés', '/nouveautes/'],
   ['Glossaire', '/glossaire/'],
 ]
 
@@ -61,18 +69,33 @@ export function Pied() {
           Design system Katalyx, version {VERSION}. Code sous licence MIT ; le nom et le logo
           restent réservés.
         </p>
-        <a href={DEPOT_GITHUB} className="text-texte underline">
-          Le dépôt sur GitHub
-        </a>
+        <nav aria-label="Pages du site" className="flex flex-wrap gap-x-5 gap-y-2">
+          {PAGES_DU_PIED.map(([nom, adresse]) => (
+            <a key={adresse} href={adresse} className="text-texte underline">
+              {nom}
+            </a>
+          ))}
+          <a href={DEPOT_GITHUB} className="text-texte underline">
+            Le dépôt sur GitHub
+          </a>
+        </nav>
       </div>
     </footer>
   )
 }
 
 /** Le Surtitre d'Éditorial : un carré orange, puis une ligne en grasse. */
-export function Surtitre({ children }: { children: ReactNode }) {
+export function Surtitre({
+  children,
+  surAplat = false,
+}: {
+  children: ReactNode
+  surAplat?: boolean
+}) {
   return (
-    <p className="m-0 flex items-baseline gap-2 text-legende font-grasse text-texte-secondaire">
+    <p
+      className={`m-0 flex items-baseline gap-2 text-legende font-grasse ${surAplat ? 'text-sur-aplat-secondaire' : 'text-texte-secondaire'}`}
+    >
       <span aria-hidden className="inline-block size-[0.6em] shrink-0 bg-accent" />
       <span>{children}</span>
     </p>

@@ -9,9 +9,18 @@ import { fichierDe, SORTIE } from './serveur.ts'
 
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 
-/** Les pages types : l'Accueil, et une Fondation, un Composant et un Modèle de chaque partie. */
+/**
+ * Les pages types : l'Accueil, les pages écrites à la main, et une Fondation, un Composant et un
+ * Modèle de chaque partie.
+ */
 const PAGES_TYPES = [
   '/',
+  '/bien-demarrer/',
+  '/bien-demarrer/ecran-de-saas/',
+  '/principes/',
+  '/contribuer/',
+  '/contribuer/niveaux/',
+  '/nouveautes/',
   '/socle/',
   '/glossaire/',
   '/socle/couleur/',

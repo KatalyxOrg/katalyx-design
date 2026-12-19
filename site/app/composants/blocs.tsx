@@ -20,7 +20,7 @@ export function Pastille({ niveau, surAplat = false }: { niveau: Niveau; surApla
         : 'border border-trait text-texte-secondaire'
   return (
     <a
-      href={`/glossaire/#${t?.ancre ?? ''}`}
+      href={`/contribuer/niveaux/#${niveau.toLowerCase()}`}
       title={t ? `${niveau} : ${t.enClair}` : niveau}
       className={`inline-block whitespace-nowrap px-2 text-legende font-grasse no-underline ${forme}`}
     >
