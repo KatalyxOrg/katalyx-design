@@ -5,7 +5,7 @@
 export const MOTS_INTERDITS = [
   // Mots creux de la promesse publicitaire.
   'découvrez',
-  'découvre',
+  'à découvrir',
   'en toute simplicité',
   'puissant',
   'puissante',

@@ -52,7 +52,7 @@ Vingt-quatre expressions, en liste fermée. Une expression est cherchée en minu
 | Expression | Famille | Source |
 |---|---|---|
 | `découvrez` | promesse | Kather |
-| `découvre` | promesse | Kather |
+| `à découvrir` | promesse | #114 (la forme impersonnelle de l'appel) |
 | `en toute simplicité` | promesse | Kather |
 | `puissant` | promesse | Kather |
 | `puissante` | promesse | Kather |
@@ -89,6 +89,7 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 |---|---|
 | **RED-1** La liste fermée | les 24 expressions ci-dessus : celles de la proposition, moins `fluide` |
 | **RED-2** Les cadences du registre IA | une règle à part, `cadence-creuse` (Reflex, relecture), distincte de `mots-creux` (Floor, liste fermée testée) |
+| **RED-3** « découvre » au sens propre | retiré de la liste en [#114](https://github.com/KatalyxOrg/katalyx-design/issues/114) : « un commercial qui découvre… » n'a rien de promotionnel ; l'appel se dit « découvrez » (Katalyx vouvoie) ou « à découvrir », qui restent |
 
 ## Accessibilité
 

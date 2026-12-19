@@ -580,7 +580,8 @@ ${logo('alt="" data-accord="2026-11"')}
     async () => {
       const { chemin, sortie } = documentDEssai({
         corps:
-          '<p>Découvrez notre offre.</p><p><code>decouvrez()</code> et <code>découvrez</code> passent.</p>',
+          '<p>Découvrez notre offre.</p><p><code>decouvrez()</code> et <code>découvrez</code> passent.</p>' +
+          '<p>Un commercial qui découvre après vingt minutes qu’un lead n’est pas qualifié.</p>',
       })
       const rendu = await rendre(chemin, { sortie })
       expect(fautesDe(rendu, 12)).toEqual([
