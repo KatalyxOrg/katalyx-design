@@ -1,7 +1,45 @@
 import { UserMenu } from '../packages/design/src/react/index.ts'
+import { Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
 
 const rien = () => {}
+
+/** Au pied d’une Barre latérale, sur l’aplat : le panneau s’ouvre au-dessus du bouton. */
+export function AuPiedDeLaBarre() {
+  return (
+    <div className="flex h-[420px] w-[240px] flex-col justify-end bg-aplat p-2">
+      <UserMenu name="Compte de démonstration" detail="Équipe commerciale" onSignOut={() => {}} />
+    </div>
+  )
+}
+
+/** Dans une page claire, sur la surface. */
+export function SurLaSurface() {
+  return (
+    <div className="flex h-[420px] w-[240px] flex-col justify-end">
+      <UserMenu
+        name="Compte de démonstration"
+        detail="demonstration@exemple.fr"
+        appearance="surface"
+        onSignOut={() => {}}
+      />
+    </div>
+  )
+}
+
+/** Les Scènes, fermées : ouvert, ce qui flotte se capture dans les `flottants` ci-dessous. */
+function Rendu() {
+  return (
+    <Rangees>
+      <Rangee titre="Les scènes du site">
+        <Plateau>
+          <AuPiedDeLaBarre />
+          <SurLaSurface />
+        </Plateau>
+      </Rangee>
+    </Rangees>
+  )
+}
 
 /** Au pied d'une Barre latérale : le panneau s'ouvre au-dessus du bouton. */
 function SurAplat() {
@@ -50,7 +88,8 @@ function SurSurface() {
 export default {
   titre: "Menu de l'utilisateur",
   fiche: 'produit/composants/menu-de-l-utilisateur.md',
-  scenes: [
+  Rendu,
+  flottants: [
     { nom: 'aplat', Rendu: SurAplat },
     { nom: 'surface', Rendu: SurSurface },
   ],

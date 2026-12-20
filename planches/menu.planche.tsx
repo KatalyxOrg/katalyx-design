@@ -1,11 +1,39 @@
 import { Archive, Pencil, Trash2 } from 'lucide-react'
 import { Button, Menu } from '../packages/design/src/react/index.ts'
-import { Ecran } from './commun.tsx'
+import { Ecran, Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
 
 const rien = () => {}
 
-function Actions() {
+/** Les actions d’une ligne : un Bouton ouvre le Menu, les flèches le parcourent, Échap le ferme. */
+export function Actions() {
+  return (
+    <Menu
+      trigger={<Button>Actions</Button>}
+      items={[
+        { label: 'Renommer', icon: <Pencil />, onSelect: () => {} },
+        { label: 'Archiver', icon: <Archive />, onSelect: () => {}, disabled: true },
+        { type: 'separator' },
+        { label: 'Supprimer', icon: <Trash2 />, danger: true, onSelect: () => {} },
+      ]}
+    />
+  )
+}
+
+/** Les Scènes, fermées : ouvert, ce qui flotte se capture dans les `flottants` ci-dessous. */
+function Rendu() {
+  return (
+    <Rangees>
+      <Rangee titre="Les scènes du site">
+        <Plateau>
+          <Actions />
+        </Plateau>
+      </Rangee>
+    </Rangees>
+  )
+}
+
+function ActionsOuvertes() {
   return (
     <Ecran>
       <Menu
@@ -50,8 +78,9 @@ function Filtre() {
 export default {
   titre: 'Menu',
   fiche: 'produit/composants/menu.md',
-  scenes: [
-    { nom: 'actions', Rendu: Actions },
+  Rendu,
+  flottants: [
+    { nom: 'actions', Rendu: ActionsOuvertes },
     { nom: 'filtre', Rendu: Filtre },
   ],
 } satisfies Planche

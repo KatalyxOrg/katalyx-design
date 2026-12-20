@@ -16,6 +16,8 @@ Le Choix du thème laisse chacun choisir le thème d'un Support pour son apparei
 
 `@katalyx/design/react` livre le Composant **et** sa mécanique : aucun Support ne réécrit la sienne, et rien ne dépend de Next.
 
+<!-- exemple choix-du-theme:dans-les-preferences -->
+
 ## Anatomie
 
 1. **Nom** : « Thème », affiché au-dessus.

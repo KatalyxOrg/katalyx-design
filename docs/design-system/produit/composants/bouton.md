@@ -19,6 +19,8 @@ Le Bouton déclenche une action : enregistrer, créer, supprimer, ouvrir une Fen
 - Une action destructrice prend `danger`, et passe par une [Confirmation](confirmation.md) si elle ne se défait pas.
 - Un Bouton fait d'une seule icône porte toujours un nom (`aria-label`), et souvent une [Infobulle](infobulle.md) qui le montre.
 
+<!-- exemple bouton:lien -->
+
 ## Anatomie
 
 1. **Conteneur** : un `<button>` natif (ou l'élément de `render`), au rayon `rayon`, bordé de `trait` de 1 px.
@@ -40,6 +42,10 @@ Le Bouton déclenche une action : enregistrer, créer, supprimer, ouvrir une Fen
 
 `outline`, `link` et `lg` des anciennes copies disparaissent (ADR 0013) : la direction « Registre » est dense, et un lien n'est pas un Bouton.
 
+<!-- exemple bouton:variantes -->
+
+<!-- exemple bouton:tailles -->
+
 ## États
 
 | État | Rendu |
@@ -52,6 +58,8 @@ Le Bouton déclenche une action : enregistrer, créer, supprimer, ouvrir une Fen
 | Chargement | indicateur à la place de l'icône, `aria-busy` et `aria-disabled`, clics ignorés ; le Bouton reste atteignable et garde son libellé |
 
 En sombre, seules les variables changent : `sur-accent` reste l'encre sur l'orange (5,1:1), `erreur` prend sa valeur sombre.
+
+<!-- exemple bouton:etats -->
 
 ## Comportement
 

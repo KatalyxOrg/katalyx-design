@@ -46,6 +46,10 @@ La Case à cocher dit oui ou non à une option (« Recevoir le compte rendu »),
 | Erreur | contour `erreur`, message dessous, `aria-invalid` |
 | Désactivée | opacité 50 % de la case et du libellé |
 
+<!-- exemple case-a-cocher:etats -->
+
+<!-- exemple case-a-cocher:aide-et-erreur -->
+
 ## Comportement
 
 - Espace coche et décoche (natif) ; un clic sur le libellé aussi.

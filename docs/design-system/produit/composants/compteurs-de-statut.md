@@ -21,6 +21,8 @@ Les Compteurs de statut disent combien de fiches sont dans chaque statut, et fil
 - Un filtre qui n'est pas un statut (« File d'appel » : les leads à appeler maintenant, quel que soit leur statut) n'est pas un compteur : c'est une vue, en [Choix segmenté](choix-segmente.md) posé à côté des compteurs (« File d'appel », « Tous les leads »). Les compteurs filtrent ensuite dans la vue choisie.
 - Ce que veut dire un statut (« Ne plus appeler ») tient en une phrase d'aide par compteur (`hint`), en Infobulle et en description du compteur.
 
+<!-- exemple compteurs-de-statut:filtrer -->
+
 ## Anatomie
 
 1. **Groupe** : une rangée de compteurs, nommée (« Filtrer par statut »), qui passe à la ligne sur un écran étroit.

@@ -1,5 +1,5 @@
 // Les Planches (récits 91 et 92) : chaque Planche, en clair et en sombre, sa grille d'états puis
-// chacune de ses scènes, passe les assertions de rendu et axe (contraste compris, sur le vrai
+// chacun de ses états flottants, passe les assertions de rendu et axe (contraste compris, sur le vrai
 // rendu), puis se compare à sa capture de référence. Les états `:hover`, `:focus-visible` et
 // `:active` sont forcés par le protocole de Chromium sur les éléments marqués `data-forcer` : le
 // code des Composants n'a aucune classe artificielle.
@@ -16,7 +16,7 @@ const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 
 /**
  * Ce qu'une Planche montre, lu dans son fichier : une grille (la propriété `Rendu` en raccourci,
- * `{ …, Rendu }`) et des scènes, dont le nom s'écrit littéralement (`nom: 'ouverte'`).
+ * `{ …, Rendu }`) et des états flottants, dont le nom s'écrit littéralement (`nom: 'ouverte'`).
  */
 const PLANCHES = planchesDuDepot().map((id) => {
   const source = readFileSync(join(DOSSIER, `${id}.planche.tsx`), 'utf8')
@@ -24,10 +24,12 @@ const PLANCHES = planchesDuDepot().map((id) => {
   return {
     id,
     grille: /(^|[{,\s])Rendu\s*[,}]/.test(exporte),
-    scenes: [...source.matchAll(/\bnom: '([a-z0-9-]+)'(?:[^}]*?\blargeur: (\d+))?/g)].map((m) => ({
-      nom: m[1] ?? '',
-      largeur: m[2] ? Number(m[2]) : undefined,
-    })),
+    flottants: [...source.matchAll(/\bnom: '([a-z0-9-]+)'(?:[^}]*?\blargeur: (\d+))?/g)].map(
+      (m) => ({
+        nom: m[1] ?? '',
+        largeur: m[2] ? Number(m[2]) : undefined,
+      }),
+    ),
   }
 })
 
@@ -68,7 +70,7 @@ test('le site montre exactement les Planches du dépôt', async ({ page }) => {
   expect(ids?.split(' ').sort()).toEqual(PLANCHES.map((p) => p.id))
 })
 
-for (const { id, grille, scenes } of PLANCHES)
+for (const { id, grille, flottants } of PLANCHES)
   for (const theme of THEMES) {
     if (grille)
       test(`Planche ${id}-${theme}`, async ({ page }) => {
@@ -77,7 +79,7 @@ for (const { id, grille, scenes } of PLANCHES)
         expect(await violationsAxe(page)).toEqual([])
         await expect(page).toHaveScreenshot(`${id}-${theme}.png`, { fullPage: true })
       })
-    for (const { nom: scene, largeur } of scenes)
+    for (const { nom: scene, largeur } of flottants)
       test(`Planche ${id}-${scene}-${theme}`, async ({ page }) => {
         if (largeur) await page.setViewportSize({ width: largeur, height: 800 })
         const racine = await ouvrir(page, id, theme, scene)

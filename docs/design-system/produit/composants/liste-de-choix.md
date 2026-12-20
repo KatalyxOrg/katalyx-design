@@ -19,6 +19,8 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un statut, un
 - Deux à quatre options toujours visibles prennent le Choix segmenté (rang 5).
 - Le sélecteur d'organisation reste une Liste de choix (hors inventaire).
 
+<!-- exemple liste-de-choix:etats -->
+
 ## Anatomie
 
 1. **Libellé** : relié, au-dessus, comme celui du Champ ; masquable pour un filtre (`hideLabel`).
@@ -34,6 +36,8 @@ La Liste de choix fait choisir une valeur dans une liste fermée : un statut, un
 | `placeholder` | une phrase | l'invite, choisie tant que rien ne l'est |
 | `hideLabel` | `true` | le libellé masqué à l'écran : un filtre dans une barre |
 | `options[].disabled` | `true` | une option visible qu'on ne peut pas choisir |
+
+<!-- exemple liste-de-choix:filtre -->
 
 ## États
 

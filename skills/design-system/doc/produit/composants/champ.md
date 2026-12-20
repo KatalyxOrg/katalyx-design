@@ -34,6 +34,8 @@ Le Champ recueille une saisie courte : un nom, une adresse, un numéro, une date
 | | `search` | la loupe, le rôle `searchbox` |
 | `hideLabel` | `true` | le libellé reste pour le lecteur d'écran, masqué à l'écran (un filtre dans une barre) |
 
+<!-- exemple champ:recherche -->
+
 ## États
 
 | État | Rendu |
@@ -46,6 +48,8 @@ Le Champ recueille une saisie courte : un nom, une adresse, un numéro, une date
 | Désactivé | `disabled` natif, opacité 50 % |
 
 En sombre, le champ reste sur `surface` : l'erreur garde l'AA, ce qu'elle perdrait sur `surface-relevee`.
+
+<!-- exemple champ:etats -->
 
 ## Comportement
 

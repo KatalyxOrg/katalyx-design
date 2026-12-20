@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { FICHES_A_VENIR, REGLES_LINT_A_VENIR } from './a-venir.ts'
 import { verifierComposantsEditoriaux } from './composants-editoriaux.ts'
 import { lireDoc } from './doc.ts'
+import { verifierExemples } from './exemples.ts'
 import { verifierFloorRecopie } from './floor.ts'
 import { verifierFormes } from './formes.ts'
 import { verifierFrontiere } from './frontiere.ts'
@@ -45,6 +46,9 @@ describe('la doc du dépôt', () => {
   })
   it('Formes d’Éditorial : chacune dans le skill katalyx-doc, avec sa description et son exemple', () => {
     expect(verifierFormes(doc)).toEqual([])
+  })
+  it('balises d’exemple : une par Fiche Prête de Produit au moins, chacune cite une scène', () => {
+    expect(verifierExemples(doc)).toEqual([])
   })
   it('valeurs de jetons entre balises seulement', () => {
     expect(verifierValeurs(doc)).toEqual([])

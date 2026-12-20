@@ -18,6 +18,8 @@ Le Squelette tient la place d'un contenu qui charge, à sa taille, pour que la p
 - Un chargement court (moins d'une demi-seconde) n'en a pas besoin : rien ne s'affiche.
 - Une action en cours sur un bouton prend l'état `loading` du [Bouton](bouton.md).
 
+<!-- exemple squelette:lignes-de-table -->
+
 ## Anatomie
 
 Un bloc `surface-relevee`, au rayon de Produit, de la taille que l'appelant lui donne par `className` (`h-4`, `h-ligne`, une largeur).
@@ -25,6 +27,8 @@ Un bloc `surface-relevee`, au rayon de Produit, de la taille que l'appelant lui 
 ## Variantes
 
 Aucune : la forme vient de la taille. Plusieurs Squelettes de largeurs différentes imitent un texte.
+
+<!-- exemple squelette:titre-et-paragraphe -->
 
 ## États
 

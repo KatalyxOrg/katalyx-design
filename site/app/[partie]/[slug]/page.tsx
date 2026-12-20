@@ -7,6 +7,7 @@ import { entreeNommee, pageDe, toutesLesPages } from '../../../lib/donnees.ts'
 import type { PageDeFiche, Regle } from '../../../lib/fiche.ts'
 import { Arbre } from '../../composants/arbre.tsx'
 import { Pastille, RenduBloc, VerifiePar } from '../../composants/blocs.tsx'
+import { ApercuDeTete, baliseMontreeEnTete } from '../../composants/exemples.tsx'
 import { NOMS_DES_PARTIES, Surtitre } from '../../composants/habillage.tsx'
 import { Statut } from '../../composants/statut.tsx'
 
@@ -34,6 +35,7 @@ export default async function PageFiche({ params }: Parametres) {
   const { partie, slug } = await params
   const page = pageDe(partie, slug)
   if (!page) notFound()
+  const tete = baliseMontreeEnTete(page)
   const aFloor = page.floor.aFaire.length + page.floor.aEviter.length > 0
   const sommaire: [string, string][] = [
     ...(aFloor ? [[FLOOR, 'Ce qui ne se négocie pas'] as [string, string]] : []),
@@ -67,6 +69,7 @@ export default async function PageFiche({ params }: Parametres) {
           />
           <Bandeau page={page} />
           <Identite page={page} />
+          <ApercuDeTete page={page} />
           {aFloor && <NeSeNegociePas page={page} />}
           {page.rubriques.map((r) => (
             <section key={r.ancre} aria-labelledby={r.ancre} className="mt-8">
@@ -80,9 +83,9 @@ export default async function PageFiche({ params }: Parametres) {
                 </span>
                 <span>{r.titre}</span>
               </h2>
-              {r.blocs.map((b, i) => (
-                <RenduBloc key={i} bloc={b} />
-              ))}
+              {r.blocs.map((b, i) =>
+                b === tete ? null : <RenduBloc key={i} bloc={b} partie={page.partie} />,
+              )}
             </section>
           ))}
         </article>

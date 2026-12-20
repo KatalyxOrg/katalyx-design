@@ -201,6 +201,62 @@ describe('les jetons', () => {
   })
 })
 
+describe('les balises d’exemple', () => {
+  it('deviennent des blocs d’exemple, à leur place dans la rubrique', () => {
+    const page = bouton(
+      'Variantes',
+      'Quatre variantes.\n\n<!-- exemple bouton:variantes -->\n\nDeux tailles.\n\n<!--   exemple bouton:tailles   -->',
+    )
+    expect(blocs(page)).toEqual([
+      { type: 'html', html: '<p>Quatre variantes.</p>\n' },
+      { type: 'exemple', composant: 'bouton', scene: 'variantes' },
+      { type: 'html', html: '<p>Deux tailles.</p>\n' },
+      { type: 'exemple', composant: 'bouton', scene: 'tailles' },
+    ])
+  })
+
+  it('une balise mal formée ne donne rien au lecteur ; le contrôle de cohérence la refuse', () => {
+    const page = bouton('Variantes', 'Texte.\n\n<!-- exemple bouton -->')
+    expect(blocs(page)).toEqual([{ type: 'html', html: '<p>Texte.</p>\n' }])
+  })
+})
+
+describe('le Contrat d’API', () => {
+  it('donne les contrôles du bac à sable : un choix pour une union, une case pour un booléen, un champ pour un texte', () => {
+    const page = bouton(
+      "Contrat d'API",
+      [
+        '```tsx',
+        '<Button variant="primary">Enregistrer</Button>',
+        '```',
+        '',
+        '| Prop | Type | Défaut | Rôle |',
+        '|---|---|---|---|',
+        "| `variant` | `'primary' \\| 'secondary' \\| 'ghost'` | `'secondary'` | la variante |",
+        '| `icon` | `ReactElement` | — | une icône Lucide |',
+        '| `loading` | `boolean` | `false` | l’action est en cours |',
+        '| `loadingLabel` | `string` | « Chargement en cours » | ce que la zone d’annonce dit |',
+        '| `value`, `onChange` | `string`, `(value) => void` | — | la valeur contrôlée |',
+        '| `max` | `number` | — | la limite |',
+      ].join('\n'),
+    )
+    expect(page.controles).toEqual([
+      {
+        prop: 'variant',
+        sorte: 'choix',
+        valeurs: ['primary', 'secondary', 'ghost'],
+        defaut: 'secondary',
+      },
+      { prop: 'loading', sorte: 'case', defaut: false },
+      { prop: 'loadingLabel', sorte: 'champ' },
+    ])
+  })
+
+  it('une Fiche sans Contrat d’API n’a aucun contrôle', () => {
+    expect(bouton('Usage', 'Texte.').controles).toEqual([])
+  })
+})
+
 describe('ce qui est masqué au lecteur', () => {
   it('« Tranché » et « Ce qui a été écarté », jusqu’au titre suivant', () => {
     const page = bouton(

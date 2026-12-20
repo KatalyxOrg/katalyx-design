@@ -1,6 +1,13 @@
+import { useState } from 'react'
 import { Pagination } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Exemple, Exemples, Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
+
+/** La page courante et ses voisines, la première et la dernière ; un clic change de page. */
+export function Pages() {
+  const [page, setPage] = useState(12)
+  return <Pagination page={page} pageCount={26} onPageChange={setPage} />
+}
 
 const rien = () => {}
 
@@ -42,6 +49,11 @@ function Rendu() {
             />
           </Exemple>
         </Exemples>
+      </Rangee>
+      <Rangee titre="Une pagination qui change de page">
+        <Plateau>
+          <Pages />
+        </Plateau>
       </Rangee>
     </Rangees>
   )

@@ -19,6 +19,8 @@ La Pagination fait passer d'une page de lignes à l'autre, sous une [Table](tabl
 - Une liste qui se lit d'un trait, dans l'ordre et sans y revenir (un fil d'activité, une bibliothèque d'appels parcourue du plus récent au plus ancien), charge la suite par un Bouton « Afficher plus », pas par une Pagination.
 - Une liste paginée dont le serveur ne connaît pas le total (curseur, `hasMore`) prend la Pagination sans total : Précédente, la page courante, Suivante.
 
+<!-- exemple pagination:pages -->
+
 ## Anatomie
 
 1. **Navigation** : un `<nav>` nommé « Pagination ».

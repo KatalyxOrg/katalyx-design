@@ -19,6 +19,8 @@ La Barre latérale porte la navigation principale d'un Support : ses grandes pag
 - C'est l'Aplat de Produit : la seule grande surface sombre de l'écran, dans les deux thèmes (ADR 0005).
 - Ce qui attend la personne (les rappels du jour) se montre par le **compteur** du lien (`count`) : un nombre à droite du libellé, en chiffres tabulaires, sur une pastille ronde en `sur-aplat` à 10 %, jamais orange. Zéro n'affiche rien. Le compteur dit ce qui attend, pas un total : « Rappels » compte les rappels du jour, pas tous les leads.
 
+<!-- exemple barre-laterale:navigation -->
+
 ## Anatomie
 
 1. **En-tête** : le nom ou le logo du Support (`brand`), de la hauteur `hauteur-ligne`.

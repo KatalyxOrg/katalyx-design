@@ -20,6 +20,10 @@ L'Infobulle précise un contrôle en quelques mots : le nom d'un Bouton à icôn
 - **Sur ce qui n'est pas un contrôle** (un chiffre d'une tuile, un en-tête de groupe, un terme d'une Liste de définitions, un texte tronqué dans une Table) : elle se pose sur l'élément natif lui-même (`<span>`), qu'elle rend focalisable (`tabIndex={0}`) et qu'elle décrit (`aria-describedby`). Le texte tronqué garde sa valeur entière dans l'Infobulle.
 - **Jamais sur un Bouton désactivé** : il ne reçoit pas le focus, l'Infobulle n'y serait vue qu'à la souris. La raison d'un Bouton désactivé (« Un enregistrement est requis pour partager ») s'écrit en texte visible à côté, en `texte-secondaire`.
 
+<!-- exemple infobulle:icone-seule -->
+
+<!-- exemple infobulle:precision -->
+
 ## Anatomie
 
 1. **Déclencheur** : le contrôle qu'elle précise (un Bouton, un lien), qu'elle reçoit en enfant.

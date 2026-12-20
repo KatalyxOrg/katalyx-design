@@ -43,8 +43,14 @@
       "ignoreDependencies": ["@tailwindcss/cli"]
     },
     "site": {
-      // La vérification du site construit, lancée par `pnpm site:verifier` (Playwright, hors Vitest).
-      "entry": ["verification/playwright.config.ts", "verification/*.verification.ts"]
+      // La vérification du site construit, lancée par `pnpm site:verifier` (Playwright, hors Vitest) ;
+      // le cadre des exemples Produit et sa feuille, lus par sa construction (`cadres/construire.ts`).
+      "entry": [
+        "verification/playwright.config.ts",
+        "verification/*.verification.ts",
+        "cadres/produit.tsx",
+        "cadres/produit.css"
+      ]
     },
     "packages/design": {
       // Les fixtures des plugins GritQL imitent le code d’un Support, que Biome lit. Le JavaScript

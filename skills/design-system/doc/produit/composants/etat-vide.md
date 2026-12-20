@@ -32,6 +32,12 @@ Deux cas, par le texte seulement :
 - **Premier usage** : rien n'existe encore ; l'action crée ou importe.
 - **Aucun résultat** : un filtre ou une recherche ne trouve rien ; l'action retire le filtre.
 
+<!-- exemple etat-vide:premier-usage -->
+
+<!-- exemple etat-vide:aucun-resultat -->
+
+<!-- exemple etat-vide:titre-seul -->
+
 ## États
 
 Aucun état propre. En sombre, les rôles prennent leur valeur sombre.

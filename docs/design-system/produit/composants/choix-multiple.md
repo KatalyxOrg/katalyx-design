@@ -19,6 +19,8 @@ Le Choix multiple pose une question à plusieurs réponses dans un formulaire : 
 - Plus de sept options, ou une liste qui dépend des données : une Table à sélection, ou un Menu à cases dans une barre de filtres.
 - Une question faite d'autres contrôles (une grille de Choix uniques, une note dessinée par le Support) se pose dans un `<fieldset>` du Support ; chaque contrôle y reçoit l'aide et l'erreur de la question par `aria-describedby`, et l'état invalide par `aria-invalid` ou `invalid`.
 
+<!-- exemple choix-multiple:question -->
+
 ## Anatomie
 
 1. **Groupe** : un `<fieldset>` sans cadre.
@@ -36,6 +38,8 @@ Le Choix multiple pose une question à plusieurs réponses dans un formulaire : 
 
 La bascule de `horizontal` dépend de la largeur du conteneur, jamais de celle de l'écran, comme pour le Choix unique.
 
+<!-- exemple choix-multiple:horizontal -->
+
 ## États
 
 | État | Rendu |
@@ -45,6 +49,8 @@ La bascule de `horizontal` dépend de la largeur du conteneur, jamais de celle d
 | Focus | anneau `focus` autour de la case, instantané |
 | Erreur | contour `erreur` des cases, message sous la légende, `aria-invalid` sur chaque case |
 | Désactivé | opacité 50 % de l'option (tout le groupe par `disabled`, ou une option) |
+
+<!-- exemple choix-multiple:erreur -->
 
 ## Comportement
 

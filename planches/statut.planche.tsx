@@ -1,15 +1,20 @@
-import { Status, type StatusTone } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Status } from '../packages/design/src/react/index.ts'
+import { Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
 
-const TONS: { ton: StatusTone; libelle: string }[] = [
-  { ton: 'strong', libelle: 'À rappeler' },
-  { ton: 'neutral', libelle: 'Archivé' },
-  { ton: 'info', libelle: 'Rendez-vous pris' },
-  { ton: 'success', libelle: 'Signé' },
-  { ton: 'warning', libelle: 'Relance en retard' },
-  { ton: 'error', libelle: 'Numéro invalide' },
-]
+/** Les six tons : un carré et un libellé de la même couleur, sans fond ; jamais d’orange. */
+export function Tons() {
+  return (
+    <>
+      <Status tone="strong">À rappeler</Status>
+      <Status tone="neutral">Archivé</Status>
+      <Status tone="info">Rendez-vous pris</Status>
+      <Status tone="success">Signé</Status>
+      <Status tone="warning">Relance en retard</Status>
+      <Status tone="error">Numéro invalide</Status>
+    </>
+  )
+}
 
 function Rendu() {
   return (
@@ -23,13 +28,9 @@ function Rendu() {
           <div
             className={fond === 'surface' ? 'rounded-k border border-trait bg-surface p-4' : 'p-4'}
           >
-            <Exemples>
-              {TONS.map(({ ton, libelle }) => (
-                <Exemple key={ton} nom={ton}>
-                  <Status tone={ton}>{libelle}</Status>
-                </Exemple>
-              ))}
-            </Exemples>
+            <Plateau>
+              <Tons />
+            </Plateau>
           </div>
         </Rangee>
       ))}

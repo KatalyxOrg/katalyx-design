@@ -20,6 +20,8 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 - Plus d'une page de lignes : la [Pagination](pagination.md) sous la Table.
 - Une Table consultée sur téléphone : la variante **empilée** (`stacked`), plutôt qu'un défilement horizontal.
 
+<!-- exemple table:leads -->
+
 ## Anatomie
 
 1. **Cadre** : un trait `trait` et le rayon, sur `surface` ; il défile si la Table dépasse (sa hauteur est fixée par l'appelant).
@@ -62,6 +64,8 @@ La Table montre une liste de fiches à comparer en colonnes : les leads d'une ca
 | Empilée, sous 48rem de cadre | un bloc par ligne, séparé par un filet `trait` ; titre en `graisse-demi-grasse`, en-têtes des cellules en `texte-secondaire` |
 
 En sombre, le Statut d'une cellule reste lisible : il se pose sur `surface` ou `selection`, qui tiennent ses paires.
+
+<!-- exemple table:vide -->
 
 ## Comportement
 
