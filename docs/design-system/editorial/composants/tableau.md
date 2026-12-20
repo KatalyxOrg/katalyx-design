@@ -34,6 +34,10 @@ Montrer des faits comparables : ce que l'on sait et son statut, un budget, un pl
 - **Simple** (le défaut) : un seul `<tbody>`, une ligne par fait. Les éléments `k-tableau__nombre` et `k-tableau__total` s'ajoutent quand le contenu en a besoin.
 - **Par groupes** : un `<tbody>` par groupe, chacun fait d'une ligne courte (identifiant, intitulé, priorité) et d'une ligne de détail `k-tableau__detail` qui porte le texte long, en paragraphes et en listes. À prendre quand le contenu d'une ligne ne tient pas dans une cellule étroite : les exigences d'un cahier des charges généré, dont chacune suit sa ligne avec sa description, ses critères et ses manques. Aucune classe de variante : la structure (plusieurs `<tbody>`, une cellule `k-tableau__detail`) suffit.
 
+<!-- exemple tableau:simple -->
+
+<!-- exemple tableau:par-groupes -->
+
 ## Comportement
 
 Aucune interactivité, ni tri ni filtre : un document se lit tel qu'il est imprimé. À l'écran, un tableau trop large pour la colonne garde sa largeur et se lit en entier dans le PDF.

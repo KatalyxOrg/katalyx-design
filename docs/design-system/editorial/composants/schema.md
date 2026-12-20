@@ -36,6 +36,10 @@ Montrer une idée dont la forme compte autant que les mots : une méthode où la
 - `k-schema--flux` : deux flux opposés autour d'une pile de niveaux. Autant d'étapes dans chaque colonne que de niveaux : l'étape et son niveau se font face.
 - `k-schema--axe` : un axe entre deux pôles, de deux à cinq repères.
 
+<!-- exemple schema:flux -->
+
+<!-- exemple schema:axe -->
+
 ## Comportement
 
 Aucune interactivité. À l'écran, sous 40 rem de large, les deux flux et la pile s'empilent sur une colonne, dans l'ordre du document.

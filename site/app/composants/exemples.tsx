@@ -1,14 +1,69 @@
 // Les exemples d'une page, lus au build (`site/lib/exemples.ts`) et rendus par les pièces client de
-// `exemple.tsx` et `bac-a-sable.tsx` : un exemple fixe à la place de sa balise, et l'aperçu de tête
-// d'un Composant Produit, qui devient son bac à sable quand il en a un.
+// `exemple.tsx` et `bac-a-sable.tsx` : un exemple fixe à la place de sa balise, dans le cadre de sa
+// Déclinaison, et l'aperçu de tête d'un Composant Produit, qui devient son bac à sable quand il en a
+// un.
 import { JAMAIS } from '../../bacs/bac.ts'
-import { bacDe, CADRE_PRODUIT, exempleDe } from '../../lib/exemples.ts'
-import type { Bloc, PageDeFiche } from '../../lib/fiche.ts'
+import { pageDe } from '../../lib/donnees.ts'
+import { bacDe, CADRE_EDITORIAL, CADRE_PRODUIT, exempleDe, fragmentDe } from '../../lib/exemples.ts'
+import type { Bloc, PageDeFiche, Partie } from '../../lib/fiche.ts'
+import { ILLUSTRATIONS, type Rendu, rendusDe } from '../../lib/fragments.ts'
 import { BacASable } from './bac-a-sable.tsx'
-import { Exemple } from './exemple.tsx'
+import { Exemple, Illustration } from './exemple.tsx'
 
-/** L'exemple qu'une balise cite, à sa place dans la rubrique. */
-export function ExempleFixe({ composant, scene }: { composant: string; scene: string }) {
+/** La valeur de chaque rendu dans l'adresse du cadre Éditorial, et son libellé. */
+const RENDUS_DU_CADRE: Record<Rendu, [string, string]> = {
+  écran: ['ecran', 'Écran'],
+  A4: ['a4', 'A4'],
+  diapo: ['diapo', 'Diapositive'],
+}
+
+/**
+ * Un exemple Éditorial (récits 45 à 47) : le fragment rendu avec la feuille de `katalyx-doc`, une
+ * bascule entre les rendus que sa Fiche déclare, et son balisage `k-` à copier. Un Modèle s'ouvre en
+ * pleine page, son balisage replié. L'illustration d'un Modèle sans rendu montrable (l'Ouverture de
+ * page) est l'Accueil de ce site, qui l'emploie.
+ */
+function ExempleEditorial({ composant, scene }: { composant: string; scene: string }) {
+  if (ILLUSTRATIONS[composant]?.includes(scene))
+    return (
+      <Illustration
+        adresse="/"
+        titre="L’Ouverture de page de l’Accueil de ce site"
+        lien="Ouvrir l’Accueil"
+      />
+    )
+  const fragment = fragmentDe(composant, scene)
+  const fiche = pageDe('editorial', composant)
+  const rendus = rendusDe(fiche?.rendus ?? [], fragment.rendus)
+  return (
+    <Exemple
+      adresse={CADRE_EDITORIAL}
+      composant={composant}
+      scene={scene}
+      titre={fragment.titre}
+      code={fragment.code}
+      pleinePage={fiche?.sorte === 'modele'}
+      reglage={{
+        parametre: 'rendu',
+        libelle: 'Rendu de l’exemple',
+        options: rendus.map((r) => RENDUS_DU_CADRE[r]),
+      }}
+      libelleDuCode="Balisage"
+    />
+  )
+}
+
+/** L'exemple qu'une balise cite, à sa place dans la rubrique, dans le cadre de sa Déclinaison. */
+export function ExempleFixe({
+  composant,
+  scene,
+  partie,
+}: {
+  composant: string
+  scene: string
+  partie: Partie
+}) {
+  if (partie === 'editorial') return <ExempleEditorial composant={composant} scene={scene} />
   const lu = exempleDe(composant, scene)
   return (
     <Exemple
@@ -61,5 +116,7 @@ export function ApercuDeTete({ page }: { page: PageDeFiche }) {
     )
   }
   const tete = baliseDeTete(page)
-  return tete ? <ExempleFixe composant={tete.composant} scene={tete.scene} /> : null
+  return tete ? (
+    <ExempleFixe composant={tete.composant} scene={tete.scene} partie={page.partie} />
+  ) : null
 }

@@ -28,6 +28,8 @@ Rapporter les mots exacts d'un autre, quand leur formulation compte autant que l
 
 Aucune.
 
+<!-- exemple citation:simple -->
+
 ## Comportement
 
 Aucune interactivité. Un passage dans une autre langue porte sa `lang` : la Citation garde alors la typographie de sa langue, que la vérification `typographie-francaise` ne juge pas.

@@ -1,0 +1,25 @@
+<!-- fragment simple : La Diapositive avec photo, une photo réelle de Katalyx -->
+<style>
+.diapo-photo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diapo-photo__contenu {
+  padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
+}
+</style>
+<section class="k-page diapo-photo" data-k-modele="diapositive-avec-photo">
+  <figure class="k-figure k-figure--fond-perdu" style="--k-point-focal: 50% 22%">
+    <img src="images/associes.jpg" alt="Enguerrand Boulnois, Victor Denis et Sébastien Rousseau, les trois associés de Katalyx, en portrait de groupe">
+  </figure>
+  <div class="diapo-photo__contenu">
+    <p class="k-surtitre">Qui nous sommes</p>
+    <h2>Trois associés, une équipe de la formation à la production</h2>
+    <ul class="k-puces">
+      <li><strong>Enguerrand Boulnois</strong>, fondateur. Ingénieur, dix ans dans l'aéronautique et l'industrie.</li>
+      <li><strong>Victor Denis</strong>, associé. Développeur, architecte de nos agents IA.</li>
+      <li><strong>Sébastien Rousseau</strong>, associé. Informatique et finance, garant des délais.</li>
+    </ul>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>

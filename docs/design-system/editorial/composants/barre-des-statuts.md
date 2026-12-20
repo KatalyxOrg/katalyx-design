@@ -29,6 +29,8 @@ Montrer d'un coup d'œil combien de faits sont connus, supposés ou à vérifier
 
 Aucune. Les variantes des segments suivent celles des Statuts du Tableau.
 
+<!-- exemple barre-des-statuts:resume -->
+
 ## Comportement
 
 - Le JavaScript du paquet lit les `k-statut` du Tableau désigné, les regroupe par variante et par libellé dans leur ordre d'apparition, et écrit la barre et la légende. Il tourne à l'ouverture, à l'écran comme à l'impression : le PDF porte la barre.

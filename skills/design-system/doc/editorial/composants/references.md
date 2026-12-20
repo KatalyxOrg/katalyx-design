@@ -27,6 +27,8 @@ Montrer qui fait déjà confiance à Katalyx, d'un coup d'œil : une phrase de n
 
 Aucune.
 
+<!-- exemple references:simple -->
+
 ## Comportement
 
 Aucune interactivité.

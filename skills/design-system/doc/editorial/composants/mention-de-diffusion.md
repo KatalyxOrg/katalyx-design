@@ -25,6 +25,8 @@ Dire, avant toute lecture, à qui le document peut circuler : « Interne, ne pas
 
 Aucune. Dans la [Couverture](couverture.md) ou un [Aplat](aplat.md), le texte et le cadre passent en `sur-aplat-secondaire`.
 
+<!-- exemple mention-de-diffusion:simple -->
+
 ## Comportement
 
 Aucune interactivité.

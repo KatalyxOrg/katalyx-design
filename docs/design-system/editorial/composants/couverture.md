@@ -33,6 +33,8 @@ Ouvrir un document long (mémo d'analyse, proposition, rapport) par un aplat d'e
 
 Aucune. Le Temps fort est toujours le même X ; une Couverture sans X n'est plus une Couverture.
 
+<!-- exemple couverture:simple -->
+
 ## Comportement
 
 Aucune interactivité. À l'écran, la Couverture est un bloc de la colonne de lecture, d'au moins 26 rem de haut. Dans une page fixe A4 (`.k-page`), elle prend 56 % de la feuille ; dans une page fixe de diapositive, toute la page, avec le titre au corps du titre de niveau 1 du rendu (56 px).

@@ -1,0 +1,40 @@
+<!-- fragment simple : Un Tableau simple, ses montants et son total -->
+<table class="k-tableau" id="budget">
+  <caption class="k-tableau__legende">Prix publics, hors taxes.</caption>
+  <thead>
+    <tr><th scope="col">Poste</th><th scope="col" class="k-tableau__nombre">Montant</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Format Appliqué, cinq participants</th><td class="k-tableau__nombre">1 750 €</td></tr>
+    <tr><th scope="row">Suivi à J+30</th><td class="k-tableau__nombre">0 €</td></tr>
+  </tbody>
+  <tfoot>
+    <tr class="k-tableau__total"><th scope="row">Total HT</th><td class="k-tableau__nombre">1 750 €</td></tr>
+  </tfoot>
+</table>
+
+<!-- fragment par-groupes [écran, A4] : Un Tableau par groupes, une ligne de détail par exigence -->
+<table class="k-tableau">
+  <caption class="k-tableau__legende">Exigences de la réservation.</caption>
+  <thead>
+    <tr><th scope="col">Identifiant</th><th scope="col">Intitulé</th><th scope="col">Priorité</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row" rowspan="2" id="res-01">RES-01</th><td>Le membre voit les créneaux libres d'une salle.</td><td>Indispensable</td></tr>
+    <tr>
+      <td class="k-tableau__detail" colspan="2">
+        <p>Les créneaux suivent les horaires d'ouverture du lieu.</p>
+        <p><strong>Critères d'acceptation</strong></p>
+        <ul class="k-puces"><li>Un créneau pris par un autre membre apparaît occupé en moins de 5 secondes.</li></ul>
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="row" rowspan="2" id="res-02">RES-02</th><td>Le membre réserve un créneau libre.</td><td>Indispensable</td></tr>
+    <tr>
+      <td class="k-tableau__detail" colspan="2">
+        <p>La réservation est confirmée par e-mail.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>

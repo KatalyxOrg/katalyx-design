@@ -20,6 +20,8 @@ Elle ouvre la présentation commerciale ; une séance de formation peut s'en pas
 - Une photo réelle, facultative, dans une [Figure](../composants/figure.md) à fond perdu (`k-figure--fond-perdu`) qui est aussi `k-couverture__photo` : elle prend les 42 % de droite, toute la hauteur.
 - Pas de Pied de page : la Couverture porte déjà le logo, et la première diapositive n'a pas de numéro.
 
+<!-- exemple diapositive-d-ouverture:simple -->
+
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`, que la Couverture remplit entièrement. Le texte garde la gauche ; avec une photo, le X géant passe derrière le titre.

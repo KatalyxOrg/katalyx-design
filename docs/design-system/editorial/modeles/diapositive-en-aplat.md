@@ -18,6 +18,8 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 - À droite, sur le fond : des [Puces](../composants/puces.md), des [Étapes](../composants/etapes.md), une [Frise](../composants/frise.md), une [Grille](../composants/grille.md), un [Tableau](../composants/tableau.md) court ou des [Chiffres clés](../composants/chiffres-cles.md) : un seul Composant principal, et au besoin un repère court ([Métadonnées](../composants/metadonnees.md), [Contact](../composants/contact.md)).
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, en bas à droite, sur le fond.
 
+<!-- exemple diapositive-en-aplat:simple -->
+
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes : l'Aplat prend un peu plus du tiers de la largeur et toute la hauteur ; le Surtitre et le titre s'y posent **en haut**, là où la salle les voit par-dessus les têtes (#89). La colonne de droite reçoit une marge intérieure de `marge-page`. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.

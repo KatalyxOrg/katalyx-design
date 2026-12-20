@@ -148,6 +148,6 @@ export function RenduBloc({ bloc, partie }: { bloc: Bloc; partie: Partie }) {
         </pre>
       )
     case 'exemple':
-      return <ExempleFixe composant={bloc.composant} scene={bloc.scene} />
+      return <ExempleFixe composant={bloc.composant} scene={bloc.scene} partie={partie} />
   }
 }

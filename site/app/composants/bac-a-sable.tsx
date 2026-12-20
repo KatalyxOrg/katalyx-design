@@ -5,7 +5,7 @@
 import { useId, useRef, useState } from 'react'
 import { ENFANTS, type Valeurs } from '../../bacs/bac.ts'
 import type { Controle } from '../../lib/fiche.ts'
-import { Bascule, Cadre, CodeCopiable, requeteDu, type Theme } from './exemple.tsx'
+import { Bascule, Cadre, CodeCopiable, requeteDu, THEMES, type Theme } from './exemple.tsx'
 
 /** Une prop d'élément, telle que la page la connaît : sans l'élément, rendu dans le cadre seul. */
 export interface ElementDuBac {
@@ -96,11 +96,11 @@ export function BacASable(bac: ProprietesDuBac) {
         <h2 id={`${id}-titre`} className="m-0 text-corps font-grasse">
           Bac à sable
         </h2>
-        <Bascule theme={theme} changer={setTheme} />
+        <Bascule reglage={THEMES} valeur={theme} changer={(t) => setTheme(t as Theme)} />
       </div>
       <Cadre
         adresse={bac.adresse}
-        requete={requeteDu(bac.composant, 'bac-a-sable', theme)}
+        requete={requeteDu(bac.composant, 'bac-a-sable', { theme })}
         titre={`Bac à sable : ${bac.nom}`}
         surPret={(envoi) => {
           envoyer.current = envoi

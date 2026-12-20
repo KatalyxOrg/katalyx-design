@@ -27,6 +27,8 @@ Faire ressortir un bloc entier par l'encre plutôt que par une couleur ou une om
 
 Aucune. Le bloc prend la largeur de la colonne ; sa disposition dans une page fixe (le panneau gauche d'une diapositive, à pleine hauteur) relève du Modèle qui le pose.
 
+<!-- exemple aplat:simple -->
+
 ## Comportement
 
 Aucune interactivité. À l'écran comme à l'impression, l'aplat est imprimé (`print-color-adjust: exact`) : il ne disparaît pas quand le navigateur économise l'encre.

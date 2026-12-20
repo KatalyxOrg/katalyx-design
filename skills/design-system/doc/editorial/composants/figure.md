@@ -34,6 +34,12 @@ Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une captur
 - **Photo de reportage** (#109) : une photo réelle de Katalyx (une séance, l'équipe, les locaux) dont la légende dit la scène (qui, où, quand) au lieu de ce qu'il faut retenir. Une précision (le crédit, la date, l'accord) va dans `k-figure__note`, sous la légende, en `texte-secondaire`. C'est la photo légendée de katalyx.fr : la légende n'y prend ni carré orange ni autre repère.
 - Le **point focal** d'une photo recadrée se règle par `style="--k-point-focal: 50% 25%"` sur la Figure (un `object-position`, centré par défaut) : les visages restent dans le cadre.
 
+<!-- exemple figure:schema -->
+
+<!-- exemple figure:photo -->
+
+<!-- exemple figure:emplacement -->
+
 ## Comportement
 
 Aucune interactivité.

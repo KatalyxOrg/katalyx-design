@@ -23,6 +23,10 @@ Sa variante **sur aplat** pose la phrase sur un aplat d'encre plein cadre : elle
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`.
 - Variante sur aplat : un [Aplat](../composants/aplat.md) qui remplit la page fixe porte le Surtitre, la Phrase-clé et le Pied de page, au logo blanc.
 
+<!-- exemple diapositive-en-une-phrase:simple -->
+
+<!-- exemple diapositive-en-une-phrase:aplat -->
+
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. La phrase est alignée à gauche, centrée en hauteur, avec une marge intérieure de `marge-page` ; cette disposition s'écrit dans le document, avec des rôles.
