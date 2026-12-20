@@ -79,7 +79,11 @@ export default async function PageFiche({ params }: Parametres) {
                 className="m-0 mb-3 flex scroll-mt-4 items-baseline gap-4 border-t border-texte pt-4 font-titre text-titre-2 font-grasse"
               >
                 {/* Le numéro de la rubrique (`01`, `02`…) ; le titre seul la nomme. */}
-                <span aria-hidden className="font-extra-grasse text-texte-secondaire">
+                <span
+                  aria-hidden
+                  data-pagefind-ignore
+                  className="font-extra-grasse text-texte-secondaire"
+                >
                   {r.numero}
                 </span>
                 <span>{r.titre}</span>
@@ -226,7 +230,10 @@ function NeSeNegociePas({ page }: { page: PageDeFiche }) {
   ]
   return (
     <section aria-labelledby={FLOOR} className="sur-aplat mt-7 bg-aplat p-5 text-sur-aplat md:p-6">
-      <h2 id={FLOOR} className="m-0 mb-5 scroll-mt-4 font-titre text-titre-2 font-grasse">
+      <h2
+        id={FLOOR}
+        className="m-0 mb-5 scroll-mt-4 text-balance font-titre text-titre-2 font-grasse"
+      >
         Ce qui ne se négocie pas
       </h2>
       <div className="grid gap-6 md:grid-cols-2">
@@ -240,8 +247,8 @@ function NeSeNegociePas({ page }: { page: PageDeFiche }) {
                   <li key={r.html} className="border-t border-sur-aplat-secondaire pt-3">
                     <p className="prose-fiche m-0" dangerouslySetInnerHTML={{ __html: r.html }} />
                     <div className="mt-2 flex flex-wrap items-baseline gap-3">
-                      <Pastille niveau={r.niveau} surAplat />
-                      <VerifiePar regle={r} surAplat />
+                      {/* L'espace sépare les deux mots dans l'extrait de la recherche. */}
+                      <Pastille niveau={r.niveau} surAplat /> <VerifiePar regle={r} surAplat />
                     </div>
                   </li>
                 ))}

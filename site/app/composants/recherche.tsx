@@ -96,7 +96,8 @@ export function Recherche() {
         onKeyDown={(e) => {
           if (e.key === 'Escape') void chercher('')
         }}
-        className="w-full border border-texte bg-fond px-3 py-2 text-corps"
+        // Le bouton d'effacement du navigateur, bleu, est retiré : Échap vide le champ.
+        className="w-full appearance-none border border-texte bg-fond px-3 py-2 text-corps [&::-webkit-search-cancel-button]:appearance-none"
       />
       <p role="status" className="sr-only">
         {annonce}
@@ -110,9 +111,10 @@ export function Recherche() {
                   <a href={r.url} className="font-grasse underline">
                     {r.titre}
                   </a>
-                  {/* L'extrait vient de l'index de Pagefind, qui marque les mots trouvés. */}
+                  {/* L'extrait vient de l'index de Pagefind, qui marque les mots trouvés : en
+                      grasse soulignée, dans la couleur du texte, jamais le jaune du navigateur. */}
                   <p
-                    className="m-0 text-legende text-texte-secondaire"
+                    className="m-0 text-legende text-texte-secondaire [&_mark]:bg-transparent [&_mark]:font-grasse [&_mark]:text-texte [&_mark]:underline"
                     dangerouslySetInnerHTML={{ __html: r.extrait }}
                   />
                 </li>

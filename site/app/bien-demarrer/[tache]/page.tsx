@@ -45,6 +45,7 @@ export default async function Tache({ params }: Parametres) {
                   {e.code && (
                     <Commande
                       code={e.code}
+                      titre={/^(<|import )/.test(e.code) ? 'Le code' : 'La commande'}
                       libelle={`Étape ${i + 1} : ${e.texte.replace(/`/g, '')}`}
                     />
                   )}

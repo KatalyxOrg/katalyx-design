@@ -58,7 +58,7 @@ export function Regles({ regles }: { regles: Regle[] }) {
       {regles.map((r) => (
         <li key={r.html} className="grid gap-x-4 gap-y-1 md:grid-cols-[7rem_minmax(0,1fr)]">
           <div className="flex flex-wrap items-baseline gap-2 md:flex-col md:items-start md:gap-1">
-            <span className="text-legende font-grasse">{r.sorte}</span>
+            <span className="text-legende font-grasse">{r.sorte}</span>{' '}
             <Pastille niveau={r.niveau} />
           </div>
           <div className="min-w-0">

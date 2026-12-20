@@ -50,8 +50,16 @@ export function Rubrique({
 }
 
 /** Une commande ou un extrait de code à copier, tel quel, lu entier : ses lignes reviennent à la ligne. */
-export function Commande({ code, libelle }: { code: string; libelle: string }) {
-  return <CodeCopiable code={code} libelle={libelle} retour />
+export function Commande({
+  code,
+  titre,
+  libelle,
+}: {
+  code: string
+  titre: string
+  libelle: string
+}) {
+  return <CodeCopiable code={code} titre={titre} libelle={libelle} retour />
 }
 
 /** Un texte dont les passages entre accents graves sont du code. */

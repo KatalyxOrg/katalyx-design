@@ -141,16 +141,21 @@ export function Cadre({
 }
 
 /**
- * Un code à copier, sous son exemple (récit 38). `retour` : les lignes longues reviennent à la ligne
- * au lieu de défiler, pour une commande qu'on lit entière avant de la copier.
+ * Un code à copier, sous son exemple (récit 38), tel que la Fiche du Bloc à copier le dessine : un
+ * en-tête séparé par un filet porte le titre et le bouton, le code dessous. `libelle` nomme le code
+ * et le bouton (« Copier : <libellé> ») quand le titre seul ne suffit pas à les distinguer.
+ * `retour` : les lignes longues reviennent à la ligne au lieu de défiler, pour une commande qu'on lit
+ * entière avant de la copier.
  */
 export function CodeCopiable({
   code,
-  libelle,
+  titre,
+  libelle = titre,
   retour = false,
 }: {
   code: string
-  libelle: string
+  titre: string
+  libelle?: string
   retour?: boolean
 }) {
   const [copie, setCopie] = useState(false)
@@ -160,24 +165,29 @@ export function CodeCopiable({
     return () => clearTimeout(minuteur)
   }, [copie])
   return (
-    <div className="relative bg-fond-discret">
+    <div data-bloc-a-copier className="border border-trait bg-fond-discret">
+      <div className="flex items-center justify-between gap-3 border-b border-trait py-2 pr-2 pl-4">
+        <p className="m-0 min-w-0 text-legende font-grasse">{titre}</p>
+        <button
+          type="button"
+          // « Copié » ne s'affiche qu'après la réponse du presse-papiers (`envoi-simule`).
+          onClick={async () => {
+            await navigator.clipboard.writeText(code)
+            setCopie(true)
+          }}
+          className="min-h-cible shrink-0 border border-texte bg-fond px-3 text-legende text-texte"
+        >
+          {copie ? 'Copié' : 'Copier'}
+          <span className="sr-only"> : {libelle}</span>
+        </button>
+      </div>
       <pre
-        className={`m-0 p-4 pr-11 text-cellule ${retour ? 'wrap-anywhere whitespace-pre-wrap' : 'overflow-x-auto'}`}
+        className={`m-0 p-4 text-cellule ${retour ? 'wrap-anywhere whitespace-pre-wrap' : 'overflow-x-auto'}`}
         tabIndex={0}
         aria-label={libelle}
       >
         <code className="font-code">{code}</code>
       </pre>
-      <button
-        type="button"
-        onClick={async () => {
-          await navigator.clipboard.writeText(code)
-          setCopie(true)
-        }}
-        className="absolute top-2 right-2 min-h-cible border border-texte bg-fond px-3 text-legende text-texte"
-      >
-        Copier
-      </button>
       <p role="status" className="sr-only">
         {copie ? 'Code copié' : ''}
       </p>
@@ -242,12 +252,16 @@ export function Exemple({
               Le code de l’exemple, à recopier
             </summary>
             <div className="mt-3">
-              <CodeCopiable code={code} libelle={`${libelleDuCode} : ${titre}`} />
+              <CodeCopiable
+                code={code}
+                titre={libelleDuCode}
+                libelle={`${libelleDuCode} : ${titre}`}
+              />
             </div>
           </details>
         </>
       ) : (
-        <CodeCopiable code={code} libelle={`${libelleDuCode} : ${titre}`} />
+        <CodeCopiable code={code} titre={libelleDuCode} libelle={`${libelleDuCode} : ${titre}`} />
       )}
     </figure>
   )
