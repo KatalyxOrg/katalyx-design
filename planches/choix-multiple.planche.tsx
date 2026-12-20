@@ -1,6 +1,58 @@
 import { CheckboxGroup } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Exemple, Exemples, Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
+
+/** Une question à plusieurs réponses : une aide sous la légende, une aide sous une option. */
+export function Question() {
+  return (
+    <div className="w-[320px]">
+      <CheckboxGroup
+        label="Les outils que vous employez"
+        hint="Plusieurs réponses possibles."
+        defaultValue={['excel']}
+        options={[
+          { value: 'excel', label: 'Excel', hint: 'Les tableaux croisés compris.' },
+          { value: 'word', label: 'Word' },
+          { value: 'powerbi', label: 'Power BI', hint: 'Les rapports publiés.' },
+        ]}
+      />
+    </div>
+  )
+}
+
+/** L’erreur de la question, dite une fois sous la légende. */
+export function Erreur() {
+  return (
+    <div className="w-[320px]">
+      <CheckboxGroup
+        label="Les outils que vous employez"
+        error="Aucun outil choisi : cochez ceux que vous employez."
+        options={[
+          { value: 'excel', label: 'Excel' },
+          { value: 'word', label: 'Word' },
+          { value: 'powerbi', label: 'Power BI' },
+        ]}
+      />
+    </div>
+  )
+}
+
+/** Horizontal : les options passent à la ligne, et reviennent en colonne dans un conteneur étroit. */
+export function Horizontal() {
+  return (
+    <CheckboxGroup
+      label="Les modules qui vous intéressent"
+      orientation="horizontal"
+      defaultValue={['formules']}
+      options={[
+        { value: 'bases', label: 'Les bases' },
+        { value: 'formules', label: 'Formules' },
+        { value: 'graphiques', label: 'Graphiques' },
+        { value: 'automatiser', label: 'Automatiser' },
+      ]}
+    />
+  )
+}
 
 const OUTILS = [
   { value: 'excel', label: 'Excel', hint: 'Les tableaux croisés compris.' },
@@ -64,6 +116,13 @@ function Rendu() {
           </Exemple>
         </Exemples>
       </Rangee>
+      <Rangee titre="Les scènes du site">
+        <Plateau>
+          <Question />
+          <Erreur />
+          <Horizontal />
+        </Plateau>
+      </Rangee>
       <Rangee
         titre="Horizontal"
         note="les options passent à la ligne, et reviennent en colonne sous 24 rem de conteneur"
@@ -113,5 +172,5 @@ export default {
   titre: 'Choix multiple',
   fiche: 'produit/composants/choix-multiple.md',
   Rendu,
-  scenes: [{ nom: 'etroit', largeur: 320, Rendu: Telephone }],
+  flottants: [{ nom: 'etroit', largeur: 320, Rendu: Telephone }],
 } satisfies Planche

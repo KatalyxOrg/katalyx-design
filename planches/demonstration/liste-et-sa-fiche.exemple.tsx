@@ -142,7 +142,7 @@ function FicheDuLead({ lead }: { lead: Lead }) {
 
 export type Variante = 'modale' | 'toujours-ouverte'
 
-export default function ExempleListeEtSaFiche({ variante }: { variante: Variante }) {
+function ExempleListeEtSaFiche({ variante }: { variante: Variante }) {
   const toujoursOuverte = variante === 'toujours-ouverte'
   const [statut, setStatut] = useState<string | null>(null)
   const [tri, setTri] = useState<TableSort>({ key: 'societe', direction: 'ascending' })
@@ -216,4 +216,14 @@ export default function ExempleListeEtSaFiche({ variante }: { variante: Variante
       {fiche && !toujoursOuverte && <Panel open modal {...fiche} />}
     </Enveloppe>
   )
+}
+
+/** La fiche toujours ouverte à côté de la liste, quand l’écran est large. */
+export function ToujoursOuverte() {
+  return <ExempleListeEtSaFiche variante="toujours-ouverte" />
+}
+
+/** La fiche ouverte en Panneau modal, au-dessus de la liste. */
+export function Modale() {
+  return <ExempleListeEtSaFiche variante="modale" />
 }

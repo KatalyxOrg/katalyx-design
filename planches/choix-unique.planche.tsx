@@ -1,6 +1,58 @@
 import { RadioGroup } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Exemple, Exemples, Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
+
+/** Une question à une seule réponse, chaque option avec son aide. */
+export function Question() {
+  return (
+    <div className="w-[320px]">
+      <RadioGroup
+        label="Votre niveau en Python"
+        hint="Une seule réponse."
+        defaultValue="pratique"
+        options={[
+          { value: 'decouverte', label: 'Découverte', hint: 'Je n’ai jamais pratiqué.' },
+          { value: 'pratique', label: 'Pratique', hint: 'Je m’en sers de temps en temps.' },
+          { value: 'maitrise', label: 'Maîtrise', hint: 'Je m’en sers chaque semaine.' },
+        ]}
+      />
+    </div>
+  )
+}
+
+/** L’erreur du groupe, et une option désactivée. */
+export function Erreur() {
+  return (
+    <div className="w-[320px]">
+      <RadioGroup
+        label="Format de la session"
+        error="Aucun format choisi : choisissez celui qui vous convient."
+        options={[
+          { value: 'presentiel', label: 'Présentiel' },
+          { value: 'distanciel', label: 'Distanciel' },
+          { value: 'mixte', label: 'Mixte', disabled: true },
+        ]}
+      />
+    </div>
+  )
+}
+
+/** Horizontal : les options passent à la ligne, et reviennent en colonne dans un conteneur étroit. */
+export function Horizontal() {
+  return (
+    <RadioGroup
+      label="Format de la session"
+      orientation="horizontal"
+      defaultValue="distanciel"
+      options={[
+        { value: 'presentiel', label: 'Présentiel' },
+        { value: 'distanciel', label: 'Distanciel' },
+        { value: 'mixte', label: 'Mixte' },
+        { value: 'sans-preference', label: 'Sans préférence' },
+      ]}
+    />
+  )
+}
 
 const NIVEAUX = [
   { value: 'decouverte', label: 'Découverte', hint: 'Je n’ai jamais pratiqué.' },
@@ -64,6 +116,13 @@ function Rendu() {
           </Exemple>
         </Exemples>
       </Rangee>
+      <Rangee titre="Les scènes du site">
+        <Plateau>
+          <Question />
+          <Erreur />
+          <Horizontal />
+        </Plateau>
+      </Rangee>
       <Rangee
         titre="Horizontal"
         note="les options passent à la ligne, et reviennent en colonne sous 24 rem de conteneur"
@@ -113,5 +172,5 @@ export default {
   titre: 'Choix unique',
   fiche: 'produit/composants/choix-unique.md',
   Rendu,
-  scenes: [{ nom: 'etroit', largeur: 320, Rendu: Telephone }],
+  flottants: [{ nom: 'etroit', largeur: 320, Rendu: Telephone }],
 } satisfies Planche

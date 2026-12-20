@@ -1,0 +1,47 @@
+/* Ce que le cadre Éditorial ajoute à la feuille de `katalyx-doc`, à la suite de chaque rendu : la
+   page autour du fragment. Des rôles d'Éditorial seulement. `data-rendu` est posé sur la racine par
+   `editorial.ts`. Un fragment qui est lui-même une page fixe (`.k-page`) n'a pas de page autour. */
+
+/* L'écran : la colonne du document, sans la grande marge basse de fin de document. */
+:root[data-rendu="ecran"] body {
+  padding-block: var(--k-espace-5);
+}
+
+/* L'A4 : une feuille de papier, à ses marges, sur le fond discret. */
+:root[data-rendu="a4"] {
+  background: var(--k-fond-discret);
+}
+:root[data-rendu="a4"] body {
+  margin: 0;
+  padding: var(--k-espace-5);
+  background: var(--k-fond-discret);
+}
+:root[data-rendu="a4"] #cadre {
+  width: 210mm;
+  margin: 0 auto;
+  padding: 16mm var(--k-marge-page) 18mm;
+  background: var(--k-fond);
+}
+:root[data-rendu="a4"] #cadre:has(> .k-page) {
+  padding: 0;
+}
+
+/* La diapositive : un Composant se pose sur une diapositive à sa largeur, sans hauteur fixe. */
+:root[data-rendu="diapo"] {
+  background: var(--k-fond-discret);
+}
+:root[data-rendu="diapo"] body {
+  display: block;
+  margin: 0;
+}
+:root[data-rendu="diapo"] #cadre {
+  width: 960pt;
+  margin: 0 auto;
+  padding: var(--k-espace-9) var(--k-marge-page);
+  background: var(--k-fond);
+  outline: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+:root[data-rendu="diapo"] #cadre:has(> .k-page) {
+  padding: 0;
+  outline: none;
+}

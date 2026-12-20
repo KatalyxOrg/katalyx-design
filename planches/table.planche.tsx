@@ -1,4 +1,5 @@
 import { Phone } from 'lucide-react'
+import { useState } from 'react'
 import {
   Button,
   EmptyState,
@@ -6,9 +7,80 @@ import {
   type StatusTone,
   Table,
   type TableColumn,
+  type TableSort,
 } from '../packages/design/src/react/index.ts'
-import { Rangee, Rangees } from './commun.tsx'
+import { Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
+
+/**
+ * Une liste de leads : un clic sur un en-tête trie, un clic sur une ligne l’ouvre, les cases
+ * choisissent des lignes.
+ */
+export function Leads() {
+  const [tri, setTri] = useState<TableSort>({ key: 'societe', direction: 'ascending' })
+  const [ouvert, setOuvert] = useState<string | null>('c')
+  const [choisis, setChoisis] = useState<string[]>([])
+  const leads = [
+    { id: 'a', societe: 'Agence immobilière', ville: 'Brest', appels: 1 },
+    { id: 'b', societe: 'Atelier de menuiserie', ville: 'Rennes', appels: 3 },
+    { id: 'c', societe: 'Cabinet comptable', ville: 'Nantes', appels: 12 },
+    { id: 'd', societe: 'Boulangerie artisanale', ville: 'Vannes', appels: 1284 },
+  ].sort((a, b) => {
+    const ordre =
+      tri.key === 'appels' ? a.appels - b.appels : a.societe.localeCompare(b.societe, 'fr')
+    return tri.direction === 'ascending' ? ordre : -ordre
+  })
+  return (
+    <Table
+      caption="Leads de la campagne"
+      className="w-full"
+      rows={leads}
+      rowKey={(l) => l.id}
+      sort={tri}
+      onSortChange={setTri}
+      activeRowKey={ouvert}
+      onRowClick={(l) => setOuvert(l.id)}
+      selection={{
+        selected: choisis,
+        onChange: setChoisis,
+        rowLabel: (l) => `Sélectionner ${l.societe}`,
+      }}
+      columns={[
+        { key: 'societe', header: 'Société', cell: (l) => l.societe, sortable: true },
+        { key: 'ville', header: 'Ville', cell: (l) => l.ville },
+        {
+          key: 'appels',
+          header: 'Appels',
+          cell: (l) => l.appels.toLocaleString('fr-FR'),
+          numeric: true,
+          sortable: true,
+        },
+      ]}
+    />
+  )
+}
+
+/** Une liste vide : l’en-tête reste, l’État vide dans le cadre. */
+export function Vide() {
+  return (
+    <Table
+      caption="Leads"
+      className="w-full"
+      rows={[]}
+      rowKey={(l: { id: string }) => l.id}
+      columns={[
+        { key: 'societe', header: 'Société', cell: () => null },
+        { key: 'ville', header: 'Ville', cell: () => null },
+      ]}
+      empty={
+        <EmptyState
+          title="Aucun lead dans cette liste"
+          description="Importez un fichier pour la remplir."
+        />
+      }
+    />
+  )
+}
 
 interface Lead {
   id: string
@@ -71,6 +143,12 @@ const rien = () => {}
 function Rendu() {
   return (
     <Rangees>
+      <Rangee titre="Les scènes du site">
+        <Plateau>
+          <Leads />
+          <Vide />
+        </Plateau>
+      </Rangee>
       <Rangee
         titre="Triable, cliquable, une ligne active"
         note="tri croissant sur Société ; la ligne active porte la sélection et le trait orange"
@@ -227,5 +305,5 @@ export default {
   titre: 'Table',
   fiche: 'produit/composants/table.md',
   Rendu,
-  scenes: [{ nom: 'empilee-etroit', largeur: 360, Rendu: EmpileeEtroite }],
+  flottants: [{ nom: 'empilee-etroit', largeur: 360, Rendu: EmpileeEtroite }],
 } satisfies Planche

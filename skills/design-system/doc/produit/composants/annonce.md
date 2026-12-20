@@ -18,6 +18,8 @@ L'Annonce confirme le résultat d'une action qui ne change pas l'écran, ou le d
 - Un message qui doit rester (une erreur de formulaire, un import refusé) est un [Avis](avis.md), dans la page.
 - Une action qui doit être confirmée avant d'agir passe par la [Confirmation](confirmation.md).
 
+<!-- exemple annonce:annoncer -->
+
 ## Anatomie
 
 1. **Zone** : en bas à droite, une zone vivante nommée « Annonces ».

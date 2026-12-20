@@ -26,6 +26,10 @@ Un seul élément : le trait `trait`, le rayon de Produit, un retrait `espace-4`
 
 L'élément rendu change (`as`) : `div` (défaut), `section` (avec un titre), `article`, `li` (dans une liste). Le dessin ne change pas.
 
+<!-- exemple carte:avec-titre -->
+
+<!-- exemple carte:sans-titre -->
+
 ## États
 
 Aucun : une Carte ne se clique pas. Une Carte entière cliquable est une ligne de [Table](table.md) ou un lien. En sombre, `surface` et `trait` prennent leurs valeurs sombres ; aucune ombre.

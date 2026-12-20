@@ -20,6 +20,8 @@ Elle revient dans les présentations : séances de formation et présentation co
 - En dessous, un seul Composant principal, sur toute la largeur : [Grille](../composants/grille.md), [Comparaison](../composants/comparaison.md), [Schéma](../composants/schema.md), [Tableau](../composants/tableau.md), [Chiffres clés](../composants/chiffres-cles.md), [Références](../composants/references.md) ou [Figure](../composants/figure.md) ; au besoin un repère court ([Métadonnées](../composants/metadonnees.md), [Contact](../composants/contact.md)).
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, avec son numéro.
 
+<!-- exemple diapositive-pleine-largeur:simple -->
+
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux rangées : le titre en haut, le contenu dessous, centré dans la hauteur qui reste ; une marge intérieure de `espace-9` en haut et de `marge-page` sur les côtés. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.

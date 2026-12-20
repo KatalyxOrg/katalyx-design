@@ -1,4 +1,4 @@
-// L'écran derrière ce qui flotte, dans les scènes : un titre et quelques lignes, pour voir le voile
+// L'écran derrière ce qui flotte, dans les états flottants : un titre et quelques lignes, pour voir le voile
 // et l'ombre posés sur quelque chose.
 import { Status } from '../packages/design/src/react/index.ts'
 

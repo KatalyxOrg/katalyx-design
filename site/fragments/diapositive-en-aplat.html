@@ -1,0 +1,36 @@
+<!-- fragment simple : La Diapositive en aplat ; sa grille s'écrit dans le document -->
+<style>
+.diapo-aplat {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+}
+.diapo-aplat > .k-aplat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 0;
+  padding: var(--k-espace-9) var(--k-espace-8);
+}
+.diapo-aplat__contenu {
+  align-self: center;
+  padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
+}
+</style>
+<section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
+  <div class="k-aplat">
+    <p class="k-surtitre">Formation IA Dirigeants</p>
+    <h2>Bien parler à l'IA</h2>
+  </div>
+  <div class="diapo-aplat__contenu">
+    <p>Quatre éléments dans chaque demande.</p>
+    <ol class="k-etapes">
+      <li><strong class="k-etapes__titre">Contexte</strong> Qui vous êtes, à qui est destiné le résultat.</li>
+      <li><strong class="k-etapes__titre">Consigne</strong> Ce que l'IA doit faire, avec un verbe clair.</li>
+      <li><strong class="k-etapes__titre">Format attendu</strong> Longueur, ton, structure.</li>
+      <li><strong class="k-etapes__titre">Itération</strong> Corriger le premier jet plutôt que tout reprendre.</li>
+    </ol>
+  </div>
+  <footer class="k-pied k-pied--diapo">
+    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
+  </footer>
+</section>

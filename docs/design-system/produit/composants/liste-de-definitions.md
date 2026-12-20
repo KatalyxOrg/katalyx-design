@@ -29,6 +29,10 @@ La Liste de définitions montre les données d'une fiche : société, téléphon
 - **`inline`** (défaut) : le terme à gauche, dans une colonne de la largeur du plus long terme ; chaque paire a la hauteur minimale `hauteur-controle`.
 - **`stacked`** : le terme au-dessus de sa valeur, pour un Panneau étroit ou un écran mobile.
 
+<!-- exemple liste-de-definitions:en-ligne -->
+
+<!-- exemple liste-de-definitions:empilee -->
+
 ## États
 
 La Liste de définitions n'a pas d'état interactif ; ses valeurs gardent les leurs (un lien, un Bouton). En sombre, les rôles prennent leur valeur sombre.

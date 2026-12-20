@@ -33,6 +33,10 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 - `k-frise__etape--en-cours` : l'étape en cours, écrite dans la source ; la ligne passe en aplat, barre `sur-aplat`. Jamais en orange.
 - `k-frise--direct` : la Frise en direct d'une séance. Chaque étape porte son heure de début (`data-heure="09:20"`) ; à l'écran, l'étape dont l'heure encadre l'heure du poste passe en aplat.
 
+<!-- exemple frise:direct -->
+
+<!-- exemple frise:phases -->
+
 ## Comportement
 
 - La Frise en direct est calculée par le JavaScript que `katalyx-doc` inclut dans le document, à l'ouverture, puis au retour sur la page (`visibilitychange`) : jamais pendant la lecture, rien ne change seul sous les yeux du lecteur. L'étape marquée reçoit `aria-current="step"`.

@@ -19,6 +19,8 @@ Le Choix unique pose une question à une seule réponse dans un formulaire : un 
 - Plus de sept options, ou une liste qui dépend des données : la [Liste de choix](liste-de-choix.md).
 - Plusieurs réponses possibles : le [Choix multiple](choix-multiple.md).
 
+<!-- exemple choix-unique:question -->
+
 ## Anatomie
 
 1. **Groupe** : un `<fieldset>` sans cadre.
@@ -38,6 +40,8 @@ Le Choix unique pose une question à une seule réponse dans un formulaire : un 
 
 La bascule de `horizontal` dépend de la largeur du conteneur, jamais de celle de l'écran : un Choix unique dans une colonne étroite d'un écran large revient aussi en colonne.
 
+<!-- exemple choix-unique:horizontal -->
+
 ## États
 
 | État | Rendu |
@@ -47,6 +51,8 @@ La bascule de `horizontal` dépend de la largeur du conteneur, jamais de celle d
 | Focus | anneau `focus` autour du rond, instantané |
 | Erreur | contour `erreur` des ronds non cochés, message sous la légende, `aria-invalid` sur chaque radio ; par `invalid`, les mêmes sans message |
 | Désactivé | opacité 50 % de l'option (tout le groupe par `disabled`, ou une option) |
+
+<!-- exemple choix-unique:erreur -->
 
 ## Comportement
 

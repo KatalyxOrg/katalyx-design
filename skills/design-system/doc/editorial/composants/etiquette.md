@@ -27,6 +27,8 @@ Qualifier un contenu d'un mot, sans le mettre en avant : signaler qu'un cas, une
 
 Aucune. Sur une surface en aplat ([Aplat](aplat.md), [Couverture](couverture.md), [Pied de page](pied-de-page.md), option recommandée d'une [Comparaison](comparaison.md)), le cadre et le libellé passent en `sur-aplat-secondaire`.
 
+<!-- exemple etiquette:simple -->
+
 ## Comportement
 
 Aucune interactivité. Une Étiquette n'est jamais un lien ni un filtre : un filtre est une primitive de son Support.

@@ -21,6 +21,10 @@ Ce n'est pas un Temps fort : celui d'une présentation commerciale est son ouver
 - [Contact](../composants/contact.md) en variante `k-contact--grand` : liens `mailto:` et `tel:`, et le site.
 - [Pied de page](../composants/pied-de-page.md) : le bloc en A4, la variante `k-pied--diapo` en diapositive.
 
+<!-- exemple derniere-page:a4 -->
+
+<!-- exemple derniere-page:diapo -->
+
 ## Disposition
 
 - **A4** : la dernière Section du document (`k-section k-section--saut`), qui commence une page ; le Pied de page la suit. Les Étapes et le Contact côte à côte, en deux colonnes ; cette grille s'écrit dans le document, avec des rôles.

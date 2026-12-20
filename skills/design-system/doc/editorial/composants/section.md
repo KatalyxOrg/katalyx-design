@@ -31,6 +31,8 @@ Découper un document en parties qu'on cite par leur numéro (« voir la section
 - `k-section--aplat` (web seulement, #109) : la Section pleine largeur en `aplat`, texte `sur-aplat`, le carré du numéro inversé (`sur-aplat` sur `aplat` devient `aplat` sur `sur-aplat`). Deux fois par page au plus, comme l'[Aplat](aplat.md), pour une Section courte qui porte une seule idée : une preuve chiffrée, un appel final.
 - Sur le web, deux Sections se séparent par un seul `intervalle-section` : la page les empile avec `gap-section` (jamais un `py-section` sur chacune, qui doublerait l'écart) ; une Section `--discret` ou `--aplat` prend `intervalle-section-ample` en marge intérieure haute et basse. Aucune Section n'est orange : l'appel final en dégradé orange de l'ancien site devient une Section `--aplat`.
 
+<!-- exemple section:simple -->
+
 ## Comportement
 
 Aucune interactivité. À l'écran, les Sections se suivent dans la colonne de lecture ; le Sommaire y mène par leur `id`.

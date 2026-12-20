@@ -3,6 +3,8 @@
 # @katalyx/design sur npmjs en trusted publishing (OIDC, avec provenance, sans aucun jeton npm),
 # sous `next` en 0.x et pour une pré-version (`v1.4.0-rc.1`), `latest` sinon, puis crée la Release.
 # La première 0.x est publiée à la main ; le paquet est ensuite relié à ce workflow sur npmjs.
+# Enfin, pour une release seulement (jamais une pré-version), il construit le site de documentation
+# et le déploie sur GitHub Pages, à design.katalyx.fr (récit 62 de #117, ADR 0018).
 name: publier
 
 on:
@@ -62,3 +64,42 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${GITHUB_REF_NAME}" --verify-tag --generate-notes ${{ steps.version.outputs.dist-tag == 'next' && '--prerelease' || '' }}
+
+  # Le site décrit la dernière release : une pré-version (`v1.4.0-rc.1`) ne le déploie pas. Il se
+  # construit après la Release, dont il lit les notes pour ses Nouveautés ; elles sont exigées ici,
+  # sans le repli hors ligne de la CI.
+  construire-le-site:
+    needs: publier
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Construire le site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          KATALYX_NOUVEAUTES_EXIGEES: "1"
+        run: pnpm --filter katalyx-design-site build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/out
+
+  deployer-le-site:
+    needs: construire-le-site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v5

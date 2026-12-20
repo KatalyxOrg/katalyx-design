@@ -29,6 +29,12 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 - `k-grille--4` : quatre colonnes, pour des cellules courtes (un titre, une phrase).
 - Sans modificateur : trois colonnes.
 
+<!-- exemple grille:simple -->
+
+<!-- exemple grille:deux -->
+
+<!-- exemple grille:quatre -->
+
 ## Comportement
 
 Aucune interactivité. À l'écran, sous 40 rem de large, la Grille passe à une colonne.

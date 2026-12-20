@@ -31,6 +31,8 @@ Montrer les trois ou quatre nombres qui résument un document : un prix, une dur
 - `k-chiffres__chiffre--decisif` : le chiffre décisif, en aplat `accent`, tous ses textes en `sur-accent`. Les filets qui le touchent disparaissent.
 - Dans la [Couverture](couverture.md) ou un [Aplat](aplat.md), les notes des autres chiffres passent en `sur-aplat-secondaire`.
 
+<!-- exemple chiffres-cles:simple -->
+
 ## Comportement
 
 Aucune interactivité. Les colonnes se replient selon la largeur.

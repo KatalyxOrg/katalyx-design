@@ -29,6 +29,10 @@ Dire au lecteur à qui s'adresser pour la suite : la personne qui porte la propo
 - Sur l'aplat (dans un `k-aplat` ou un `k-pied`) : le rôle et les liens prennent les couleurs `sur-aplat`.
 - `k-contact--grand` : les coordonnées au corps du titre de niveau 3 du rendu, en Bricolage Grotesque grasse, lisibles de loin ; pour la [Dernière page](../modeles/derniere-page.md), en A4 comme en diapositive (#93). Le rôle garde sa taille.
 
+<!-- exemple contact:simple -->
+
+<!-- exemple contact:grand -->
+
 ## Comportement
 
 Aucune interactivité, sinon les liens : à l'écran, `mailto:` ouvre la messagerie, `tel:` le téléphone.

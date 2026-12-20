@@ -18,6 +18,8 @@ La Fenêtre isole une tâche courte sans quitter l'écran : créer un lead, reno
 - Une fiche qu'on consulte à côté d'une liste prend le [Panneau](panneau.md).
 - Une tâche longue (plusieurs étapes, plusieurs sections) mérite un écran.
 
+<!-- exemple fenetre:nouveau-lead -->
+
 ## Anatomie
 
 1. **Voile** : `voile` derrière la Fenêtre (le `::backdrop` du `<dialog>`), dans les deux thèmes.

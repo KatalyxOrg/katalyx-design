@@ -1,0 +1,30 @@
+<!-- fragment simple : La Diapositive pleine largeur, ici un Schéma en axe -->
+<style>
+.diapo-pleine {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: var(--k-espace-9) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-6));
+}
+.diapo-pleine__contenu {
+  align-self: center;
+}
+</style>
+<section class="k-page diapo-pleine" data-k-modele="diapositive-pleine-largeur">
+  <div>
+    <p class="k-surtitre">Notre offre</p>
+    <h2>Trois façons de travailler avec nous : vous choisissez qui fait</h2>
+  </div>
+  <div class="diapo-pleine__contenu">
+    <figure class="k-schema k-schema--axe">
+      <p class="k-schema__pole">Vos équipes font</p>
+      <p class="k-schema__pole">Nous faisons</p>
+      <ol class="k-schema__reperes">
+        <li class="k-schema__repere" style="--k-position: 0%">Former</li>
+        <li class="k-schema__repere k-schema__repere--accent" style="--k-position: 50%">Faire avec vous</li>
+        <li class="k-schema__repere" style="--k-position: 100%">Faire pour vous</li>
+      </ol>
+      <figcaption class="k-schema__legende">De gauche à droite, vos équipes font de moins en moins elles-mêmes.</figcaption>
+    </figure>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>

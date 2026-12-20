@@ -28,6 +28,8 @@ Dire en un coup d'œil d'où vient le document : son auteur, son destinataire, s
 
 Aucune. Posées dans un [Aplat](aplat.md) ou dans la [Couverture](couverture.md), les intitulés passent en `sur-aplat-secondaire`.
 
+<!-- exemple metadonnees:simple -->
+
 ## Comportement
 
 Aucune interactivité. Les colonnes se replient selon la largeur : quatre en A4, une ou deux sur un écran étroit.

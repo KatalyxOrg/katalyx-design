@@ -1,6 +1,56 @@
 import { SegmentedControl } from '../packages/design/src/react/index.ts'
-import { Exemple, Exemples, Rangee, Rangees } from './commun.tsx'
+import { Exemple, Exemples, Plateau, Rangee, Rangees } from './commun.tsx'
 import type { Planche } from './planche.ts'
+
+/** Le choix d’une vue : le segment coché prend la sélection et la demi-grasse. */
+export function Vues() {
+  return (
+    <SegmentedControl
+      label="Vue"
+      defaultValue="liste"
+      options={[
+        { value: 'liste', label: 'Liste' },
+        { value: 'tableau', label: 'Tableau' },
+        { value: 'agenda', label: 'Agenda' },
+      ]}
+    />
+  )
+}
+
+/** Un nom masqué, un segment désactivé, puis toute la largeur. */
+export function Variantes() {
+  return (
+    <div className="flex w-[320px] flex-col items-start gap-4">
+      <SegmentedControl
+        label="Période"
+        hideLabel
+        defaultValue="semaine"
+        options={[
+          { value: 'jour', label: 'Jour' },
+          { value: 'semaine', label: 'Semaine' },
+        ]}
+      />
+      <SegmentedControl
+        label="Vue"
+        defaultValue="tableau"
+        options={[
+          { value: 'tableau', label: 'Tableau' },
+          { value: 'carte', label: 'Carte', disabled: true },
+        ]}
+      />
+      <SegmentedControl
+        label="Thème"
+        fullWidth
+        defaultValue="systeme"
+        options={[
+          { value: 'systeme', label: 'Système' },
+          { value: 'clair', label: 'Clair' },
+          { value: 'sombre', label: 'Sombre' },
+        ]}
+      />
+    </div>
+  )
+}
 
 const VUES = [
   { value: 'liste', label: 'Liste' },
@@ -59,6 +109,12 @@ function Rendu() {
           </div>
         </Rangee>
       ))}
+      <Rangee titre="Les scènes du site">
+        <Plateau>
+          <Vues />
+          <Variantes />
+        </Plateau>
+      </Rangee>
     </Rangees>
   )
 }

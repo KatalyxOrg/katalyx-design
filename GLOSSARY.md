@@ -74,6 +74,14 @@ _Avoid_: mobile, responsive, breakpoint
 La page de doc d'une Fondation, d'un Composant ou d'un Modèle, écrite depuis un gabarit et portant un statut : Brouillon, Spécifiée, Prête ou Dépréciée.
 _Avoid_: page, spec, documentation du composant
 
+**Site de documentation**:
+Le site qui montre le design system à une personne, sur `design.katalyx.fr`, Fiche par Fiche. Il est généré depuis la doc du même commit : il ajoute la mise en scène (exemples, visuels, navigation), jamais un second texte. C'est un Support Éditorial web.
+_Avoid_: portail, storybook, doc en ligne
+
+**Balise d'exemple**:
+Le commentaire `<!-- exemple <composant>:<scène> -->` qu'une Fiche pose dans la rubrique qu'il illustre : le Site de documentation y monte la Scène (Produit) ou le Fragment (Éditorial), vivant, avec son code. GitHub et l'Agent ne la voient pas. Une Fiche Prête de Composant ou de Modèle en porte au moins une.
+_Avoid_: shortcode, story, démo
+
 **Floor**:
 Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, tics du Socle, emploi d'un élément Déprécié.
 _Avoid_: règle critique, obligatoire
@@ -101,6 +109,14 @@ _Avoid_: baseline, liste d'exceptions, tolérance
 **Planche**:
 Le rendu d'un Composant dans tous ses états, en clair et en sombre, qui sert de capture de référence dans le dépôt du design system. Un Support n'en a aucune.
 _Avoid_: story, démo, exemple (réservé au document d'exemple d'une Forme)
+
+**Scène**:
+Un exemple nommé qu'une Planche (ou l'exemple d'un Modèle) exporte : le vrai Composant, sans état forcé, écrit pour être lu. Les captures et le Site de documentation montent les mêmes Scènes ; le site en montre le code tel qu'il est écrit.
+_Avoid_: story, variante (réservé aux props d'un Composant), fixture
+
+**Fragment**:
+Le pendant Éditorial d'une Scène : un balisage `k-` nommé, rangé avec les autres fragments de sa Fiche, que le Site de documentation rend avec la feuille de `katalyx-doc`, dans chaque rendu que la Fiche déclare, et dont il montre le balisage tel qu'il est écrit.
+_Avoid_: snippet, gabarit, exemple (réservé au document d'exemple d'une Forme)
 
 ## Ce qui consomme le design system
 

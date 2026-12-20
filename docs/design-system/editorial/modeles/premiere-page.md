@@ -21,6 +21,8 @@ Elle revient dans toutes les Formes longues : mémo d'analyse, proposition, et p
 - [Chiffres clés](../composants/chiffres-cles.md) : trois ou quatre chiffres, dont un décisif au plus.
 - [Phrase-clé](../composants/phrase-cle.md) : le document en une phrase.
 
+<!-- exemple premiere-page:memo -->
+
 ## Disposition
 
 - **A4** : une page fixe (`.k-page`, 210 × 297 mm sans marge ni pied courant, posée par `katalyx-doc`). La Couverture en occupe 56 % de la hauteur, à fond perdu ; le reste, sous la Couverture, reçoit une marge intérieure de `marge-page` sur les côtés et `espace-6` en haut, puis les Métadonnées, les Chiffres clés et la Phrase-clé. Ce retrait s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.

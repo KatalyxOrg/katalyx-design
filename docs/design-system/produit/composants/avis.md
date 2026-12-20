@@ -37,6 +37,10 @@ L'Avis dit, dans la page, quelque chose qui doit rester lisible : un import refu
 
 Aucun ton n'est orange.
 
+<!-- exemple avis:tons -->
+
+<!-- exemple avis:titre-seul -->
+
 ## États
 
 L'Avis n'a pas d'état interactif ; son action garde ceux du Bouton. En sombre, le ton prend sa valeur sombre, posé sur `surface` (jamais sur la surface relevée).

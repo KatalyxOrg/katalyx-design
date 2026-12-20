@@ -53,6 +53,10 @@ Le paquet ne livre aucun code de Modèle : la liste, ses données et ses actions
 
 L'exemple assemblé est `planches/demonstration/liste-et-sa-fiche.exemple.tsx`, dans l'Enveloppe : la page de démonstration le monte dans ses deux variantes (`?variante=modale`, `?variante=toujours-ouverte`), capturées en clair et en sombre.
 
+<!-- exemple liste-et-sa-fiche:toujours-ouverte -->
+
+<!-- exemple liste-et-sa-fiche:modale -->
+
 ```tsx
 <PageHeader title="Leads" actions={<Button variant="primary">Créer un lead</Button>} />
 <StatusCounters label="Filtrer par statut" items={compteurs} value={statut} onValueChange={setStatut} />

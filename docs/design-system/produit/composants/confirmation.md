@@ -17,6 +17,8 @@ La Confirmation demande un accord avant une action qu'on ne défait pas : suppri
 - Une action qu'on peut défaire (archiver, avec Annuler dans une Annonce) n'a pas besoin de Confirmation.
 - Une tâche avec des champs prend la [Fenêtre](fenetre.md).
 
+<!-- exemple confirmation:supprimer -->
+
 ## Anatomie
 
 1. **Voile** et **conteneur** : ceux de la Fenêtre, en `sm` (400 px), sans bouton Fermer.

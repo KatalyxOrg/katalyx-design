@@ -67,8 +67,8 @@ export function Enveloppe({ courante, children }: { courante: Page; children: Re
   )
 }
 
-/** Une page de l'Enveloppe : les Préférences, avec le Choix du thème. */
-export default function ExempleEnveloppe() {
+/** La page Préférences dans l’Enveloppe : Barre latérale, En-tête de page, Onglets et Choix du thème. */
+export function Preferences() {
   return (
     <Enveloppe courante="preferences">
       <PageHeader

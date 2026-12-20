@@ -17,6 +17,8 @@ Le Menu de l'utilisateur dit qui est connecté et rassemble ce qui le concerne :
 - Il se pose au pied de la [Barre latérale](barre-laterale.md) (apparence `aplat`), ou dans une page claire (apparence `surface`).
 - Ce n'est pas un [Menu](menu.md) d'actions : il contient un groupe radio, que les flèches d'un Menu rendraient inutilisable.
 
+<!-- exemple menu-de-l-utilisateur:au-pied-de-la-barre -->
+
 ## Anatomie
 
 1. **Bouton** : le nom en `graisse-demi-grasse`, une ligne de détail (l'adresse e-mail, l'organisation) en `taille-legende`, et une double flèche décorative. Le texte trop long est coupé.
@@ -29,6 +31,8 @@ Le Menu de l'utilisateur dit qui est connecté et rassemble ce qui le concerne :
 
 - **`aplat`** (défaut) : le bouton en `sur-aplat`, au pied de la Barre latérale.
 - **`surface`** : le bouton en `texte`, dans une page claire ; le panneau s'aligne à droite.
+
+<!-- exemple menu-de-l-utilisateur:sur-la-surface -->
 
 ## États
 

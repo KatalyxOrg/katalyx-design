@@ -32,6 +32,10 @@ Donner le plan d'un document long et y mener d'un clic (récit 54) : le mémo, l
 
 Aucune variante de bloc. Le second niveau s'ajoute entrée par entrée, en posant une `k-sommaire__sous-liste` dans les Sections qui ont des intertitres à citer ; les autres en restent au premier niveau.
 
+<!-- exemple sommaire:simple -->
+
+<!-- exemple sommaire:deux-niveaux -->
+
 ## Comportement
 
 Les liens sont de simples ancres (`href="#id"`) : le Sommaire marche sans JavaScript, à l'écran comme dans le PDF, où Chrome garde les liens internes. Le focus suit les jetons de focus.

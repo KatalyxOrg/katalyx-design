@@ -42,6 +42,19 @@
       // Docker, par `node_modules/@playwright/test/cli.js`.
       "ignoreDependencies": ["@tailwindcss/cli"]
     },
+    "site": {
+      // La vérification du site construit, lancée par `pnpm site:verifier` (Playwright, hors Vitest) ;
+      // les cadres des exemples Produit et Éditoriaux et leurs feuilles, lus par leur construction
+      // (`cadres/construire.ts`).
+      "entry": [
+        "verification/playwright.config.ts",
+        "verification/*.verification.ts",
+        "cadres/produit.tsx",
+        "cadres/produit.css",
+        "cadres/editorial.ts",
+        "cadres/editorial.css"
+      ]
+    },
     "packages/design": {
       // Les fixtures des plugins GritQL imitent le code d’un Support, que Biome lit. Le JavaScript
       // des Composants Éditoriaux est lu comme du texte par `katalyx-doc`, qui l’injecte.

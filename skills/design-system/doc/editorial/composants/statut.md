@@ -34,6 +34,8 @@ Dire où en est un fait, une ligne, une étape : connu, hypothèse, à mesurer, 
 - `k-statut--neutre` : couleur `texte-secondaire` (sans objet, abandonné).
 - Sans variante : couleur `texte`.
 
+<!-- exemple statut:variantes -->
+
 ## Comportement
 
 Aucune interactivité. Le JavaScript du paquet lit les Statuts d'un Tableau pour calculer sa Barre des statuts, par leur variante et leur libellé.

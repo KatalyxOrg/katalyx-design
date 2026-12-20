@@ -1,0 +1,62 @@
+<!-- fragment a4 [A4] : La Dernière page d'un programme de formation -->
+<style>
+.derniere-page__suite {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--k-espace-7);
+  align-items: start;
+}
+</style>
+<section class="k-section k-section--saut" id="inscription" data-k-modele="derniere-page">
+  <h2 class="k-section__titre"><span class="k-section__numero">07</span> Un appel suffit pour fixer votre format et votre date</h2>
+  <div class="derniere-page__suite">
+    <ol class="k-etapes">
+      <li><strong class="k-etapes__titre">L'appel d'inscription</strong> Nous vérifions que le format vous convient et fixons la date.</li>
+      <li><strong class="k-etapes__titre">La convention</strong> Nous vous l'envoyons, avec le lien de connexion et la convocation.</li>
+      <li><strong class="k-etapes__titre">Le cadrage</strong> Un formulaire de 10 minutes recense vos outils et vos questions.</li>
+    </ol>
+    <address class="k-contact k-contact--grand">
+      <p class="k-contact__role">Parlons de votre agenda</p>
+      <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+      <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+      <p><a href="https://katalyx.fr">katalyx.fr</a></p>
+    </address>
+  </div>
+</section>
+
+<!-- fragment diapo [diapo] : La Dernière page d'une présentation, sobre -->
+<style>
+.diapo-pleine {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: var(--k-espace-9) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-6));
+}
+.diapo-pleine__contenu {
+  align-self: center;
+}
+.derniere-page__suite {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--k-espace-8);
+  align-items: start;
+}
+</style>
+<section class="k-page diapo-pleine" data-k-modele="derniere-page">
+  <div>
+    <p class="k-surtitre">Prochaine étape</p>
+    <h2>30 minutes pour savoir par où commencer chez vous</h2>
+  </div>
+  <div class="diapo-pleine__contenu derniere-page__suite">
+    <ol class="k-etapes">
+      <li><strong class="k-etapes__titre">Échanger</strong> Vos process, vos outils, ce que vos équipes font déjà avec l'IA.</li>
+      <li><strong class="k-etapes__titre">Recevoir</strong> Trois pistes priorisées.</li>
+      <li><strong class="k-etapes__titre">Choisir</strong> Votre format, ou aucun : vous gardez la main.</li>
+    </ol>
+    <address class="k-contact k-contact--grand">
+      <p class="k-contact__role">Enguerrand Boulnois, fondateur</p>
+      <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+      <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+    </address>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>

@@ -18,6 +18,8 @@ L'En-tête de page ouvre le contenu de chaque page de l'[Enveloppe](../modeles/e
 - Le fil d'Ariane passe en prop, quand la page est sous une autre (une fiche sous sa liste).
 - Les actions sont des [Boutons](bouton.md) : une seule action principale, les autres en `secondary` ou dans un [Menu](menu.md).
 
+<!-- exemple en-tete-de-page:page-de-liste -->
+
 ## Anatomie
 
 1. **Fil d'Ariane** (facultatif) : les pages parentes en liens, séparées par une flèche décorative, la page courante en dernier, sans lien ; `taille-legende`.
@@ -28,6 +30,8 @@ L'En-tête de page ouvre le contenu de chaque page de l'[Enveloppe](../modeles/e
 ## Variantes
 
 Aucune : le titre a toujours la même taille, pour que les pages se ressemblent.
+
+<!-- exemple en-tete-de-page:fiche-sous-sa-liste -->
 
 ## États
 

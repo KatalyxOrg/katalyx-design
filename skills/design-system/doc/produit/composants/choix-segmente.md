@@ -20,6 +20,8 @@ Le Choix segmenté fait choisir une option parmi deux à cinq, toutes visibles :
 - Un filtre par statut, avec ses nombres : les [Compteurs de statut](compteurs-de-statut.md).
 - Changer de vue dans une fiche : les [Onglets](onglets.md).
 
+<!-- exemple choix-segmente:vues -->
+
 ## Anatomie
 
 1. **Nom du groupe** : `taille-legende`, `graisse-demi-grasse`, `texte-secondaire`, au-dessus ; il peut être masqué (`hideLabel`), il reste lu.
@@ -30,6 +32,8 @@ Le Choix segmenté fait choisir une option parmi deux à cinq, toutes visibles :
 
 - **Par défaut** : la piste prend la largeur de ses segments.
 - **`fullWidth`** : la piste prend toute la largeur, en segments égaux (le Choix du thème, dans un panneau étroit).
+
+<!-- exemple choix-segmente:variantes -->
 
 ## États
 

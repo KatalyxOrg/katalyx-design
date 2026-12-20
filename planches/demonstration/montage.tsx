@@ -4,21 +4,20 @@
 // `/demonstration.html?modele=liste-et-sa-fiche&variante=modale[&theme=sombre]`. Sans `theme`, le
 // thème est celui que le script de tête a lu dans le cookie.
 import { createRoot } from 'react-dom/client'
-import ExempleEcranDAcces from './ecran-d-acces.exemple.tsx'
-import ExempleEnveloppe from './enveloppe.exemple.tsx'
-import ExempleListeEtSaFiche from './liste-et-sa-fiche.exemple.tsx'
+import { Connexion, ConnexionRefusee } from './ecran-d-acces.exemple.tsx'
+import { Preferences } from './enveloppe.exemple.tsx'
+import { Modale, ToujoursOuverte } from './liste-et-sa-fiche.exemple.tsx'
 
 const parametres = new URLSearchParams(location.search)
 const theme = parametres.get('theme')
 if (theme === 'clair' || theme === 'sombre') document.documentElement.dataset.theme = theme
 const variante = parametres.get('variante')
 
+// Les scènes des exemples (`planches/scenes.ts`), que le site de documentation monte aussi.
 const EXEMPLES: Record<string, () => React.JSX.Element> = {
-  enveloppe: () => <ExempleEnveloppe />,
-  'liste-et-sa-fiche': () => (
-    <ExempleListeEtSaFiche variante={variante === 'modale' ? 'modale' : 'toujours-ouverte'} />
-  ),
-  'ecran-d-acces': () => <ExempleEcranDAcces erreur={variante === 'erreur'} />,
+  enveloppe: Preferences,
+  'liste-et-sa-fiche': variante === 'modale' ? Modale : ToujoursOuverte,
+  'ecran-d-acces': variante === 'erreur' ? ConnexionRefusee : Connexion,
 }
 
 const racine = document.getElementById('demonstration')

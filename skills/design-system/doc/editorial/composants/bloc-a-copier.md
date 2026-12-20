@@ -30,6 +30,10 @@ Donner au lecteur un texte à reprendre tel quel : une commande, un extrait de c
 
 - `k-code--texte` : un message en français, en police du texte.
 
+<!-- exemple bloc-a-copier:commande -->
+
+<!-- exemple bloc-a-copier:texte -->
+
 ## Comportement
 
 À l'écran, le JavaScript du paquet (injecté par `katalyx-doc` dans `<script data-katalyx>`, sans réseau) ajoute dans l'en-tête un bouton « Copier », nommé « Copier : <titre> » pour le lecteur d'écran. Il copie le texte du contenu tel quel, puis affiche « Copié » deux secondes, après la réponse du presse-papiers seulement (`envoi-simule`). Sans JavaScript, le bloc reste lisible et se sélectionne à la main.

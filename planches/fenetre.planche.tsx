@@ -1,9 +1,59 @@
+import { useState } from 'react'
 import { Button, Dialog, Select, TextField } from '../packages/design/src/react/index.ts'
-import { Ecran } from './commun.tsx'
+import { Ecran, Plateau, Rangee, Rangees } from './commun.tsx'
 import { FondDEcran } from './fond.tsx'
 import type { Planche } from './planche.ts'
 
 const rien = () => {}
+
+/** Un Bouton ouvre la Fenêtre ; Échap, Annuler ou le bouton Fermer la ferment, le focus revient. */
+export function NouveauLead() {
+  const [ouverte, setOuverte] = useState(false)
+  return (
+    <>
+      <Button variant="primary" onClick={() => setOuverte(true)}>
+        Nouveau lead
+      </Button>
+      <Dialog
+        open={ouverte}
+        onOpenChange={setOuverte}
+        title="Nouveau lead"
+        description="Il rejoint la liste de la campagne en cours."
+        footer={
+          <>
+            <Button onClick={() => setOuverte(false)}>Annuler</Button>
+            <Button variant="primary" onClick={() => setOuverte(false)}>
+              Créer le lead
+            </Button>
+          </>
+        }
+      >
+        <TextField label="Société" />
+        <Select
+          label="Source"
+          defaultValue="salon"
+          options={[
+            { value: 'salon', label: 'Salon' },
+            { value: 'site', label: 'Site' },
+          ]}
+        />
+      </Dialog>
+    </>
+  )
+}
+
+/** Les Scènes, fermées : ouvert, ce qui flotte se capture dans les `flottants` ci-dessous. */
+function Rendu() {
+  return (
+    <Rangees>
+      <Rangee titre="Les scènes du site">
+        <Plateau>
+          <NouveauLead />
+        </Plateau>
+      </Rangee>
+    </Rangees>
+  )
+}
 
 function Ouverte() {
   return (
@@ -55,7 +105,8 @@ function Simple() {
 export default {
   titre: 'Fenêtre',
   fiche: 'produit/composants/fenetre.md',
-  scenes: [
+  Rendu,
+  flottants: [
     { nom: 'ouverte', Rendu: Ouverte },
     { nom: 'simple', Rendu: Simple },
   ],
