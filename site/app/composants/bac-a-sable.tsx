@@ -135,7 +135,11 @@ export function BacASable(bac: ProprietesDuBac) {
           </label>
         )}
       </div>
-      <CodeCopiable code={codeDuBac(bac, valeurs)} libelle={`Code : bac à sable de ${bac.titre}`} />
+      <CodeCopiable
+        code={codeDuBac(bac, valeurs)}
+        titre="Code"
+        libelle={`Code : bac à sable de ${bac.titre}`}
+      />
     </section>
   )
 }

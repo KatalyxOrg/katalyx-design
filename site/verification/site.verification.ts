@@ -181,6 +181,45 @@ test.describe('la recherche', () => {
     // Le message n'est dit qu'une fois : le panneau ne le répète pas hors de son statut.
     await expect(recherche.getByText(/pages? trouvées?/)).toHaveCount(1)
   })
+
+  test('marque les mots trouvés par une forme, dans les rôles, sans le jaune du navigateur', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const champ = page.getByRole('searchbox', { name: 'Rechercher dans le design system' })
+    await champ.fill('contraste')
+    const mot = page.getByRole('search').locator('mark').first()
+    await expect(mot).toBeVisible()
+    const style = await mot.evaluate((e) => {
+      const s = getComputedStyle(e)
+      const texte = getComputedStyle(document.body).color
+      return {
+        fond: s.backgroundColor,
+        souligne: s.textDecorationLine,
+        graisse: Number(s.fontWeight),
+        couleur: s.color,
+        texte,
+      }
+    })
+    // Un fond transparent : alpha nul.
+    expect(style.fond).toMatch(/, 0\)$/)
+    expect(style.souligne).toContain('underline')
+    expect(style.graisse).toBeGreaterThanOrEqual(600)
+    expect(style.couleur).toBe(style.texte)
+    // Le bouton d'effacement du navigateur, bleu, est retiré : Échap vide le champ.
+    expect(
+      await champ.evaluate((e) => getComputedStyle(e, '::-webkit-search-cancel-button').appearance),
+    ).toBe('none')
+  })
+
+  test('les extraits ne collent pas deux mots de deux blocs', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('searchbox', { name: 'Rechercher dans le design system' }).fill('Floor')
+    const extraits = page.getByRole('search').locator('li p')
+    await expect(extraits.first()).toBeVisible()
+    for (const texte of await extraits.allTextContents())
+      expect(texte).not.toMatch(/(Floor|Reflex|Repère)Vérifié/)
+  })
 })
 
 test.describe('l’écran étroit', () => {
@@ -210,7 +249,50 @@ test.describe('l’écran étroit', () => {
     await expect(commandes).toHaveCount(4)
     for (const pre of await commandes.all())
       expect(await pre.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true)
-    await expect(demarrer.getByRole('button', { name: 'Copier' })).toHaveCount(4)
+    await expect(
+      demarrer.getByRole('button', { name: /^Copier\s:\sLes commandes\s:\s/ }),
+    ).toHaveCount(4)
+  })
+
+  test('le bouton Copier est dans l’en-tête du bloc, jamais sur le code', async ({ page }) => {
+    for (const [adresse, bloc] of [
+      ['/', page.locator('section[aria-labelledby="demarrer"]')],
+      ['/produit/bouton/', page.locator('figure[data-exemple="bouton:variantes"]')],
+    ] as const) {
+      await page.goto(adresse)
+      const blocs = await bloc.locator('[data-bloc-a-copier]').all()
+      expect(blocs.length, adresse).toBeGreaterThan(0)
+      for (const b of blocs) {
+        const [bouton, code] = await Promise.all([
+          b.getByRole('button').boundingBox(),
+          b.locator('pre').boundingBox(),
+        ])
+        expect(bouton && code && bouton.y + bouton.height <= code.y, adresse).toBe(true)
+      }
+    }
+  })
+
+  test('le pavé « Ce qui ne se négocie pas » ne laisse pas un mot seul sur sa ligne', async ({
+    page,
+  }) => {
+    await page.goto('/produit/bouton/')
+    const titre = page.getByRole('heading', { level: 2, name: 'Ce qui ne se négocie pas' })
+    // Le nombre de mots de chaque ligne du titre, lu à la position de chaque mot.
+    const parLigne = await titre.evaluate((e) => {
+      const texte = e.firstChild as Text
+      const r = document.createRange()
+      const lignes = new Map<number, number>()
+      let debut = (texte.textContent ?? '').search(/\S/)
+      for (const mot of (texte.textContent ?? '').trim().split(/\s+/)) {
+        r.setStart(texte, debut)
+        r.setEnd(texte, debut + mot.length)
+        const haut = Math.round(r.getBoundingClientRect().top)
+        lignes.set(haut, (lignes.get(haut) ?? 0) + 1)
+        debut += mot.length + 1
+      }
+      return [...lignes.values()]
+    })
+    if (parLigne.length > 1) expect(Math.min(...parLigne)).toBeGreaterThan(1)
   })
 
   test('l’arbre passe dans un menu, « Sur cette page » disparaît', async ({ page }) => {
@@ -221,6 +303,35 @@ test.describe('l’écran étroit', () => {
     await page.getByText('Toutes les Fiches', { exact: true }).click()
     await expect(arbre.getByRole('link', { name: 'Couleur' })).toBeVisible()
     expect(await violationsAxe(page)).toEqual([])
+  })
+})
+
+test.describe('le Bloc à copier', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
+
+  test('copie, puis dit « Copié » deux secondes', async ({ page }) => {
+    await page.goto('/produit/bouton/')
+    const exemple = page.locator('figure[data-exemple="bouton:variantes"]')
+    const bouton = exemple.getByRole('button', { name: /^Copier\s:\s/ })
+    await expect(bouton).toHaveText(/^Copier/)
+    await bouton.click()
+    await expect(exemple.getByRole('button', { name: /^Copié\s:\s/ })).toHaveText(/^Copié/)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('<Button')
+    await expect(bouton).toHaveText(/^Copier/, { timeout: 4000 })
+  })
+})
+
+test.describe('l’Accueil au plus large', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  test('son titre tient en deux lignes au plus', async ({ page }) => {
+    await page.goto('/')
+    const titre = page.getByRole('heading', { level: 1 })
+    const lignes = await titre.evaluate((e) => {
+      const hauteur = e.getBoundingClientRect().height
+      return Math.round(hauteur / Number.parseFloat(getComputedStyle(e).lineHeight))
+    })
+    expect(lignes).toBeLessThanOrEqual(2)
   })
 })
 

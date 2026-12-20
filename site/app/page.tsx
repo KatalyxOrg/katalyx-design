@@ -1,7 +1,7 @@
 // L'Accueil (#122, récits 49 à 52, forme fixée par le prototype) : l'Ouverture de page, telle que
-// sa Fiche la décrit (surtitre, titre, chapo, deux actions, rien à droite) ; Bien démarrer par
-// tâche, avec ses commandes ; l'index complet des trois parties, Socle et Produit sur le fond,
-// Éditorial en Aplat ; puis les dernières Nouveautés.
+// sa Fiche la décrit (titre, chapo, deux actions, rien à droite ; pas de surtitre, qui redirait le
+// titre) ; Bien démarrer par tâche, avec ses commandes ; l'index complet des trois parties, Socle et
+// Produit sur le fond, Éditorial en Aplat ; puis les dernières Nouveautés.
 import { ENTREES, NOUVEAUTES, terme } from '../lib/donnees.ts'
 import { type Partie, SORTES } from '../lib/fiche.ts'
 import { TACHES } from '../lib/taches.ts'
@@ -92,18 +92,18 @@ function IndexDePartie({ partie }: { partie: Partie }) {
 
 export default function Accueil() {
   return (
-    <main id="contenu" className="flex flex-col gap-section">
+    // L'Ouverture se sépare de la première Section par l'intervalle ample, que sa Fiche demande ;
+    // les Sections suivantes, par l'intervalle de Section.
+    <main id="contenu" className="flex flex-col gap-section-ample">
       <section className="grid gap-8 px-5 pt-9 md:grid-cols-12 md:px-6">
         <div className="flex flex-col gap-5 md:col-span-7">
-          <Surtitre>Design system Katalyx</Surtitre>
-          <h1 className="m-0 font-titre text-titre-1 leading-serre font-grasse tracking-affiche">
-            Le design system de Katalyx, pour qu’un document, une page ou un écran se reconnaisse au
-            premier coup d’œil
+          <h1 className="m-0 text-balance font-titre text-titre-1 leading-serre font-grasse tracking-affiche">
+            Le design system de Katalyx
           </h1>
           <p className="m-0 text-chapo text-texte-secondaire">
-            Un Socle commun et deux Déclinaisons, Éditorial pour ce qu’on lit et Produit pour ce
-            qu’on utilise : les couleurs, les polices, les Composants et les règles que l’équipe
-            applique partout, écrits une fois pour les personnes et pour les agents.
+            Pour qu’un document, une page ou un écran de Katalyx se reconnaisse au premier coup
+            d’œil. Un Socle commun et deux Déclinaisons, Éditorial pour ce qu’on lit et Produit pour
+            ce qu’on utilise, écrits une fois pour les personnes et pour les agents.
           </p>
           <div className="flex flex-col gap-3 md:flex-row">
             <a
@@ -122,53 +122,56 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section aria-labelledby="demarrer" className="border-t border-trait px-5 pt-7 md:px-6">
-        <h2 id="demarrer" className="m-0 mb-6 font-titre text-titre-2 font-grasse">
-          Bien démarrer
-        </h2>
-        <ol className="m-0 grid list-none gap-7 p-0">
-          {TACHES.map((t, i) => (
-            <li key={t.slug} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
-              <span aria-hidden className="font-titre text-titre-2 font-extra-grasse">
-                {i + 1}
-              </span>
-              <div className="flex min-w-0 flex-col gap-3">
-                <h3 className="m-0 font-titre text-titre-3 font-grasse">
-                  <a
-                    href={`/bien-demarrer/${t.slug}/`}
-                    className="underline-offset-4 hover:underline"
-                  >
-                    {t.titre}
-                  </a>
-                </h3>
-                <Commande
-                  code={commandes(t.etapes.map((e) => e.code))}
-                  libelle={`Les commandes : ${t.titre}`}
-                />
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <div className="flex flex-col gap-section">
+        <section aria-labelledby="demarrer" className="border-t border-trait px-5 pt-7 md:px-6">
+          <h2 id="demarrer" className="m-0 mb-6 font-titre text-titre-2 font-grasse">
+            Bien démarrer
+          </h2>
+          <ol className="m-0 grid list-none gap-7 p-0">
+            {TACHES.map((t, i) => (
+              <li key={t.slug} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
+                <span aria-hidden className="font-titre text-titre-2 font-extra-grasse">
+                  {i + 1}
+                </span>
+                <div className="flex min-w-0 flex-col gap-3">
+                  <h3 className="m-0 font-titre text-titre-3 font-grasse">
+                    <a
+                      href={`/bien-demarrer/${t.slug}/`}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {t.titre}
+                    </a>
+                  </h3>
+                  <Commande
+                    code={commandes(t.etapes.map((e) => e.code))}
+                    titre="Les commandes"
+                    libelle={`Les commandes : ${t.titre}`}
+                  />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <section aria-label="Toutes les Fiches" className="flex flex-col gap-section">
-        <h2 className="sr-only">Le Socle et les Déclinaisons</h2>
-        <IndexDePartie partie="socle" />
-        <IndexDePartie partie="editorial" />
-        <IndexDePartie partie="produit" />
-      </section>
+        <section aria-label="Toutes les Fiches" className="flex flex-col gap-section">
+          <h2 className="sr-only">Le Socle et les Déclinaisons</h2>
+          <IndexDePartie partie="socle" />
+          <IndexDePartie partie="editorial" />
+          <IndexDePartie partie="produit" />
+        </section>
 
-      <section aria-labelledby="nouveautes" className="border-t border-trait px-5 pt-7 md:px-6">
-        <h2 id="nouveautes" className="m-0 mb-5 font-titre text-titre-2 font-grasse">
-          Nouveautés
-        </h2>
-        <DernieresVersions nouveautes={NOUVEAUTES} nombre={3} />
-        <p className="m-0 mt-5">
-          <a href="/nouveautes/" className="text-accent-texte underline">
-            Toutes les Nouveautés
-          </a>
-        </p>
-      </section>
+        <section aria-labelledby="nouveautes" className="border-t border-trait px-5 pt-7 md:px-6">
+          <h2 id="nouveautes" className="m-0 mb-5 font-titre text-titre-2 font-grasse">
+            Nouveautés
+          </h2>
+          <DernieresVersions nouveautes={NOUVEAUTES} nombre={3} />
+          <p className="m-0 mt-5">
+            <a href="/nouveautes/" className="text-accent-texte underline">
+              Toutes les Nouveautés
+            </a>
+          </p>
+        </section>
+      </div>
     </main>
   )
 }
