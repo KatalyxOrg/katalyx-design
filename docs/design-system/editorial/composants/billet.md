@@ -34,6 +34,10 @@ Donner le prix que Katalyx propose, une fois par document (récit 53) : celui d'
 - Sans `k-billet__talon` : le Billet n'a que son corps.
 - `k-billet--offre` : le Billet d'offre. Le corps porte le libellé, le prix et sa note, puis `k-billet__donnees` (la durée et le groupe, rien d'autre) et `k-billet__action`. Il n'a pas de talon : un prix par personne va dans la note. Il garde l'aplat orange et l'encre : le noir du billet de l'ancien site disparaît.
 
+<!-- exemple billet:simple -->
+
+<!-- exemple billet:offre -->
+
 ## Comportement
 
 Aucune interactivité.

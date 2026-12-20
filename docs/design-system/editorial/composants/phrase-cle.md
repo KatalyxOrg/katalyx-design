@@ -28,6 +28,10 @@ Donner la conclusion du document, ou de la proposition, en une phrase que le lec
 
 - `k-phrase--affiche` : la phrase seule, sans trait ni intitulé, au corps du titre de niveau 1 du rendu ; pour une diapositive ou une page de garde de partie. L'intitulé peut alors être omis.
 
+<!-- exemple phrase-cle:simple -->
+
+<!-- exemple phrase-cle:affiche -->
+
 ## Comportement
 
 Aucune interactivité. À l'écran, sous 40 rem de large, les deux colonnes se suivent.

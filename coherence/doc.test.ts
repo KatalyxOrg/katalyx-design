@@ -47,7 +47,7 @@ describe('la doc du dépôt', () => {
   it('Formes d’Éditorial : chacune dans le skill katalyx-doc, avec sa description et son exemple', () => {
     expect(verifierFormes(doc)).toEqual([])
   })
-  it('balises d’exemple : une par Fiche Prête de Produit au moins, chacune cite une scène', () => {
+  it('balises d’exemple : une par Fiche Prête de Composant ou de Modèle au moins, chacune cite une scène ou un fragment', () => {
     expect(verifierExemples(doc)).toEqual([])
   })
   it('valeurs de jetons entre balises seulement', () => {

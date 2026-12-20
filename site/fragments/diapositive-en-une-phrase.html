@@ -1,0 +1,43 @@
+<!-- fragment simple : La Diapositive en une phrase, sur le fond -->
+<style>
+.diapo-phrase {
+  display: grid;
+  align-content: center;
+  padding: var(--k-espace-9) var(--k-marge-page);
+}
+</style>
+<section class="k-page diapo-phrase" data-k-modele="diapositive-en-une-phrase">
+  <div class="k-phrase k-phrase--affiche">
+    <h2 class="k-phrase__texte">Des développeurs qui forment, pas des formateurs qui découvrent l'IA.</h2>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>
+
+<!-- fragment aplat : Sa variante sur un aplat d'encre plein cadre -->
+<style>
+.diapo-phrase {
+  display: grid;
+  align-content: center;
+  padding: var(--k-espace-9) var(--k-marge-page);
+}
+.diapo-phrase--aplat {
+  align-content: stretch;
+  padding: 0;
+}
+.diapo-phrase--aplat > .k-aplat {
+  display: grid;
+  align-content: center;
+  margin: 0;
+  padding: var(--k-espace-9) var(--k-marge-page);
+}
+</style>
+<section class="k-page diapo-phrase diapo-phrase--aplat" data-k-modele="diapositive-en-une-phrase">
+  <div class="k-aplat">
+    <div class="k-phrase k-phrase--affiche">
+      <h2 class="k-phrase__texte">Une bonne demande donne un contexte, une consigne et un format. Puis on itère.</h2>
+    </div>
+    <footer class="k-pied k-pied--diapo">
+      <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    </footer>
+  </div>
+</section>

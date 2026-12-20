@@ -28,6 +28,8 @@ lies: [Étapes, Surtitre]
 
 Aucune. Sur un [Aplat](aplat.md), le carré reste orange et le texte passe en `sur-aplat`.
 
+<!-- exemple puces:simple -->
+
 ## Comportement
 
 Aucune interactivité.

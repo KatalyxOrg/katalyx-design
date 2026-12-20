@@ -27,6 +27,10 @@ Donner un ordre qui compte : la démarche d'une proposition, les objectifs péda
 
 - `k-etapes--colonnes` : les étapes sur deux colonnes (des objectifs courts, une diapositive). Sous 40 rem de large à l'écran, une seule colonne.
 
+<!-- exemple etapes:simple -->
+
+<!-- exemple etapes:colonnes -->
+
 ## Comportement
 
 Aucune interactivité.

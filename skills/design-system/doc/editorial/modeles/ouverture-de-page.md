@@ -25,6 +25,8 @@ Une page de katalyx.fr s'ouvre sur ce qu'elle promet : une offre, une méthode, 
 - À droite, au choix : une [Figure](../composants/figure.md) à fond perdu (`k-figure--fond-perdu`), photo réelle de Katalyx avec son point focal ; ou un Billet d'offre ; ou les deux, le Billet chevauchant le bas de la photo.
 - Facultatif, sous le chapo : des [Chiffres clés](../composants/chiffres-cles.md) sans chiffre décisif, quand le Billet d'offre porte déjà l'orange.
 
+<!-- exemple ouverture-de-page:accueil -->
+
 ## Disposition
 
 - **Web** : deux colonnes au-dessus de l'écran étroit, le texte sur sept douzièmes à gauche, la photo ou le Billet sur cinq à droite, écart `espace-8`. La photo prend toute la hauteur de sa colonne, à fond perdu jusqu'au bord droit de la page.

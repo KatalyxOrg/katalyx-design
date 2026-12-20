@@ -79,7 +79,7 @@ Le site qui montre le design system à une personne, sur `design.katalyx.fr`, Fi
 _Avoid_: portail, storybook, doc en ligne
 
 **Balise d'exemple**:
-Le commentaire `<!-- exemple <composant>:<scène> -->` qu'une Fiche pose dans la rubrique qu'il illustre : le Site de documentation y monte la Scène, vivante, avec son code. GitHub et l'Agent ne la voient pas. Une Fiche Prête de Composant ou de Modèle en porte au moins une.
+Le commentaire `<!-- exemple <composant>:<scène> -->` qu'une Fiche pose dans la rubrique qu'il illustre : le Site de documentation y monte la Scène (Produit) ou le Fragment (Éditorial), vivant, avec son code. GitHub et l'Agent ne la voient pas. Une Fiche Prête de Composant ou de Modèle en porte au moins une.
 _Avoid_: shortcode, story, démo
 
 **Floor**:
@@ -113,6 +113,10 @@ _Avoid_: story, démo, exemple (réservé au document d'exemple d'une Forme)
 **Scène**:
 Un exemple nommé qu'une Planche (ou l'exemple d'un Modèle) exporte : le vrai Composant, sans état forcé, écrit pour être lu. Les captures et le Site de documentation montent les mêmes Scènes ; le site en montre le code tel qu'il est écrit.
 _Avoid_: story, variante (réservé aux props d'un Composant), fixture
+
+**Fragment**:
+Le pendant Éditorial d'une Scène : un balisage `k-` nommé, rangé avec les autres fragments de sa Fiche, que le Site de documentation rend avec la feuille de `katalyx-doc`, dans chaque rendu que la Fiche déclare, et dont il montre le balisage tel qu'il est écrit.
+_Avoid_: snippet, gabarit, exemple (réservé au document d'exemple d'une Forme)
 
 ## Ce qui consomme le design system
 

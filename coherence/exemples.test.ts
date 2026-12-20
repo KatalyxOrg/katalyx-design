@@ -99,3 +99,76 @@ describe('exemples : les balises d’exemple des Fiches de Produit', () => {
     ])
   })
 })
+
+const editorial = (statut: string, corps = 'Texte.') =>
+  ficheDe(
+    `nom: Encadré\nstatut: ${statut}\nresume: Une remarque.\nrendus: [écran, A4]`,
+    ['Usage', 'Variantes'],
+    {
+      Variantes: corps,
+    },
+  )
+
+const FRAGMENTS = [
+  '<!-- fragment simple : L’Encadré simple -->',
+  '<aside class="k-encadre"><p>Texte.</p></aside>',
+  '',
+  '<!-- fragment attention : Sa variante « attention » -->',
+  '<aside class="k-encadre k-encadre--attention"><p>Texte.</p></aside>',
+].join('\n')
+
+describe('exemples : les balises d’exemple des Fiches d’Éditorial', () => {
+  const fragments = { 'site/fragments/encadre.html': FRAGMENTS }
+
+  it('accepte une balise qui cite un fragment, et l’illustration de l’Ouverture de page', () => {
+    const doc = docDe(
+      {
+        'editorial/composants/encadre.md': editorial(
+          'Prête',
+          '<!-- exemple encadre:simple -->\n\n<!-- exemple encadre:attention -->',
+        ),
+        'editorial/modeles/ouverture-de-page.md': ficheDe(
+          'nom: Ouverture de page\nstatut: Prête\nresume: Le haut.\nrendus: [web]',
+          ['Composition'],
+          { Composition: '<!-- exemple ouverture-de-page:accueil -->' },
+        ),
+      },
+      fragments,
+    )
+    expect(verifierExemples(doc)).toEqual([])
+  })
+
+  it('exige une balise dans une Fiche Prête de Composant ou de Modèle d’Éditorial', () => {
+    const doc = docDe(
+      {
+        'editorial/composants/encadre.md': editorial('Prête'),
+        'editorial/modeles/premiere-page.md': ficheDe(
+          'nom: Première page\nstatut: Prête\nresume: R.',
+          ['Composition'],
+        ),
+        'editorial/composants/aplat.md': editorial('Brouillon'),
+      },
+      fragments,
+    )
+    expect(verifierExemples(doc)).toEqual([
+      'editorial/composants/encadre.md : Fiche Prête sans balise d’exemple (<!-- exemple <composant>:<scène> -->)',
+      'editorial/modeles/premiere-page.md : Fiche Prête sans balise d’exemple (<!-- exemple <composant>:<scène> -->)',
+    ])
+  })
+
+  it('refuse une balise qui cite un fragment inexistant ou un composant sans fragments', () => {
+    const doc = docDe(
+      {
+        'editorial/composants/encadre.md': editorial(
+          'Prête',
+          '<!-- exemple encadre:simple -->\n\n<!-- exemple encadre:repliable -->\n\n<!-- exemple aplat:simple -->',
+        ),
+      },
+      fragments,
+    )
+    expect(verifierExemples(doc)).toEqual([
+      'editorial/composants/encadre.md:18 : la scène « repliable » n’existe pas pour « encadre » (scènes : simple, attention)',
+      'editorial/composants/encadre.md:20 : aucune scène pour « aplat » : ni site/fragments/aplat.html',
+    ])
+  })
+})

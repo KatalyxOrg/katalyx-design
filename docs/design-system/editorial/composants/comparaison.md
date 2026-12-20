@@ -30,6 +30,8 @@ Montrer deux à quatre options et celle que Katalyx recommande : deux formats de
 
 - `k-comparaison__option--recommandee` : une seule par Comparaison. Sans elle, la Comparaison montre des options égales.
 
+<!-- exemple comparaison:simple -->
+
 ## Comportement
 
 Aucune interactivité. À l'écran, les options passent les unes sous les autres quand la colonne ne laisse plus 12 rem à chacune.

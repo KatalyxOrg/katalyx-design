@@ -1,12 +1,20 @@
-// Les exemples Produit du site construit (spec #117, récits 35 à 44, 59 et 61) : chaque exemple
-// qu'une Fiche cite se charge sans erreur dans son cadre, en clair et en sombre, et axe n'y trouve
-// rien ; la page montre l'exemple à sa place, avec sa bascule et son code ; le bac à sable suit le
-// Contrat d'API ; les jetons consommés mènent à leur Fondation.
+// Les exemples du site construit (spec #117, récits 35 à 48, 59 et 61) : chaque exemple qu'une
+// Fiche cite se charge sans erreur dans son cadre, en clair et en sombre pour Produit, dans chaque
+// rendu déclaré pour Éditorial, et axe n'y trouve rien ; la page montre l'exemple à sa place, avec
+// sa bascule et son code ; le bac à sable suit le Contrat d'API ; les jetons consommés mènent à
+// leur Fondation ; une page Éditoriale renvoie au document d'exemple des Formes qui l'emploient.
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
 import { fiches, lireDoc } from '../../coherence/doc.ts'
 import { lireFiche } from '../lib/fiche.ts'
+import {
+  fichierDeFragments,
+  ILLUSTRATIONS,
+  lireFragments,
+  type Rendu,
+  rendusDe,
+} from '../lib/fragments.ts'
 import { SORTIE } from './serveur.ts'
 
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
@@ -25,6 +33,26 @@ const CITES = [
   ),
 ]
 
+/** Chaque fragment cité par une Fiche d'Éditorial, dans chaque rendu qu'il montre. */
+const RENDUS: Record<Rendu, string> = { écran: 'ecran', A4: 'a4', diapo: 'diapo' }
+const CITES_EDITORIAUX = pages
+  .filter((p) => p.partie === 'editorial')
+  .flatMap((p) =>
+    p.rubriques
+      .flatMap((r) => r.blocs)
+      .flatMap((b) => {
+        if (b.type !== 'exemple' || ILLUSTRATIONS[b.composant]?.includes(b.scene)) return []
+        const fragment = lireFragments(doc.lire(fichierDeFragments(b.composant)) ?? '').find(
+          (f) => f.nom === b.scene,
+        )
+        return rendusDe(p.rendus, fragment?.rendus).map((r) => ({
+          composant: b.composant,
+          scene: b.scene,
+          rendu: RENDUS[r],
+        }))
+      }),
+  )
+
 /** Les bacs à sable du site : un par fichier de `site/bacs/`, hors le contrat `bac.ts`. */
 const BACS = doc
   .lister('site/bacs')
@@ -32,13 +60,26 @@ const BACS = doc
   .map((f) => f.slice(0, -'.tsx'.length))
 
 /** Ouvre un cadre et attend sa scène, ses polices et ce qui flotte, en relevant les erreurs. */
-async function ouvrirLeCadre(page: Page, composant: string, scene: string, theme: string) {
+async function ouvrirLeCadre(
+  page: Page,
+  composant: string,
+  scene: string,
+  reglage: string,
+  cadre: 'produit' | 'editorial' = 'produit',
+) {
   const erreurs: string[] = []
   page.on('pageerror', (e) => erreurs.push(e.message))
   page.on('console', (m) => {
     if (m.type() === 'error') erreurs.push(m.text())
   })
-  await page.goto(`/cadres/produit/?${new URLSearchParams({ composant, scene, theme })}`)
+  page.on('requestfailed', (r) => erreurs.push(`${r.url()} : ${r.failure()?.errorText}`))
+  page.on('response', (r) => {
+    if (r.status() >= 400) erreurs.push(`${r.url()} : ${r.status()}`)
+  })
+  const parametre = cadre === 'produit' ? 'theme' : 'rendu'
+  await page.goto(
+    `/cadres/${cadre}/?${new URLSearchParams({ composant, scene, [parametre]: reglage })}`,
+  )
   await expect(page.locator(`[data-scene="${composant}:${scene}"]`)).toBeAttached()
   await page.evaluate(() => document.fonts.ready)
   await page.evaluate(
@@ -89,6 +130,128 @@ test.describe('chaque exemple cité se charge sans erreur, et axe n’y trouve r
       await expect(bac.locator('iframe')).toBeVisible()
       await expect(bac.locator('pre')).toContainText("from '@katalyx/design/react'")
     })
+})
+
+test.describe('chaque exemple Éditorial cité se charge sans erreur, dans chacun de ses rendus', () => {
+  test('les Fiches d’Éditorial citent des fragments', () => {
+    expect(CITES_EDITORIAUX.length).toBeGreaterThan(40)
+  })
+  for (const { composant, scene, rendu } of CITES_EDITORIAUX)
+    test(`${composant}:${scene} en ${rendu}`, async ({ page }) => {
+      // La largeur d'un exemple dans la colonne de lecture : une page A4 ou une diapositive s'y réduit.
+      await page.setViewportSize({ width: 720, height: 600 })
+      const erreurs = await ouvrirLeCadre(page, composant, scene, rendu, 'editorial')
+      expect(await page.evaluate(() => document.documentElement.dataset.rendu)).toBe(rendu)
+      // La feuille de `katalyx-doc` est appliquée : la police du texte est Schibsted Grotesk.
+      expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain(
+        'Schibsted Grotesk',
+      )
+      // Une page fixe tient dans la largeur du cadre.
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+        ),
+      ).toBe(true)
+      expect(erreurs).toEqual([])
+      expect(await violationsAxe(page)).toEqual([])
+    })
+})
+
+test.describe('la page d’un Composant ou d’un Modèle Éditorial', () => {
+  test('montre chaque fragment après le texte de sa rubrique, avec son balisage exact', async ({
+    page,
+  }) => {
+    await page.goto('/editorial/encadre/')
+    const variantes = page.locator('section[aria-labelledby="variantes"]')
+    const exemple = variantes.locator('figure[data-exemple="encadre:attention"]')
+    await expect(exemple.locator('iframe')).toHaveAttribute(
+      'title',
+      'Exemple : Sa variante « attention »',
+    )
+    const balisage = exemple.locator('pre')
+    await expect(balisage).toHaveText(
+      [
+        '<aside class="k-encadre k-encadre--attention">',
+        '  <p class="k-encadre__titre">À vérifier avant l\'envoi</p>',
+        '  <p>Le prix suppose cinq participants au plus.</p>',
+        '</aside>',
+      ].join('\n'),
+    )
+    await expect(exemple.getByRole('button', { name: 'Copier' })).toBeVisible()
+    const cadre = exemple.frameLocator('iframe')
+    await expect(cadre.locator('aside.k-encadre--attention')).toContainText('À vérifier')
+  })
+
+  test('bascule entre les rendus que la Fiche déclare, sans le web', async ({ page }) => {
+    await page.goto('/editorial/encadre/')
+    const exemple = page.locator('figure[data-exemple="encadre:simple"]')
+    const rendus = exemple.getByRole('group', { name: 'Rendu de l’exemple' })
+    await expect(rendus.getByRole('button')).toHaveText(['Écran', 'A4'])
+    await expect(rendus.getByRole('button', { name: 'Écran' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await rendus.getByRole('button', { name: 'A4' }).click()
+    await expect(rendus.getByRole('button', { name: 'A4' })).toHaveAttribute('aria-pressed', 'true')
+    const racine = exemple.frameLocator('iframe').locator('html')
+    await expect(racine).toHaveAttribute('data-rendu', 'a4')
+
+    await page.goto('/editorial/aplat/')
+    const aplat = page.locator('figure[data-exemple="aplat:simple"]')
+    await expect(
+      aplat.getByRole('group', { name: 'Rendu de l’exemple' }).getByRole('button'),
+    ).toHaveText(['Écran', 'A4', 'Diapositive'])
+    await aplat.getByRole('button', { name: 'Diapositive' }).click()
+    await expect(aplat.frameLocator('iframe').locator('html')).toHaveAttribute(
+      'data-k-format',
+      'presentation',
+    )
+  })
+
+  test('un Modèle de diapositive se montre en diapositive seulement, en pleine page', async ({
+    page,
+  }) => {
+    await page.goto('/editorial/diapositive-en-aplat/')
+    const exemple = page.locator('figure[data-exemple="diapositive-en-aplat:simple"]')
+    await expect(exemple.getByRole('group', { name: 'Rendu de l’exemple' })).toHaveCount(0)
+    await expect(exemple.getByText(/^Rendu\s: Diapositive$/)).toBeVisible()
+    await expect(exemple.frameLocator('iframe').locator('section.k-page')).toBeVisible()
+    await expect(
+      exemple.getByRole('link', { name: 'Ouvrir l’exemple en pleine page' }),
+    ).toHaveAttribute('href', /rendu=diapo/)
+  })
+
+  test('renvoie au document d’exemple de chaque Forme qui l’emploie', async ({ page }) => {
+    await page.goto('/editorial/premiere-page/')
+    const memo = page.getByRole('link', { name: /^mémo d.analyse$/ })
+    await expect(memo).toHaveAttribute('href', '/cadres/editorial/formes/memo-d-analyse.html')
+    await page.goto('/editorial/encadre/')
+    await expect(page.getByRole('link', { name: /^mémo d.analyse$/ })).toBeVisible()
+    const erreurs: string[] = []
+    page.on('pageerror', (e) => erreurs.push(e.message))
+    page.on('response', (r) => {
+      if (r.status() >= 400) erreurs.push(`${r.url()} : ${r.status()}`)
+    })
+    await page.goto('/cadres/editorial/formes/memo-d-analyse.html')
+    await expect(page.locator('[data-k-modele="premiere-page"]')).toBeVisible()
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain(
+      'Schibsted Grotesk',
+    )
+    expect(erreurs).toEqual([])
+  })
+
+  test('l’Ouverture de page, qui ne vit que sur le web, montre l’Accueil qui l’emploie', async ({
+    page,
+  }) => {
+    await page.goto('/editorial/ouverture-de-page/')
+    const illustration = page.locator('figure[data-illustration="/"]')
+    await expect(illustration.locator('iframe')).toHaveAttribute('inert', '')
+    await expect(illustration.frameLocator('iframe').locator('h1')).toBeVisible()
+    await expect(illustration.getByRole('link', { name: 'Ouvrir l’Accueil' })).toHaveAttribute(
+      'href',
+      '/',
+    )
+  })
 })
 
 test.describe('la page d’un Composant Produit', () => {

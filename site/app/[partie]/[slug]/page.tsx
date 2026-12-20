@@ -4,6 +4,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { entreeNommee, pageDe, toutesLesPages } from '../../../lib/donnees.ts'
+import { formesDe } from '../../../lib/exemples.ts'
 import type { PageDeFiche, Regle } from '../../../lib/fiche.ts'
 import { Arbre } from '../../composants/arbre.tsx'
 import { Pastille, RenduBloc, VerifiePar } from '../../composants/blocs.tsx'
@@ -148,9 +149,13 @@ function Bandeau({ page }: { page: PageDeFiche }) {
   )
 }
 
-/** La fiche d'identité (récit 14) : statut, plateformes ou rendus, éléments liés, source. */
+/**
+ * La fiche d'identité (récit 14) : statut, plateformes ou rendus, éléments liés, source ; et pour un
+ * Composant ou un Modèle Éditorial, le document d'exemple de chaque Forme qui l'emploie (récit 48).
+ */
 function Identite({ page }: { page: PageDeFiche }) {
   const cibles = page.partie === 'editorial' ? page.rendus : page.plateformes
+  const formes = page.partie === 'editorial' && page.sorte !== 'fondation' ? formesDe(page) : []
   return (
     <div className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-trait py-3 text-legende">
       <dl className="m-0 flex flex-wrap gap-x-6 gap-y-2">
@@ -187,6 +192,21 @@ function Identite({ page }: { page: PageDeFiche }) {
                   </span>
                 )
               })}
+            </dd>
+          </div>
+        )}
+        {formes.length > 0 && (
+          <div className="flex gap-2">
+            <dt className="shrink-0 text-texte-secondaire">En situation</dt>
+            <dd className="m-0">
+              {formes.map((f, i) => (
+                <span key={f.adresse}>
+                  {i > 0 && ', '}
+                  <a href={f.adresse} className="underline">
+                    {f.nom}
+                  </a>
+                </span>
+              ))}
             </dd>
           </div>
         )}

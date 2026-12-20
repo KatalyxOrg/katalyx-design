@@ -27,6 +27,8 @@ Situer un titre quand le titre seul ne suffit pas : la séquence d'une diapositi
 
 Aucune. Dans la [Couverture](couverture.md), un [Aplat](aplat.md) ou l'option recommandée d'une [Comparaison](comparaison.md), le texte passe en `sur-aplat-secondaire` ; le carré reste orange.
 
+<!-- exemple surtitre:simple -->
+
 ## Comportement
 
 Aucune interactivité.

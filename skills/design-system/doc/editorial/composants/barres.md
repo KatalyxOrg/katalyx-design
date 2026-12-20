@@ -34,6 +34,8 @@ Comparer quelques valeurs de même nature d'un coup d'œil : le temps passé sur
 - `k-barres__ligne--decisive` : la barre que le lecteur doit retenir, en `accent` ; une seule par Barres, et aucune si la page a déjà un chiffre décisif (`chiffre-decisif-unique`). Les autres restent à l'encre.
 - Sans ligne décisive : toutes les barres à l'encre.
 
+<!-- exemple barres:simple -->
+
 ## Comportement
 
 Aucune interactivité. Sur le web, et seulement là, les barres croissent une fois de zéro à leur longueur quand la figure entre dans la vue, en `duree-lente` sur `courbe-entree` ; en mouvement réduit, elles sont posées d'emblée. La feuille de `katalyx-doc` n'anime rien.

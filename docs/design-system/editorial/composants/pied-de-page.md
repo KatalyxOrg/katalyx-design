@@ -27,6 +27,10 @@ Clore un document par un bloc sobre : le logo et une mention (raison sociale, ad
 
 - `k-pied--diapo` : une ligne posée en bas à droite d'une diapositive (position absolue dans la `.k-page`), sur le fond, sans aplat, texte en `texte-secondaire`, logo noir (`data-k-logo="logo-noir"`). Posé dans un [Aplat](aplat.md) plein cadre (la Diapositive en une phrase sur aplat), il prend `sur-aplat-secondaire` et le logo blanc (`data-k-logo="logo-blanc"`). À gauche du logo, katalyx-doc écrit le numéro « n / N » de la diapositive, en chiffres tabulaires, sur toutes sauf la première (#88) : N est le nombre de diapositives affichées, compté au rendu. Une diapositive est un enfant direct de `<body>` : une page fixe enveloppée ou masquée n'est ni numérotée ni comptée.
 
+<!-- exemple pied-de-page:a4 -->
+
+<!-- exemple pied-de-page:diapo -->
+
 ## Comportement
 
 Aucune interactivité.

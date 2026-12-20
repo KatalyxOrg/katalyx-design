@@ -29,6 +29,12 @@ Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, 
 - `k-encadre--attention` : le titre est précédé d'un carré, et carré et titre prennent la couleur d'état `attention`. Le fond reste discret : jamais un fond coloré.
 - `k-encadre--repliable` : un `<details>` dont le titre est le `<summary>`, avec un « + » ou un « − » à droite.
 
+<!-- exemple encadre:simple -->
+
+<!-- exemple encadre:attention -->
+
+<!-- exemple encadre:repliable -->
+
 ## Comportement
 
 - La variante repliable s'ouvre et se ferme au clic ou au clavier (natif de `<details>`), sans JavaScript ; sa cible fait au moins `cible-minimale` de haut.

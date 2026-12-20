@@ -1,28 +1,59 @@
 'use client'
-// Un exemple Produit vivant (spec #117, récits 37 à 41) : le vrai Composant, monté dans le cadre
-// Produit (`site/cadres/`) par un iframe titré, avec sa bascule Clair / Sombre, puis son code et un
-// bouton Copier. Le bac à sable (`bac-a-sable.tsx`) emploie les mêmes pièces.
+// Un exemple vivant (spec #117, récits 37 à 41 et 45 à 47), monté par un iframe titré dans le cadre
+// de sa Déclinaison (`site/cadres/`), avec sa bascule, puis son code et un bouton Copier. Produit
+// montre le vrai Composant et bascule entre Clair et Sombre ; Éditorial montre un fragment `k-`
+// rendu par la feuille de `katalyx-doc`, et bascule entre les rendus que sa Fiche déclare. Le bac
+// à sable (`bac-a-sable.tsx`) emploie les mêmes pièces.
 import { useEffect, useRef, useState } from 'react'
 
 export type Theme = 'clair' | 'sombre'
 
-/** L'adresse d'un cadre ; le cadre renvoie la même chaîne de requête avec sa hauteur. */
-export const requeteDu = (composant: string, scene: string, theme: Theme) =>
-  `?${new URLSearchParams({ composant, scene, theme })}`
+/**
+ * L'adresse d'un cadre : le composant, la scène et le réglage de la bascule (`theme` ou `rendu`) ;
+ * le cadre renvoie la même chaîne de requête avec sa hauteur.
+ */
+export const requeteDu = (composant: string, scene: string, reglage: Record<string, string>) =>
+  `?${new URLSearchParams({ composant, scene, ...reglage })}`
 
-/** La bascule Clair / Sombre d'un exemple : deux boutons à état. */
-export function Bascule({ theme, changer }: { theme: Theme; changer: (t: Theme) => void }) {
+/** Ce qu'une bascule règle : un paramètre du cadre, ses valeurs et leurs libellés. */
+export interface Reglage {
+  parametre: string
+  /** Le nom du groupe de boutons. */
+  libelle: string
+  options: [valeur: string, libelle: string][]
+}
+
+/** La bascule Clair / Sombre d'un exemple Produit. */
+export const THEMES: Reglage = {
+  parametre: 'theme',
+  libelle: 'Thème de l’exemple',
+  options: [
+    ['clair', 'Clair'],
+    ['sombre', 'Sombre'],
+  ],
+}
+
+/** La bascule d'un exemple : un bouton à état par valeur. */
+export function Bascule({
+  reglage,
+  valeur,
+  changer,
+}: {
+  reglage: Reglage
+  valeur: string
+  changer: (valeur: string) => void
+}) {
   return (
-    <div role="group" aria-label="Thème de l’exemple" className="flex">
-      {(['clair', 'sombre'] as const).map((t) => (
+    <div role="group" aria-label={reglage.libelle} className="flex">
+      {reglage.options.map(([v, libelle]) => (
         <button
-          key={t}
+          key={v}
           type="button"
-          aria-pressed={theme === t}
-          onClick={() => changer(t)}
-          className={`-ml-px min-h-cible border border-texte px-3 text-legende first:ml-0 ${theme === t ? 'bg-aplat text-sur-aplat' : 'bg-fond text-texte'}`}
+          aria-pressed={valeur === v}
+          onClick={() => changer(v)}
+          className={`-ml-px min-h-cible border border-texte px-3 text-legende first:ml-0 ${valeur === v ? 'bg-aplat text-sur-aplat' : 'bg-fond text-texte'}`}
         >
-          {t === 'clair' ? 'Clair' : 'Sombre'}
+          {libelle}
         </button>
       ))}
     </div>
@@ -113,6 +144,8 @@ export function Exemple({
   titre,
   code,
   pleinePage,
+  reglage = THEMES,
+  libelleDuCode = 'Code',
 }: {
   adresse: string
   composant: string
@@ -121,14 +154,24 @@ export function Exemple({
   code: string
   /** L'exemple d'un Modèle : son code (le fichier entier) se déplie, et il s'ouvre seul. */
   pleinePage: boolean
+  /** Ce que la bascule règle ; sans bascule quand il n'y a qu'une valeur. */
+  reglage?: Reglage
+  /** Le nom du code sous l'exemple : « Code », ou « Balisage » pour un fragment `k-`. */
+  libelleDuCode?: string
 }) {
-  const [theme, setTheme] = useState<Theme>('clair')
-  const requete = requeteDu(composant, scene, theme)
+  const [valeur, setValeur] = useState(reglage.options[0]?.[0] ?? '')
+  const requete = requeteDu(composant, scene, { [reglage.parametre]: valeur })
   return (
     <figure className="m-0 my-6 flex flex-col gap-3" data-exemple={`${composant}:${scene}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-texte pt-3">
         <figcaption className="text-legende font-grasse">{titre}</figcaption>
-        <Bascule theme={theme} changer={setTheme} />
+        {reglage.options.length > 1 ? (
+          <Bascule reglage={reglage} valeur={valeur} changer={setValeur} />
+        ) : (
+          <p className="m-0 text-legende text-texte-secondaire">
+            {reglage.libelle.replace(/ de l’exemple$/, '')} : {reglage.options[0]?.[1]}
+          </p>
+        )}
       </div>
       <Cadre
         adresse={adresse}
@@ -146,13 +189,71 @@ export function Exemple({
               Le code de l’exemple, à recopier
             </summary>
             <div className="mt-3">
-              <CodeCopiable code={code} libelle={`Code : ${titre}`} />
+              <CodeCopiable code={code} libelle={`${libelleDuCode} : ${titre}`} />
             </div>
           </details>
         </>
       ) : (
-        <CodeCopiable code={code} libelle={`Code : ${titre}`} />
+        <CodeCopiable code={code} libelle={`${libelleDuCode} : ${titre}`} />
       )}
+    </figure>
+  )
+}
+
+/** La largeur à laquelle une illustration montre sa page : celle d'un écran large. */
+const LARGEUR_DE_PAGE = 1280
+const HAUTEUR_DE_PAGE = 640
+
+/**
+ * Une illustration : une page de ce site, montrée réduite, telle qu'au-dessus de l'écran étroit.
+ * Elle ne se manipule pas (`inert`) : le lien l'ouvre.
+ */
+export function Illustration({
+  adresse,
+  titre,
+  lien,
+}: {
+  adresse: string
+  titre: string
+  lien: string
+}) {
+  const boite = useRef<HTMLDivElement>(null)
+  const [echelle, setEchelle] = useState(0.5)
+  useEffect(() => {
+    const el = boite.current
+    if (!el) return
+    const mesurer = () => setEchelle(el.clientWidth / LARGEUR_DE_PAGE)
+    mesurer()
+    const taille = new ResizeObserver(mesurer)
+    taille.observe(el)
+    return () => taille.disconnect()
+  }, [])
+  return (
+    <figure className="m-0 my-6 flex flex-col gap-3" data-illustration={adresse}>
+      <figcaption className="border-t border-texte pt-3 text-legende font-grasse">
+        {titre}
+      </figcaption>
+      <div
+        ref={boite}
+        className="relative overflow-hidden border border-trait"
+        style={{ height: HAUTEUR_DE_PAGE * echelle }}
+      >
+        <iframe
+          title={`Illustration : ${titre}`}
+          src={adresse}
+          inert
+          tabIndex={-1}
+          className="absolute top-0 left-0 block origin-top-left border-0"
+          style={{
+            width: LARGEUR_DE_PAGE,
+            height: HAUTEUR_DE_PAGE,
+            transform: `scale(${echelle})`,
+          }}
+        />
+      </div>
+      <a href={adresse} className="self-start text-legende underline">
+        {lien}
+      </a>
     </figure>
   )
 }

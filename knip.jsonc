@@ -44,12 +44,15 @@
     },
     "site": {
       // La vérification du site construit, lancée par `pnpm site:verifier` (Playwright, hors Vitest) ;
-      // le cadre des exemples Produit et sa feuille, lus par sa construction (`cadres/construire.ts`).
+      // les cadres des exemples Produit et Éditoriaux et leurs feuilles, lus par leur construction
+      // (`cadres/construire.ts`).
       "entry": [
         "verification/playwright.config.ts",
         "verification/*.verification.ts",
         "cadres/produit.tsx",
-        "cadres/produit.css"
+        "cadres/produit.css",
+        "cadres/editorial.ts",
+        "cadres/editorial.css"
       ]
     },
     "packages/design": {

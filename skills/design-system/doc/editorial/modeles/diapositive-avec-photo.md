@@ -20,6 +20,8 @@ Seulement des photos de Katalyx ou de ses clients, prises avec leur accord : jam
 - Sur l'autre moitié, sur le fond : un [Surtitre](../composants/surtitre.md) facultatif, le titre de la diapositive (`h2`) en haut, puis un seul Composant principal (une Grille, des Puces, des Étapes) ou un court paragraphe.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, avec son numéro, sur la moitié du texte.
 
+<!-- exemple diapositive-avec-photo:simple -->
+
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes égales : la photo prend toute la hauteur de la sienne, à fond perdu ; l'autre reçoit une marge intérieure de `espace-9` en haut et de `marge-page` sur le côté. La photo se met à gauche ou à droite ; cette grille s'écrit dans le document, avec des rôles.

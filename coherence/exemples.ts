@@ -4,11 +4,12 @@
 // module de lecture du site (`site/lib/fiche.ts`) en fait un bloc d'exemple.
 //
 // Le contrôle `exemples` : une Fiche Prête de Composant ou de Modèle porte au moins une balise
-// (récit 58) ; chaque balise est bien formée et cite une scène qui existe (récit 59). Il ne couvre
-// que Produit, dont les scènes vivent dans les Planches (`planches/scenes.ts`) ; une Déclinaison
-// de plus s'ajoute dans `SCENES`, avec le lieu de ses scènes.
+// (récit 58) ; chaque balise est bien formée et cite une scène qui existe (récit 59). Les scènes de
+// Produit vivent dans les Planches (`planches/scenes.ts`), celles d'Éditorial sont les fragments
+// de balisage `k-` du site (`site/lib/fragments.ts`), ou une illustration nommée.
 
 import { fichiersDeScenes, lireScenes } from '../planches/scenes.ts'
+import { fichierDeFragments, ILLUSTRATIONS, lireFragments } from '../site/lib/fragments.ts'
 import { type Declinaison, type Doc, fiches, frontMatter, texte } from './doc.ts'
 
 const NOM = '[a-z0-9]+(?:-[a-z0-9]+)*'
@@ -32,9 +33,36 @@ export function lireBalise(commentaire: string): Balise | undefined {
 
 export const FORME_DE_BALISE = '<!-- exemple <composant>:<scène> -->'
 
-/** Où une Déclinaison range ses scènes : les fichiers d'un composant, depuis la racine du dépôt. */
-const SCENES: Partial<Record<Declinaison, (composant: string) => string[]>> = {
-  produit: fichiersDeScenes,
+/**
+ * Le résolveur des scènes d'une Déclinaison : pour un composant, les noms de ses scènes, ou les
+ * fichiers où on les a cherchées en vain. `lire` lit un fichier depuis la racine du dépôt.
+ */
+type Resolveur = (
+  composant: string,
+  lire: (chemin: string) => string | undefined,
+) => { noms: string[] } | { cherches: string[] }
+
+/** Les scènes d'un premier fichier qui existe, lues par `lireNoms`. */
+const dansLesFichiers =
+  (fichiers: (composant: string) => string[], lireNoms: (source: string) => string[]): Resolveur =>
+  (composant, lire) => {
+    const cherches = fichiers(composant)
+    const source = cherches.map(lire).find((s) => s !== undefined)
+    return source === undefined ? { cherches } : { noms: lireNoms(source) }
+  }
+
+const fragments = dansLesFichiers(
+  (composant) => [fichierDeFragments(composant)],
+  (source) => lireFragments(source).map((f) => f.nom),
+)
+
+/** Où chaque Déclinaison range ses scènes. */
+const SCENES: Partial<Record<Declinaison, Resolveur>> = {
+  produit: dansLesFichiers(fichiersDeScenes, (source) => lireScenes(source).map((s) => s.nom)),
+  editorial: (composant, lire) => {
+    const illustrations = ILLUSTRATIONS[composant]
+    return illustrations ? { noms: illustrations } : fragments(composant, lire)
+  },
 }
 
 /** Les commentaires `<!-- exemple … -->` d'une Fiche, hors blocs de code, avec leur ligne. */
@@ -76,15 +104,14 @@ export function verifierExemples(doc: Doc): string[] {
         )
         continue
       }
-      const fichiers = ou(balise.composant)
-      const source = fichiers.map((f) => doc.lire(f)).find((s) => s !== undefined)
-      if (source === undefined) {
+      const trouve = ou(balise.composant, (chemin) => doc.lire(chemin))
+      if ('cherches' in trouve) {
         fautes.push(
-          `${ici} : aucune scène pour « ${balise.composant} » : ni ${fichiers.join(' ni ')}`,
+          `${ici} : aucune scène pour « ${balise.composant} » : ni ${trouve.cherches.join(' ni ')}`,
         )
         continue
       }
-      const noms = lireScenes(source).map((s) => s.nom)
+      const { noms } = trouve
       if (!noms.includes(balise.scene))
         fautes.push(
           `${ici} : la scène « ${balise.scene} » n’existe pas pour « ${balise.composant} » (scènes : ${noms.join(', ')})`,
