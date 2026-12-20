@@ -162,7 +162,10 @@ function reecrire(href: string, chemin: string, github: string): string {
 
 /** Les sous-titres d'une rubrique qui racontent un arbitrage : masqués jusqu'au titre suivant. */
 const HISTOIRE = /^(Tranché|Ce qui a été (comparé et )?écarté)$/
-/** Les colonnes qui racontent d'où vient une valeur ou ce qu'on lui a préféré. */
+/**
+ * Les colonnes qui racontent d'où vient une valeur ou ce qu'on lui a préféré, avec ou sans précision
+ * entre parenthèses (« Écartée (hallmark) », « Relevés repris (px) »).
+ */
 const COLONNES_MASQUEES = new Set(['Écartée', 'Provenance', 'Autre option', 'Relevés repris'])
 
 /** Un renvoi aux prototypes de direction : `ED:l.73, 417`, `PR:l.92 à 93`, `ED:l.65 et suivantes`. */
@@ -207,7 +210,7 @@ const texteDuTitre = (titre: string) => titre.replace(/[`*_]/g, '').trim()
 
 function lireTableau(t: Tokens.Table, inline: (texte: string) => string): Tableau {
   const gardees = t.header
-    .map((c, i) => [texteDuTitre(c.text), i] as const)
+    .map((c, i) => [texteDuTitre(c.text).replace(/\s*\([^)]*\)$/, ''), i] as const)
     .filter(([nom]) => !COLONNES_MASQUEES.has(nom))
     .map(([, i]) => i)
   return {

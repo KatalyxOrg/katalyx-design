@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@katalyx/design": "workspace:*",
+    "lucide-react": "1.91.0",
     "marked": "18.4.2",
     "next": "16.5.3",
     "react": "19.3.1",
