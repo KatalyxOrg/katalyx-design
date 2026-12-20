@@ -65,11 +65,11 @@ export default async function IndexDePartie({ params }: Parametres) {
                       </a>
                     ) : (
                       <span className="font-grasse text-texte-secondaire">{e.nom}</span>
-                    )}
+                    )}{' '}
                     <span
                       className="text-texte-secondaire"
                       dangerouslySetInnerHTML={{ __html: e.resume }}
-                    />
+                    />{' '}
                     <span className="text-legende">
                       <Statut statut={e.statut} />
                     </span>
