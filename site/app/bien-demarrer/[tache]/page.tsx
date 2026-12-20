@@ -42,7 +42,12 @@ export default async function Tache({ params }: Parametres) {
                   <p className="m-0 max-w-[68ch]">
                     <AvecCode texte={e.texte} />
                   </p>
-                  {e.code && <Commande code={e.code} />}
+                  {e.code && (
+                    <Commande
+                      code={e.code}
+                      libelle={`Étape ${i + 1} : ${e.texte.replace(/`/g, '')}`}
+                    />
+                  )}
                 </div>
               </li>
             ))}

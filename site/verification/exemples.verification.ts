@@ -76,10 +76,7 @@ async function ouvrirLeCadre(
   page.on('response', (r) => {
     if (r.status() >= 400) erreurs.push(`${r.url()} : ${r.status()}`)
   })
-  const parametre = cadre === 'produit' ? 'theme' : 'rendu'
-  await page.goto(
-    `/cadres/${cadre}/?${new URLSearchParams({ composant, scene, [parametre]: reglage })}`,
-  )
+  await page.goto(`/cadres/${cadre}/${composant}/${scene}/${reglage}/`)
   await expect(page.locator(`[data-scene="${composant}:${scene}"]`)).toBeAttached()
   await page.evaluate(() => document.fonts.ready)
   await page.evaluate(
@@ -218,7 +215,7 @@ test.describe('la page d’un Composant ou d’un Modèle Éditorial', () => {
     await expect(exemple.frameLocator('iframe').locator('section.k-page')).toBeVisible()
     await expect(
       exemple.getByRole('link', { name: 'Ouvrir l’exemple en pleine page' }),
-    ).toHaveAttribute('href', /rendu=diapo/)
+    ).toHaveAttribute('href', /\/diapo\/$/)
   })
 
   test('renvoie au document d’exemple de chaque Forme qui l’emploie', async ({ page }) => {
@@ -288,20 +285,28 @@ test.describe('la page d’un Composant Produit', () => {
     )
   })
 
-  test('le cadre prend la hauteur de son exemple', async ({ page }) => {
-    await page.goto('/produit/bouton/')
-    const cadre = page.locator('figure[data-exemple="bouton:tailles"] iframe')
-    await expect
-      .poll(async () => {
-        const [hauteur, contenu] = await Promise.all([
-          cadre.evaluate((el) => el.getBoundingClientRect().height),
-          cadre.evaluate(
-            (el) => (el as HTMLIFrameElement).contentDocument?.documentElement.scrollHeight ?? 0,
-          ),
-        ])
-        return Math.abs(hauteur - contenu)
-      })
-      .toBeLessThanOrEqual(2)
+  test('le cadre prend la hauteur de son exemple, sans barre de défilement', async ({ page }) => {
+    for (const [adresse, exemple] of [
+      ['/produit/bouton/', 'figure[data-exemple="bouton:tailles"]'],
+      ['/produit/bouton/', 'section[aria-labelledby$="-titre"]'],
+      ['/produit/enveloppe/', 'figure[data-exemple^="enveloppe:"]'],
+      ['/editorial/encadre/', 'figure[data-exemple="encadre:attention"]'],
+    ] as const) {
+      await page.goto(adresse)
+      const cadre = page.locator(`${exemple} iframe`).first()
+      await expect(cadre).toBeVisible()
+      // La zone utile de l'iframe, sans sa bordure, contient tout le document du cadre.
+      await expect
+        .poll(
+          () =>
+            cadre.evaluate((el) => {
+              const doc = (el as HTMLIFrameElement).contentDocument?.documentElement
+              return doc ? doc.scrollHeight - doc.clientHeight : -1
+            }),
+          { message: `${adresse} ${exemple}` },
+        )
+        .toBe(0)
+    }
   })
 
   test('ce qui s’ouvre agrandit son cadre : une Fenêtre se montre entière', async ({ page }) => {
@@ -324,7 +329,7 @@ test.describe('la page d’un Composant Produit', () => {
     await page.goto('/produit/bouton/')
     const bac = page.getByRole('region', { name: 'Bac à sable' })
     const code = bac.locator('pre')
-    const cadre = bac.frameLocator('iframe[title="Bac à sable : Button"]')
+    const cadre = bac.frameLocator('iframe[title="Bac à sable : Bouton"]')
     await expect(code).toContainText('<Button variant="primary">Enregistrer</Button>')
     await expect(cadre.getByRole('button', { name: 'Enregistrer' })).toBeVisible()
 
@@ -343,6 +348,10 @@ test.describe('la page d’un Composant Produit', () => {
     // Une `string` devient un champ.
     await bac.getByLabel('Libellé').fill('Créer le lead')
     await expect(cadre.getByRole('button', { name: 'Créer le lead' })).toBeVisible()
+    await expect(bac.getByLabel('Code : bac à sable de Bouton')).toBeVisible()
+    // Un libellé que JSX lirait autrement s'écrit en chaîne.
+    await bac.getByLabel('Libellé').fill('Supprimer {nom}')
+    await expect(code).toContainText("{'Supprimer {nom}'}</Button>")
   })
 
   test('les jetons consommés mènent à leur Fondation', async ({ page }) => {
@@ -374,4 +383,54 @@ test.describe('les Modèles Produit', () => {
         exemple.first().getByRole('link', { name: 'Ouvrir l’exemple en pleine page' }),
       ).toBeVisible()
     })
+
+  test('un Modèle se montre dans sa disposition de grand écran, réduit à la colonne', async ({
+    page,
+  }) => {
+    await page.goto('/produit/enveloppe/')
+    const cadre = page.locator('figure[data-exemple^="enveloppe:"] iframe').first()
+    await expect(cadre).toBeVisible()
+    // Au-dessus de `lg` (64 rem), l'Enveloppe pose sa Barre latérale et cache son menu burger.
+    expect(
+      await cadre.evaluate((el) => (el as HTMLIFrameElement).contentWindow?.innerWidth ?? 0),
+    ).toBeGreaterThanOrEqual(1024)
+    // Réduit à la colonne : la page ne défile pas en largeur.
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    ).toBe(true)
+  })
+})
+
+test.describe('sans JavaScript, chaque exemple reste visible', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('le cadre Produit porte le rendu de sa scène, dans son Thème', async ({ page }) => {
+    await page.goto('/cadres/produit/bouton/variantes/sombre/')
+    await expect(page.getByRole('button', { name: 'Répondre' })).toBeVisible()
+    await expect(page.locator('body')).toHaveAttribute('data-theme', 'sombre')
+    await page.goto('/cadres/produit/bouton/bac-a-sable/clair/')
+    await expect(page.getByRole('button', { name: 'Enregistrer' })).toBeVisible()
+  })
+
+  test('le cadre Éditorial porte son fragment, avec la feuille de son rendu', async ({ page }) => {
+    await page.goto('/cadres/editorial/encadre/attention/a4/')
+    await expect(page.locator('aside.k-encadre--attention')).toContainText('À vérifier')
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain(
+      'Schibsted Grotesk',
+    )
+    await expect(page.locator('html')).toHaveAttribute('data-rendu', 'a4')
+  })
+
+  test('la page d’un Composant montre ses exemples', async ({ page }) => {
+    await page.goto('/produit/bouton/')
+    const exemple = page.locator('figure[data-exemple="bouton:variantes"]')
+    await expect(
+      exemple.frameLocator('iframe').getByRole('button', { name: 'Répondre' }),
+    ).toBeVisible()
+    await page.goto('/editorial/encadre/')
+    const encadre = page.locator('figure[data-exemple="encadre:attention"]')
+    await expect(encadre.frameLocator('iframe').locator('aside')).toContainText('À vérifier')
+  })
 })

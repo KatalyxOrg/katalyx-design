@@ -28,7 +28,7 @@ const PAGES_DU_PIED: [string, string][] = [
 
 export function Tete({ courante }: { courante?: string }) {
   return (
-    <header className="border-b border-trait">
+    <header className="relative border-b border-trait">
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-fond focus:p-3"

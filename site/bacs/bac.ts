@@ -23,16 +23,25 @@ export interface Bac {
   enfants?: string
   /** Les valeurs de départ des contrôles, quand elles s'écartent du défaut de la Fiche. */
   depart?: Record<string, string | boolean>
-  /** Les props qu'aucun contrôle ne règle mais que le Composant exige (`value`) : toujours écrites. */
-  fixes?: Record<string, string | number | boolean>
+  /**
+   * Les props qu'aucun contrôle ne règle mais que le Composant exige (`value`, les `options` d'un
+   * Choix) : toujours écrites.
+   */
+  fixes?: Record<string, Litteral>
   /** Les props d'élément, chacune réglée par une case. */
   elements?: Record<string, Element>
   /** Les props du Contrat qui n'ont pas leur place dans le bac à sable (un `type`, un `id`). */
   ignorer?: string[]
 }
 
+/** Une valeur qui s'écrit en littéral dans le code : un texte, un nombre, un tableau d'objets. */
+export type Litteral = string | number | boolean | Litteral[] | { [cle: string]: Litteral }
+
 /** Les props d'un bac à sable, telles que la page les envoie au cadre : des valeurs simples. */
 export type Valeurs = Record<string, string | number | boolean>
+
+/** La scène du bac à sable, réservée : aucune scène d'une Planche ne porte ce nom. */
+export const BAC_A_SABLE = 'bac-a-sable'
 
 /** Le libellé du Composant : la prop `children` d'un Contrat, ou les enfants qu'un bac déclare. */
 export const ENFANTS = 'children'

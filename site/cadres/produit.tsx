@@ -1,15 +1,17 @@
 // Le cadre des exemples Produit (spec #117, récits 40 et 41) : la racine du site qui porte la feuille
 // Produit, isolée dans un iframe, puisque les rôles d'Éditorial et de Produit ont les mêmes noms avec
-// des valeurs différentes. L'adresse choisit la scène et le Thème :
-// `/cadres/produit/?composant=bouton&scene=variantes&theme=sombre`. Le Thème est posé par
-// `data-theme` sur le `<body>`, enveloppe de la scène et de ce qui flotte au-dessus (une Fenêtre, un
-// Menu, rendus dans le `<body>`). Le cadre annonce sa hauteur à la page parente, qui ajuste
-// l'iframe. La scène `bac-a-sable` monte le Composant avec les props que la page lui envoie.
+// des valeurs différentes. Chaque exemple a sa page, `/cadres/produit/<composant>/<scène>/<thème>/`,
+// construite par `construire.ts` avec le rendu de la scène déjà dans le HTML (`rendreLaScene`) : il
+// se voit sans JavaScript (`contenu-cache-sans-js`). Le script le remonte ensuite, vivant. Le Thème
+// est posé par `data-theme` sur le `<body>`, enveloppe de la scène et de ce qui flotte au-dessus
+// (une Fenêtre, un Menu, rendus dans le `<body>`). Le cadre annonce sa hauteur à la page parente,
+// qui ajuste l'iframe, avec son chemin pour se nommer. La scène `bac-a-sable` monte le Composant
+// avec les props que la page lui envoie.
 import { type ComponentType, createElement, type ReactNode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as Paquet from '../../packages/design/src/react/index.ts'
 import { DISPOSITION } from '../../planches/scenes.ts'
-import { type Bac, ENFANTS, type Valeurs } from '../bacs/bac.ts'
+import { BAC_A_SABLE, type Bac, ENFANTS, type Valeurs } from '../bacs/bac.ts'
 
 type Module = Record<string, unknown>
 
@@ -20,11 +22,6 @@ export interface Registre {
   modeles: Record<string, Module>
   bacs: Record<string, Bac>
 }
-
-/** La scène du bac à sable, réservée : aucune scène d'une Planche ne porte ce nom. */
-export const BAC_A_SABLE = 'bac-a-sable'
-
-const parametres = new URLSearchParams(location.search)
 
 /** Ce qui flotte au-dessus de la scène, hors du flux : la page doit lui laisser la place. */
 const FLOTTANTS =
@@ -55,7 +52,7 @@ function Hauteur({ children }: { children: ReactNode }) {
       hauteur = Math.ceil(hauteur)
       if (hauteur === derniere) return
       derniere = hauteur
-      window.parent.postMessage({ cadre: location.search, hauteur }, '*')
+      window.parent.postMessage({ cadre: location.pathname, hauteur }, '*')
     }
     envoyer()
     // La page qui s'hydrate après le chargement du cadre a manqué ses messages : elle les redemande.
@@ -89,7 +86,7 @@ function BacMonte({ bac }: { bac: Bac }) {
     ...bac.depart,
   })
   useEffect(() => {
-    const pret = () => window.parent.postMessage({ cadre: location.search, pret: true }, '*')
+    const pret = () => window.parent.postMessage({ cadre: location.pathname, pret: true }, '*')
     const ecouter = (e: MessageEvent) => {
       if (e.source !== window.parent) return
       if (e.data?.bac) setValeurs(e.data.bac as Valeurs)
@@ -112,12 +109,12 @@ function BacMonte({ bac }: { bac: Bac }) {
   return createElement(Composant, props)
 }
 
-export function monter(registre: Registre) {
-  const composant = parametres.get('composant') ?? ''
-  const scene = parametres.get('scene') ?? ''
-  document.body.dataset.theme = parametres.get('theme') === 'sombre' ? 'sombre' : 'clair'
-  const racine = document.getElementById('cadre')
-  if (!racine) return
+/** La scène d'un exemple, et la classe de sa racine : un Modèle se monte pleine page. */
+export function laScene(
+  registre: Registre,
+  composant: string,
+  scene: string,
+): { rendu: ReactNode; classe: string } {
   const pascal = scene.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase())
   const modele = registre.modeles[composant]?.[pascal] as ComponentType | undefined
   const Scene = registre.planches[composant]?.[pascal] as ComponentType | undefined
@@ -127,7 +124,19 @@ export function monter(registre: Registre) {
   else if (modele) rendu = createElement(modele)
   else if (Scene) rendu = <Scene />
   else throw new Error(`Aucune scène « ${scene} » pour « ${composant} »`)
-  racine.className = modele ? '' : `p-5 ${DISPOSITION}`
+  return { rendu, classe: modele ? '' : `p-5 ${DISPOSITION}` }
+}
+
+/**
+ * Remonte, vivant, l'exemple que la page porte déjà rendu : la page dit sa scène par les attributs
+ * `data-composant` et `data-scene` de sa racine.
+ */
+export function monter(registre: Registre) {
+  const racine = document.getElementById('cadre')
+  if (!racine) return
+  const composant = document.documentElement.dataset.composant ?? ''
+  const scene = document.documentElement.dataset.scene ?? ''
+  const { rendu } = laScene(registre, composant, scene)
   racine.dataset.scene = `${composant}:${scene}`
   createRoot(racine).render(<Hauteur>{rendu}</Hauteur>)
 }

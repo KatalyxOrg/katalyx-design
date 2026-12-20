@@ -94,7 +94,14 @@ test.describe('chaque Fiche a sa page', () => {
 
 test('aucun lien interne n’est mort, ancre comprise', () => {
   const pages = readdirSync(SORTIE, { recursive: true, encoding: 'utf8' }).filter(
-    (f) => f.endsWith('.html') && !f.startsWith('_next'),
+    // La page d'un exemple dans son cadre porte les liens du balisage montré (les ancres d'un
+    // Sommaire d'exemple), qui ne mènent nulle part dans le site.
+    (f) =>
+      f.endsWith('.html') &&
+      !f.startsWith('_next') &&
+      !/^cadres[\\/](produit|editorial)[\\/][^\\/]+[\\/][^\\/]+[\\/][^\\/]+[\\/]index\.html$/.test(
+        f,
+      ),
   )
   const ids = new Map<string, Set<string>>()
   const idsDe = (fichier: string) => {
@@ -148,10 +155,63 @@ test.describe('la recherche', () => {
     await expect(page).toHaveURL(/\/produit\/bouton\/$/)
     expect(exterieures).toEqual([])
   })
+
+  test('n’annonce rien avant la fin de la recherche, puis un seul message', async ({ page }) => {
+    // L'index se fait attendre : la recherche ne doit pas dire « Aucune page trouvée » d'ici là.
+    let liberer = () => {}
+    const index = new Promise<void>((r) => {
+      liberer = r
+    })
+    await page.route('**/pagefind/pagefind.js', async (route) => {
+      await index
+      await route.continue()
+    })
+    await page.goto('/')
+    await page
+      .getByRole('searchbox', { name: 'Rechercher dans le design system' })
+      .fill('contraste')
+    const recherche = page.getByRole('search')
+    await expect(recherche.getByText('Recherche en cours')).toBeVisible()
+    await expect(recherche.getByText('Aucune page trouvée.')).toHaveCount(0)
+    await expect(page.getByRole('status').filter({ hasText: /trouvée/ })).toHaveCount(0)
+    liberer()
+    const statut = page.getByRole('status').filter({ hasText: /pages? trouvées?/ })
+    await expect(statut).toHaveCount(1)
+    await expect(statut).toHaveText(/^\d+ pages trouvées\.$/)
+    // Le message n'est dit qu'une fois : le panneau ne le répète pas hors de son statut.
+    await expect(recherche.getByText(/pages? trouvées?/)).toHaveCount(1)
+  })
 })
 
 test.describe('l’écran étroit', () => {
   test.use({ viewport: { width: 390, height: 844 } })
+
+  test('les résultats de la recherche tiennent dans l’écran', async ({ page }) => {
+    await page.goto('/socle/couleur/')
+    const champ = page.getByRole('searchbox', { name: 'Rechercher dans le design system' })
+    await champ.fill('contraste')
+    const premier = page.getByRole('search').getByRole('listitem').first()
+    await expect(premier).toBeVisible()
+    const panneau = await page
+      .getByRole('search')
+      .locator('ul')
+      .evaluate((ul) => {
+        const r = (ul.parentElement as HTMLElement).getBoundingClientRect()
+        return { gauche: r.left, droite: r.right }
+      })
+    expect(panneau.gauche).toBeGreaterThanOrEqual(0)
+    expect(panneau.droite).toBeLessThanOrEqual(390)
+  })
+
+  test('les commandes de l’Accueil se lisent entières, et se copient', async ({ page }) => {
+    await page.goto('/')
+    const demarrer = page.locator('section[aria-labelledby="demarrer"]')
+    const commandes = demarrer.locator('pre')
+    await expect(commandes).toHaveCount(4)
+    for (const pre of await commandes.all())
+      expect(await pre.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true)
+    await expect(demarrer.getByRole('button', { name: 'Copier' })).toHaveCount(4)
+  })
 
   test('l’arbre passe dans un menu, « Sur cette page » disparaît', async ({ page }) => {
     await page.goto('/socle/couleur/')
@@ -231,13 +291,16 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
     await expect(page.locator('[data-visuel="icones"] svg')).toHaveCount(9)
   })
 
-  test('le Mouvement ne joue qu’à la demande', async ({ page }) => {
+  test('le Mouvement ne joue qu’à la demande, par `transform` seulement', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/socle/mouvement/')
-    const repere = page.locator('[data-visuel="mouvement"] li').first().locator('.absolute')
-    await expect(repere).toHaveCSS('left', '0px')
+    const repere = page.locator('[data-visuel="mouvement"] li').first().locator('[data-repere]')
+    const position = () => repere.evaluate((e) => e.getBoundingClientRect().left)
+    const depart = await position()
+    // `transition-hors-liste` : seuls `transform` et `opacity` s'animent.
+    await expect(repere).toHaveCSS('transition-property', 'transform')
     await page.getByRole('button', { name: 'Jouer duree.rapide' }).click()
-    await expect(repere).not.toHaveCSS('left', '0px')
+    await expect.poll(position).toBeGreaterThan(depart + 100)
     await expect(page.getByText('Le mouvement réduit est demandé')).toHaveCount(0)
   })
 
@@ -245,7 +308,7 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/socle/mouvement/')
     await expect(page.getByText('Le mouvement réduit est demandé')).toBeVisible()
-    const repere = page.locator('[data-visuel="mouvement"] li').first().locator('.absolute')
+    const repere = page.locator('[data-visuel="mouvement"] li').first().locator('[data-repere]')
     await expect(repere).toHaveCSS('transition-property', 'none')
   })
 
@@ -260,6 +323,26 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
       '140',
     )
     await expect(visuel.getByText('La zone de protection')).toBeVisible()
+  })
+
+  test('le Logo : chaque échantillon garde sa zone de protection libre', async ({ page }) => {
+    await page.goto('/socle/logo/')
+    // 1,618 fois la hauteur du X : celle des capitales du logotype (144 des 240 unités de son
+    // fichier) à 140 px de large, celle du symbole (236 sur 229) à 32 px.
+    const zones = { logo: 1.618 * ((140 * 144) / 1091), symbole: 1.618 * ((32 * 236) / 229) }
+    const echantillons = page.locator('[data-visuel="logo"] ul li')
+    await expect(echantillons).toHaveCount(4)
+    for (const li of await echantillons.all()) {
+      const nom = (await li.locator('code').textContent()) ?? ''
+      const zone = nom.includes('symbole') ? zones.symbole : zones.logo
+      const img = li.locator('img')
+      const marges = await img.evaluate((e) => {
+        const i = e.getBoundingClientRect()
+        const b = (e.parentElement as HTMLElement).getBoundingClientRect()
+        return [i.top - b.top, b.bottom - i.bottom, i.left - b.left, b.right - i.right]
+      })
+      for (const m of marges) expect(m, nom).toBeGreaterThanOrEqual(zone - 0.5)
+    }
   })
 
   for (const adresse of [
