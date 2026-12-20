@@ -10,6 +10,9 @@ import { ILLUSTRATIONS, type Rendu, rendusDe } from '../../lib/fragments.ts'
 import { BacASable } from './bac-a-sable.tsx'
 import { Exemple, Illustration } from './exemple.tsx'
 
+/** La largeur d'un grand écran, au-dessus de `lg` (64 rem) où l'Enveloppe pose sa Barre latérale. */
+const LARGEUR_D_UN_MODELE = 1280
+
 /** La valeur de chaque rendu dans l'adresse du cadre Éditorial, et son libellé. */
 const RENDUS_DU_CADRE: Record<Rendu, [string, string]> = {
   écran: ['ecran', 'Écran'],
@@ -73,6 +76,8 @@ export function ExempleFixe({
       titre={lu.titre ?? `${composant}, ${scene}`}
       code={lu.code}
       pleinePage={lu.modele}
+      // Un Modèle assemblé se montre dans sa disposition de grand écran, réduit à la colonne.
+      {...(lu.modele ? { largeurDePage: LARGEUR_D_UN_MODELE } : {})}
     />
   )
 }
@@ -100,6 +105,7 @@ export function ApercuDeTete({ page }: { page: PageDeFiche }) {
       <BacASable
         adresse={CADRE_PRODUIT}
         composant={page.slug}
+        titre={page.nom}
         nom={bac.composant}
         controles={page.controles.filter((c) => !ignorees.has(c.prop))}
         elements={Object.entries(bac.elements ?? {}).map(([prop, e]) => ({

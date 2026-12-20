@@ -12,6 +12,8 @@ import barreDeProgression from '../bacs/barre-de-progression.tsx'
 import bouton from '../bacs/bouton.tsx'
 import caseACocher from '../bacs/case-a-cocher.tsx'
 import champ from '../bacs/champ.tsx'
+import choixSegmente from '../bacs/choix-segmente.tsx'
+import choixUnique from '../bacs/choix-unique.tsx'
 import etatVide from '../bacs/etat-vide.tsx'
 import etiquette from '../bacs/etiquette.tsx'
 import statut from '../bacs/statut.tsx'
@@ -38,6 +40,8 @@ const BACS: Record<string, Bac> = {
   bouton,
   'case-a-cocher': caseACocher,
   champ,
+  'choix-segmente': choixSegmente,
+  'choix-unique': choixUnique,
   'etat-vide': etatVide,
   etiquette,
   statut,

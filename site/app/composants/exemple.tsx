@@ -9,11 +9,11 @@ import { useEffect, useRef, useState } from 'react'
 export type Theme = 'clair' | 'sombre'
 
 /**
- * L'adresse d'un cadre : le composant, la scène et le réglage de la bascule (`theme` ou `rendu`) ;
- * le cadre renvoie la même chaîne de requête avec sa hauteur.
+ * Le chemin d'un exemple dans son cadre : le composant, la scène et le réglage de la bascule (le
+ * Thème ou le rendu). Le cadre se nomme par ce chemin dans ses messages.
  */
-export const requeteDu = (composant: string, scene: string, reglage: Record<string, string>) =>
-  `?${new URLSearchParams({ composant, scene, ...reglage })}`
+export const cheminDu = (composant: string, scene: string, reglage: string) =>
+  `${composant}/${scene}/${reglage}/`
 
 /** Ce qu'une bascule règle : un paramètre du cadre, ses valeurs et leurs libellés. */
 export interface Reglage {
@@ -61,53 +61,98 @@ export function Bascule({
 }
 
 /**
- * L'iframe d'un cadre, à la hauteur que le cadre annonce. `surPret` est appelé quand le cadre
- * demande ses props (le bac à sable), avec de quoi les lui envoyer.
+ * L'iframe d'un cadre, à la hauteur que le cadre annonce, bordure en plus. `surPret` est appelé
+ * quand le cadre demande ses props (le bac à sable), avec de quoi les lui envoyer. Avec
+ * `largeurDePage`, le cadre se montre à cette largeur, réduit à celle de la colonne : un Modèle
+ * Produit garde sa disposition de grand écran.
  */
 export function Cadre({
   adresse,
-  requete,
+  chemin,
   titre,
   hauteurInitiale = 96,
+  largeurDePage,
   surPret,
 }: {
   adresse: string
-  requete: string
+  chemin: string
   titre: string
   hauteurInitiale?: number
+  largeurDePage?: number
   surPret?: (envoyer: (message: unknown) => void) => void
 }) {
   const [hauteur, setHauteur] = useState(hauteurInitiale)
+  const [echelle, setEchelle] = useState(0.5)
   const iframe = useRef<HTMLIFrameElement>(null)
+  const boite = useRef<HTMLDivElement>(null)
   const pret = useRef(surPret)
   pret.current = surPret
+  const source = `${adresse}${chemin}`
   /** Redemande au cadre sa hauteur et son état : il a pu les envoyer avant que la page écoute. */
   const demander = () => iframe.current?.contentWindow?.postMessage({ demande: true }, '*')
   useEffect(() => {
     const ecouter = (e: MessageEvent) => {
       const fenetre = iframe.current?.contentWindow
-      if (!fenetre || e.source !== fenetre || e.data?.cadre !== requete) return
+      if (!fenetre || e.source !== fenetre || e.data?.cadre !== source) return
       if (typeof e.data.hauteur === 'number') setHauteur(Math.ceil(e.data.hauteur))
       if (e.data.pret) pret.current?.((message) => fenetre.postMessage(message, '*'))
     }
     window.addEventListener('message', ecouter)
     demander()
     return () => window.removeEventListener('message', ecouter)
-  }, [requete])
+  }, [source])
+  useEffect(() => {
+    const el = boite.current
+    if (!el || !largeurDePage) return
+    const mesurer = () => setEchelle(Math.min(1, el.clientWidth / largeurDePage))
+    mesurer()
+    const taille = new ResizeObserver(mesurer)
+    taille.observe(el)
+    return () => taille.disconnect()
+  }, [largeurDePage])
+  if (!largeurDePage)
+    return (
+      <iframe
+        ref={iframe}
+        title={titre}
+        src={source}
+        // La hauteur annoncée est celle du contenu : la bordure s'y ajoute (`box-content`).
+        className="box-content block w-full border border-trait"
+        style={{ height: hauteur }}
+        onLoad={demander}
+      />
+    )
   return (
-    <iframe
-      ref={iframe}
-      title={titre}
-      src={`${adresse}${requete}`}
-      className="block w-full border border-trait"
-      style={{ height: hauteur }}
-      onLoad={demander}
-    />
+    <div
+      ref={boite}
+      className="relative box-content overflow-hidden border border-trait"
+      style={{ height: hauteur * echelle }}
+    >
+      <iframe
+        ref={iframe}
+        title={titre}
+        src={source}
+        className="absolute top-0 left-0 block origin-top-left border-0"
+        style={{ width: largeurDePage, height: hauteur, transform: `scale(${echelle})` }}
+        onLoad={demander}
+      />
+    </div>
   )
 }
 
-/** Un code à copier, sous son exemple (récit 38). */
-export function CodeCopiable({ code, libelle }: { code: string; libelle: string }) {
+/**
+ * Un code à copier, sous son exemple (récit 38). `retour` : les lignes longues reviennent à la ligne
+ * au lieu de défiler, pour une commande qu'on lit entière avant de la copier.
+ */
+export function CodeCopiable({
+  code,
+  libelle,
+  retour = false,
+}: {
+  code: string
+  libelle: string
+  retour?: boolean
+}) {
   const [copie, setCopie] = useState(false)
   useEffect(() => {
     if (!copie) return
@@ -116,7 +161,11 @@ export function CodeCopiable({ code, libelle }: { code: string; libelle: string 
   }, [copie])
   return (
     <div className="relative bg-fond-discret">
-      <pre className="m-0 overflow-x-auto p-4 pr-11 text-cellule" tabIndex={0} aria-label={libelle}>
+      <pre
+        className={`m-0 p-4 pr-11 text-cellule ${retour ? 'wrap-anywhere whitespace-pre-wrap' : 'overflow-x-auto'}`}
+        tabIndex={0}
+        aria-label={libelle}
+      >
         <code className="font-code">{code}</code>
       </pre>
       <button
@@ -146,6 +195,7 @@ export function Exemple({
   pleinePage,
   reglage = THEMES,
   libelleDuCode = 'Code',
+  largeurDePage,
 }: {
   adresse: string
   composant: string
@@ -158,9 +208,11 @@ export function Exemple({
   reglage?: Reglage
   /** Le nom du code sous l'exemple : « Code », ou « Balisage » pour un fragment `k-`. */
   libelleDuCode?: string
+  /** La largeur à laquelle l'exemple se montre, réduit : celle d'un grand écran pour un Modèle. */
+  largeurDePage?: number
 }) {
   const [valeur, setValeur] = useState(reglage.options[0]?.[0] ?? '')
-  const requete = requeteDu(composant, scene, { [reglage.parametre]: valeur })
+  const chemin = cheminDu(composant, scene, valeur)
   return (
     <figure className="m-0 my-6 flex flex-col gap-3" data-exemple={`${composant}:${scene}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-texte pt-3">
@@ -175,13 +227,14 @@ export function Exemple({
       </div>
       <Cadre
         adresse={adresse}
-        requete={requete}
+        chemin={chemin}
         titre={`Exemple : ${titre}`}
         hauteurInitiale={pleinePage ? 560 : 96}
+        {...(largeurDePage ? { largeurDePage } : {})}
       />
       {pleinePage ? (
         <>
-          <a href={`${adresse}${requete}`} className="self-start text-legende underline">
+          <a href={`${adresse}${chemin}`} className="self-start text-legende underline">
             Ouvrir l’exemple en pleine page
           </a>
           <details>

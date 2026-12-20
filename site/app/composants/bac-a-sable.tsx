@@ -3,41 +3,28 @@
 // Composant dans le cadre Produit, des contrôles tirés du Contrat d'API de la Fiche, et le code qui
 // correspond. Le code n'écrit que les props qui s'écartent de leur défaut.
 import { useId, useRef, useState } from 'react'
-import { ENFANTS, type Valeurs } from '../../bacs/bac.ts'
+import { BAC_A_SABLE, ENFANTS, type Valeurs } from '../../bacs/bac.ts'
+import { type BacDuCode, codeDuBac, type ElementDuCode } from '../../lib/code-du-bac.ts'
 import type { Controle } from '../../lib/fiche.ts'
-import { Bascule, Cadre, CodeCopiable, requeteDu, THEMES, type Theme } from './exemple.tsx'
+import { Bascule, Cadre, CodeCopiable, cheminDu, THEMES, type Theme } from './exemple.tsx'
 
 /** Une prop d'élément, telle que la page la connaît : sans l'élément, rendu dans le cadre seul. */
-export interface ElementDuBac {
-  prop: string
+export interface ElementDuBac extends ElementDuCode {
   libelle: string
-  code: string
-  module: string
-  noms: string[]
 }
 
-export interface ProprietesDuBac {
+export interface ProprietesDuBac extends BacDuCode {
   adresse: string
-  /** Le nom de la Fiche, qui nomme le bac dans le cadre. */
+  /** Le slug de la Fiche, qui nomme le bac dans le cadre. */
   composant: string
-  /** Le Composant exporté par le paquet. */
-  nom: string
-  controles: Controle[]
+  /** Le nom de la Fiche (« Bouton »), qui titre le cadre et le code. */
+  titre: string
   elements: ElementDuBac[]
   enfants?: string
-  fixes: Valeurs
   depart: Valeurs
 }
 
 const defautDe = (c: Controle) => (c.sorte === 'case' ? c.defaut : (c.defaut ?? ''))
-
-/** Une valeur dans le code : `"texte"`, `{42}`, ou rien pour un booléen vrai. */
-const enCode = (prop: string, v: string | number | boolean) =>
-  v === true
-    ? prop
-    : typeof v === 'string'
-      ? `${prop}="${v.replace(/"/g, '&quot;')}"`
-      : `${prop}={${String(v)}}`
 
 function valeursDeDepart({ controles, elements, enfants, depart }: ProprietesDuBac): Valeurs {
   return {
@@ -51,33 +38,6 @@ function valeursDeDepart({ controles, elements, enfants, depart }: ProprietesDuB
     ...(enfants !== undefined ? { [ENFANTS]: enfants } : {}),
     ...depart,
   }
-}
-
-/** Le code du Composant réglé : les props qui s'écartent de leur défaut, dans l'ordre du Contrat. */
-export function codeDuBac(bac: ProprietesDuBac, valeurs: Valeurs): string {
-  const props: string[] = []
-  for (const c of bac.controles) {
-    const v = valeurs[c.prop]
-    if (c.prop === ENFANTS) continue
-    if (c.sorte === 'case') {
-      if (v !== c.defaut) props.push(v ? c.prop : `${c.prop}={false}`)
-    } else if (typeof v === 'string' && v !== '' && v !== c.defaut) props.push(enCode(c.prop, v))
-  }
-  for (const [prop, v] of Object.entries(bac.fixes)) props.push(enCode(prop, v))
-  const elements = bac.elements.filter((e) => valeurs[e.prop] === true)
-  for (const e of elements) props.push(`${e.prop}={${e.code}}`)
-  const modules = new Map<string, string[]>([['@katalyx/design/react', [bac.nom]]])
-  for (const e of elements) modules.set(e.module, [...(modules.get(e.module) ?? []), ...e.noms])
-  const imports = [...modules]
-    .map(([module, noms]) => `import { ${[...new Set(noms)].sort().join(', ')} } from '${module}'`)
-    .join('\n')
-  const enfants = valeurs[ENFANTS]
-  const ouverture = `<${bac.nom}${props.map((p) => ` ${p}`).join('')}`
-  const jsx =
-    typeof enfants === 'string' && enfants !== ''
-      ? `${ouverture}>${enfants}</${bac.nom}>`
-      : `${ouverture} />`
-  return `${imports}\n\n${jsx}`
 }
 
 export function BacASable(bac: ProprietesDuBac) {
@@ -100,8 +60,8 @@ export function BacASable(bac: ProprietesDuBac) {
       </div>
       <Cadre
         adresse={bac.adresse}
-        requete={requeteDu(bac.composant, 'bac-a-sable', { theme })}
-        titre={`Bac à sable : ${bac.nom}`}
+        chemin={cheminDu(bac.composant, BAC_A_SABLE, theme)}
+        titre={`Bac à sable : ${bac.titre}`}
         surPret={(envoi) => {
           envoyer.current = envoi
           envoi({ bac: valeurs })
@@ -175,7 +135,7 @@ export function BacASable(bac: ProprietesDuBac) {
           </label>
         )}
       </div>
-      <CodeCopiable code={codeDuBac(bac, valeurs)} libelle={`Code : bac à sable de ${bac.nom}`} />
+      <CodeCopiable code={codeDuBac(bac, valeurs)} libelle={`Code : bac à sable de ${bac.titre}`} />
     </section>
   )
 }

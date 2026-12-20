@@ -2,6 +2,7 @@
 // un texte qui porte du code entre accents graves. Le site code ses éléments Éditoriaux à partir
 // des Fiches, comme katalyx.fr (ADR 0016, 0017).
 import type { ReactNode } from 'react'
+import { CodeCopiable } from './exemple.tsx'
 import { Surtitre } from './habillage.tsx'
 
 /** Le haut d'une page écrite à la main : surtitre facultatif, le seul `h1`, un chapo. */
@@ -48,13 +49,9 @@ export function Rubrique({
   )
 }
 
-/** Une commande ou un extrait de code à copier, tel quel. */
-export function Commande({ code }: { code: string }) {
-  return (
-    <pre className="m-0 overflow-x-auto bg-fond-discret p-4 text-cellule" tabIndex={0}>
-      <code className="font-code">{code}</code>
-    </pre>
-  )
+/** Une commande ou un extrait de code à copier, tel quel, lu entier : ses lignes reviennent à la ligne. */
+export function Commande({ code, libelle }: { code: string; libelle: string }) {
+  return <CodeCopiable code={code} libelle={libelle} retour />
 }
 
 /** Un texte dont les passages entre accents graves sont du code. */

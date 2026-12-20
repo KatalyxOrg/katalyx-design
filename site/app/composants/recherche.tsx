@@ -19,46 +19,69 @@ interface Pagefind {
 const INDEX = '/pagefind/pagefind.js'
 const MAXIMUM = 8
 
+/** Où en est la recherche : rien à chercher, l'index se charge ou cherche, ou c'est fini. */
+type Etat =
+  | { sorte: 'vide' }
+  | { sorte: 'en-cours' }
+  | { sorte: 'finie'; resultats: Resultat[] }
+  | { sorte: 'absente' }
+
+const pages = (n: number) =>
+  n === 0 ? 'Aucune page trouvée.' : `${n} page${n > 1 ? 's' : ''} trouvée${n > 1 ? 's' : ''}.`
+
 export function Recherche() {
   const id = useId()
   const pagefind = useRef<Promise<Pagefind | undefined> | undefined>(undefined)
+  /** Le numéro de la dernière frappe : une recherche plus ancienne qui finit après elle se tait. */
+  const derniere = useRef(0)
   const [requete, setRequete] = useState('')
-  const [resultats, setResultats] = useState<Resultat[]>([])
-  const [absent, setAbsent] = useState(false)
+  const [etat, setEtat] = useState<Etat>({ sorte: 'vide' })
 
   const charger = () => {
     pagefind.current ??= import(/* webpackIgnore: true */ /* turbopackIgnore: true */ INDEX).then(
       (m: Pagefind) => m,
-      () => {
-        setAbsent(true)
-        return undefined
-      },
+      () => undefined,
     )
     return pagefind.current
   }
 
   const chercher = async (texte: string) => {
+    const numero = ++derniere.current
     setRequete(texte)
+    if (texte.trim() === '') {
+      setEtat({ sorte: 'vide' })
+      return
+    }
+    setEtat({ sorte: 'en-cours' })
     const index = await charger()
-    if (!index || texte.trim() === '') {
-      setResultats([])
+    if (!index) {
+      if (numero === derniere.current) setEtat({ sorte: 'absente' })
       return
     }
     const { results } = await index.search(texte)
     const lus = await Promise.all(results.slice(0, MAXIMUM).map((r) => r.data()))
-    setResultats(lus.map((d) => ({ url: d.url, titre: d.meta.title ?? d.url, extrait: d.excerpt })))
+    if (numero !== derniere.current) return
+    setEtat({
+      sorte: 'finie',
+      resultats: lus.map((d) => ({
+        url: d.url,
+        titre: d.meta.title ?? d.url,
+        extrait: d.excerpt,
+      })),
+    })
   }
 
-  const message = absent
-    ? 'La recherche n’existe que sur le site construit.'
-    : requete.trim() === ''
-      ? ''
-      : resultats.length === 0
-        ? 'Aucune page trouvée.'
-        : `${resultats.length} page${resultats.length > 1 ? 's' : ''} trouvée${resultats.length > 1 ? 's' : ''}.`
+  // Le seul message annoncé, quand la recherche est finie ; rien pendant qu'elle cherche.
+  const annonce =
+    etat.sorte === 'finie'
+      ? pages(etat.resultats.length)
+      : etat.sorte === 'absente'
+        ? 'La recherche n’existe que sur le site construit.'
+        : ''
 
   return (
-    <div role="search" className="relative w-full max-w-[18rem]">
+    // Sous 48 rem, le panneau des résultats prend la largeur de l'en-tête, qui le positionne.
+    <div role="search" className="w-full max-w-[18rem] md:relative">
       <label htmlFor={id} className="sr-only">
         Rechercher dans le design system
       </label>
@@ -75,16 +98,14 @@ export function Recherche() {
         }}
         className="w-full border border-texte bg-fond px-3 py-2 text-corps"
       />
-      <p aria-live="polite" className="sr-only">
-        {message}
+      <p role="status" className="sr-only">
+        {annonce}
       </p>
-      {requete.trim() !== '' && (
-        <div className="absolute top-full right-0 z-10 mt-1 w-[min(32rem,90vw)] border border-texte bg-fond p-4">
-          {resultats.length === 0 ? (
-            <p className="m-0 text-texte-secondaire">{message}</p>
-          ) : (
+      {etat.sorte !== 'vide' && (
+        <div className="absolute inset-x-5 top-full z-10 mt-1 border border-texte bg-fond p-4 md:inset-x-auto md:right-0 md:w-[min(32rem,90vw)]">
+          {etat.sorte === 'finie' && etat.resultats.length > 0 ? (
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
-              {resultats.map((r) => (
+              {etat.resultats.map((r) => (
                 <li key={r.url}>
                   <a href={r.url} className="font-grasse underline">
                     {r.titre}
@@ -97,6 +118,11 @@ export function Recherche() {
                 </li>
               ))}
             </ul>
+          ) : (
+            // Ce que le statut annonce déjà ne se répète pas aux lecteurs d'écran.
+            <p className="m-0 text-texte-secondaire" aria-hidden={etat.sorte !== 'en-cours'}>
+              {etat.sorte === 'en-cours' ? 'Recherche en cours…' : annonce}
+            </p>
           )}
         </div>
       )}

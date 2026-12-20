@@ -59,15 +59,20 @@ function Piste({
       >
         Jouer
       </button>
-      <div aria-hidden className="h-4 min-w-0 flex-1 bg-fond-discret">
+      <div aria-hidden className="h-4 min-w-0 flex-1 overflow-hidden bg-fond-discret">
         <div className="relative mr-4 h-full">
+          {/* Le repère glisse par `transform` (`transition-hors-liste`) : sa piste fait la largeur
+              de la course, et la translation de 100 % la parcourt. */}
           <div
-            className="absolute top-0 size-4 bg-texte"
+            data-repere
+            className="absolute inset-0"
             style={{
-              left: arrive ? '100%' : '0%',
-              transition: reduit ? 'none' : `left ${duree}ms ${transition}`,
+              transform: arrive ? 'translateX(100%)' : 'none',
+              transition: reduit ? 'none' : `transform ${duree}ms ${transition}`,
             }}
-          />
+          >
+            <div className="size-4 bg-texte" />
+          </div>
         </div>
       </div>
     </div>

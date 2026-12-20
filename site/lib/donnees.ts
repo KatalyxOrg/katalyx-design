@@ -119,6 +119,12 @@ export function fondationDuJeton(partie: Partie, jeton: string): string | undefi
 /** La hauteur d'un logo du paquet sur sa largeur. */
 export const proportionDuLogo = (nom: NomDeLogo) => hauteurSurLargeur(svgDuLogo(nom).toString())
 
+/**
+ * La part de la hauteur d'un fichier qu'occupe le X : tout le symbole, qui est le X ; dans le
+ * logotype, la ligne des capitales, 144 des 240 unités de son fichier (la ligne de base dessous).
+ */
+export const partDuX = (nom: NomDeLogo) => (nom.startsWith('symbole') ? 1 : 144 / 240)
+
 // --- Les visuels des Fondations (#121) ------------------------------------------------------------
 
 const fondation = (slug: string) => {

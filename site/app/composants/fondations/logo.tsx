@@ -1,7 +1,14 @@
 // Le Logo (récit 33) : les fichiers du paquet posés tels que livrés (`logo-deforme`), chacun sur son
-// fond et à sa largeur minimale, puis la zone de protection autour du symbole. Les largeurs viennent du
+// fond et à sa largeur minimale, entouré de sa zone de protection (`logo-sans-zone`), puis cette zone
+// tracée autour du symbole. Les largeurs viennent du
 // tableau de la Fiche, le rapport de la zone de son texte, la hauteur du X des proportions du fichier.
-import { logo, type NomDeLogo, proportionDuLogo, ZONE_DE_PROTECTION } from '../../../lib/donnees.ts'
+import {
+  logo,
+  type NomDeLogo,
+  partDuX,
+  proportionDuLogo,
+  ZONE_DE_PROTECTION,
+} from '../../../lib/donnees.ts'
 import type { Tableau } from '../../../lib/fiche.ts'
 import { lignesDe, mesure } from '../../../lib/fondations.ts'
 import { enFrancais } from './couleur.tsx'
@@ -22,10 +29,12 @@ export function Logo({ tableau }: { tableau: Tableau }) {
         ? 'dimension.logo-largeur-minimale'
         : 'dimension.symbole-largeur-minimale',
     )
-  // Le symbole est le X : sa hauteur est celle du fichier à sa largeur minimale.
+  // La zone de protection d'un fichier à sa largeur minimale (`logo-sans-zone`) : 1,618 fois sa
+  // hauteur du X, que chaque échantillon garde libre autour de lui, bord de son fond compris.
+  const zoneDe = (nom: NomDeLogo) =>
+    largeurDe(nom) * proportionDuLogo(nom) * partDuX(nom) * ZONE_DE_PROTECTION
   const symbole = largeurDe('symbole-noir')
-  const hauteurDuX = symbole * proportionDuLogo('symbole-noir')
-  const zone = hauteurDuX * ZONE_DE_PROTECTION
+  const zone = zoneDe('symbole-noir')
 
   return (
     <div>
@@ -33,9 +42,10 @@ export function Logo({ tableau }: { tableau: Tableau }) {
         {FONDS.map(({ nom, fond }) => (
           <li key={nom}>
             <div
-              className={`flex h-9 items-center justify-center ${fond === 'aplat' ? 'bg-aplat' : 'border border-trait bg-fond'}`}
+              className={`flex items-center justify-center ${fond === 'aplat' ? 'bg-aplat' : 'border border-trait bg-fond'}`}
+              style={{ padding: zoneDe(nom) }}
             >
-              <img src={logo(nom)} alt="Katalyx" width={largeurDe(nom)} />
+              <img src={logo(nom)} alt="Katalyx" width={largeurDe(nom)} className="block" />
             </div>
             <p className="m-0 mt-2 text-legende">
               <code className="font-code">logos/{nom}.svg</code>{' '}

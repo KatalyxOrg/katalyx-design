@@ -126,7 +126,7 @@ export default function Accueil() {
         <h2 id="demarrer" className="m-0 mb-6 font-titre text-titre-2 font-grasse">
           Bien démarrer
         </h2>
-        <ol className="m-0 grid list-none gap-7 p-0 md:grid-cols-2">
+        <ol className="m-0 grid list-none gap-7 p-0">
           {TACHES.map((t, i) => (
             <li key={t.slug} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
               <span aria-hidden className="font-titre text-titre-2 font-extra-grasse">
@@ -141,7 +141,10 @@ export default function Accueil() {
                     {t.titre}
                   </a>
                 </h3>
-                <Commande code={commandes(t.etapes.map((e) => e.code))} />
+                <Commande
+                  code={commandes(t.etapes.map((e) => e.code))}
+                  libelle={`Les commandes : ${t.titre}`}
+                />
               </div>
             </li>
           ))}
