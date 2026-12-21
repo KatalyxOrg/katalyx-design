@@ -680,10 +680,10 @@ describe('katalyx-doc : le titre d’une diapositive (#89)', () => {
 describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () => {
   const diapo = (modele: string, texte = 'Une idée par diapositive.') =>
     `<section class="k-page" data-k-modele="${modele}"><h2>Un titre court</h2><p>${texte}</p><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
-  const prose = Array.from({ length: 74 }, (_, i) => `mot${i + 1}`).join(' ')
+  const prose = Array.from({ length: 54 }, (_, i) => `mot${i + 1}`).join(' ')
 
   it(
-    'avertit d’une diapositive de plus de 70 mots et de quatre diapositives du même Modèle à la suite, sans refuser le rendu',
+    'avertit d’une diapositive de plus de 50 mots et de quatre diapositives du même Modèle à la suite, sans refuser le rendu',
     async () => {
       const { chemin, sortie, dossier } = documentDEssai({
         format: 'presentation',
@@ -702,7 +702,7 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
         {
           regle: 'diapo-dense',
           message:
-            'la diapositive n° 2 compte 77 mots, 70 au plus conseillés : la couper en deux, ou porter le détail dans un document remis',
+            'la diapositive n° 2 compte 57 mots, 50 au plus conseillés : la couper en deux, ou porter le détail dans un document remis',
           passage: { chemin: 'body > section:nth-of-type(2)' },
         },
         {
@@ -719,7 +719,7 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
       })
       expect(resultat.status).toBe(0)
       expect(resultat.stdout).toContain('2 avertissements, qui ne bloquent pas le rendu :')
-      expect(resultat.stdout).toContain('[diapo-dense] la diapositive n° 2 compte 77 mots')
+      expect(resultat.stdout).toContain('[diapo-dense] la diapositive n° 2 compte 57 mots')
     },
     DELAI,
   )
@@ -727,10 +727,10 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
   it(
     'ne coupe pas un mot balisé en deux pour compter la densité',
     async () => {
-      const soixanteSix = Array.from({ length: 66 }, (_, i) => `mot${i + 1}`).join(' ')
+      const quaranteSix = Array.from({ length: 46 }, (_, i) => `mot${i + 1}`).join(' ')
       const { chemin, sortie } = documentDEssai({
         format: 'presentation',
-        corps: diapo('diapositive-en-aplat', `${soixanteSix} trans<strong>formation</strong>`),
+        corps: diapo('diapositive-en-aplat', `${quaranteSix} trans<strong>formation</strong>`),
       })
       expect((await rendre(chemin, { sortie })).avertissements).toEqual([])
     },
@@ -749,6 +749,128 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
       ).toEqual([])
       const a4 = documentDEssai({ corps: `<p>${prose}</p>` })
       expect((await rendre(a4.chemin, { sortie: a4.sortie })).avertissements).toEqual([])
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les avertissements des diapositives illustrées (#125)', () => {
+  const tableau =
+    '<table class="k-tableau"><thead><tr><th>Terme</th><th>Sens</th></tr></thead><tbody><tr><td>Commit</td><td>Une étape.</td></tr></tbody></table>'
+  const diapo = (contenu = '<p>Une idée.</p>', modele = '') =>
+    `<section class="k-page"${modele ? ` data-k-modele="${modele}"` : ''}><h2>Un titre court</h2>${contenu}</section>`
+
+  it(
+    'tableau-diapo : deux Tableaux en trois diapositives donnent un avertissement, sans refuser le rendu',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: [diapo(tableau), diapo(), diapo(tableau), diapo()].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(true)
+      expect(rendu.avertissements).toEqual([
+        {
+          regle: 'tableau-diapo',
+          message:
+            'les diapositives n° 1 à 3 portent 2 Tableaux, un au plus pour 3 diapositives à la suite conseillé : un lexique se met en Grille ou en liste de définitions, une comparaison en Comparaison',
+          passage: { chemin: 'body > section:nth-of-type(3) > table' },
+        },
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    'tableau-diapo : un Tableau toutes les trois diapositives n’en donne pas ; deux sur la même, si',
+    async () => {
+      const espaces = documentDEssai({
+        format: 'presentation',
+        corps: [diapo(tableau), diapo(), diapo(), diapo(tableau)].join('\n'),
+      })
+      expect((await rendre(espaces.chemin, { sortie: espaces.sortie })).avertissements).toEqual([])
+      const meme = documentDEssai({
+        format: 'presentation',
+        corps: diapo(`${tableau}${tableau}`),
+      })
+      expect(
+        (await rendre(meme.chemin, { sortie: meme.sortie })).avertissements.map((a) => a.message),
+      ).toEqual([
+        'la diapositive n° 1 porte 2 Tableaux, un au plus pour 3 diapositives à la suite conseillé : un lexique se met en Grille ou en liste de définitions, une comparaison en Comparaison',
+      ])
+    },
+    DELAI,
+  )
+
+  it(
+    'rangee-de-pictogrammes : plus d’une illustration du paquet sur une diapositive',
+    async () => {
+      const illustration = '<div data-k-illustration="branches"></div>'
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: [
+          diapo(illustration),
+          diapo(`<div class="k-grille">${illustration}${illustration}${illustration}</div>`),
+        ].join('\n'),
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(true)
+      expect(rendu.avertissements).toEqual([
+        {
+          regle: 'rangee-de-pictogrammes',
+          message:
+            'la diapositive n° 2 porte 3 illustrations, une au plus : trois idées se disent par une seule illustration et des Étapes numérotées',
+          passage: { chemin: 'body > section:nth-of-type(2)' },
+        },
+      ])
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : ce qui est à fond perdu ne déborde pas (#125)', () => {
+  const sortant =
+    '<svg data-k-fond-perdu aria-hidden="true" viewBox="0 0 10 10" style="position: absolute; right: -200px; bottom: -200px; width: 600px; height: 600px"><circle cx="5" cy="5" r="5"/></svg>'
+
+  it(
+    '3. un SVG data-k-fond-perdu qui sort de la page ne bloque pas le rendu',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: `<section class="k-page"><h2>Un titre</h2>${sortant}</section>`,
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(fautesDe(rendu, 3)).toEqual([])
+      expect(rendu.ok).toBe(true)
+    },
+    DELAI,
+  )
+
+  it(
+    '3. un paragraphe qui déborde bloque toujours, même à côté d’un élément à fond perdu',
+    async () => {
+      const long = Array.from(
+        { length: 40 },
+        () => '<p>Une ligne de trop sur cette diapositive.</p>',
+      ).join('')
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: `<section class="k-page" id="trop">${sortant}${long}</section>`,
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(fautesDe(rendu, 3)).toEqual([
+        {
+          regle: 'page-fixe-debordee',
+          message: expect.stringMatching(
+            /^la page fixe n° 1 \(section#trop\) déborde de \d+ px en bas : section#trop > p:nth-of-type\(\d+\) sort de la page, « Une ligne de trop sur cette diapositive\. »$/,
+          ),
+          passage: {
+            chemin: expect.stringMatching(/^section#trop > p:nth-of-type\(\d+\)$/),
+            extrait: 'Une ligne de trop sur cette diapositive.',
+          },
+        },
+      ])
     },
     DELAI,
   )

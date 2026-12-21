@@ -22,8 +22,13 @@ export interface EntreeDeLaPage {
   jalon: string
   /** Le nombre de mots au plus d'un titre de diapositive (vérification 13). */
   motsParTitre: number
-  /** Les seuils des avertissements d'une présentation (#97), qui ne bloquent pas le rendu. */
-  seuils: { motsParDiapositive: number; memeModeleALaSuite: number }
+  /** Les seuils des avertissements d'une présentation (#97, #125), qui ne bloquent pas le rendu. */
+  seuils: {
+    motsParDiapositive: number
+    memeModeleALaSuite: number
+    /** Un Tableau au plus pour ce nombre de diapositives à la suite (`tableau-diapo`). */
+    diapositivesParTableau: number
+  }
 }
 
 export interface SortieDeLaPage {
@@ -149,16 +154,16 @@ export async function verifierLaPage({
     }
   }
 
-  // 3. Page de taille fixe (diapositive, couverture) qui déborde.
+  // 3. Page de taille fixe (diapositive, couverture) qui déborde. Ce qui est à fond perdu par
+  // construction (`data-k-fond-perdu` : le motif, l'image d'un demi-cadre) n'est pas mesuré, ni rien
+  // de ce qu'il contient (#125) ; un texte qui déborde ailleurs dans la page bloque toujours.
+  const FOND_PERDU = '[data-k-fond-perdu]'
   const pages = [...document.querySelectorAll('.k-page')]
   pages.forEach((page, i) => {
     const cadre = page.getBoundingClientRect()
-    const debords: string[] = []
-    if (page.scrollHeight > page.clientHeight + 1)
-      debords.push(`${page.scrollHeight - page.clientHeight} px en bas`)
-    if (page.scrollWidth > page.clientWidth + 1)
-      debords.push(`${page.scrollWidth - page.clientWidth} px à droite`)
+    const exempte = (e: Element) => e.closest(FOND_PERDU) !== null
     const sort = (enfant: Element) => {
+      if (exempte(enfant)) return false
       const r = enfant.getBoundingClientRect()
       if (r.width === 0 && r.height === 0) return false
       return (
@@ -167,6 +172,31 @@ export async function verifierLaPage({
         r.left < cadre.left - 1 ||
         r.top < cadre.top - 1
       )
+    }
+    const debords: string[] = []
+    if (page.querySelector(FOND_PERDU) === null) {
+      if (page.scrollHeight > page.clientHeight + 1)
+        debords.push(`${page.scrollHeight - page.clientHeight} px en bas`)
+      if (page.scrollWidth > page.clientWidth + 1)
+        debords.push(`${page.scrollWidth - page.clientWidth} px à droite`)
+    } else {
+      // Le défilement de la page compte ce qui est à fond perdu : le débord se mesure sans lui, sur
+      // les éléments et sur le texte de la page.
+      const boites = [...page.querySelectorAll('*')]
+        .filter((e) => !exempte(e))
+        .map((e) => e.getBoundingClientRect())
+      const marcheurDeLaPage = document.createTreeWalker(page, NodeFilter.SHOW_TEXT)
+      for (let n = marcheurDeLaPage.nextNode(); n; n = marcheurDeLaPage.nextNode()) {
+        if (n.parentElement && exempte(n.parentElement)) continue
+        const plage = document.createRange()
+        plage.selectNodeContents(n)
+        boites.push(...plage.getClientRects())
+      }
+      const visibles = boites.filter((r) => r.width > 0 || r.height > 0)
+      const bas = Math.round(Math.max(0, ...visibles.map((r) => r.bottom - cadre.bottom)))
+      const droite = Math.round(Math.max(0, ...visibles.map((r) => r.right - cadre.right)))
+      if (bas > 1) debords.push(`${bas} px en bas`)
+      if (droite > 1) debords.push(`${droite} px à droite`)
     }
     // Le bloc à corriger, pas son conteneur : celui-ci ne sort que parce que son contenu en sort.
     let fautif = [...page.querySelectorAll('*')].find(sort)
@@ -490,6 +520,40 @@ export async function verifierLaPage({
           passage: { chemin: chemin(diapositives[debut] ?? null) },
         })
       debut = i + 1
+    })
+
+    // Un Tableau au plus pour trois diapositives à la suite (#125) : un lexique se met en Grille.
+    const CONSEIL_DES_TABLEAUX = `un au plus pour ${seuils.diapositivesParTableau} diapositives à la suite conseillé : un lexique se met en Grille ou en liste de définitions, une comparaison en Comparaison`
+    const tableaux = diapositives.map((d) => [...d.querySelectorAll('table.k-tableau')])
+    let precedente = -1
+    tableaux.forEach((siens, j) => {
+      if (siens.length === 0) return
+      if (siens.length > 1)
+        avertissements.push({
+          regle: 'tableau-diapo',
+          message: `la diapositive n° ${j + 1} porte ${siens.length} Tableaux, ${CONSEIL_DES_TABLEAUX}`,
+          passage: { chemin: chemin(siens[1] ?? null) },
+        })
+      else if (precedente >= 0 && j - precedente < seuils.diapositivesParTableau) {
+        const nombre = tableaux.slice(precedente, j + 1).reduce((n, t) => n + t.length, 0)
+        avertissements.push({
+          regle: 'tableau-diapo',
+          message: `les diapositives n° ${precedente + 1} à ${j + 1} portent ${nombre} Tableaux, ${CONSEIL_DES_TABLEAUX}`,
+          passage: { chemin: chemin(siens[0] ?? null) },
+        })
+      }
+      precedente = j
+    })
+
+    // Une illustration du paquet au plus par diapositive (#125) : pas de rangée de pictogrammes.
+    diapositives.forEach((diapositive, i) => {
+      const illustrations = diapositive.querySelectorAll('[data-k-illustration]').length
+      if (illustrations > 1)
+        avertissements.push({
+          regle: 'rangee-de-pictogrammes',
+          message: `la diapositive n° ${i + 1} porte ${illustrations} illustrations, une au plus : trois idées se disent par une seule illustration et des Étapes numérotées`,
+          passage: { chemin: chemin(diapositive) },
+        })
     })
   }
 

@@ -62,8 +62,12 @@ const DOCUMENT = `${ORIGINE}/document.html`
 const DELAI_MS = 60_000
 /** Le plafond de mots d'un titre de diapositive (vérification 13, #89). */
 const MOTS_PAR_TITRE_DE_DIAPOSITIVE = 12
-/** Les seuils des avertissements d'une présentation (#97). */
-const SEUILS_DES_AVERTISSEMENTS = { motsParDiapositive: 70, memeModeleALaSuite: 3 }
+/** Les seuils des avertissements d'une présentation (#97, #125). */
+const SEUILS_DES_AVERTISSEMENTS = {
+  motsParDiapositive: 50,
+  memeModeleALaSuite: 3,
+  diapositivesParTableau: 3,
+}
 
 export interface Options {
   /** Le dossier du livrable ; par défaut `livrable/`, à côté de la source. */

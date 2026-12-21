@@ -81,7 +81,7 @@ Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <
 
 Les treize vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux, titres de diapositive de douze mots au plus. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
 
-Une présentation reçoit aussi deux **avertissements**, qui ne bloquent pas le rendu : une diapositive de plus de 70 mots (`diapo-dense`), plus de trois diapositives du même Modèle à la suite (`diapo-monotone`). Les lire, et couper ou alterner avant de livrer.
+Une présentation reçoit aussi quatre **avertissements**, qui ne bloquent pas le rendu : une diapositive de plus de 50 mots (`diapo-dense`), plus de trois diapositives du même Modèle à la suite (`diapo-monotone`), plus d'un Tableau dans trois diapositives à la suite (`tableau-diapo`), plus d'une illustration sur une diapositive (`rangee-de-pictogrammes`). Les lire, et couper ou alterner avant de livrer.
 
 Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, aucun texte de l'exemple ne reste, aucun bloc n'est coupé en deux. Terminer par les chemins du HTML et du PDF, la Forme choisie et le nombre de pages.
 
@@ -188,7 +188,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 |---|---|---|---|---|
 | `police-non-chargee` | Floor | katalyx-doc | Toute police déclarée est chargée depuis le document lui-même ; aucune n'est remplacée en silence par Chrome. | ADR 0010 (vérification 1) |
 | `glyphe-absent` | Floor | katalyx-doc | Tout caractère du texte existe dans la pile Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono : aucun ne tombe dans une police système. | ADR 0010 (vérification 2) |
-| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. | ADR 0010 (vérification 3) |
+| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. Ce qui est à fond perdu par construction, marqué `data-k-fond-perdu` (le motif, l'image d'un demi-cadre), n'est pas mesuré, ni rien de ce qu'il contient ; un texte qui déborde ailleurs dans la page bloque toujours. | ADR 0010 (vérification 3), ADR 0019 |
 | `image-cassee` | Floor | katalyx-doc | Toute image du document se charge. | ADR 0010 (vérification 4) |
 | `document-non-autonome` | Floor | katalyx-doc | Le document ne fait aucune requête réseau : polices, images et scripts sont dans le fichier. | ADR 0006, 0010 (vérification 5) |
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |

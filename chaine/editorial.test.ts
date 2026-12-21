@@ -24,7 +24,7 @@ describe('editorial.css : les rôles des Composants Éditoriaux', () => {
     // Une ligne par rendu : texte courant, légende, cellule, chapo, h3, h2, h1, chiffre clé.
     const attendu = {
       a4: [13, 10, 11, 15, 15, 28, 44, 32],
-      diapo: [16, 16, 16, 20, 24, 44, 56, 44],
+      diapo: [24, 20, 20, 28, 24, 44, 56, 44],
       ecran: [16, 13, 15, 20, 20, 28, 44, 32],
     }
     const roles = [
