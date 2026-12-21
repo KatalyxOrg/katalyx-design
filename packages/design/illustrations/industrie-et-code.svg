@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 186H186"/>
+  <path d="M20 186V100L60 72V100L100 72V100L140 72V100H180V186"/>
+  <path d="M150 100V44H168V100"/>
+  <path d="M62 128l-18 16 18 16M118 128l18 16-18 16M98 122l-16 44"/>
+  <circle class="accent" cx="159" cy="24" r="9"/>
+</svg>

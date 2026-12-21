@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 88H96V184H16Z"/>
+  <path d="M16 120H96M16 152H96"/>
+  <path d="M16 88L34 70H114L96 88M114 70V166L96 184M96 120L114 102M96 152L114 134"/>
+  <path d="M130 60H166V156H130Z"/>
+  <path d="M130 92H166M130 124H166"/>
+  <path d="M130 60L148 42H184L166 60M184 42V138L166 156M166 92L184 74M166 124L184 106"/>
+  <rect class="accent" x="146" y="16" width="18" height="18"/>
+</svg>

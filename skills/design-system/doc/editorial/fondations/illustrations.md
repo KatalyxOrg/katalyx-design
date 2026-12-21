@@ -59,7 +59,19 @@ Chaque fichier de `assets/illustrations/` suit ce contrat, que `pnpm design:toke
 
 | Nom | Ce qu'elle dit |
 |---|---|
-| `branches` | deux lignes de travail qui se séparent puis se rejoignent : les branches et le merge de Git (provisoire, en attendant son dessin final) |
+| `conversation-saturee` | une conversation trop longue, où l'agent perd le fil : la première consigne déborde du contexte |
+| `besoin-flou` | un besoin jamais écrit, précisé à coups de corrections : un chemin qui tourne autour du but |
+| `sans-filet` | ni versions ni tests, la casse se voit trop tard : un bloc tombe d'un fil, sans filet |
+| `branches` | une branche part de la version principale et y revient : les branches et le merge de Git |
+| `trois-conversations` | trois conversations séparées, chacune son rôle : cadrer, livrer, corriger |
+| `tests` | les tests comme boussole : une liste de vérifications, la suivante à cocher |
+| `glossaire` | un vocabulaire partagé, écrit dans le projet : un livre de termes, un terme repéré |
+| `chef-de-produit` | vous décidez, l'agent exécute : un chemin parcouru pas à pas jusqu'au drapeau |
+| `tranche-verticale` | chaque ticket livre un morceau utilisable de bout en bout : une tranche qui traverse toutes les couches |
+| `industrie-et-code` | des industriels et des développeurs : une usine dont la façade porte le chevron du code |
+| `taches-automatisees` | l'IA prend ce qui ne demande pas un humain : un tapis qui emporte relances, comptes rendus et recherches |
+| `autonomie` | ensuite, vous poursuivez seuls : des marches gravies, une flèche qui part plus loin |
+| `engagements` | des engagements tenus à chaque projet : un document scellé |
 
 Un nom inconnu refuse le rendu : `katalyx-doc` donne alors la liste des noms du paquet.
 

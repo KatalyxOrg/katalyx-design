@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M118 14H44a12 12 0 0 0-12 12V174a12 12 0 0 0 12 12H112"/>
+  <path d="M118 14l32 32V112"/>
+  <path d="M118 14V46h32"/>
+  <circle class="plein" cx="54" cy="70" r="5"/>
+  <path d="M70 70h50"/>
+  <circle class="plein" cx="54" cy="98" r="5"/>
+  <path d="M70 98h38"/>
+  <circle class="plein" cx="54" cy="126" r="5"/>
+  <path d="M70 126h50"/>
+  <circle cx="150" cy="148" r="26"/>
+  <circle class="accent" cx="150" cy="148" r="15"/>
+  <path d="M134 168l-8 18M166 168l8 18"/>
+</svg>
