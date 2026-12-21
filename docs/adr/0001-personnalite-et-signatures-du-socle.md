@@ -1,6 +1,6 @@
 # Personnalité et Signatures du Socle
 
-Katalyx n'a aujourd'hui qu'un point commun visible, l'orange, et quatre identités qui ne se reconnaissent pas entre elles. Le Socle fixe donc **une seule personnalité pour les deux Déclinaisons**, avec trois adjectifs : **concret, net, proche**. Il fixe aussi cinq **Signatures** : le logo et ses règles, l'orange comme signal, le noir en aplats entiers, une seule famille de polices pour tous les Supports (voir l'amendement plus bas), et la liste des tics interdits.
+Katalyx n'a aujourd'hui qu'un point commun visible, l'orange, et quatre identités qui ne se reconnaissent pas entre elles. Le Socle fixe donc **une seule personnalité pour les deux Déclinaisons**, avec trois adjectifs : **concret, net, proche**. Il fixe aussi cinq **Signatures** (six depuis l'amendement de l'ADR 0019) : le logo et ses règles, l'orange comme signal, le noir en aplats entiers, une seule famille de polices pour tous les Supports (voir l'amendement plus bas), et la liste des tics interdits.
 
 L'ensemble des Signatures doit faire reconnaître Katalyx **sans l'orange**, y compris sur un document imprimé en noir et blanc. Changer une Signature demande un nouvel ADR, ou un amendement de celui-ci. Une Déclinaison n'a pas de Signature propre. Les valeurs (quelle police, quelle nuance d'orange) ne sont pas fixées ici.
 
@@ -43,3 +43,9 @@ Décidé au ticket [Direction visuelle Produit](https://github.com/KatalyxOrg/ka
 Les e-mails utilisent la pile de polices du système. Gmail et Outlook ignorent les polices web. C'est une exception nommée à la Signature « un seul couple typographique », qui ne vaut que pour les e-mails. Le logo, l'orange du bouton et la sobriété du gabarit y portent la reconnaissance.
 
 Décidé au ticket [Questions transverses du Socle : icônes, Rédaction, e-mails, accessibilité](https://github.com/KatalyxOrg/katalyx-design/issues/22) (ADR 0012).
+
+## Amendement : une sixième Signature, le motif du symbole
+
+Le motif du symbole devient la sixième Signature : les diagonales du X, à la pente du symbole, avec au plus un disque orange, reprises de la charte. Comme le logo, il appartient au Socle et non à une Déclinaison. La Fiche du Motif fixe où il paraît : aujourd'hui, seulement dans les présentations, sur l'ouverture, l'intercalaire, la phrase-clé et la dernière page. Ses valeurs (épaisseurs, opacités, taille du disque) ne sont pas fixées ici.
+
+Décidé à la spec [Des diapositives qui portent des images](https://github.com/KatalyxOrg/katalyx-design/issues/124) (ADR 0019).
