@@ -420,6 +420,34 @@ describe('katalyx-doc : le Schéma (#90)', () => {
   )
 
   it(
+    'axe : un repère à 100 % ne réduit pas la page du PDF (bande blanche à droite)',
+    async () => {
+      const { chemin, sortie } = documentDEssai(
+        `<section class="k-page diapo"><figure class="k-schema k-schema--axe">
+  <p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p>
+  <ol class="k-schema__reperes">
+    <li class="k-schema__repere" style="--k-position: 0%">Former<br>Do it yourself</li>
+    <li class="k-schema__repere" style="--k-position: 100%">Faire pour vous<br>Done for you</li>
+  </ol>
+</figure></section>`,
+        {
+          format: 'presentation',
+          tete: '<style>.diapo { padding: 0 var(--k-marge-page); background: var(--k-aplat); color: var(--k-sur-aplat); }</style>',
+        },
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.erreur).toBeUndefined()
+      // La page rastérisée en niveaux de gris (PGM) : l'aplat plein cadre doit toucher le bord droit.
+      const pgm = execFileSync('pdftoppm', ['-r', '20', '-gray', '-f', '1', '-l', '1', rendu.pdf ?? ''])
+      const [, largeur, hauteur] = /^P5\s+(\d+)\s+(\d+)\s+255\s/.exec(pgm.toString('latin1')) ?? []
+      const entete = pgm.length - Number(largeur) * Number(hauteur)
+      const pixel = (x: number, y: number) => pgm[entete + y * Number(largeur) + x]
+      expect(pixel(Number(largeur) - 2, Math.floor(Number(hauteur) / 2))).toBeLessThan(80)
+    },
+    DELAI,
+  )
+
+  it(
     'axe : un repère se pose à sa position, son libellé reste dans l’axe',
     async () => {
       const page = await ouvrir(
@@ -444,9 +472,10 @@ describe('katalyx-doc : le Schéma (#90)', () => {
       expect(fin.x + fin.width).toBeCloseTo(axe.x + axe.width, 0)
       // Un libellé tient sur une ligne : il n'est pas serré contre le bout de l'axe.
       expect(fin.height).toBeLessThan(debut.height * 1.5)
+      // Le carré du repère qui compte est orange (une image de fond du repère, voir k-schema.css).
       expect(
-        await page.$eval('#milieu', (e) => getComputedStyle(e, '::before').backgroundColor),
-      ).toBe('rgb(232, 84, 49)')
+        await page.$eval('#milieu', (e) => getComputedStyle(e).backgroundImage),
+      ).toContain('rgb(232, 84, 49)')
       await page.close()
     },
     DELAI,
