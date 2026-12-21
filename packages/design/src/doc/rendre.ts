@@ -283,7 +283,7 @@ export async function rendreEnMemoire(
 
     // Les illustrations et le Motif sont réservés aux présentations (ADR 0019).
     if (format !== 'presentation') {
-      const marqueur = /\bdata-k-(illustration|motif)\b/.exec(texte)?.[1]
+      const marqueur = /<[a-z][^>]*\sdata-k-(illustration|motif)\b/i.exec(texte)?.[1]
       if (marqueur)
         return echec(
           `data-k-${marqueur} dans un document ${format} : les illustrations et le Motif sont réservés aux présentations (data-k-format="presentation", ADR 0019)`,
