@@ -46,7 +46,13 @@ export function verifierIllustration(fichier: string, svg: string): string[] {
     const classes = /\bclass="([^"]*)"/.exec(attributs)?.[1]?.split(/\s+/).filter(Boolean) ?? []
     for (const classe of classes.filter((c) => !CLASSES.includes(c)))
       fautes.push(`classe « ${classe} » : seules accent et plein sont permises : ${balise}`)
-    if (classes.includes('accent')) accents++
+    if (classes.includes('accent')) {
+      accents++
+      if (nom !== 'circle' && nom !== 'rect')
+        fautes.push(
+          `l'accent est un disque ou un carré (<circle> ou <rect>), pas un <${nom}> : ${balise}`,
+        )
+    }
   }
   if (accents !== 1) fautes.push(`un seul élément accent attendu, ${accents} trouvé`)
   return fautes

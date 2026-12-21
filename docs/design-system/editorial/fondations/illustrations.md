@@ -10,7 +10,7 @@ resume: La bibliothèque fermée d'illustrations des présentations, sa grammair
 
 Les Illustrations fixent la **bibliothèque fermée** de dessins que les présentations peuvent porter ([ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md)). Ce sont des SVG versionnés dans le paquet, comme les logos (`@katalyx/design/illustrations/<nom>.svg`). Un document les pose par leur nom, `data-k-illustration="<nom>"`, et `katalyx-doc` les injecte en ligne : le Composant [Illustration](../composants/illustration.md) en donne le balisage et la couleur.
 
-- **Présentations seulement.** Une illustration ne paraît que sur une diapositive. Elle est interdite sur katalyx.fr, dans Produit, dans les e-mails et dans les documents A4 ; un nouveau Support ne s'y ajoute que par une décision écrite.
+- **Présentations seulement.** Une illustration ne paraît que sur une diapositive. Elle est interdite sur katalyx.fr, dans Produit, dans les e-mails et dans les documents A4 ; un nouveau Support ne s'y ajoute que par une décision écrite. `katalyx-doc` refuse de rendre un document qui n'est pas une présentation et pose une illustration.
 - **Une bibliothèque fermée.** Un document ne dessine jamais son propre SVG : une illustration s'ajoute au paquet par PR, quand un Support en a besoin, dans la grammaire ci-dessous. Celle qu'une seule présentation demande y entre aussi, puisqu'elle ne peut pas vivre ailleurs.
 - **C'est la porte 80 de Hallmark (« l'illustration dessinée »), assumée** comme une décision d'identité, et bornée par les règles de cette Fiche. La porte 3 (le kit de cartes) reste fermée : jamais de rangée de pictogrammes.
 

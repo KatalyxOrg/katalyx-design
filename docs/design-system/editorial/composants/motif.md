@@ -14,7 +14,7 @@ lies: [Aplat, Couverture, Phrase-clé]
 
 Porter l'identité de Katalyx sur les diapositives qui ouvrent, découpent et ferment une présentation, sans photo ni illustration : les diagonales du X du symbole, à sa pente, et un disque orange, repris de la page 2 de la charte. Le Motif est la **sixième Signature du Socle** ([ADR 0001](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0001-personnalite-et-signatures-du-socle.md) amendé par l'[ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md)) : comme le logo, il appartient au Socle, et cette Fiche fixe où il paraît.
 
-- **Présentations seulement**, et sur quatre diapositives : l'ouverture, l'intercalaire, la phrase-clé ([Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md)) et la [Dernière page](../modeles/derniere-page.md). Nulle part ailleurs (`motif-hors-place`).
+- **Présentations seulement**, et sur quatre diapositives : l'ouverture, l'intercalaire, la phrase-clé ([Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md)) et la [Dernière page](../modeles/derniere-page.md). Nulle part ailleurs (`motif-hors-place`). `katalyx-doc` refuse un Motif dans un document qui n'est pas une présentation.
 - Une diapositive de contenu (Puces, Tableau, Étapes) n'en porte pas : le Motif y deviendrait un décor.
 - Une diapositive porte un Motif au plus, et pas en même temps qu'une [Illustration](illustration.md) ou une photo : une seule image par diapositive.
 

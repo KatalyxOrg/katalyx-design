@@ -848,6 +848,26 @@ describe('katalyx-doc : ce qui est à fond perdu ne déborde pas (#125)', () => 
   )
 
   it(
+    '3. un texte dans un élément data-k-fond-perdu bloque : le marqueur n’abrite que des formes',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps:
+          '<section class="k-page"><h2>Un titre</h2><div data-k-fond-perdu id="abri">Un texte à l’abri</div></section>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(fautesDe(rendu, 3)).toEqual([
+        expect.objectContaining({
+          regle: 'page-fixe-debordee',
+          message: expect.stringMatching(/data-k-fond-perdu porte du texte/),
+        }),
+      ])
+    },
+    DELAI,
+  )
+
+  it(
     '3. un paragraphe qui déborde bloque toujours, même à côté d’un élément à fond perdu',
     async () => {
       const long = Array.from(
@@ -1146,4 +1166,21 @@ describe('katalyx-doc : la commande', () => {
     },
     DELAI,
   )
+})
+
+describe('katalyx-doc : les illustrations et le motif, en présentation seulement (ADR 0019)', () => {
+  for (const marqueur of ['data-k-illustration="branches"', 'data-k-motif']) {
+    it(
+      `un ${marqueur.split('=')[0]} dans un document A4 refuse le rendu`,
+      async () => {
+        const { chemin, sortie } = documentDEssai({
+          corps: `<p>Un texte.</p><div ${marqueur}></div>`,
+        })
+        const rendu = await rendre(chemin, { sortie })
+        expect(rendu.ok).toBe(false)
+        expect(rendu.erreur).toMatch(/réservés? aux présentations/)
+      },
+      DELAI,
+    )
+  }
 })

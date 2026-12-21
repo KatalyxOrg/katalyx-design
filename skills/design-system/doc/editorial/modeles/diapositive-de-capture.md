@@ -1,6 +1,6 @@
 ---
 nom: Diapositive de capture
-statut: Prête
+statut: Spécifiée
 resume: Une diapositive qui montre la capture du vrai outil sur environ 60 % de sa largeur, et ses repères en Puces à côté.
 rendus: [diapo]
 orange: —

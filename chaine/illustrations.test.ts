@@ -66,6 +66,12 @@ describe('le contrat de format des illustrations', () => {
       juste().replace('stroke-width="4"', 'stroke-width="2"'),
       'la racine',
     ],
+    [
+      'un accent qui n’est ni un disque ni un carré',
+      'a.svg',
+      juste('<path d="M10 10h180"/><path class="accent" d="M1 1l9 9"/>'),
+      'un disque ou un carré',
+    ],
     ['un texte', 'a.svg', juste('<text>Git</text><circle class="accent" r="4"/>'), '<text>'],
     [
       'un dégradé',

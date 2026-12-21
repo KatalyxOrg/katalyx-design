@@ -174,6 +174,12 @@ export async function verifierLaPage({
       )
     }
     const debords: string[] = []
+    // Le marqueur n'abrite que des formes : un texte posé dessous échapperait à la mesure.
+    for (const abri of page.querySelectorAll(FOND_PERDU))
+      if ((abri.textContent ?? '').trim() !== '')
+        debords.push(
+          `un élément data-k-fond-perdu porte du texte (« ${(abri.textContent ?? '').trim().slice(0, 40)} ») : le marqueur n'abrite que des formes`,
+        )
     if (page.querySelector(FOND_PERDU) === null) {
       if (page.scrollHeight > page.clientHeight + 1)
         debords.push(`${page.scrollHeight - page.clientHeight} px en bas`)
