@@ -26,7 +26,7 @@ Pour chaque écran que l'on manipule en séance : une page GitHub, un réglage d
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Le titre en haut, comme la [Diapositive pleine largeur](diapositive-pleine-largeur.md) ; dessous, deux colonnes centrées en hauteur : la capture sur **60 % de la largeur**, les Puces dans le reste, séparées par `espace-8`. Cette grille s'écrit dans le document, avec des rôles (`diapo-capture`).
-- La capture garde ses proportions ; une capture trop haute se recadre sur la partie utile avant d'entrer dans le document, jamais en CSS.
+- La capture remplit sa colonne (`width: 100%` sur son image, dans la disposition), même plus étroite que la colonne : la Figure seule la laisserait à sa largeur naturelle. Elle garde ses proportions ; une capture trop haute se recadre sur la partie utile avant d'entrer dans le document, jamais en CSS.
 
 ## Impression
 
