@@ -1,7 +1,7 @@
 ---
 name: design-system
 description: "Applique le design system Katalyx à toute tâche qui touche l'identité d'un Support (écran d'un SaaS, page de katalyx.fr, document, e-mail, texte d'interface, couleur, police, icône, logo) : quoi charger selon le Support, le Floor qui bloque, la commande design:check et le relecteur. À charger avant d'écrire ou de modifier un écran, un Composant, un document, un texte d'interface, un jeton, une icône ou une animation."
-version: 1.6.1
+version: 2.0.0
 ---
 
 <!--
