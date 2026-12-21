@@ -438,7 +438,16 @@ describe('katalyx-doc : le Schéma (#90)', () => {
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.erreur).toBeUndefined()
       // La page rastérisée en niveaux de gris (PGM) : l'aplat plein cadre doit toucher le bord droit.
-      const pgm = execFileSync('pdftoppm', ['-r', '20', '-gray', '-f', '1', '-l', '1', rendu.pdf ?? ''])
+      const pgm = execFileSync('pdftoppm', [
+        '-r',
+        '20',
+        '-gray',
+        '-f',
+        '1',
+        '-l',
+        '1',
+        rendu.pdf ?? '',
+      ])
       const [, largeur, hauteur] = /^P5\s+(\d+)\s+(\d+)\s+255\s/.exec(pgm.toString('latin1')) ?? []
       const entete = pgm.length - Number(largeur) * Number(hauteur)
       const pixel = (x: number, y: number) => pgm[entete + y * Number(largeur) + x]
@@ -473,9 +482,9 @@ describe('katalyx-doc : le Schéma (#90)', () => {
       // Un libellé tient sur une ligne : il n'est pas serré contre le bout de l'axe.
       expect(fin.height).toBeLessThan(debut.height * 1.5)
       // Le carré du repère qui compte est orange (une image de fond du repère, voir k-schema.css).
-      expect(
-        await page.$eval('#milieu', (e) => getComputedStyle(e).backgroundImage),
-      ).toContain('rgb(232, 84, 49)')
+      expect(await page.$eval('#milieu', (e) => getComputedStyle(e).backgroundImage)).toContain(
+        'rgb(232, 84, 49)',
+      )
       await page.close()
     },
     DELAI,
