@@ -331,8 +331,8 @@
   },
   "taille-texte-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-6}",
-    "$description": "La taille du texte courant sur la diapositive.",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "La taille du texte courant sur la diapositive : 24 px, pour remplir la diapositive et se lire du fond de la salle (ADR 0019).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le texte courant, en diapositive",
@@ -364,8 +364,8 @@
   },
   "taille-legende-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-6}",
-    "$description": "La taille du texte secondaire et la légende sur la diapositive : le plancher de 16 px d’un texte projeté (#89).",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du texte secondaire et la légende sur la diapositive : 20 px (ADR 0019).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le texte secondaire et la légende, en diapositive",
@@ -397,8 +397,8 @@
   },
   "taille-cellule-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-6}",
-    "$description": "La taille de la cellule de Tableau sur la diapositive : le plancher de 16 px d’un texte projeté (#89).",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille de la cellule de Tableau sur la diapositive : 20 px (ADR 0019).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "la cellule de Tableau, en diapositive",
@@ -430,8 +430,8 @@
   },
   "taille-chapo-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-7}",
-    "$description": "La taille du chapo sur la diapositive.",
+    "$value": "{dimension.taille-texte-9}",
+    "$description": "La taille du chapo sur la diapositive : 28 px (ADR 0019).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le chapo, en diapositive",

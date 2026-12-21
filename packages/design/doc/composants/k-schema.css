@@ -207,8 +207,14 @@
 /*
  * Un repère, à `--k-position` (de 0 % à 100 %) le long de l'axe. Son libellé glisse d'autant de sa
  * propre largeur : aligné à gauche au début, centré au milieu, à droite à la fin.
+ *
+ * Son carré est une image de fond, posée dans un rembourrage qui remonte jusqu'à l'axe, et non un
+ * pseudo-élément en position absolue : dans un repère transformé, ce pseudo-élément faisait déborder
+ * la mise en page d'impression, et Chrome réduisait chaque page du PDF d'autant (une bande blanche à
+ * droite de chaque diapositive). Le carré glisse avec le libellé : au bord de l'axe aux deux bouts.
  */
 .k-schema__repere {
+  --k-schema-carre: var(--k-aplat);
   position: relative;
   grid-area: 1 / 1;
   justify-self: start;
@@ -217,26 +223,18 @@
   margin-left: var(--k-position, 50%);
   transform: translateX(calc(var(--k-position, 50%) * -1));
   text-align: center;
+  margin-top: -1.75em;
+  padding-top: 1.75em;
+  background: linear-gradient(var(--k-schema-carre), var(--k-schema-carre)) no-repeat;
+  background-size: 1em 1em;
+  background-position: var(--k-position, 50%) calc(var(--k-epaisseur-indicateur) / -2);
+  print-color-adjust: exact;
 }
 
-.k-schema__repere::before {
-  content: "";
-  position: absolute;
-  top: calc(-1.25em - 0.5em - var(--k-epaisseur-indicateur) / 2);
-  left: var(--k-position, 50%);
-  width: 1em;
-  height: 1em;
-  margin-left: -0.5em;
-  background: var(--k-aplat);
-}
-
+/* Le repère qui compte, le seul en orange et en grasse : le repère de l'axe, jamais un fond. */
 .k-schema__repere--accent {
+  --k-schema-carre: var(--k-accent);
   font-weight: var(--k-graisse-grasse);
-}
-
-/* Le repère qui compte, le seul en orange : le repère de l'axe, jamais un fond. */
-.k-schema__repere--accent::before {
-  background: var(--k-accent);
 }
 
 @media screen and (max-width: 40rem) {

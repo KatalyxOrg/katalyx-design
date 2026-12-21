@@ -1,0 +1,95 @@
+<!-- fragment fond : La Diapositive intercalaire sur le fond, le Motif à droite -->
+<style>
+.diapo-intercalaire {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 50%;
+  align-content: end;
+  align-items: end;
+  column-gap: var(--k-espace-6);
+  padding: var(--k-espace-9) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-6));
+}
+.diapo-intercalaire__numero {
+  margin: 0;
+  font-family: var(--k-police-titre);
+  font-size: 260px;
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 0.78;
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}
+.diapo-intercalaire__numero::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-left: var(--k-espace-2);
+  background: var(--k-accent);
+}
+.diapo-intercalaire__titre h2 {
+  margin-bottom: 0;
+}
+.k-page:has(> [data-k-motif]) > .k-pied--diapo {
+  right: auto;
+  left: var(--k-marge-page);
+}
+</style>
+<section class="k-page diapo-intercalaire" data-k-modele="diapositive-intercalaire">
+  <div data-k-motif></div>
+  <p class="diapo-intercalaire__numero" aria-hidden="true">1</p>
+  <div class="diapo-intercalaire__titre">
+    <p class="k-surtitre">Partie 1</p>
+    <h2>L'IA sans jargon, et ses outils</h2>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>
+
+<!-- fragment aplat : Sa variante sur l'aplat d'encre plein cadre -->
+<style>
+.diapo-intercalaire--aplat {
+  display: block;
+  padding: 0;
+}
+.diapo-intercalaire--aplat > .k-aplat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 50%;
+  align-content: end;
+  align-items: end;
+  column-gap: var(--k-espace-6);
+  height: 100%;
+  margin: 0;
+  padding: var(--k-espace-9) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-6));
+}
+.diapo-intercalaire__numero {
+  margin: 0;
+  font-family: var(--k-police-titre);
+  font-size: 260px;
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 0.78;
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}
+.diapo-intercalaire__numero::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-left: var(--k-espace-2);
+  background: var(--k-accent);
+}
+.diapo-intercalaire__titre h2 {
+  margin-bottom: 0;
+}
+.k-aplat:has(> [data-k-motif]) > .k-pied--diapo {
+  right: auto;
+  left: var(--k-marge-page);
+}
+</style>
+<section class="k-page diapo-intercalaire--aplat" data-k-modele="diapositive-intercalaire">
+  <div class="k-aplat">
+    <div data-k-motif></div>
+    <p class="diapo-intercalaire__numero" aria-hidden="true">2</p>
+    <div class="diapo-intercalaire__titre">
+      <p class="k-surtitre">Partie 2</p>
+      <h2>Les bases pour bien parler à l'IA</h2>
+    </div>
+    <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
+  </div>
+</section>

@@ -25,7 +25,7 @@ Elle revient dans les présentations : séances de formation et présentation co
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux rangées : le titre en haut, le contenu dessous, centré dans la hauteur qui reste ; une marge intérieure de `espace-9` en haut et de `marge-page` sur les côtés. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.
-- Les tailles sont celles du rendu diapositive : titre de niveau 2 à 44 px, rien sous 16 px.
+- Les tailles sont celles du rendu diapositive : titre de niveau 2 à 44 px, texte courant à 24 px, rien sous 20 px.
 - **Écran** : les diapositives s'empilent, à leur taille.
 
 ## Impression

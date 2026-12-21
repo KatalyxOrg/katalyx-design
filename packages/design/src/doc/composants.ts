@@ -1,7 +1,7 @@
 // Les Composants Éditoriaux livrés par le paquet (ADR 0016) : leur feuille (`doc/document.css`,
 // puis un fichier par Composant dans `doc/composants/`, dans l'ordre des noms), leur JavaScript
 // d'interactivité (`doc/interactivite.js`) et les logos qu'un document pose par un marqueur.
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 export interface Composants {
@@ -58,4 +58,141 @@ export function poserLesLogos(
     return sansSource.replace(/^<img\b/i, `<img src="${source}"`)
   })
   return { html: pose, inconnus }
+}
+
+/**
+ * Les illustrations des présentations (#126, ADR 0019), par nom : le SVG de
+ * `illustrations/<nom>.svg`, que la chaîne a copié de `assets/illustrations/` après en avoir
+ * contrôlé le contrat de format. Un paquet sans illustrations n'en a aucune.
+ */
+export function lireLesIllustrations(paquet: string): Map<string, string> {
+  const dossier = join(paquet, 'illustrations')
+  if (!existsSync(dossier)) return new Map()
+  return new Map(
+    readdirSync(dossier)
+      .filter((f) => f.endsWith('.svg'))
+      .sort()
+      .map((f) => [f.replace(/\.svg$/, ''), readFileSync(join(dossier, f), 'utf8').trim()]),
+  )
+}
+
+/** La valeur d'un attribut d'une balise, s'il y est. */
+function attribut(attributs: string, nom: string): string | undefined {
+  const m = new RegExp(`(?:^|\\s)${nom}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(
+    attributs,
+  )
+  return m ? (m[1] ?? m[2] ?? m[3] ?? '') : undefined
+}
+
+const guillemets = (valeur: string) => valeur.replaceAll('"', '&quot;')
+
+/** Les classes de l'élément source, après celles du Composant, sans doublon. */
+const classesAvec = (propres: string[], attributs: string) =>
+  [...propres, ...(attribut(attributs, 'class') ?? '').split(/\s+/)]
+    .filter((c, i, toutes) => c !== '' && toutes.indexOf(c) === i)
+    .join(' ')
+
+/**
+ * Remplace chaque élément qui porte l'attribut `marqueur` par ce que `fabriquer` donne de sa valeur
+ * et de ses attributs. Seul un élément vide se remplace, ou le `<svg>` d'un rendu précédent : rendre
+ * deux fois donne le même HTML. Une valeur dont `fabriquer` ne fait rien est rendue telle quelle et
+ * renvoyée dans `inconnus`.
+ */
+function remplacerLesMarqueurs(
+  html: string,
+  marqueur: string,
+  fabriquer: (valeur: string, attributs: string) => string | undefined,
+): { html: string; inconnus: string[] } {
+  const balises = new RegExp(
+    `<([a-zA-Z][\\w-]*)\\b([^>]*?\\s${marqueur}(?:\\s*=\\s*["']?([^"'\\s>]*)["']?)?(?=[\\s/>])[^>]*?)\\/?>`,
+    'gi',
+  )
+  const inconnus: string[] = []
+  let pose = ''
+  let curseur = 0
+  for (const m of html.matchAll(balises)) {
+    const [balise, element = '', attributs = '', valeur = ''] = m
+    const debut = m.index ?? 0
+    if (debut < curseur) continue
+    // La fin de l'élément remplacé : sa balise fermante, juste après, ou celle du SVG déjà posé.
+    const svg = element.toLowerCase() === 'svg'
+    let fin = debut + balise.length
+    const fermeture = (
+      svg ? /^[\s\S]*?<\/svg\s*>/i : new RegExp(`^\\s*</${element}\\s*>`, 'i')
+    ).exec(html.slice(fin))
+    if (fermeture) fin += fermeture[0].length
+    // Un élément qui a un contenu n'est pas un emplacement : il reste tel quel.
+    else if (!balise.endsWith('/>') && !svg) continue
+    const remplacant = fabriquer(valeur, attributs)
+    if (remplacant === undefined) {
+      inconnus.push(valeur)
+      continue
+    }
+    pose += html.slice(curseur, debut) + remplacant
+    curseur = fin
+  }
+  return { html: pose + html.slice(curseur), inconnus }
+}
+
+/**
+ * Le document dont chaque élément `data-k-illustration="<nom>"` est remplacé par le SVG de
+ * l'illustration, en ligne, pour que ses couleurs suivent les rôles (`currentColor`). Le SVG porte
+ * la classe `k-illustration` (avec celles de l'élément source), son `id` et son nom ; il est
+ * décoratif (`aria-hidden`), ou une image nommée (`role="img"`) si la source porte un
+ * `aria-label`. Un nom inconnu est rendu tel quel et renvoyé dans `inconnus`.
+ */
+export function poserLesIllustrations(
+  html: string,
+  illustrations: Map<string, string>,
+): { html: string; inconnus: string[] } {
+  return remplacerLesMarqueurs(html, 'data-k-illustration', (nom, attributs) => {
+    const svg = illustrations.get(nom)
+    if (svg === undefined) return undefined
+    const id = attribut(attributs, 'id')
+    const nomAccessible = attribut(attributs, 'aria-label')?.trim()
+    const enTete = [
+      `class="${guillemets(classesAvec(['k-illustration'], attributs))}"`,
+      ...(id ? [`id="${guillemets(id)}"`] : []),
+      `data-k-illustration="${nom}"`,
+      nomAccessible ? `role="img" aria-label="${guillemets(nomAccessible)}"` : 'aria-hidden="true"',
+    ].join(' ')
+    return svg.replace(/^<svg\b/, `<svg ${enTete}`)
+  })
+}
+
+/**
+ * Le Motif du symbole (#127, ADR 0019), la sixième Signature du Socle : les diagonales du X, à la
+ * pente du symbole (64 / 50), et un disque orange, dessinés pour la moitié droite d'une diapositive
+ * (480 × 540 pt). Des formes pleines, sans trait : la feuille `k-motif.css` les teinte.
+ */
+const DESSIN_DU_MOTIF = [
+  '<polygon class="k-motif__forme" points="330,-20 450,-20 -3,560 -123,560"/>',
+  '<polygon class="k-motif__forme" points="560,-20 604,-20 151,560 107,560"/>',
+  '<polygon class="k-motif__forme" points="250,560 294,560 747,-20 703,-20"/>',
+  '<circle class="k-motif__disque" cx="340" cy="170" r="35"/>',
+].join('')
+
+/** Les variantes de placement du Motif, et l'ancrage de son dessin. */
+const VARIANTES_DU_MOTIF: Record<string, string> = {
+  droite: 'xMaxYMid slice',
+  coin: 'xMaxYMax slice',
+}
+export const VARIANTES = Object.keys(VARIANTES_DU_MOTIF)
+
+/**
+ * Le document dont chaque élément `data-k-motif` (`droite` par défaut, ou `coin`) est remplacé par
+ * le Motif en ligne : à fond perdu (`data-k-fond-perdu`, que la vérification 3 ne mesure pas) et
+ * caché aux lecteurs d'écran. Une variante inconnue est renvoyée dans `inconnus`.
+ */
+export function poserLesMotifs(html: string): { html: string; inconnus: string[] } {
+  return remplacerLesMarqueurs(html, 'data-k-motif', (valeur, attributs) => {
+    const variante = valeur === '' ? 'droite' : valeur
+    const ancrage = VARIANTES_DU_MOTIF[variante]
+    if (ancrage === undefined) return undefined
+    const classes = classesAvec(
+      variante === 'droite' ? ['k-motif'] : ['k-motif', `k-motif--${variante}`],
+      attributs,
+    )
+    return `<svg class="${guillemets(classes)}" data-k-motif="${variante}" data-k-fond-perdu aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" preserveAspectRatio="${ancrage}">${DESSIN_DU_MOTIF}</svg>`
+  })
 }

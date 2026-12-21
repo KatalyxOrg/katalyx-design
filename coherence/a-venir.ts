@@ -18,3 +18,11 @@ export const FICHES_A_VENIR: Record<'editorial' | 'produit', string[]> = {
  * lot de l'ADR 0015, livré par #30. Une règle qui passe au lint s'y inscrit jusqu'à son plugin.
  */
 export const REGLES_LINT_A_VENIR: string[] = []
+
+/**
+ * Les Composants P1 (par leur identifiant) et les Modèles P1 (par le nom de leur Fiche) d'Éditorial
+ * qu'aucun exemple de Forme ne montre encore. La Diapositive de capture (#127) montre le vrai écran
+ * d'un outil : les exemples des Formes, au contenu réel et public, n'en ont pas encore ; elle en
+ * sort quand une Forme reçoit une capture réelle.
+ */
+export const EXEMPLES_A_VENIR: string[] = ['diapositive-de-capture']

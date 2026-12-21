@@ -45,6 +45,7 @@ Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce
 | Animation, transition | [Mouvement](doc/socle/fondations/mouvement.md) |
 | Logo | [Logo](doc/socle/fondations/logo.md) |
 | Icône | [Icônes](doc/socle/fondations/icones.md) |
+| Illustration d'une présentation | [Illustrations](doc/editorial/fondations/illustrations.md) |
 | Texte d'interface ou de document | [Rédaction](doc/socle/fondations/redaction.md) |
 | Focus, clavier, lecteur d'écran, cible | [Accessibilité](doc/socle/fondations/accessibilite.md) |
 | Il manque un Composant ou une variante | [le README de la doc](doc/README.md#statuts), puis le gabarit de la Déclinaison |
@@ -173,7 +174,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 |---|---|---|---|---|
 | `puces-rondes` | Floor | test, relecture | La seule puce est le carré orange des [Puces](doc/editorial/composants/puces.md) : ni puce ronde, ni tiret, ni icône en guise de puce. | ADR 0004, 0012, 0016 |
 | `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](doc/editorial/composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
-| `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif, le [Billet](doc/editorial/composants/billet.md) et la barre décisive des [Barres](doc/editorial/composants/barres.md), et un carré pour les repères. | ADR 0016 |
+| `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif, le [Billet](doc/editorial/composants/billet.md) et la barre décisive des [Barres](doc/editorial/composants/barres.md), et un carré pour les repères. Le disque orange du [Motif](doc/editorial/composants/motif.md) est un repère, pas un fond : un seul, d'environ 70 pt, posé sur les diagonales du motif. | ADR 0016, ADR 0019 |
 | `photo-hors-katalyx` | Floor | relecture | Une photo de personnes, de locaux ou de séances est une photo de Katalyx ou de ses clients, prise avec leur accord : jamais une photo de banque d'images, qui laisserait croire à de vraies séances, ni une image générée. Voir la [Diapositive avec photo](doc/editorial/modeles/diapositive-avec-photo.md). | #95 ; règle `rien-d-invente` |
 | `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](doc/editorial/composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
 | `billet-hors-prix` | Floor | relecture | Le [Billet](doc/editorial/composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document ou par page web, quelle que soit sa Forme ; une durée ou un groupe seulement dans les données d'un Billet d'offre ; jamais un gain ni un budget estimé. | ADR 0004, 0016 |
@@ -184,7 +185,7 @@ Ces règles bloquent, et aucune Levée ne les autorise. Quand l'une d'elles bloq
 |---|---|---|---|---|
 | `police-non-chargee` | Floor | katalyx-doc | Toute police déclarée est chargée depuis le document lui-même ; aucune n'est remplacée en silence par Chrome. | ADR 0010 (vérification 1) |
 | `glyphe-absent` | Floor | katalyx-doc | Tout caractère du texte existe dans la pile Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono : aucun ne tombe dans une police système. | ADR 0010 (vérification 2) |
-| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. | ADR 0010 (vérification 3) |
+| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. Ce qui est à fond perdu par construction, marqué `data-k-fond-perdu` (le [Motif](doc/editorial/composants/motif.md), l'image d'un demi-cadre), n'est pas mesuré, ni rien de ce qu'il contient ; le marqueur n'abrite que des formes, et un texte posé dessous bloque. Un texte qui déborde ailleurs dans la page bloque toujours. | ADR 0010 (vérification 3), ADR 0019 |
 | `image-cassee` | Floor | katalyx-doc | Toute image du document se charge. | ADR 0010 (vérification 4) |
 | `document-non-autonome` | Floor | katalyx-doc | Le document ne fait aucune requête réseau : polices, images et scripts sont dans le fichier. | ADR 0006, 0010 (vérification 5) |
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |

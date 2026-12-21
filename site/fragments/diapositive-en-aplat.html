@@ -34,3 +34,41 @@
     <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
   </footer>
 </section>
+
+<!-- fragment illustree : L'aplat qui porte une illustration en trait blanc, sous le titre -->
+<style>
+.diapo-aplat {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+}
+.diapo-aplat > .k-aplat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 0;
+  padding: var(--k-espace-9) var(--k-espace-8);
+}
+.diapo-aplat__dessin {
+  width: 190px;
+  margin-top: auto;
+}
+.diapo-aplat__contenu {
+  align-self: center;
+  padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
+}
+</style>
+<section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
+  <div class="k-aplat">
+    <p class="k-surtitre">Après la séance</p>
+    <h2>Vous repartez avec le guide complet</h2>
+    <div class="diapo-aplat__dessin" data-k-illustration="autonomie"></div>
+  </div>
+  <div class="diapo-aplat__contenu">
+    <ul class="k-puces">
+      <li><strong>Les outils</strong> : leurs réglages de confidentialité et leurs coûts.</li>
+      <li><strong>La méthode</strong> : bien parler à l'IA, vérifier ses résultats.</li>
+      <li><strong>Les demandes</strong> : prêtes à copier, pour vos tâches.</li>
+    </ul>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>

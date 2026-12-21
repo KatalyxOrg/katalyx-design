@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 162H186"/>
+  <path d="M178 154l8 8-8 8"/>
+  <path d="M50 162V68a32 32 0 0 1 32-32H118a32 32 0 0 1 32 32V162"/>
+  <circle class="plein" cx="22" cy="162" r="7"/>
+  <circle class="plein" cx="50" cy="162" r="7"/>
+  <circle class="plein" cx="100" cy="162" r="7"/>
+  <circle class="plein" cx="50" cy="104" r="7"/>
+  <circle class="plein" cx="100" cy="36" r="7"/>
+  <circle class="plein" cx="150" cy="104" r="7"/>
+  <circle class="accent" cx="150" cy="162" r="14"/>
+</svg>

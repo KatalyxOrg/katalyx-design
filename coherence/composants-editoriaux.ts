@@ -14,6 +14,14 @@ export const FORMES = 'skills/katalyx-doc/formes'
 const FEUILLE_DU_DOCUMENT = 'packages/design/doc/document.css'
 /** Les classes `k-` qui ne sont pas des Composants : la page fixe, posée par `katalyx-doc`. */
 const HORS_COMPOSANTS = ['k-page']
+/**
+ * Les Composants que `katalyx-doc` injecte depuis un marqueur (#126, #127) : un document ne les
+ * écrit pas par leur classe, mais par leur attribut, que l'exemple d'une Forme montre.
+ */
+const INJECTES: Record<string, string> = {
+  'k-illustration': 'data-k-illustration',
+  'k-motif': 'data-k-motif',
+}
 
 const bloc = (classe: string) => classe.replace(/(__|--).*$/, '')
 
@@ -75,7 +83,11 @@ function reglesDeLaFeuille(chemin: string, id: string, css: string): string[] {
   return fautes
 }
 
-export function verifierComposantsEditoriaux(doc: Doc): string[] {
+/**
+ * `exemplesAVenir` : les Composants P1 (par leur identifiant) et les Modèles P1 (par le nom de leur
+ * Fiche) qu'aucun exemple de Forme ne montre encore (`coherence/a-venir.ts`).
+ */
+export function verifierComposantsEditoriaux(doc: Doc, exemplesAVenir: string[] = []): string[] {
   const inventaire = 'editorial/inventaire.md'
   const { contenu, entrees } = lireInventaire(doc, 'editorial')
   if (contenu === undefined) return []
@@ -143,19 +155,34 @@ export function verifierComposantsEditoriaux(doc: Doc): string[] {
   // Chaque Composant et chaque Modèle P1 figure dans un exemple de Forme.
   const exemples = parForme.map((e) => e.html).join('\n')
   const employees = classesEmployees(exemples)
+  for (const [id, marqueur] of Object.entries(INJECTES))
+    if (new RegExp(`\\s${marqueur}\\b`).test(exemples)) employees.add(id)
   for (const e of composants)
-    for (const id of e.identifiants.filter((id) => !employees.has(id)))
-      fautes.push(
-        `${inventaire}:${e.ligne} : « ${e.nom} » (${id}) ne figure dans aucun exemple de ${FORMES}/`,
-      )
+    for (const id of e.identifiants) {
+      const aVenir = exemplesAVenir.includes(id)
+      if (!employees.has(id) && !aVenir)
+        fautes.push(
+          `${inventaire}:${e.ligne} : « ${e.nom} » (${id}) ne figure dans aucun exemple de ${FORMES}/`,
+        )
+      else if (employees.has(id) && aVenir)
+        fautes.push(
+          `${inventaire}:${e.ligne} : « ${e.nom} » (${id}) figure dans un exemple : le retirer de EXEMPLES_A_VENIR (coherence/a-venir.ts)`,
+        )
+    }
   // Un Modèle du seul web (#109) n'a pas de Forme : katalyx.fr le montre, pas katalyx-doc.
   const duSeulWeb = (e: { cibles: string[] }) =>
     e.cibles.length > 0 && e.cibles.every((c) => c === 'web')
   for (const e of p1.filter((e) => e.couche === 'Modèle' && !duSeulWeb(e))) {
     const modele = nomDeFichier(e.nom)
-    if (!exemples.includes(`data-k-modele="${modele}"`))
+    const montre = exemples.includes(`data-k-modele="${modele}"`)
+    const aVenir = exemplesAVenir.includes(modele)
+    if (!montre && !aVenir)
       fautes.push(
         `${inventaire}:${e.ligne} : le Modèle « ${e.nom} » ne figure dans aucun exemple (data-k-modele="${modele}")`,
+      )
+    else if (montre && aVenir)
+      fautes.push(
+        `${inventaire}:${e.ligne} : le Modèle « ${e.nom} » figure dans un exemple : le retirer de EXEMPLES_A_VENIR (coherence/a-venir.ts)`,
       )
   }
   return fautes

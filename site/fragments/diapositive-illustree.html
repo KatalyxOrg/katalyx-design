@@ -1,0 +1,73 @@
+<!-- fragment fond : La Diapositive illustrée, l'illustration sur le fond discret, à gauche -->
+<style>
+.diapo-illustree {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diapo-illustree__cadre {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--k-espace-8);
+  background: var(--k-fond-discret);
+}
+.diapo-illustree__dessin {
+  width: 540px;
+}
+.diapo-illustree__contenu {
+  align-self: center;
+  padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
+}
+</style>
+<section class="k-page diapo-illustree" data-k-modele="diapositive-illustree">
+  <div class="diapo-illustree__cadre">
+    <div class="diapo-illustree__dessin" data-k-illustration="taches-automatisees"></div>
+  </div>
+  <div class="diapo-illustree__contenu">
+    <p class="k-surtitre">Les usages du dirigeant</p>
+    <h2>L'IA sur vos tâches de dirigeant</h2>
+    <ul class="k-puces">
+      <li>Préparer un comité de direction.</li>
+      <li>Synthétiser un document long.</li>
+      <li>Rédiger une offre.</li>
+      <li>Écrire un mail délicat.</li>
+    </ul>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>
+
+<!-- fragment aplat : Sa variante sur l'aplat, l'illustration à droite en trait blanc -->
+<style>
+.diapo-illustree {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diapo-illustree__cadre {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--k-espace-8);
+}
+.diapo-illustree__dessin {
+  width: 540px;
+}
+.diapo-illustree__contenu {
+  align-self: center;
+  padding: var(--k-espace-9) var(--k-espace-8) var(--k-espace-9) var(--k-marge-page);
+}
+</style>
+<section class="k-page diapo-illustree" data-k-modele="diapositive-illustree">
+  <div class="diapo-illustree__contenu">
+    <p class="k-surtitre">Vérifier et sécuriser</p>
+    <h2>Relire un résultat avant de s'en servir</h2>
+    <ul class="k-puces">
+      <li>Les erreurs fréquentes de l'IA.</li>
+      <li>Les données à ne jamais partager.</li>
+      <li>Trois usages à appliquer dès le lendemain.</li>
+    </ul>
+  </div>
+  <div class="diapo-illustree__cadre k-aplat">
+    <div class="diapo-illustree__dessin" data-k-illustration="tests"></div>
+    <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
+  </div>
+</section>

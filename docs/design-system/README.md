@@ -36,6 +36,12 @@ Dans chaque dossier : `regles.md` (Floor en tête), `_gabarits/` (les patrons de
 | [E-mails](socle/fondations/e-mails.md) | le gabarit transactionnel unique |
 | [Accessibilité](socle/fondations/accessibilite.md) | WCAG 2.2 AA en Floor, le focus, les cibles, le lecteur d'écran |
 
+### Les Fondations d'Éditorial
+
+| Fiche | Ce qu'elle fixe |
+|---|---|
+| [Illustrations](editorial/fondations/illustrations.md) | la bibliothèque fermée d'illustrations des présentations, sa grammaire et ses règles |
+
 ### Les Composants d'Éditorial
 
 L'[inventaire d'Éditorial](editorial/inventaire.md) liste 23 Composants, 3 Modèles et 7 Formes en P1 ; chaque Composant et chaque Modèle P1 a sa Fiche dans `editorial/composants/` et `editorial/modeles/`. Le code partagé est celui de la plateforme `doc` : la feuille et le JavaScript des Composants `k-`, livrés par le paquet (`packages/design/doc/`) et injectés par `katalyx-doc` dans chaque document. Un Composant Éditorial se vérifie par les documents d'exemple des Formes, rendus en CI (`skills/katalyx-doc/formes/<forme>/exemple.html`).

@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { type Browser, chromium, type Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { lireLesIllustrations } from './composants.ts'
 import { rendre } from './rendre.ts'
 
 const DELAI = 60_000
@@ -419,6 +420,43 @@ describe('katalyx-doc : le Schéma (#90)', () => {
   )
 
   it(
+    'axe : un repère à 100 % ne réduit pas la page du PDF (bande blanche à droite)',
+    async () => {
+      const { chemin, sortie } = documentDEssai(
+        `<section class="k-page diapo"><figure class="k-schema k-schema--axe">
+  <p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p>
+  <ol class="k-schema__reperes">
+    <li class="k-schema__repere" style="--k-position: 0%">Former<br>Do it yourself</li>
+    <li class="k-schema__repere" style="--k-position: 100%">Faire pour vous<br>Done for you</li>
+  </ol>
+</figure></section>`,
+        {
+          format: 'presentation',
+          tete: '<style>.diapo { padding: 0 var(--k-marge-page); background: var(--k-aplat); color: var(--k-sur-aplat); }</style>',
+        },
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.erreur).toBeUndefined()
+      // La page rastérisée en niveaux de gris (PGM) : l'aplat plein cadre doit toucher le bord droit.
+      const pgm = execFileSync('pdftoppm', [
+        '-r',
+        '20',
+        '-gray',
+        '-f',
+        '1',
+        '-l',
+        '1',
+        rendu.pdf ?? '',
+      ])
+      const [, largeur, hauteur] = /^P5\s+(\d+)\s+(\d+)\s+255\s/.exec(pgm.toString('latin1')) ?? []
+      const entete = pgm.length - Number(largeur) * Number(hauteur)
+      const pixel = (x: number, y: number) => pgm[entete + y * Number(largeur) + x]
+      expect(pixel(Number(largeur) - 2, Math.floor(Number(hauteur) / 2))).toBeLessThan(80)
+    },
+    DELAI,
+  )
+
+  it(
     'axe : un repère se pose à sa position, son libellé reste dans l’axe',
     async () => {
       const page = await ouvrir(
@@ -443,9 +481,10 @@ describe('katalyx-doc : le Schéma (#90)', () => {
       expect(fin.x + fin.width).toBeCloseTo(axe.x + axe.width, 0)
       // Un libellé tient sur une ligne : il n'est pas serré contre le bout de l'axe.
       expect(fin.height).toBeLessThan(debut.height * 1.5)
-      expect(
-        await page.$eval('#milieu', (e) => getComputedStyle(e, '::before').backgroundColor),
-      ).toBe('rgb(232, 84, 49)')
+      // Le carré du repère qui compte est orange (une image de fond du repère, voir k-schema.css).
+      expect(await page.$eval('#milieu', (e) => getComputedStyle(e).backgroundImage)).toContain(
+        'rgb(232, 84, 49)',
+      )
       await page.close()
     },
     DELAI,
@@ -588,6 +627,173 @@ describe('katalyx-doc : les logos du paquet', () => {
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.ok).toBe(false)
       expect(rendu.erreur).toMatch(/logo inconnu : data-k-logo="logo-orange"/)
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les illustrations du paquet (#126)', () => {
+  it(
+    'un data-k-illustration devient le SVG en ligne, qui suit currentColor : texte sur le fond, sur-aplat dans un Aplat',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page">
+  <div id="fond" class="cadre" data-k-illustration="branches"></div>
+  <div class="k-aplat"><span id="aplat" data-k-illustration="branches" aria-label="Deux branches qui se rejoignent"></span></div>
+</section>`,
+        'print',
+        // La disposition d'un Modèle donne sa taille à l'illustration, qui remplit sinon la largeur.
+        { format: 'presentation', tete: '<style>.k-illustration { width: 160px; }</style>' },
+      )
+      const fond = await page.$eval('svg#fond', (svg) => {
+        const calcule = (s: string) => getComputedStyle(svg.querySelector(s) as Element)
+        return {
+          classe: svg.getAttribute('class'),
+          cache: svg.getAttribute('aria-hidden'),
+          role: svg.getAttribute('role'),
+          viewBox: svg.getAttribute('viewBox'),
+          couleur: getComputedStyle(svg).color,
+          trait: calcule('path').stroke,
+          largeurDuTrait: calcule('path').strokeWidth,
+          effet: calcule('path').getPropertyValue('vector-effect'),
+          plein: calcule('.plein').fill,
+          accent: calcule('.accent').fill,
+          traitDeLAccent: calcule('.accent').stroke,
+        }
+      })
+      expect(fond).toEqual({
+        classe: 'k-illustration cadre',
+        cache: 'true',
+        role: null,
+        viewBox: '0 0 200 200',
+        couleur: 'rgb(22, 17, 16)',
+        trait: 'rgb(22, 17, 16)',
+        largeurDuTrait: '4px',
+        effet: 'non-scaling-stroke',
+        plein: 'rgb(22, 17, 16)',
+        accent: 'rgb(232, 84, 49)',
+        traitDeLAccent: 'none',
+      })
+      const aplat = await page.$eval('svg#aplat', (svg) => ({
+        cache: svg.getAttribute('aria-hidden'),
+        role: svg.getAttribute('role'),
+        nom: svg.getAttribute('aria-label'),
+        trait: getComputedStyle(svg.querySelector('path') as Element).stroke,
+      }))
+      expect(aplat).toEqual({
+        cache: null,
+        role: 'img',
+        nom: 'Deux branches qui se rejoignent',
+        trait: 'rgb(253, 252, 252)',
+      })
+      expect(await page.$$('[data-k-illustration]:not(svg)')).toEqual([])
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'la planche de relecture : chaque illustration du paquet, sur le fond puis sur l’aplat, se rend sans faute',
+    async () => {
+      const noms = [...lireLesIllustrations(join(import.meta.dirname, '..', '..')).keys()]
+      expect(noms).not.toEqual([])
+      const diapositive = (nom: string, aplat: boolean) =>
+        `<section class="k-page" style="display: grid; place-items: center"><div${aplat ? ' class="k-aplat" style="margin: 0"' : ''}><div data-k-illustration="${nom}" style="width: 360px"></div></div></section>`
+      const page = await ouvrir(
+        noms.flatMap((nom) => [diapositive(nom, false), diapositive(nom, true)]).join('\n'),
+        'print',
+        { format: 'presentation' },
+      )
+      expect(await page.$$eval('svg.k-illustration', (s) => s.length)).toBe(noms.length * 2)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'une illustration inconnue est une erreur de contrat, qui donne les noms du paquet',
+    async () => {
+      const { chemin, sortie } = documentDEssai('<div data-k-illustration="licorne"></div>')
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(rendu.erreur).toMatch(
+        /^illustration inconnue : data-k-illustration="licorne" \(les illustrations du paquet sont [a-z, -]*branches/,
+      )
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : le Motif du symbole (#127)', () => {
+  it(
+    'un data-k-motif devient le motif en ligne, à fond perdu, caché aux lecteurs d’écran, dans la moitié droite ou dans un coin',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page" id="droite"><div data-k-motif></div><h2>Partie 1</h2></section>
+<section class="k-page" id="coin"><div data-k-motif="coin"></div><h2>Partie 2</h2></section>
+<section class="k-page" id="aplat"><div class="k-aplat" style="height: 100%; margin: 0"><div data-k-motif="droite"></div><h2>Partie 3</h2></div></section>`,
+        'print',
+        { format: 'presentation' },
+      )
+      const motif = (id: string) =>
+        page.$eval(`#${id}`, (diapositive) => {
+          const svg = diapositive.querySelector('svg.k-motif') as SVGSVGElement
+          const cadre = diapositive.getBoundingClientRect()
+          const r = svg.getBoundingClientRect()
+          const forme = svg.querySelector('.k-motif__forme') as Element
+          const disques = svg.querySelectorAll('.k-motif__disque')
+          return {
+            cache: svg.getAttribute('aria-hidden'),
+            fondPerdu: svg.hasAttribute('data-k-fond-perdu'),
+            disques: disques.length,
+            forme: getComputedStyle(forme).fill,
+            disque: getComputedStyle(disques[0] as Element).fill,
+            gauche: (r.left - cadre.left) / cadre.width,
+            haut: (r.top - cadre.top) / cadre.height,
+            droite: (cadre.right - r.right) / cadre.width,
+            bas: (cadre.bottom - r.bottom) / cadre.height,
+          }
+        })
+      const droite = await motif('droite')
+      expect(droite).toMatchObject({
+        cache: 'true',
+        fondPerdu: true,
+        disques: 1,
+        disque: 'rgb(232, 84, 49)',
+        gauche: 0.5,
+        haut: 0,
+        droite: 0,
+        bas: 0,
+      })
+      // Le `texte` du fond à 7 % : une encre légère, jamais un aplat.
+      expect(droite.forme).toMatch(
+        /^(color\(srgb 0\.0[0-9]+ 0\.0[0-9]+ 0\.0[0-9]+ \/ 0\.07\)|rgba\(22, 17, 16, 0\.07\))$/,
+      )
+
+      const coin = await motif('coin')
+      expect(coin).toMatchObject({ droite: 0, bas: 0 })
+      expect(coin.gauche).toBeGreaterThan(0.5)
+      expect(coin.haut).toBeGreaterThan(0.3)
+
+      // Sur l'aplat, le `sur-aplat` à 9 %.
+      const aplat = await motif('aplat')
+      expect(aplat.forme).toMatch(
+        /^(color\(srgb 0\.9[0-9]+ 0\.9[0-9]+ 0\.9[0-9]+ \/ 0\.09\)|rgba\(253, 252, 252, 0\.09\))$/,
+      )
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'une variante inconnue est une erreur de contrat, qui donne les variantes',
+    async () => {
+      const { chemin, sortie } = documentDEssai('<div data-k-motif="gauche"></div>')
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(rendu.erreur).toBe(
+        'motif inconnu : data-k-motif="gauche" (les variantes du Motif sont droite, coin)',
+      )
     },
     DELAI,
   )

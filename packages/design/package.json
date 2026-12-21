@@ -32,6 +32,7 @@
     },
     "./polices/*": "./polices/*",
     "./logos/*": "./logos/*",
+    "./illustrations/*": "./illustrations/*",
     "./package.json": "./package.json"
   },
   "bin": {

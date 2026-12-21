@@ -108,11 +108,11 @@ Chaque Déclinaison donne ces rôles à ses Composants et à ses Formes. Une lig
 
 | Rôle | Interface dense (Produit) | A4 (Éditorial) | Diapositive (Éditorial) | Écran continu (Éditorial) | Web (Éditorial) |
 |---|---|---|---|---|---|
-| texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
-| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 6 (16) / corps, normale | 4 (13) / corps, normale | 4 (13) / corps, normale |
-| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 6 (16) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
+| texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 8 (24) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
+| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 7 (20) / corps, normale | 4 (13) / corps, normale | 4 (13) / corps, normale |
+| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 7 (20) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
 | bouton | 4 (13) / corps, demi-grasse | — | — | — | — |
-| chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 7 (20) / titre, normale | 7 (20) / corps, normale | 6 → 7 (16 → 20) / corps, normale |
+| chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 9 (28) / titre, normale | 7 (20) / corps, normale | 6 → 7 (16 → 20) / corps, normale |
 | titre de niveau 3 | 5 (15) / sous-titre, demi-grasse | 5 (15) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse | 7 → 8 (20 → 24) / titre, grasse |
 | titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 11 (44) / serre, grasse | 9 (28) / titre, grasse | 9 → 11 (28 → 44) / titre, grasse |
 | titre de niveau 1 | 9 (28) / titre, grasse | 11 (44) / serre, grasse | 12 (56) / serre, grasse | 11 (44) / serre, grasse | 10 → 12 (32 → 56) / serre, grasse |
@@ -124,6 +124,8 @@ La colonne « Web » (#109) est **fluide** : « 10 → 12 » se lit « du cran 1
 La colonne « Écran continu » n'a **aucun relevé** : les prototypes ne montrent qu'une page A4 et une diapositive. Ses valeurs partent de la base web de 16 px.
 
 La colonne « Diapositive » a été revue en [#89](https://github.com/KatalyxOrg/katalyx-design/issues/89) : une diapositive est projetée, et 12 px ne se lisent pas au fond d'une salle. Le titre de la diapositive (`h2`) passe au cran 11 (44 px), et rien ne descend sous 16 px, ni la légende, ni les notes des Chiffres clés, ni les cellules de Tableau.
+
+Elle a grandi en [#125](https://github.com/KatalyxOrg/katalyx-design/issues/125) ([ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md)) : à 16 px, le contenu n'occupait qu'un quart de la diapositive. Le texte courant passe au cran 8 (24 px), la légende et la cellule au cran 7 (20 px), le chapo au cran 9 (28 px) ; les titres et le chiffre ne changent pas. Une diapositive qui ne tient plus se coupe en deux, elle ne se réduit pas.
 
 ### Tranché
 

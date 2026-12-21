@@ -346,6 +346,13 @@
     ],
     "partie": "socle"
   },
+  "motif-hors-place": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
   "mots-creux": {
     "niveau": "Floor",
     "verificateurs": [
@@ -477,6 +484,13 @@
     ],
     "partie": "editorial"
   },
+  "rangee-de-pictogrammes": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
+  },
   "rayon-editorial": {
     "niveau": "Floor",
     "verificateurs": [
@@ -519,6 +533,13 @@
       "relecture"
     ],
     "partie": "socle"
+  },
+  "tableau-diapo": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "katalyx-doc"
+    ],
+    "partie": "editorial"
   },
   "temps-fort-unique": {
     "niveau": "Floor",

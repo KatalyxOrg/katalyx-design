@@ -19,7 +19,8 @@ les guillemets, dans les nombres et les unités de temps) et resserre les jalons
 seule option qui modifie la source.
 
 Une présentation reçoit aussi des avertissements, qui ne bloquent pas le rendu : une diapositive
-trop dense, ou trop de diapositives du même Modèle à la suite.`
+trop dense, trop de diapositives du même Modèle à la suite, trop de Tableaux en peu de diapositives,
+ou plus d'une illustration sur une diapositive.`
 
 /** Au-delà, les fautes d'une vérification sont résumées. */
 const FAUTES_MONTREES = 20

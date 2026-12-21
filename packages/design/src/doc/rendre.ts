@@ -29,7 +29,16 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Browser, CDPSession, Page } from 'playwright-core'
-import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
+import {
+  type Composants,
+  lireLesComposants,
+  lireLesIllustrations,
+  lireLesLogos,
+  poserLesIllustrations,
+  poserLesLogos,
+  poserLesMotifs,
+  VARIANTES,
+} from './composants.ts'
 import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
@@ -62,8 +71,12 @@ const DOCUMENT = `${ORIGINE}/document.html`
 const DELAI_MS = 60_000
 /** Le plafond de mots d'un titre de diapositive (vérification 13, #89). */
 const MOTS_PAR_TITRE_DE_DIAPOSITIVE = 12
-/** Les seuils des avertissements d'une présentation (#97). */
-const SEUILS_DES_AVERTISSEMENTS = { motsParDiapositive: 70, memeModeleALaSuite: 3 }
+/** Les seuils des avertissements d'une présentation (#97, #125). */
+const SEUILS_DES_AVERTISSEMENTS = {
+  motsParDiapositive: 50,
+  memeModeleALaSuite: 3,
+  diapositivesParTableau: 3,
+}
 
 export interface Options {
   /** Le dossier du livrable ; par défaut `livrable/`, à côté de la source. */
@@ -236,10 +249,21 @@ export async function rendreEnMemoire(
   const composants = lireLesComposants(PAQUET)
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
-  const { html, inconnus } = poserLesLogos(texte, logos)
+  const avecLogos = poserLesLogos(texte, logos)
+  if (avecLogos.inconnus.length > 0)
+    return echec(
+      `logo inconnu : data-k-logo="${avecLogos.inconnus[0]}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
+    )
+  const illustrations = lireLesIllustrations(PAQUET)
+  const avecIllustrations = poserLesIllustrations(avecLogos.html, illustrations)
+  if (avecIllustrations.inconnus.length > 0)
+    return echec(
+      `illustration inconnue : data-k-illustration="${avecIllustrations.inconnus[0]}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
+    )
+  const { html, inconnus } = poserLesMotifs(avecIllustrations.html)
   if (inconnus.length > 0)
     return echec(
-      `logo inconnu : data-k-logo="${inconnus[0]}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
+      `motif inconnu : data-k-motif="${inconnus[0]}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,
     )
 
   const navigateur = await lancerChrome()
@@ -256,6 +280,15 @@ export async function rendreEnMemoire(
       return echec(
         `data-k-format="${lu.format}" inconnu : les formats sont ${Object.keys(TAILLES).join(' et ')}`,
       )
+
+    // Les illustrations et le Motif sont réservés aux présentations (ADR 0019).
+    if (format !== 'presentation') {
+      const marqueur = /<[a-z][^>]*\sdata-k-(illustration|motif)\b/i.exec(texte)?.[1]
+      if (marqueur)
+        return echec(
+          `data-k-${marqueur} dans un document ${format} : les illustrations et le Motif sont réservés aux présentations (data-k-format="presentation", ADR 0019)`,
+        )
+    }
 
     // Le HTML livré : seules les polices employées, et celle du pied, sont embarquées.
     const dataUri = (f: string) =>

@@ -1,7 +1,7 @@
 // Seam 2 de la spec #23 : les tests de la doc, sur la doc du dépôt. Chaque vérification est jugée
 // sur des docs d'essai dans son propre fichier de test ; ici, la vraie doc doit les passer toutes.
 import { describe, expect, it } from 'vitest'
-import { FICHES_A_VENIR, REGLES_LINT_A_VENIR } from './a-venir.ts'
+import { EXEMPLES_A_VENIR, FICHES_A_VENIR, REGLES_LINT_A_VENIR } from './a-venir.ts'
 import { verifierComposantsEditoriaux } from './composants-editoriaux.ts'
 import { lireDoc } from './doc.ts'
 import { verifierExemples } from './exemples.ts'
@@ -42,7 +42,7 @@ describe('la doc du dépôt', () => {
   })
   it('Composants Éditoriaux : feuilles du paquet, Fiches et exemples des Formes d’accord', () => {
     expect(doc.fichiers.has('editorial/inventaire.md'), 'editorial/inventaire.md').toBe(true)
-    expect(verifierComposantsEditoriaux(doc)).toEqual([])
+    expect(verifierComposantsEditoriaux(doc, EXEMPLES_A_VENIR)).toEqual([])
   })
   it('Formes d’Éditorial : chacune dans le skill katalyx-doc, avec sa description et son exemple', () => {
     expect(verifierFormes(doc)).toEqual([])

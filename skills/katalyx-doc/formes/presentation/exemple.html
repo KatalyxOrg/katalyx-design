@@ -1,9 +1,10 @@
 <!doctype html>
 <!--
-  Document d'exemple de la Forme « présentation » (ADR 0016), écrit par #28 pour montrer les deux
-  Modèles de diapositive ; la Forme elle-même est complétée par #29. Contenu réel et public : la
-  séance de la Formation IA Dirigeants, Format Essentiel, telle que son programme la publie sur
-  katalyx.fr. Aucun client. Rendu et vérifié en CI par `pnpm exemples` (katalyx-doc).
+  Document d'exemple de la Forme « présentation » (ADR 0016), refait par #128 avec les diapositives
+  illustrées (ADR 0019) : intercalaires, Diapositive en deux colonnes, Diapositive illustrée, aplat
+  illustré et Motif. Contenu réel et public : la séance de la Formation IA Dirigeants, Format
+  Essentiel, telle que son programme la publie sur katalyx.fr. Aucun client. Rendu et vérifié en CI
+  par `pnpm exemples` (katalyx-doc).
 -->
 <html lang="fr" data-k-format="presentation">
 <head>
@@ -12,6 +13,8 @@
 <title>Formation IA Dirigeants, séance du Format Essentiel</title>
 <style>
 /* La disposition des Modèles de diapositive : des grilles, avec des rôles. */
+
+/* Diapositive en aplat : le titre dans l'aplat, et au besoin une illustration en bas de l'aplat. */
 .diapo-aplat {
   display: grid;
   grid-template-columns: 38% 1fr;
@@ -23,26 +26,16 @@
   margin: 0;
   padding: var(--k-espace-9) var(--k-espace-8);
 }
+.diapo-aplat__dessin {
+  width: 190px;
+  margin-top: auto;
+}
 .diapo-aplat__contenu {
   align-self: center;
   padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
 }
-.diapo-phrase {
-  display: grid;
-  align-content: center;
-  padding: var(--k-espace-9) var(--k-marge-page);
-}
-/* La phrase sur un aplat d'encre plein cadre. */
-.diapo-phrase--aplat {
-  align-content: stretch;
-  padding: 0;
-}
-.diapo-phrase--aplat > .k-aplat {
-  display: grid;
-  align-content: center;
-  margin: 0;
-  padding: var(--k-espace-9) var(--k-marge-page);
-}
+
+/* Diapositive pleine largeur : le titre en haut, le contenu centré dessous. */
 .diapo-pleine {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -51,38 +44,122 @@
 .diapo-pleine__contenu {
   align-self: center;
 }
+
+/* Diapositive en une phrase : la phrase seule, à gauche du Motif posé dans le coin. */
+.diapo-phrase {
+  display: grid;
+  align-content: center;
+  padding: var(--k-espace-9) var(--k-marge-page);
+}
+.diapo-phrase .k-phrase {
+  max-width: 64%;
+}
+
+/* Diapositive intercalaire : le numéro de la partie en très grand, le titre à côté, le Motif en face. */
+.diapo-intercalaire,
+.diapo-intercalaire--aplat > .k-aplat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 50%;
+  align-content: end;
+  align-items: end;
+  column-gap: var(--k-espace-6);
+  padding: var(--k-espace-9) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-6));
+}
+.diapo-intercalaire--aplat {
+  display: block;
+  padding: 0;
+}
+.diapo-intercalaire--aplat > .k-aplat {
+  height: 100%;
+  margin: 0;
+}
+.diapo-intercalaire__numero {
+  margin: 0;
+  font-family: var(--k-police-titre);
+  font-size: 260px;
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 0.78;
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}
+.diapo-intercalaire__numero::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-left: var(--k-espace-2);
+  background: var(--k-accent);
+}
+.diapo-intercalaire__titre h2 {
+  margin-bottom: 0;
+}
+
+/* Diapositive en deux colonnes : l'avant sur le fond, l'après sur l'aplat, centrés en hauteur. */
+.diapo-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diapo-colonnes > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: var(--k-espace-9) var(--k-espace-8) var(--k-espace-9) var(--k-marge-page);
+}
+
+/* Diapositive illustrée : l'illustration en demi-cadre, sur le fond discret ou l'aplat. */
+.diapo-illustree {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diapo-illustree__cadre {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--k-espace-8);
+  background: var(--k-fond-discret);
+}
+.diapo-illustree__cadre.k-aplat {
+  background: var(--k-aplat);
+}
+.diapo-illustree__dessin {
+  width: 540px;
+}
+.diapo-illustree__contenu {
+  align-self: center;
+  padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
+}
+.diapo-illustree__contenu:first-child {
+  padding: var(--k-espace-9) var(--k-espace-8) var(--k-espace-9) var(--k-marge-page);
+}
+
+/* Le Motif ne passe jamais sous un texte : sur une diapositive qui le porte, le pied passe à gauche. */
+.k-page:has(> [data-k-motif]) > .k-pied--diapo,
+.k-aplat:has(> [data-k-motif]) > .k-pied--diapo {
+  right: auto;
+  left: var(--k-marge-page);
+}
 </style>
 </head>
 <body>
 
+<!-- Ouverture : le titre de la séance dans l'aplat, le Motif dans son coin. -->
 <section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
   <div class="k-aplat">
+    <div data-k-motif="coin"></div>
     <p class="k-surtitre">Formation IA Dirigeants, Format Essentiel</p>
-    <h1>Bien parler à l'IA</h1>
+    <h1>Trois heures pour maîtriser les bases</h1>
   </div>
   <div class="diapo-aplat__contenu">
-    <p>Quatre éléments dans chaque demande.</p>
-    <ol class="k-etapes">
-      <li><strong class="k-etapes__titre">Contexte</strong> Qui vous êtes, la situation, à qui est destiné le résultat.</li>
-      <li><strong class="k-etapes__titre">Consigne</strong> Ce que l'IA doit faire, avec un verbe clair.</li>
-      <li><strong class="k-etapes__titre">Format attendu</strong> Longueur, ton, structure : un mail, un tableau, cinq points.</li>
-      <li><strong class="k-etapes__titre">Itération</strong> Corriger le premier jet plutôt que tout reprendre.</li>
-    </ol>
+    <ul class="k-puces">
+      <li>Choisir l'outil adapté à votre besoin, et le régler pour protéger vos données.</li>
+      <li>Rédiger des demandes claires, pour un résultat exploitable.</li>
+      <li>Utiliser l'IA sur vos tâches de dirigeant.</li>
+      <li>Vérifier un résultat, et en connaître les limites.</li>
+    </ul>
   </div>
   <footer class="k-pied k-pied--diapo">
     <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
   </footer>
-</section>
-
-<section class="k-page diapo-phrase diapo-phrase--aplat" data-k-modele="diapositive-en-une-phrase">
-  <div class="k-aplat">
-    <div class="k-phrase k-phrase--affiche">
-      <h2 class="k-phrase__texte">Une bonne demande donne un contexte, une consigne et un format. Puis on itère.</h2>
-    </div>
-    <footer class="k-pied k-pied--diapo">
-      <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
-    </footer>
-  </div>
 </section>
 
 <section class="k-page diapo-pleine" data-k-modele="diapositive-pleine-largeur">
@@ -105,26 +182,178 @@
   </footer>
 </section>
 
+<section class="k-page diapo-colonnes" data-k-modele="diapositive-en-deux-colonnes">
+  <div>
+    <p class="k-surtitre">Avant la séance</p>
+    <h2>Vous décrivez votre quotidien</h2>
+    <ul class="k-puces">
+      <li>Votre activité et vos outils.</li>
+      <li>Vos trois tâches les plus chronophages.</li>
+      <li>Vos questions sur l'IA.</li>
+    </ul>
+  </div>
+  <div class="k-aplat">
+    <p class="k-surtitre">Pendant la séance</p>
+    <h2>Il devient la matière des exercices</h2>
+    <ul class="k-puces">
+      <li>Vos tâches deviennent les exemples.</li>
+      <li>Vos questions nourrissent l'acculturation.</li>
+      <li>Un groupe aux activités proches.</li>
+    </ul>
+    <footer class="k-pied k-pied--diapo">
+      <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    </footer>
+  </div>
+</section>
+
+<section class="k-page diapo-intercalaire" data-k-modele="diapositive-intercalaire">
+  <div data-k-motif></div>
+  <p class="diapo-intercalaire__numero" aria-hidden="true">1</p>
+  <div class="diapo-intercalaire__titre">
+    <p class="k-surtitre">Partie 1</p>
+    <h2>L'IA sans jargon, et ses outils</h2>
+  </div>
+  <footer class="k-pied k-pied--diapo">
+    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
+  </footer>
+</section>
+
+<section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
+  <div class="k-aplat">
+    <p class="k-surtitre">Panorama des outils</p>
+    <h2>Quatre outils, et les réglages de chacun</h2>
+  </div>
+  <div class="diapo-aplat__contenu">
+    <ul class="k-puces">
+      <li>ChatGPT</li>
+      <li>Claude</li>
+      <li>Copilot</li>
+      <li>Le Chat de Mistral</li>
+    </ul>
+    <p>Pour chacun : ses forces, ce que change la version payante, et ses réglages de confidentialité. La version gratuite suffit pour débuter.</p>
+  </div>
+  <footer class="k-pied k-pied--diapo">
+    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
+  </footer>
+</section>
+
+<section class="k-page diapo-intercalaire diapo-intercalaire--aplat" data-k-modele="diapositive-intercalaire">
+  <div class="k-aplat">
+    <div data-k-motif></div>
+    <p class="diapo-intercalaire__numero" aria-hidden="true">2</p>
+    <div class="diapo-intercalaire__titre">
+      <p class="k-surtitre">Partie 2</p>
+      <h2>Les bases pour bien parler à l'IA</h2>
+    </div>
+    <footer class="k-pied k-pied--diapo">
+      <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    </footer>
+  </div>
+</section>
+
+<section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
+  <div class="k-aplat">
+    <p class="k-surtitre">Bien parler à l'IA</p>
+    <h2>Quatre éléments dans chaque demande</h2>
+  </div>
+  <div class="diapo-aplat__contenu">
+    <ol class="k-etapes">
+      <li><strong class="k-etapes__titre">Contexte</strong> Qui vous êtes, la situation, à qui est destiné le résultat.</li>
+      <li><strong class="k-etapes__titre">Consigne</strong> Ce que l'IA doit faire, avec un verbe clair.</li>
+      <li><strong class="k-etapes__titre">Format attendu</strong> Longueur, ton, structure.</li>
+      <li><strong class="k-etapes__titre">Itération</strong> Corriger le premier jet plutôt que tout reprendre.</li>
+    </ol>
+  </div>
+  <footer class="k-pied k-pied--diapo">
+    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
+  </footer>
+</section>
+
+<section class="k-page diapo-phrase" data-k-modele="diapositive-en-une-phrase">
+  <div data-k-motif="coin"></div>
+  <div class="k-phrase k-phrase--affiche">
+    <h2 class="k-phrase__texte">Une bonne demande donne un contexte, une consigne et un format. Puis on itère.</h2>
+  </div>
+  <footer class="k-pied k-pied--diapo">
+    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
+  </footer>
+</section>
+
+<section class="k-page diapo-intercalaire" data-k-modele="diapositive-intercalaire">
+  <div data-k-motif></div>
+  <p class="diapo-intercalaire__numero" aria-hidden="true">3</p>
+  <div class="diapo-intercalaire__titre">
+    <p class="k-surtitre">Partie 3</p>
+    <h2>Les usages du dirigeant</h2>
+  </div>
+  <footer class="k-pied k-pied--diapo">
+    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
+  </footer>
+</section>
+
+<section class="k-page diapo-illustree" data-k-modele="diapositive-illustree">
+  <div class="diapo-illustree__cadre">
+    <div class="diapo-illustree__dessin" data-k-illustration="taches-automatisees"></div>
+  </div>
+  <div class="diapo-illustree__contenu">
+    <p class="k-surtitre">Les usages du dirigeant</p>
+    <h2>L'IA sur vos tâches de dirigeant</h2>
+    <ul class="k-puces">
+      <li>Préparer un comité de direction.</li>
+      <li>Synthétiser un document long.</li>
+      <li>Rédiger une offre.</li>
+      <li>Écrire un mail délicat.</li>
+    </ul>
+  </div>
+  <footer class="k-pied k-pied--diapo">
+    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
+  </footer>
+</section>
+
+<section class="k-page diapo-intercalaire diapo-intercalaire--aplat" data-k-modele="diapositive-intercalaire">
+  <div class="k-aplat">
+    <div data-k-motif></div>
+    <p class="diapo-intercalaire__numero" aria-hidden="true">4</p>
+    <div class="diapo-intercalaire__titre">
+      <p class="k-surtitre">Partie 4</p>
+      <h2>Vérifier, sécuriser et faire le bilan</h2>
+    </div>
+    <footer class="k-pied k-pied--diapo">
+      <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    </footer>
+  </div>
+</section>
+
+<section class="k-page diapo-illustree" data-k-modele="diapositive-illustree">
+  <div class="diapo-illustree__contenu">
+    <p class="k-surtitre">Vérifier et sécuriser</p>
+    <h2>Relire un résultat avant de s'en servir</h2>
+    <ul class="k-puces">
+      <li>Les erreurs fréquentes de l'IA.</li>
+      <li>Les données à ne jamais partager.</li>
+      <li>Trois usages à appliquer dès le lendemain.</li>
+    </ul>
+  </div>
+  <div class="diapo-illustree__cadre k-aplat">
+    <div class="diapo-illustree__dessin" data-k-illustration="tests"></div>
+    <footer class="k-pied k-pied--diapo">
+      <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
+    </footer>
+  </div>
+</section>
+
 <section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
   <div class="k-aplat">
     <p class="k-surtitre">Après la séance</p>
     <h2>Vous repartez avec le guide complet</h2>
+    <div class="diapo-aplat__dessin" data-k-illustration="autonomie"></div>
   </div>
   <div class="diapo-aplat__contenu">
-    <div class="k-chiffres">
-      <div class="k-chiffres__chiffre">
-        <p class="k-chiffres__valeur">3 h</p>
-        <p class="k-chiffres__libelle">de formation</p>
-      </div>
-      <div class="k-chiffres__chiffre">
-        <p class="k-chiffres__valeur">5</p>
-        <p class="k-chiffres__libelle">dirigeants au plus</p>
-      </div>
-      <div class="k-chiffres__chiffre k-chiffres__chiffre--decisif">
-        <p class="k-chiffres__valeur">1 guide</p>
-        <p class="k-chiffres__libelle">pour tout refaire seul</p>
-      </div>
-    </div>
+    <ul class="k-puces">
+      <li><strong>Les outils</strong> : leurs réglages de confidentialité et leurs coûts.</li>
+      <li><strong>La méthode</strong> : bien parler à l'IA, vérifier ses résultats.</li>
+      <li><strong>Les demandes</strong> : prêtes à copier, pour vos tâches.</li>
+    </ul>
     <dl class="k-meta">
       <div class="k-meta__entree"><dt>Écrire à</dt><dd>contact@katalyx.fr</dd></div>
       <div class="k-meta__entree"><dt>Appeler</dt><dd>04 84 49 69 80</dd></div>

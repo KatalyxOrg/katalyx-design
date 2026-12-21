@@ -19,6 +19,7 @@ Ce n'est pas un Temps fort : celui d'une présentation commerciale est son ouver
 - Un [Surtitre](../composants/surtitre.md) facultatif (« Prochaine étape »), puis le titre (`h2`), qui dit la suite et ce qu'elle coûte au lecteur (une durée, un appel).
 - [Étapes](../composants/etapes.md), trois au plus.
 - [Contact](../composants/contact.md) en variante `k-contact--grand` : liens `mailto:` et `tel:`, et le site.
+- En diapositive, le [Motif](../composants/motif.md), facultatif, dans le coin (`data-k-motif="coin"`).
 - [Pied de page](../composants/pied-de-page.md) : le bloc en A4, la variante `k-pied--diapo` en diapositive.
 
 <!-- exemple derniere-page:a4 -->
@@ -28,7 +29,7 @@ Ce n'est pas un Temps fort : celui d'une présentation commerciale est son ouver
 ## Disposition
 
 - **A4** : la dernière Section du document (`k-section k-section--saut`), qui commence une page ; le Pied de page la suit. Les Étapes et le Contact côte à côte, en deux colonnes ; cette grille s'écrit dans le document, avec des rôles.
-- **Diapositive** : la dernière page fixe d'une présentation, au titre en haut sur le fond, comme la [Diapositive pleine largeur](diapositive-pleine-largeur.md) ; les Étapes à gauche, le Contact à droite, lisible de loin.
+- **Diapositive** : la dernière page fixe d'une présentation, au titre en haut sur le fond, comme la [Diapositive pleine largeur](diapositive-pleine-largeur.md) ; les Étapes à gauche, le Contact à droite, lisible de loin. Avec le Motif dans le coin, les Étapes et le Contact tiennent dans les deux tiers de gauche, et le Pied de page passe à gauche : le Motif ne passe jamais sous un texte. Le Motif reste un repère, pas un second Temps fort.
 
 ## Impression
 
