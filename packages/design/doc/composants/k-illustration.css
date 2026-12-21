@@ -1,0 +1,30 @@
+/* Illustration (`k-illustration`) : un SVG de la bibliothèque du paquet, injecté en ligne par
+   katalyx-doc depuis `data-k-illustration` (#126, ADR 0019). Le trait suit `currentColor` : `texte`
+   sur le fond, `sur-aplat` sur l'aplat. Il garde 4 px à la taille d'affichage, quelle que soit
+   l'échelle du dessin ; un seul accent orange, sans trait. Présentations seulement. */
+.k-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--k-texte);
+}
+
+.k-illustration * {
+  vector-effect: non-scaling-stroke;
+}
+
+.k-illustration .accent {
+  fill: var(--k-accent);
+  stroke: none;
+}
+
+.k-illustration .plein {
+  fill: currentColor;
+}
+
+/* Sur l'aplat d'encre : dans un Aplat, ou sur la Couverture d'une Diapositive d'ouverture. */
+.k-aplat .k-illustration,
+.k-couverture .k-illustration {
+  color: var(--k-sur-aplat);
+}

@@ -43,6 +43,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
 | Composant | Barres | `k-barres` | écran, A4, diapo, web | P1 | chiffre | barres horizontales des rapports, `ImpactReport` de katalyx.fr ; promu au deuxième Support (#109) |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo, web | P1 | — | `.tag` neutre, `ExampleTag` de katalyx.fr ; promue au deuxième Support (#109) |
+| Composant | Illustration | `k-illustration` | diapo | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, présentations seulement (#126, ADR 0019) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
 | Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` ; sur le fond, ou sur un aplat d'encre plein cadre (#96) |

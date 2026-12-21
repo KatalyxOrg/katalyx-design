@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { type Browser, chromium, type Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { lireLesIllustrations } from './composants.ts'
 import { rendre } from './rendre.ts'
 
 const DELAI = 60_000
@@ -588,6 +589,98 @@ describe('katalyx-doc : les logos du paquet', () => {
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.ok).toBe(false)
       expect(rendu.erreur).toMatch(/logo inconnu : data-k-logo="logo-orange"/)
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : les illustrations du paquet (#126)', () => {
+  it(
+    'un data-k-illustration devient le SVG en ligne, qui suit currentColor : texte sur le fond, sur-aplat dans un Aplat',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page">
+  <div id="fond" class="cadre" data-k-illustration="branches"></div>
+  <div class="k-aplat"><span id="aplat" data-k-illustration="branches" aria-label="Deux branches qui se rejoignent"></span></div>
+</section>`,
+        'print',
+        // La disposition d'un Modèle donne sa taille à l'illustration, qui remplit sinon la largeur.
+        { format: 'presentation', tete: '<style>.k-illustration { width: 160px; }</style>' },
+      )
+      const fond = await page.$eval('svg#fond', (svg) => {
+        const calcule = (s: string) => getComputedStyle(svg.querySelector(s) as Element)
+        return {
+          classe: svg.getAttribute('class'),
+          cache: svg.getAttribute('aria-hidden'),
+          role: svg.getAttribute('role'),
+          viewBox: svg.getAttribute('viewBox'),
+          couleur: getComputedStyle(svg).color,
+          trait: calcule('path').stroke,
+          largeurDuTrait: calcule('path').strokeWidth,
+          effet: calcule('path').getPropertyValue('vector-effect'),
+          plein: calcule('.plein').fill,
+          accent: calcule('.accent').fill,
+          traitDeLAccent: calcule('.accent').stroke,
+        }
+      })
+      expect(fond).toEqual({
+        classe: 'k-illustration cadre',
+        cache: 'true',
+        role: null,
+        viewBox: '0 0 200 200',
+        couleur: 'rgb(22, 17, 16)',
+        trait: 'rgb(22, 17, 16)',
+        largeurDuTrait: '4px',
+        effet: 'non-scaling-stroke',
+        plein: 'rgb(22, 17, 16)',
+        accent: 'rgb(232, 84, 49)',
+        traitDeLAccent: 'none',
+      })
+      const aplat = await page.$eval('svg#aplat', (svg) => ({
+        cache: svg.getAttribute('aria-hidden'),
+        role: svg.getAttribute('role'),
+        nom: svg.getAttribute('aria-label'),
+        trait: getComputedStyle(svg.querySelector('path') as Element).stroke,
+      }))
+      expect(aplat).toEqual({
+        cache: null,
+        role: 'img',
+        nom: 'Deux branches qui se rejoignent',
+        trait: 'rgb(253, 252, 252)',
+      })
+      expect(await page.$$('[data-k-illustration]:not(svg)')).toEqual([])
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'la planche de relecture : chaque illustration du paquet, sur le fond puis sur l’aplat, se rend sans faute',
+    async () => {
+      const noms = [...lireLesIllustrations(join(import.meta.dirname, '..', '..')).keys()]
+      expect(noms).not.toEqual([])
+      const diapositive = (nom: string, aplat: boolean) =>
+        `<section class="k-page" style="display: grid; place-items: center"><div${aplat ? ' class="k-aplat" style="margin: 0"' : ''}><div data-k-illustration="${nom}" style="width: 360px"></div></div></section>`
+      const page = await ouvrir(
+        noms.flatMap((nom) => [diapositive(nom, false), diapositive(nom, true)]).join('\n'),
+        'print',
+        { format: 'presentation' },
+      )
+      expect(await page.$$eval('svg.k-illustration', (s) => s.length)).toBe(noms.length * 2)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'une illustration inconnue est une erreur de contrat, qui donne les noms du paquet',
+    async () => {
+      const { chemin, sortie } = documentDEssai('<div data-k-illustration="licorne"></div>')
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(rendu.erreur).toMatch(
+        /^illustration inconnue : data-k-illustration="licorne" \(les illustrations du paquet sont [a-z, -]*branches/,
+      )
     },
     DELAI,
   )

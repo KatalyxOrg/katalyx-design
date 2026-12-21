@@ -29,7 +29,14 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Browser, CDPSession, Page } from 'playwright-core'
-import { type Composants, lireLesComposants, lireLesLogos, poserLesLogos } from './composants.ts'
+import {
+  type Composants,
+  lireLesComposants,
+  lireLesIllustrations,
+  lireLesLogos,
+  poserLesIllustrations,
+  poserLesLogos,
+} from './composants.ts'
 import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
@@ -240,10 +247,16 @@ export async function rendreEnMemoire(
   const composants = lireLesComposants(PAQUET)
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
-  const { html, inconnus } = poserLesLogos(texte, logos)
+  const avecLogos = poserLesLogos(texte, logos)
+  if (avecLogos.inconnus.length > 0)
+    return echec(
+      `logo inconnu : data-k-logo="${avecLogos.inconnus[0]}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
+    )
+  const illustrations = lireLesIllustrations(PAQUET)
+  const { html, inconnus } = poserLesIllustrations(avecLogos.html, illustrations)
   if (inconnus.length > 0)
     return echec(
-      `logo inconnu : data-k-logo="${inconnus[0]}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
+      `illustration inconnue : data-k-illustration="${inconnus[0]}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
     )
 
   const navigateur = await lancerChrome()

@@ -7,6 +7,8 @@
 // - `packages/design/produit.css`, `tailwind.css`, `editorial.css`, `editorial-web.css` et
 //   `tailwind-editorial.css` ;
 // - `packages/design/logos/*` (logos déclinés, dont le PNG des e-mails) ;
+// - `packages/design/illustrations/*`, les illustrations des présentations, copiées telles quelles
+//   après le contrôle de leur contrat de format (#126) ;
 // - `packages/design/src/email/valeurs.ts`, les valeurs du gabarit des e-mails et la version ;
 // - `packages/design/src/garde-fous/niveaux.json`, le niveau de chaque règle des trois `regles.md`,
 //   que `katalyx-design verifier` lit dans un Support, où la doc n'est pas ;
@@ -28,6 +30,7 @@ import { dirname, join, relative } from 'node:path'
 import { verifierContrastes, verifierSource, verifierValeursSombres } from './controles.ts'
 import { taillePng, valeursEmail } from './email.ts'
 import { BALISE, reecrireFiche } from './fondations.ts'
+import { illustrationsLivrees } from './illustrations.ts'
 import { lireSource } from './lire.ts'
 import { logosDeclines } from './logos.ts'
 import { niveauxDesRegles } from './niveaux.ts'
@@ -51,7 +54,7 @@ export const NIVEAUX = `${PAQUET}/src/garde-fous/niveaux.json`
  * Les dossiers dont l'usine possède tout le contenu : un fichier qu'elle ne produit plus y est
  * retiré, et le test de dérive y refuse un fichier en trop.
  */
-export const DOSSIERS_PRODUITS = [COPIE_DE_LA_DOC, `${PAQUET}/logos`]
+export const DOSSIERS_PRODUITS = [COPIE_DE_LA_DOC, `${PAQUET}/logos`, `${PAQUET}/illustrations`]
 
 export type Contenu = string | Uint8Array
 
@@ -83,6 +86,8 @@ export async function produire(racine: string): Promise<Production> {
   // Les paires de contraste ne se calculent que sur une source bien formée.
   const forme = [...verifierSource(source), ...verifierValeursSombres(source)]
   const fautes = forme.length > 0 ? forme : verifierContrastes(source)
+  const illustrations = illustrationsLivrees(join(racine, 'assets/illustrations'))
+  fautes.push(...illustrations.fautes)
   const fichiers = new Map<string, Contenu>()
   if (fautes.length > 0) return { fautes, fichiers }
 
@@ -94,6 +99,8 @@ export async function produire(racine: string): Promise<Production> {
   fichiers.set(`${PAQUET}/tailwind-editorial.css`, tailwindEditorialCss(source))
   const logos = logosDeclines(join(racine, 'assets/logos'))
   for (const [chemin, contenu] of logos) fichiers.set(`${PAQUET}/${chemin}`, contenu)
+  for (const [chemin, contenu] of illustrations.fichiers)
+    fichiers.set(`${PAQUET}/${chemin}`, contenu)
   // Les valeurs de l'e-mail : seulement avec son logo (un dépôt d'essai sans logos n'en a pas).
   const logoEmail = logos.get('logos/logo-email.png')
   if (logoEmail instanceof Uint8Array) {

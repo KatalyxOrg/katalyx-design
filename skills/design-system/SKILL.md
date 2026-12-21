@@ -45,6 +45,7 @@ Charger seulement ce que la tâche demande. Les chemins partent du dossier de ce
 | Animation, transition | [Mouvement](doc/socle/fondations/mouvement.md) |
 | Logo | [Logo](doc/socle/fondations/logo.md) |
 | Icône | [Icônes](doc/socle/fondations/icones.md) |
+| Illustration d'une présentation | [Illustrations](doc/editorial/fondations/illustrations.md) |
 | Texte d'interface ou de document | [Rédaction](doc/socle/fondations/redaction.md) |
 | Focus, clavier, lecteur d'écran, cible | [Accessibilité](doc/socle/fondations/accessibilite.md) |
 | Il manque un Composant ou une variante | [le README de la doc](doc/README.md#statuts), puis le gabarit de la Déclinaison |

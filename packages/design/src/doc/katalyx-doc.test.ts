@@ -808,6 +808,7 @@ describe('katalyx-doc : les avertissements des diapositives illustrées (#125)',
       const illustration = '<div data-k-illustration="branches"></div>'
       const { chemin, sortie } = documentDEssai({
         format: 'presentation',
+        tete: '<style>.k-illustration { width: 120px; }</style>',
         corps: [
           diapo(illustration),
           diapo(`<div class="k-grille">${illustration}${illustration}${illustration}</div>`),

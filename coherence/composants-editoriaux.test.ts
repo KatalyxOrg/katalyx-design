@@ -120,6 +120,50 @@ describe('Composants Éditoriaux : le code du paquet, les Fiches et les exemples
     ])
   })
 
+  it('compte comme montré un Composant injecté par son marqueur (data-k-illustration, data-k-motif)', () => {
+    const inventaire = `${INVENTAIRE}\n| Composant | Illustration | \`k-illustration\` | diapo | P1 | — | — |`
+    const fautes = verifierComposantsEditoriaux(
+      doc(
+        juste({
+          [`${COMPOSANTS_DU_PAQUET}/k-illustration.css`]: '.k-illustration { display: block; }',
+          [`${FORMES}/memo-d-analyse/exemple.html`]: `${EXEMPLE}<div data-k-illustration="branches"></div>`,
+        }),
+        {
+          'editorial/inventaire.md': inventaire,
+          'editorial/composants/illustration.md': fiche(
+            'Illustration',
+            'k-illustration',
+            '<div data-k-illustration="branches"></div>',
+          ),
+        },
+      ),
+    )
+    expect(fautes).toEqual([])
+  })
+
+  it('tolère un Composant dont l’exemple est à venir, et refuse une entrée à venir déjà montrée', () => {
+    const inventaire = `${INVENTAIRE}\n| Composant | Motif | \`k-motif\` | diapo | P1 | — | — |`
+    const avecMotif = (exemple: string) =>
+      doc(
+        juste({
+          [`${COMPOSANTS_DU_PAQUET}/k-motif.css`]: '.k-motif { position: absolute; }',
+          [`${FORMES}/memo-d-analyse/exemple.html`]: exemple,
+        }),
+        {
+          'editorial/inventaire.md': inventaire,
+          'editorial/composants/motif.md': fiche('Motif', 'k-motif', '<div data-k-motif></div>'),
+        },
+      )
+    expect(verifierComposantsEditoriaux(avecMotif(EXEMPLE), ['k-motif'])).toEqual([])
+    expect(
+      verifierComposantsEditoriaux(avecMotif(`${EXEMPLE}<div data-k-motif="coin"></div>`), [
+        'k-motif',
+      ]),
+    ).toEqual([
+      'editorial/inventaire.md:8 : « Motif » (k-motif) figure dans un exemple : le retirer de EXEMPLES_A_VENIR (coherence/a-venir.ts)',
+    ])
+  })
+
   it('dispense d’exemple un Modèle du seul web : aucune Forme de katalyx-doc ne le rend (#109)', () => {
     const inventaire = `${INVENTAIRE}\n| Modèle | Ouverture de page | — | web | P1 | — | — |\n| Modèle | Bandeau | — | écran, web | P1 | — | — |`
     expect(

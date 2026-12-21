@@ -28,7 +28,9 @@ import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 import {
   lireLesComposants,
+  lireLesIllustrations,
   lireLesLogos,
+  poserLesIllustrations,
   poserLesLogos,
 } from '../../packages/design/src/doc/composants.ts'
 import { feuille, injecter } from '../../packages/design/src/doc/feuille.ts'
@@ -256,6 +258,10 @@ export async function construireLeCadreEditorial(): Promise<void> {
   const composants = lireLesComposants(PAQUET)
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
+  const illustrations = lireLesIllustrations(PAQUET)
+  /** Les logos et les illustrations posés comme `katalyx-doc` le fait. */
+  const poser = (html: string) =>
+    poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html
   const supplement = readFileSync(join(SITE, 'cadres/editorial.css'), 'utf8')
 
   // Une feuille par rendu : celle d'un document A4 pour l'écran et l'A4, d'une présentation pour la
@@ -282,7 +288,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
     logLevel: 'error',
   })
 
-  // Chaque fragment dans chaque rendu, ses logos posés comme `katalyx-doc` le fait.
+  // Chaque fragment dans chaque rendu, ses logos et ses illustrations posés comme `katalyx-doc` le fait.
   for (const composant of ids(FRAGMENTS, '.html'))
     for (const fragment of lireFragments(
       readFileSync(join(FRAGMENTS, `${composant}.html`), 'utf8'),
@@ -302,10 +308,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
             },
             feuille: `${fichier}.css`,
             // Les images d'un fragment sont à la racine du cadre (`images/`).
-            contenu: poserLesLogos(fragment.code, logos).html.replace(
-              /(\ssrc=")images\//g,
-              `$1${RACINE}images/`,
-            ),
+            contenu: poser(fragment.code).replace(/(\ssrc=")images\//g, `$1${RACINE}images/`),
             classe: '',
             // L'interactivité des Composants (`k-code`, Barre des statuts, Frise en direct), après
             // le fragment ; puis le cadre, qui réduit une page fixe et annonce sa hauteur.
@@ -319,7 +322,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
   for (const forme of readdirSync(FORMES).sort()) {
     const source = join(FORMES, forme, 'exemple.html')
     if (!existsSync(source)) continue
-    const { html } = poserLesLogos(readFileSync(source, 'utf8'), logos)
+    const html = poser(readFileSync(source, 'utf8'))
     const presentation = /<html[^>]*data-k-format="presentation"/.test(html)
     const css = feuille({
       editorial,

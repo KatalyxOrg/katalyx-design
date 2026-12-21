@@ -8,12 +8,12 @@ Le design system Katalyx : un Socle et deux Déclinaisons, Éditorial et Produit
 - `@katalyx/design/tailwind-editorial.css` : la feuille d'un Support Éditorial web (katalyx.fr), seule à importer : elle porte Tailwind v4, `editorial-web.css` et le pont (`text-titre-1`, `py-section`…) ;
 - `@katalyx/design/editorial-web.css` : les rôles d'Éditorial, rendu web compris, et ses polices woff2 en `swap`, sans Tailwind ;
 - `@katalyx/design/react` : les Composants de Produit, publiés par rang d'inventaire (les 30 Composants P1 de l'inventaire, du Bouton à la Carte, les Onglets à adresses compris, et la mécanique du Choix du thème : `themeFromCookies`, `themeAttributes`, `THEME_SCRIPT`). Ils demandent `react`, `react-dom`, `lucide-react` et `sonner` (pour l'Annonce, dont `toast` est réexporté) ; leur style est en classes Tailwind, que la ligne `@source` de `tailwind.css` fait générer. `className` ne sert qu'à la mise en page, les variantes passent par les props, et un lien passe par `render` (`<Button render={<Link href="/leads" />}>`) ;
-- `@katalyx/design/polices/*` et `@katalyx/design/logos/*` : les fichiers bruts ;
+- `@katalyx/design/polices/*`, `@katalyx/design/logos/*` et `@katalyx/design/illustrations/*` : les fichiers bruts (les illustrations, pour les présentations seulement) ;
 - `@katalyx/design/email` : la fonction `email({ objet, titre, paragraphes, listes?, bouton?, liens?, signature?, pied, logo? })` (un paragraphe peut être un `{ intertitre }`, et le pied garde ses retours à la ligne), sans dépendance, qui renvoie le HTML (tableaux, toujours en clair, polices du système, un seul bouton orange, les autres actions en liens) et le texte d'un e-mail automatique ; le logo est servi par jsDelivr à la version du paquet, et `logo` remplace son URL ;
 - la commande `katalyx-design` : les garde-fous d'un Support (voir plus bas) ;
 - la commande `katalyx-doc <document.html> [--sortie <dossier>] [--corriger]` : rend un document Éditorial (un HTML autonome) en HTML livré et en PDF, après treize vérifications qui bloquent le rendu ; une présentation reçoit en plus des avertissements de densité, de rythme, de Tableaux et d'illustrations, qui ne le bloquent pas. Elle a besoin de poppler (`pdffonts`, `pdfinfo`) et du Chromium de Playwright (`npx playwright-core@<version> install chromium-headless-shell`, la version étant celle dont dépend le paquet).
 - `@katalyx/design/doc` : le même rendu appelé depuis un serveur, `rendreDocument({ html, nom, corriger? })`, qui renvoie le PDF en octets ou chaque faute avec son passage (voir plus bas), et `lancerNavigateur()`, le même Chromium pour imprimer d'autres PDF. Mêmes besoins que la commande.
-- `doc/` : la feuille (`document.css`, `composants/k-*.css`) et le JavaScript d'interactivité (`interactivite.js`) des Composants Éditoriaux `k-`, que `katalyx-doc` injecte dans chaque document avec les logos posés par `<img data-k-logo="logo-blanc">` (ADR 0016). Un document n'a donc qu'à employer les classes `k-` décrites par les Fiches d'Éditorial.
+- `doc/` : la feuille (`document.css`, `composants/k-*.css`) et le JavaScript d'interactivité (`interactivite.js`) des Composants Éditoriaux `k-`, que `katalyx-doc` injecte dans chaque document avec les logos posés par `<img data-k-logo="logo-blanc">` (ADR 0016) et les illustrations des présentations, mises en ligne à la place d'un `data-k-illustration="<nom>"` (ADR 0019). Un document n'a donc qu'à employer les classes `k-` décrites par les Fiches d'Éditorial.
 
 Tout est généré depuis la source des jetons du dépôt [KatalyxOrg/katalyx-design](https://github.com/KatalyxOrg/katalyx-design). Le code est sous licence MIT ; le nom et le logo Katalyx sont réservés (`TRADEMARKS.md`) ; les polices gardent leur licence OFL.
 
@@ -140,7 +140,7 @@ Sans Chromium installé, `lancerNavigateur` lève `NavigateurIntrouvable`, dont 
 
 ### Dans une sortie `standalone` de Next
 
-`@katalyx/design/doc` lit sa feuille, ses Composants, ses polices et ses logos sur le disque, à côté de son code, et `playwright-core` lit `browsers.json` à l'exécution. Ce sous-chemin seul reste donc hors du bundle du serveur, et ces fichiers sont copiés dans la sortie. Le reste du paquet est empaqueté par Next : externaliser `@katalyx/design` en entier ferait perdre aux Composants leur frontière `"use client"`, et chaque page qui en pose un répondrait 500.
+`@katalyx/design/doc` lit sa feuille, ses Composants, ses polices, ses logos et ses illustrations sur le disque, à côté de son code, et `playwright-core` lit `browsers.json` à l'exécution. Ce sous-chemin seul reste donc hors du bundle du serveur, et ces fichiers sont copiés dans la sortie. Le reste du paquet est empaqueté par Next : externaliser `@katalyx/design` en entier ferait perdre aux Composants leur frontière `"use client"`, et chaque page qui en pose un répondrait 500.
 
 ```js
 // next.config.mjs
@@ -154,6 +154,7 @@ export default {
       './node_modules/@katalyx/design/doc/**/*',
       './node_modules/@katalyx/design/polices/**/*',
       './node_modules/@katalyx/design/logos/**/*',
+      './node_modules/@katalyx/design/illustrations/**/*',
       './node_modules/playwright-core/browsers.json',
     ],
   },

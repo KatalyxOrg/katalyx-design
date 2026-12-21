@@ -18,3 +18,10 @@ export const FICHES_A_VENIR: Record<'editorial' | 'produit', string[]> = {
  * lot de l'ADR 0015, livré par #30. Une règle qui passe au lint s'y inscrit jusqu'à son plugin.
  */
 export const REGLES_LINT_A_VENIR: string[] = []
+
+/**
+ * Les Composants P1 d'Éditorial qu'aucun exemple de Forme ne montre encore : l'Illustration (#126)
+ * et le Motif (#127), livrés avant les Modèles de diapositive qui les posent dans l'exemple de la
+ * présentation. Le ticket des Modèles vide la liste.
+ */
+export const EXEMPLES_A_VENIR: string[] = ['k-illustration', 'k-motif']
