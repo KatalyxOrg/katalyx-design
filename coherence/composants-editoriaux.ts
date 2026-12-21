@@ -84,8 +84,8 @@ function reglesDeLaFeuille(chemin: string, id: string, css: string): string[] {
 }
 
 /**
- * `exemplesAVenir` : les Composants P1 qu'aucun exemple de Forme ne montre encore, le temps que le
- * ticket qui écrit leurs Modèles les y pose (`coherence/a-venir.ts`).
+ * `exemplesAVenir` : les Composants P1 (par leur identifiant) et les Modèles P1 (par le nom de leur
+ * Fiche) qu'aucun exemple de Forme ne montre encore (`coherence/a-venir.ts`).
  */
 export function verifierComposantsEditoriaux(doc: Doc, exemplesAVenir: string[] = []): string[] {
   const inventaire = 'editorial/inventaire.md'
@@ -174,9 +174,15 @@ export function verifierComposantsEditoriaux(doc: Doc, exemplesAVenir: string[] 
     e.cibles.length > 0 && e.cibles.every((c) => c === 'web')
   for (const e of p1.filter((e) => e.couche === 'Modèle' && !duSeulWeb(e))) {
     const modele = nomDeFichier(e.nom)
-    if (!exemples.includes(`data-k-modele="${modele}"`))
+    const montre = exemples.includes(`data-k-modele="${modele}"`)
+    const aVenir = exemplesAVenir.includes(modele)
+    if (!montre && !aVenir)
       fautes.push(
         `${inventaire}:${e.ligne} : le Modèle « ${e.nom} » ne figure dans aucun exemple (data-k-modele="${modele}")`,
+      )
+    else if (montre && aVenir)
+      fautes.push(
+        `${inventaire}:${e.ligne} : le Modèle « ${e.nom} » figure dans un exemple : le retirer de EXEMPLES_A_VENIR (coherence/a-venir.ts)`,
       )
   }
   return fautes

@@ -1,0 +1,35 @@
+<!-- fragment simple : La Diapositive en deux colonnes, l'avant sur le fond, l'après sur l'aplat -->
+<style>
+.diapo-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diapo-colonnes > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: var(--k-espace-9) var(--k-espace-8) var(--k-espace-9) var(--k-marge-page);
+}
+</style>
+<section class="k-page diapo-colonnes" data-k-modele="diapositive-en-deux-colonnes">
+  <div>
+    <p class="k-surtitre">Avant la séance</p>
+    <h2>Vous décrivez votre quotidien</h2>
+    <ul class="k-puces">
+      <li>Votre activité et vos outils.</li>
+      <li>Vos trois tâches les plus chronophages.</li>
+      <li>Vos questions sur l'IA.</li>
+    </ul>
+  </div>
+  <div class="k-aplat">
+    <p class="k-surtitre">Pendant la séance</p>
+    <h2>Il devient la matière des exercices</h2>
+    <ul class="k-puces">
+      <li>Vos tâches deviennent les exemples.</li>
+      <li>Vos questions nourrissent l'acculturation.</li>
+      <li>Un groupe aux activités proches.</li>
+    </ul>
+    <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
+  </div>
+</section>

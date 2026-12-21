@@ -30,6 +30,9 @@ Porter l'identité de Katalyx sur les diapositives qui ouvrent, découpent et fe
 - **À droite** (`data-k-motif` ou `data-k-motif="droite"`, le défaut) : la moitié droite de la diapositive, toute la hauteur. Le texte garde la moitié gauche.
 - **Dans le coin** (`data-k-motif="coin"`, classe `k-motif--coin`) : le coin bas droit, un tiers de la largeur et trois cinquièmes de la hauteur, le disque compris. Pour une diapositive dont le texte occupe plus de la moitié de la largeur, en haut et à gauche.
 - **Sur l'aplat** : posé dans un [Aplat](aplat.md), le Motif se place dans l'Aplat et passe en `sur-aplat` ; le disque reste orange.
+- **Sur la Couverture** : posé dans la [Couverture](couverture.md) d'une [Diapositive d'ouverture](../modeles/diapositive-d-ouverture.md) sans photo, le Motif passe en `sur-aplat` et prend la place du X géant, qu'il reprend : le X ne paraît qu'une fois sur la diapositive.
+
+Le Pied de page d'une diapositive qui porte le Motif passe à gauche, dans la disposition du Modèle : le Motif ne passe pas plus sous le numéro et le logo que sous le titre.
 
 Toute autre valeur refuse le rendu, avec la liste des variantes.
 

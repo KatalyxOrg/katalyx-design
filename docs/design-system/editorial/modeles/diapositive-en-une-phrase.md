@@ -21,6 +21,7 @@ Sa variante **sur aplat** pose la phrase sur un aplat d'encre plein cadre : elle
 - [Phrase-clé](../composants/phrase-cle.md) en variante `k-phrase--affiche` : la phrase seule, au corps du titre de niveau 1 du rendu.
 - Un [Surtitre](../composants/surtitre.md) facultatif au-dessus (la séance, la partie).
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`.
+- Le [Motif](../composants/motif.md), facultatif, dans le coin (`data-k-motif="coin"`), à l'opposé de la phrase : la phrase-clé est l'un des quatre endroits où il paraît.
 - Variante sur aplat : un [Aplat](../composants/aplat.md) qui remplit la page fixe porte le Surtitre, la Phrase-clé et le Pied de page, au logo blanc.
 
 <!-- exemple diapositive-en-une-phrase:simple -->
@@ -30,6 +31,7 @@ Sa variante **sur aplat** pose la phrase sur un aplat d'encre plein cadre : elle
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. La phrase est alignée à gauche, centrée en hauteur, avec une marge intérieure de `marge-page` ; cette disposition s'écrit dans le document, avec des rôles.
+- Avec le Motif dans le coin, la phrase se limite aux deux tiers de la largeur, et le Pied de page passe à gauche : le Motif ne passe jamais sous un texte.
 - Sur le fond papier, ou, dans la variante sur aplat, sur l'aplat d'encre plein cadre (paire `sur-aplat` sur `aplat`) ; jamais en aplat orange.
 - **Écran** : les diapositives s'empilent, à leur taille.
 

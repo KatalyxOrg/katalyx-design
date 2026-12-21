@@ -46,11 +46,15 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Motif | `k-motif` | diapo | P1 | repère | le motif de la page 2 de la charte, jamais repris ; les diagonales du X et un disque orange, sixième Signature du Socle (#127, ADR 0001 amendé) |
 | Composant | Illustration | `k-illustration` | diapo | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, présentations seulement (#126, ADR 0019) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
-| Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` |
+| Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` ; une illustration facultative en bas de l'aplat (#127) |
 | Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` ; sur le fond, ou sur un aplat d'encre plein cadre (#96) |
 | Modèle | Diapositive pleine largeur | — | diapo | P1 | — | le titre en haut sur le fond, le contenu sur toute la largeur (#91) |
 | Modèle | Diapositive d'ouverture | — | diapo | P1 | — | la Couverture en diapo, Temps fort d'une présentation, photo réelle (#92) |
 | Modèle | Diapositive avec photo | — | diapo | P1 | — | une photo de Katalyx à fond perdu sur une moitié (#95) |
+| Modèle | Diapositive intercalaire | — | diapo | P1 | repère | rien : les parties d'une séance s'enchaînaient sans marque ; le numéro en très grand, un carré orange, le Motif (#127, ADR 0019) |
+| Modèle | Diapositive en deux colonnes | — | diapo | P1 | — | le Tableau avant / après ; le fond contre l'aplat, contenus centrés (#127, ADR 0019) |
+| Modèle | Diapositive illustrée | — | diapo | P1 | — | rien : l'aplat noir et vide sous un titre ; une illustration du paquet en demi-cadre, comme la photo commerciale (#127, ADR 0019) |
+| Modèle | Diapositive de capture | — | diapo | P1 | — | l'outil décrit au lieu d'être montré ; la capture sur 60 % de la largeur, ses repères à côté (#127, ADR 0019) |
 | Modèle | Dernière page | — | A4, diapo | P1 | — | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93) |
 | Modèle | Ouverture de page | — | web | P1 | — | les heros de katalyx.fr (`OfferPageHero`, `*-hero-section`) ; sur le fond, sans Temps fort, photo ou Billet d'offre à droite (#109) |
 | Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |

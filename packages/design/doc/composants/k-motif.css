@@ -45,3 +45,19 @@
 .k-aplat .k-motif__forme {
   fill: color-mix(in srgb, var(--k-sur-aplat) 9%, transparent);
 }
+
+/*
+ * Sur la Couverture d'une Diapositive d'ouverture : le Motif se place dans la Couverture, en
+ * `sur-aplat`, et prend la place du X géant, qu'il reprend : une seule fois le X sur la diapositive.
+ */
+.k-couverture:has(> .k-motif) {
+  isolation: isolate;
+}
+
+.k-couverture:has(> .k-motif)::before {
+  content: none;
+}
+
+.k-couverture .k-motif__forme {
+  fill: color-mix(in srgb, var(--k-sur-aplat) 9%, transparent);
+}

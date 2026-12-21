@@ -173,6 +173,23 @@ describe('Composants Éditoriaux : le code du paquet, les Fiches et les exemples
     ])
   })
 
+  it('tolère un Modèle dont l’exemple est à venir, et refuse une entrée à venir déjà montrée', () => {
+    const inventaire = `${INVENTAIRE}\n| Modèle | Bandeau | — | diapo | P1 | — | — |`
+    const avec = (exemple: string) =>
+      doc(juste({ [`${FORMES}/memo-d-analyse/exemple.html`]: exemple }), {
+        'editorial/inventaire.md': inventaire,
+      })
+    expect(verifierComposantsEditoriaux(avec(EXEMPLE), ['bandeau'])).toEqual([])
+    expect(
+      verifierComposantsEditoriaux(
+        avec(`${EXEMPLE}<section class="k-page" data-k-modele="bandeau"></section>`),
+        ['bandeau'],
+      ),
+    ).toEqual([
+      'editorial/inventaire.md:8 : le Modèle « Bandeau » figure dans un exemple : le retirer de EXEMPLES_A_VENIR (coherence/a-venir.ts)',
+    ])
+  })
+
   it('refuse, dans un exemple de Forme, une classe `k-` que le paquet ne définit pas : les seuls Composants P1', () => {
     const fautes = verifierComposantsEditoriaux(
       doc(

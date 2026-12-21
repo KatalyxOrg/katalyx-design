@@ -1,0 +1,34 @@
+<!-- fragment simple : La Diapositive de capture, l'écran réel et ses repères -->
+<style>
+.diapo-capture {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: var(--k-espace-9) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-6));
+}
+.diapo-capture__contenu {
+  display: grid;
+  grid-template-columns: 60% 1fr;
+  gap: var(--k-espace-8);
+  align-items: center;
+}
+.diapo-capture__contenu > .k-figure {
+  margin: 0;
+}
+</style>
+<section class="k-page diapo-capture" data-k-modele="diapositive-de-capture">
+  <div>
+    <p class="k-surtitre">GitHub, le tableau de bord</p>
+    <h2>Une PR : « voici ce que j'ai changé »</h2>
+  </div>
+  <div class="diapo-capture__contenu">
+    <figure class="k-figure">
+      <img src="images/capture-pr.png" alt="La page GitHub d'une pull request fusionnée, « Ajouter un jeu et consulter sa fiche » : son titre, le badge Merged, la branche fusionnée dans main et le texte qui ferme les tickets 3 et 4">
+    </figure>
+    <ul class="k-puces">
+      <li>Le titre dit la fonctionnalité.</li>
+      <li><strong>Merged</strong> : la branche a rejoint main.</li>
+      <li>Le texte ferme ses tickets.</li>
+    </ul>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>
