@@ -1,0 +1,47 @@
+/* Motif (`k-motif`) : les diagonales du X du symbole et un disque orange, la sixième Signature du
+   Socle (#127, ADR 0019). Injecté par katalyx-doc depuis `data-k-motif`, à fond perdu : il occupe
+   la moitié droite (le défaut) ou le coin bas droit de la diapositive, ou de l'Aplat qui le porte, à
+   l'opposé de la colonne de texte. Il se peint au-dessus du fond de son cadre et sous tout le reste.
+   Des formes pleines et légères, jamais un fond. */
+.k-motif {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.k-motif--coin {
+  top: auto;
+  width: 34%;
+  height: 60%;
+}
+
+.k-motif__forme {
+  fill: color-mix(in srgb, var(--k-texte) 7%, transparent);
+}
+
+/* Le disque : un repère orange, pas un fond (`aplat-orange-diapo`). */
+.k-motif__disque {
+  fill: var(--k-accent);
+}
+
+/* Le cadre du Motif : la diapositive, ou l'Aplat qui le porte. Son fond se peint sous le Motif. */
+.k-page:has(> .k-motif) {
+  isolation: isolate;
+}
+
+/* Sur l'aplat d'encre : le Motif se place dans l'Aplat qui le porte, en `sur-aplat`. */
+.k-aplat:has(> .k-motif) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.k-aplat .k-motif__forme {
+  fill: color-mix(in srgb, var(--k-sur-aplat) 9%, transparent);
+}

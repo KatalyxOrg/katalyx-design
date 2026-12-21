@@ -25,7 +25,7 @@ La Déclinaison des Supports qu'on utilise pour travailler : les SaaS internes (
 _Avoid_: SaaS, app, interne ; le mot courant « produit » dans une phrase qui nomme la Déclinaison (reformuler)
 
 **Signature**:
-Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout Support. En changer une se décide par un ADR. Une Déclinaison n'a pas de Signature propre : un trait qui ne vaut que pour elle est un trait de Déclinaison.
+Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout Support. Il y en a six : le logo et ses règles, l'orange comme signal, le noir en aplats entiers, un seul couple typographique, la liste des tics interdits et le Motif. En changer une se décide par un ADR. Une Déclinaison n'a pas de Signature propre : un trait qui ne vaut que pour elle est un trait de Déclinaison.
 _Avoid_: marque de fabrique, ADN, élément signature
 
 **Temps fort**:
@@ -35,6 +35,10 @@ _Avoid_: moment signature, effet waouh
 **Aplat**:
 Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un bandeau, une barre latérale. C'est le « noir en aplats » des Signatures. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
 _Avoid_: bloc noir, fond noir, encadré
+
+**Motif**:
+La sixième Signature du Socle : les diagonales du X du symbole, à sa pente, avec au plus un disque orange, en formes pleines et légères. Comme le logo, il appartient au Socle ; sa Fiche, le Composant `k-motif`, n'en permet l'usage qu'en présentation, sur l'ouverture, l'intercalaire, la phrase-clé et la dernière page. Il est à fond perdu et ne passe jamais derrière un texte. Son disque est un repère, pas un fond.
+_Avoid_: pattern, trame, décor, fond de diapositive ; « motif » pour une illustration
 
 **Registre**:
 Le choix entre vouvoyer et tutoyer le lecteur. Le vouvoiement vaut partout ; le tutoiement est réservé aux documents internes. Katalyx parle en « nous », jamais en « je ».

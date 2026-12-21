@@ -32,6 +32,7 @@ import {
   lireLesLogos,
   poserLesIllustrations,
   poserLesLogos,
+  poserLesMotifs,
 } from '../../packages/design/src/doc/composants.ts'
 import { feuille, injecter } from '../../packages/design/src/doc/feuille.ts'
 import { planchesDuDepot } from '../../planches/liste.ts'
@@ -259,9 +260,9 @@ export async function construireLeCadreEditorial(): Promise<void> {
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
   const illustrations = lireLesIllustrations(PAQUET)
-  /** Les logos et les illustrations posés comme `katalyx-doc` le fait. */
+  /** Les logos, les illustrations et le Motif posés comme `katalyx-doc` le fait. */
   const poser = (html: string) =>
-    poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html
+    poserLesMotifs(poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html).html
   const supplement = readFileSync(join(SITE, 'cadres/editorial.css'), 'utf8')
 
   // Une feuille par rendu : celle d'un document A4 pour l'écran et l'A4, d'une présentation pour la
@@ -288,7 +289,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
     logLevel: 'error',
   })
 
-  // Chaque fragment dans chaque rendu, ses logos et ses illustrations posés comme `katalyx-doc` le fait.
+  // Chaque fragment dans chaque rendu, ses logos, ses illustrations et son Motif posés comme `katalyx-doc` le fait.
   for (const composant of ids(FRAGMENTS, '.html'))
     for (const fragment of lireFragments(
       readFileSync(join(FRAGMENTS, `${composant}.html`), 'utf8'),

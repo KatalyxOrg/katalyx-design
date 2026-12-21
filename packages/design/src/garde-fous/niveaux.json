@@ -346,6 +346,13 @@
     ],
     "partie": "socle"
   },
+  "motif-hors-place": {
+    "niveau": "Reflex",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "editorial"
+  },
   "mots-creux": {
     "niveau": "Floor",
     "verificateurs": [

@@ -685,3 +685,78 @@ describe('katalyx-doc : les illustrations du paquet (#126)', () => {
     DELAI,
   )
 })
+
+describe('katalyx-doc : le Motif du symbole (#127)', () => {
+  it(
+    'un data-k-motif devient le motif en ligne, à fond perdu, caché aux lecteurs d’écran, dans la moitié droite ou dans un coin',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page" id="droite"><div data-k-motif></div><h2>Partie 1</h2></section>
+<section class="k-page" id="coin"><div data-k-motif="coin"></div><h2>Partie 2</h2></section>
+<section class="k-page" id="aplat"><div class="k-aplat" style="height: 100%; margin: 0"><div data-k-motif="droite"></div><h2>Partie 3</h2></div></section>`,
+        'print',
+        { format: 'presentation' },
+      )
+      const motif = (id: string) =>
+        page.$eval(`#${id}`, (diapositive) => {
+          const svg = diapositive.querySelector('svg.k-motif') as SVGSVGElement
+          const cadre = diapositive.getBoundingClientRect()
+          const r = svg.getBoundingClientRect()
+          const forme = svg.querySelector('.k-motif__forme') as Element
+          const disques = svg.querySelectorAll('.k-motif__disque')
+          return {
+            cache: svg.getAttribute('aria-hidden'),
+            fondPerdu: svg.hasAttribute('data-k-fond-perdu'),
+            disques: disques.length,
+            forme: getComputedStyle(forme).fill,
+            disque: getComputedStyle(disques[0] as Element).fill,
+            gauche: (r.left - cadre.left) / cadre.width,
+            haut: (r.top - cadre.top) / cadre.height,
+            droite: (cadre.right - r.right) / cadre.width,
+            bas: (cadre.bottom - r.bottom) / cadre.height,
+          }
+        })
+      const droite = await motif('droite')
+      expect(droite).toMatchObject({
+        cache: 'true',
+        fondPerdu: true,
+        disques: 1,
+        disque: 'rgb(232, 84, 49)',
+        gauche: 0.5,
+        haut: 0,
+        droite: 0,
+        bas: 0,
+      })
+      // Le `texte` du fond à 7 % : une encre légère, jamais un aplat.
+      expect(droite.forme).toMatch(
+        /^(color\(srgb 0\.0[0-9]+ 0\.0[0-9]+ 0\.0[0-9]+ \/ 0\.07\)|rgba\(22, 17, 16, 0\.07\))$/,
+      )
+
+      const coin = await motif('coin')
+      expect(coin).toMatchObject({ droite: 0, bas: 0 })
+      expect(coin.gauche).toBeGreaterThan(0.5)
+      expect(coin.haut).toBeGreaterThan(0.3)
+
+      // Sur l'aplat, le `sur-aplat` à 9 %.
+      const aplat = await motif('aplat')
+      expect(aplat.forme).toMatch(
+        /^(color\(srgb 0\.9[0-9]+ 0\.9[0-9]+ 0\.9[0-9]+ \/ 0\.09\)|rgba\(253, 252, 252, 0\.09\))$/,
+      )
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'une variante inconnue est une erreur de contrat, qui donne les variantes',
+    async () => {
+      const { chemin, sortie } = documentDEssai('<div data-k-motif="gauche"></div>')
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(rendu.erreur).toBe(
+        'motif inconnu : data-k-motif="gauche" (les variantes du Motif sont droite, coin)',
+      )
+    },
+    DELAI,
+  )
+})

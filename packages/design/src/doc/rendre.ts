@@ -36,6 +36,8 @@ import {
   lireLesLogos,
   poserLesIllustrations,
   poserLesLogos,
+  poserLesMotifs,
+  VARIANTES,
 } from './composants.ts'
 import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
@@ -253,10 +255,15 @@ export async function rendreEnMemoire(
       `logo inconnu : data-k-logo="${avecLogos.inconnus[0]}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
     )
   const illustrations = lireLesIllustrations(PAQUET)
-  const { html, inconnus } = poserLesIllustrations(avecLogos.html, illustrations)
+  const avecIllustrations = poserLesIllustrations(avecLogos.html, illustrations)
+  if (avecIllustrations.inconnus.length > 0)
+    return echec(
+      `illustration inconnue : data-k-illustration="${avecIllustrations.inconnus[0]}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
+    )
+  const { html, inconnus } = poserLesMotifs(avecIllustrations.html)
   if (inconnus.length > 0)
     return echec(
-      `illustration inconnue : data-k-illustration="${inconnus[0]}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
+      `motif inconnu : data-k-motif="${inconnus[0]}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,
     )
 
   const navigateur = await lancerChrome()
