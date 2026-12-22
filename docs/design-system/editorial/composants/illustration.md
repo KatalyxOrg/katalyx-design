@@ -16,7 +16,7 @@ Donner à une idée d'une diapositive une image, quand le texte seul ferait un m
 
 - **Présentations seulement** : jamais dans un document A4, sur katalyx.fr, dans Produit ni dans un e-mail.
 - Une capture du vrai outil, ou une photo réelle de Katalyx, est une [Figure](figure.md), pas une Illustration.
-- Une illustration par diapositive au plus (`rangee-de-pictogrammes`).
+- Une illustration par diapositive au plus, et pas à côté d'un [Clavier](clavier.md) (`rangee-de-pictogrammes`).
 
 ## Anatomie
 
@@ -57,7 +57,7 @@ L'illustration est un SVG vectoriel : elle reste nette dans le PDF, et son trait
 
 ## À faire / À éviter
 
-- **À faire** · Floor · relecture : poser une illustration par son nom (`data-k-illustration="branches"`).
+- **À faire** · Reflex · relecture `composant-hors-paquet` : poser une illustration par son nom (`data-k-illustration="branches"`).
 - **À éviter** · Reflex · relecture `composant-hors-paquet` : coller le SVG d'une illustration, ou en dessiner un, dans le document.
 - **À faire** · Reflex · katalyx-doc `rangee-de-pictogrammes` : une illustration par diapositive, à côté d'Étapes numérotées.
 - **À éviter** · Reflex · katalyx-doc `rangee-de-pictogrammes` : une rangée de pictogrammes, un par colonne d'une [Grille](grille.md).

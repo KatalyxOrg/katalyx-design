@@ -31,9 +31,11 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, CDPSession, Page } from 'playwright-core'
 import {
   type Composants,
+  ETATS,
   lireLesComposants,
   lireLesIllustrations,
   lireLesLogos,
+  poserLesClaviers,
   poserLesIllustrations,
   poserLesLogos,
   poserLesMotifs,
@@ -265,10 +267,15 @@ export async function rendreEnMemoire(
     return echec(
       `illustration inconnue : data-k-illustration="${avecIllustrations.inconnus[0]}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
     )
-  const { html, inconnus } = poserLesMotifs(avecIllustrations.html)
+  const avecMotifs = poserLesMotifs(avecIllustrations.html)
+  if (avecMotifs.inconnus.length > 0)
+    return echec(
+      `motif inconnu : data-k-motif="${avecMotifs.inconnus[0]}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,
+    )
+  const { html, inconnus } = poserLesClaviers(avecMotifs.html)
   if (inconnus.length > 0)
     return echec(
-      `motif inconnu : data-k-motif="${inconnus[0]}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,
+      `clavier inconnu : data-k-clavier="${inconnus[0]}" (les états du Clavier sont ${ETATS.join(', ')})`,
     )
 
   const navigateur = await lancerChrome()
@@ -301,12 +308,12 @@ export async function rendreEnMemoire(
       )
     const densite: Densite = lu.densite ?? 'projection'
 
-    // Les illustrations et le Motif sont réservés aux présentations (ADR 0019).
+    // Les illustrations, le Motif et le Clavier sont réservés aux présentations (ADR 0019, 0020).
     if (format !== 'presentation') {
-      const marqueur = /<[a-z][^>]*\sdata-k-(illustration|motif)\b/i.exec(texte)?.[1]
+      const marqueur = /<[a-z][^>]*\sdata-k-(illustration|motif|clavier)\b/i.exec(texte)?.[1]
       if (marqueur)
         return echec(
-          `data-k-${marqueur} dans un document ${format} : les illustrations et le Motif sont réservés aux présentations (data-k-format="presentation", ADR 0019)`,
+          `data-k-${marqueur} dans un document ${format} : les illustrations, le Motif et le Clavier sont réservés aux présentations (data-k-format="presentation", ADR 0019, 0020)`,
         )
     }
 

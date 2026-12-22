@@ -297,6 +297,18 @@
       }
     }
   },
+  "touche-katalyx": {
+    "$type": "color",
+    "$value": "{couleur.neutre.600}",
+    "$description": "Le dessus d’une touche de Katalyx, dans le Clavier d’une présentation (ADR 0020).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "les touches de Katalyx du Clavier, et leur carré dans la légende",
+        "eviter": "tout autre Composant, un fond de bloc, un texte",
+        "contraste": [{ "sur": "aplat", "min": 3 }]
+      }
+    }
+  },
   "focus": {
     "$type": "color",
     "$value": "{couleur.orange.aplat}",

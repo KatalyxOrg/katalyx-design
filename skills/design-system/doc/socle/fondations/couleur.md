@@ -45,7 +45,7 @@ Douze pas en OKLCH, à la teinte de l'orange (34,5°), d'un chroma de 0,0015 pou
 | `couleur.neutre.300` | `#cbc6c5` | le trait d'Éditorial ; le texte secondaire en sombre |
 | `couleur.neutre.400` | `#a9a3a2` | rien en texte sur un fond clair (2,4:1 sur le papier) |
 | `couleur.neutre.500` | `#888280` | rien en texte (3,7:1 sur le papier) |
-| `couleur.neutre.600` | `#6b6463` | le texte secondaire en clair |
+| `couleur.neutre.600` | `#6b6463` | le texte secondaire en clair ; la touche de Katalyx du Clavier, sur l'aplat |
 | `couleur.neutre.700` | `#524b49` | la surface relevée en sombre ; le trait en sombre |
 | `couleur.neutre.800` | `#38312f` | la surface en sombre |
 | `couleur.neutre.900` | `#251f1d` | le fond en sombre |
@@ -121,6 +121,7 @@ Le tableau ci-dessous donne les paires des primitives, calculées par la chaîne
 | `couleur.neutre.500` | `couleur.neutre.0` | 4,5:1 | 3,69:1 | non | jamais en texte : d'où le texte secondaire en `600` |
 | `couleur.neutre.0` | `couleur.neutre.950` | 4,5:1 | 18,28:1 | oui | le texte sur l'aplat |
 | `couleur.neutre.950` | `couleur.orange.aplat` | 4,5:1 | 5,12:1 | oui | le texte sur l'orange |
+| `couleur.neutre.600` | `couleur.neutre.950` | 3:1 | 3,23:1 | oui | la touche de Katalyx du Clavier, sur l'aplat |
 | `couleur.neutre.0` | `couleur.orange.aplat` | 4,5:1 | 3,57:1 | non | jamais : le blanc sur l'orange |
 | `couleur.orange.aplat` | `couleur.neutre.0` | 4,5:1 | 3,57:1 | non | jamais : l'orange en texte sur le papier |
 | `couleur.orange.texte-clair` | `couleur.neutre.0` | 4,5:1 | 5,71:1 | oui | le texte orange sur le papier |

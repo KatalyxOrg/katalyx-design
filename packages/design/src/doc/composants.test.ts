@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { type Browser, chromium, type Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { lireLesIllustrations } from './composants.ts'
+import { lireLesIllustrations, poserLesClaviers } from './composants.ts'
 import { rendre } from './rendre.ts'
 
 const DELAI = 60_000
@@ -903,6 +903,179 @@ describe('katalyx-doc : le Motif du symbole (#127)', () => {
       expect(rendu.erreur).toBe(
         'motif inconnu : data-k-motif="gauche" (les variantes du Motif sont droite, coin)',
       )
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : le Clavier (#134, ADR 0020)', () => {
+  const clavier = (etat: string, attributs = '') =>
+    `<div data-k-clavier="${etat}"${attributs}></div>`
+
+  it('rendre deux fois donne le même HTML, avec le nom, l’id et les classes de la source', () => {
+    for (const source of [
+      clavier('vos-equipes'),
+      clavier('partage', ' class="diapo-format__clavier" id="qui-fait"'),
+      clavier('katalyx', ` aria-label="Nous codons « l'agent », vous validez"`),
+    ]) {
+      const une = poserLesClaviers(`<p>Avant</p>${source}<p>Après</p>`)
+      expect(une.inconnus).toEqual([])
+      expect(une.html).toMatch(/^<p>Avant<\/p><figure class="k-clavier.*<\/figure><p>Après<\/p>$/s)
+      expect(poserLesClaviers(une.html)).toEqual(une)
+    }
+  })
+
+  it('un état changé dans un HTML déjà rendu redonne son dessin, sa légende et son nom', () => {
+    const rendu = poserLesClaviers(clavier('partage')).html
+    const change = rendu.replace('data-k-clavier="partage"', 'data-k-clavier="katalyx"')
+    expect(poserLesClaviers(change).html).toBe(poserLesClaviers(clavier('katalyx')).html)
+  })
+
+  it(
+    'trois états : la légende ne liste que les touches présentes, la hauteur double la couleur',
+    async () => {
+      const page = await ouvrir(
+        ['vos-equipes', 'partage', 'katalyx']
+          .map(
+            (etat) =>
+              `<section class="k-page"><div class="k-aplat">${clavier(etat, ` id="${etat}" class="cadre"`)}</div></section>`,
+          )
+          .join('\n'),
+        'print',
+        { format: 'presentation', tete: '<style>.cadre { width: 600px; }</style>' },
+      )
+      const lire = (etat: string) =>
+        page.$eval(`figure#${etat}`, (figure) => {
+          const svg = figure.querySelector('svg') as SVGSVGElement
+          const dessus = (t: string) => [
+            ...svg.querySelectorAll(`.k-clavier__touche--${t} > .k-clavier__face--dessus`),
+          ]
+          const premiere = (t: string) =>
+            svg.querySelector(`.k-clavier__touche--${t} > .k-clavier__face--gauche`)
+          // La hauteur d'une touche : la première arête verticale de sa face gauche.
+          const hauteur = (t: string) => {
+            const n = premiere(t)
+              ?.getAttribute('d')
+              ?.match(/-?[\d.]+/g)
+              ?.map(Number)
+            return n ? Math.round(((n[5] ?? 0) - (n[3] ?? 0)) / 0.46) / 100 : undefined
+          }
+          const compte = (t: string) => dessus(t).length
+          return {
+            nom: svg.getAttribute('aria-label'),
+            role: svg.getAttribute('role'),
+            legende: [...figure.querySelectorAll('figcaption li')].map((l) => l.textContent),
+            touches: ['equipes', 'katalyx', 'validation'].map(compte),
+            hauteurs: ['equipes', 'katalyx', 'validation'].map(hauteur),
+            largeur: figure.getBoundingClientRect().width,
+          }
+        })
+      const total = 14 + 14 + 13 + 12 + 8
+      expect(await lire('vos-equipes')).toEqual({
+        nom: 'Vos équipes tiennent tout le clavier, et la touche Entrée est votre validation',
+        role: 'img',
+        legende: ['Vos équipes', 'Votre validation'],
+        touches: [total - 1, 0, 1],
+        hauteurs: [0.5, undefined, 0.95],
+        largeur: 600,
+      })
+      const partage = await lire('partage')
+      expect(partage.legende).toEqual(['Vos équipes', 'Katalyx', 'Votre validation'])
+      expect(partage.hauteurs).toEqual([0.5, 0.16, 0.95])
+      expect(partage.touches[2]).toBe(1)
+      expect((partage.touches[0] ?? 0) / total).toBeGreaterThan(0.5)
+      expect((partage.touches[0] ?? 0) / total).toBeLessThan(0.7)
+      const katalyx = await lire('katalyx')
+      expect(katalyx.legende).toEqual(['Katalyx', 'Votre validation'])
+      expect(katalyx.touches).toEqual([0, total - 1, 1])
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'les teintes viennent des rôles : le dessus de la touche de Katalyx est le rôle dont la paire est déclarée',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page"><div class="k-aplat"><h2>Nous faisons</h2>${clavier('partage', ' class="cadre"')}</div></section>`,
+        'print',
+        { format: 'presentation', tete: '<style>.cadre { width: 592px; }</style>' },
+      )
+      const lu = await page.$eval('figure.k-clavier', (figure) => {
+        const teinte = (couleur: string) => {
+          const essai = document.createElement('i')
+          essai.style.color = couleur
+          figure.append(essai)
+          const calculee = getComputedStyle(essai).color
+          essai.remove()
+          return calculee
+        }
+        const canal = (c: string) => {
+          const n = (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
+          return n.map((v) => Math.round(c.startsWith('color(') ? v * 255 : v))
+        }
+        const dessus = (t: string) =>
+          canal(
+            getComputedStyle(
+              figure.querySelector(
+                `.k-clavier__touche--${t} > .k-clavier__face--dessus`,
+              ) as Element,
+            ).fill,
+          )
+        const cle = (t: string) =>
+          canal(
+            getComputedStyle(figure.querySelector(`.k-clavier__cle--${t}`) as Element, '::before')
+              .backgroundColor,
+          )
+        const noms = ['equipes', 'katalyx', 'validation']
+        // La surface des trois faces de la touche Entrée, à la taille d'affichage.
+        const svg = figure.querySelector('svg') as SVGSVGElement
+        const echelle = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width
+        const aire = [...svg.querySelectorAll('.k-clavier__touche--validation path')]
+          .map((p) => {
+            const n = (p.getAttribute('d')?.match(/-?[\d.]+/g) ?? []).map(Number)
+            let double = 0
+            for (let i = 0; i < n.length; i += 2) {
+              const [x1, y1] = [n[i] ?? 0, n[i + 1] ?? 0]
+              const [x2, y2] = [n[(i + 2) % n.length] ?? 0, n[(i + 3) % n.length] ?? 0]
+              double += x1 * y2 - x2 * y1
+            }
+            return Math.abs(double) / 2
+          })
+          .reduce((a, b) => a + b, 0)
+        return {
+          roles: ['--k-sur-aplat', '--k-touche-katalyx', '--k-accent'].map((r) =>
+            canal(teinte(`var(${r})`)),
+          ),
+          touches: noms.map(dessus),
+          cles: noms.map(cle),
+          part: (aire * echelle * echelle) / (1280 * 720),
+          titre: getComputedStyle(document.querySelector('h2') as Element).fontSize,
+        }
+      })
+      expect(lu.touches).toEqual(lu.roles)
+      expect(lu.cles).toEqual(lu.roles)
+      // Un seul bloc orange, loin sous les 5 % d'`orange-plafond`.
+      expect(lu.part).toBeGreaterThan(0)
+      expect(lu.part).toBeLessThan(0.01)
+      // À côté d'un Clavier, le titre de la diapositive prend le corps d'un titre de niveau 1.
+      expect(lu.titre).toBe('56px')
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'un état inconnu ou absent est une erreur de contrat, qui donne les états',
+    async () => {
+      for (const etat of ['client', '']) {
+        const { chemin, sortie } = documentDEssai(clavier(etat), { format: 'presentation' })
+        const rendu = await rendre(chemin, { sortie })
+        expect(rendu.ok).toBe(false)
+        expect(rendu.erreur).toBe(
+          `clavier inconnu : data-k-clavier="${etat}" (les états du Clavier sont vos-equipes, partage, katalyx)`,
+        )
+      }
     },
     DELAI,
   )

@@ -879,15 +879,17 @@ describe('katalyx-doc : les avertissements des diapositives illustrées (#125)',
   )
 
   it(
-    'rangee-de-pictogrammes : plus d’une illustration du paquet sur une diapositive',
+    'rangee-de-pictogrammes : plus d’un dessin sur une diapositive, illustrations et claviers ensemble',
     async () => {
       const illustration = '<div data-k-illustration="branches"></div>'
       const { chemin, sortie } = documentDEssai({
         format: 'presentation',
-        tete: '<style>.k-illustration { width: 120px; }</style>',
+        tete: '<style>.k-illustration, .k-clavier { width: 120px; }</style>',
         corps: [
           diapo(illustration),
           diapo(`<div class="k-grille">${illustration}${illustration}${illustration}</div>`),
+          diapo('<div class="k-aplat"><div data-k-clavier="partage"></div></div>'),
+          diapo(`<div class="k-aplat"><div data-k-clavier="partage"></div>${illustration}</div>`),
         ].join('\n'),
       })
       const rendu = await rendre(chemin, { sortie })
@@ -896,8 +898,14 @@ describe('katalyx-doc : les avertissements des diapositives illustrées (#125)',
         {
           regle: 'rangee-de-pictogrammes',
           message:
-            'la diapositive n° 2 porte 3 illustrations, une au plus : trois idées se disent par une seule illustration et des Étapes numérotées',
+            'la diapositive n° 2 porte 3 dessins (illustrations et claviers), un au plus : trois idées se disent par une seule illustration et des Étapes numérotées',
           passage: { chemin: 'body > section:nth-of-type(2)' },
+        },
+        {
+          regle: 'rangee-de-pictogrammes',
+          message:
+            'la diapositive n° 4 porte 2 dessins (illustrations et claviers), un au plus : trois idées se disent par une seule illustration et des Étapes numérotées',
+          passage: { chemin: 'body > section:nth-of-type(4)' },
         },
       ])
     },
@@ -1244,8 +1252,12 @@ describe('katalyx-doc : la commande', () => {
   )
 })
 
-describe('katalyx-doc : les illustrations et le motif, en présentation seulement (ADR 0019)', () => {
-  for (const marqueur of ['data-k-illustration="branches"', 'data-k-motif']) {
+describe('katalyx-doc : les illustrations, le motif et le clavier, en présentation seulement (ADR 0019, 0020)', () => {
+  for (const marqueur of [
+    'data-k-illustration="branches"',
+    'data-k-motif',
+    'data-k-clavier="partage"',
+  ]) {
     it(
       `un ${marqueur.split('=')[0]} dans un document A4 refuse le rendu`,
       async () => {

@@ -30,6 +30,7 @@ import {
   lireLesComposants,
   lireLesIllustrations,
   lireLesLogos,
+  poserLesClaviers,
   poserLesIllustrations,
   poserLesLogos,
   poserLesMotifs,
@@ -260,9 +261,12 @@ export async function construireLeCadreEditorial(): Promise<void> {
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
   const illustrations = lireLesIllustrations(PAQUET)
-  /** Les logos, les illustrations et le Motif posés comme `katalyx-doc` le fait. */
+  /** Les logos, les illustrations, le Motif et le Clavier posés comme `katalyx-doc` le fait. */
   const poser = (html: string) =>
-    poserLesMotifs(poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html).html
+    poserLesClaviers(
+      poserLesMotifs(poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html)
+        .html,
+    ).html
   const supplement = readFileSync(join(SITE, 'cadres/editorial.css'), 'utf8')
 
   // Une feuille par rendu : celle d'un document A4 pour l'écran et l'A4, d'une présentation pour la
@@ -289,7 +293,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
     logLevel: 'error',
   })
 
-  // Chaque fragment dans chaque rendu, ses logos, ses illustrations et son Motif posés comme `katalyx-doc` le fait.
+  // Chaque fragment dans chaque rendu, ses dessins posés comme `katalyx-doc` le fait.
   for (const composant of ids(FRAGMENTS, '.html'))
     for (const fragment of lireFragments(
       readFileSync(join(FRAGMENTS, `${composant}.html`), 'utf8'),
