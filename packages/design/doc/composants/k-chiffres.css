@@ -56,9 +56,11 @@
 
 /*
  * En affiche : la densité « lecture » d'une présentation (ADR 0019, 0020). La valeur en haut, le
- * libellé et la note en bas. Les colonnes sont égales, et s'élargissent pour une valeur longue
- * (« 100 % »). Le décisif garde un quart de la rangée, quel que soit le nombre de chiffres : c'est
- * ce qui tient son aplat sous 12 % de la diapositive.
+ * libellé et la note en bas. Les colonnes sont égales, et s'élargissent pour une valeur plus large que
+ * « 100 % ». Le décisif garde un quart de la rangée, quel que soit le nombre de chiffres, et la
+ * rangée fait 324 px de haut : son aplat couvre 10 % de la diapositive. La hauteur suit pourtant le
+ * texte le plus long de la rangée, au-delà de sept lignes de libellé et de note : la Fiche borne leur
+ * longueur, et la relecture juge le reste.
  */
 :root[data-k-format="presentation"][data-k-densite="lecture"] {
   .k-chiffres {
@@ -72,7 +74,8 @@
     flex: 1 1 0;
     min-width: min-content;
     min-height: 18rem;
-    padding: var(--k-espace-5);
+    /* À droite, une marge plus courte : quatre valeurs de la largeur de « 100 % » tiennent. */
+    padding: var(--k-espace-5) var(--k-espace-4) var(--k-espace-5) var(--k-espace-5);
   }
 
   .k-chiffres__chiffre--decisif {

@@ -1516,6 +1516,84 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
     )
 
   it(
+    'quatre valeurs de la largeur de « 100 % » tiennent sur une rangée',
+    async () => {
+      for (const valeur of ['100\u00a0%', '99\u00a0M€']) {
+        const page = await ouvrir(
+          diapo([valeur, valeur, valeur, valeur]),
+          'print',
+          options('lecture'),
+        )
+        const mesures = await mesurer(page)
+        expect(new Set(mesures.map((m) => Math.round(m.chiffre.y))).size).toBe(1)
+        for (const m of mesures) {
+          expect(m.corps).toBe('88px')
+          expect(m.droiteDuTexte).toBeLessThanOrEqual(m.chiffre.droite - 16)
+          expect(Math.abs(m.chiffre.l - (1280 - 2 * 68) / 4)).toBeLessThanOrEqual(1)
+        }
+        await page.close()
+      }
+    },
+    DELAI,
+  )
+
+  // Ce que la feuille tient, et ce qu'elle ne peut pas tenir (ADR 0020) : la hauteur suit le texte.
+  for (const [texte, lignes, surface] of [
+    ['sept lignes, la limite de la Fiche', [3, 4], 0.101],
+    ['neuf lignes', [4, 5], 0.12],
+  ] as const)
+    it(
+      `la hauteur du bloc orange suit le libellé et la note : ${texte}`,
+      async () => {
+        const [libelle, note] = lignes.map((n) => Array(n).fill('mot').join('<br>'))
+        const corps = diapo(['+5\u00a0h', '90\u00a0j', '100\u00a0%', '1'])
+          .replace('des logiciels vous appartiennent', libelle ?? '')
+          .replace('Une note, sur une ligne ou deux', note ?? '')
+        const page = await ouvrir(corps, 'print', options('lecture'))
+        const [m] = await mesurer(page)
+        expect(((m?.chiffre.l ?? 0) * (m?.chiffre.h ?? 0)) / (1280 * 720)).toBeLessThan(surface)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  it(
+    'une note de trente-deux mots reste sous 12 %, et la rangée grandit au lieu de couper le texte',
+    async () => {
+      const corps = diapo(['+5\u00a0h', '90\u00a0j', '100\u00a0%', '1']).replace(
+        'Une note, sur une ligne ou deux',
+        'Mesure effectuée sur les projets de développement de logiciels de gestion des interventions de septembre à décembre après analyse des résultats et entretiens avec les responsables de production des trois sites industriels.',
+      )
+      const page = await ouvrir(corps, 'print', options('lecture'))
+      const [m] = await mesurer(page)
+      expect(m?.chiffre.h ?? 0).toBeGreaterThan(324)
+      expect(m?.note.bas ?? 0).toBeLessThanOrEqual((m?.chiffre.bas ?? 0) - 24 + 0.5)
+      expect(((m?.chiffre.l ?? 0) * (m?.chiffre.h ?? 0)) / (1280 * 720)).toBeLessThan(0.12)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'un libellé de dix mots et une note de quatorze mots tiennent dans les 324 px de la rangée',
+    async () => {
+      const corps = diapo(['+5\u00a0h', '90\u00a0j', '100\u00a0%', '1'])
+        .replaceAll(
+          'des logiciels vous appartiennent',
+          'gagnées par personne et par semaine dans les équipes formées',
+        )
+        .replaceAll(
+          'Une note, sur une ligne ou deux',
+          'Mesurées à trente jours sur les projets de nos clients, avec chaque responsable',
+        )
+      const page = await ouvrir(corps, 'print', options('lecture'))
+      for (const m of await mesurer(page)) expect(m.chiffre.h).toBeCloseTo(324, 0)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
     'sans densité, la rangée garde sa disposition',
     async () => {
       const page = await ouvrir(diapo(['+5\u00a0h', '90\u00a0j']), 'print', options(''))

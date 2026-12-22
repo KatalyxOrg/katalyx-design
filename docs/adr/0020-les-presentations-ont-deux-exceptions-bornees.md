@@ -12,7 +12,12 @@ La règle et le Composant se contredisaient déjà : dans l'exemple de la 2.0.0,
 
 **La borne vient du bloc du prototype** : environ 286 × 359 px sur une diapositive de 1280 × 720 px, soit 11 %. Sa largeur est celle d'une colonne sur quatre entre les marges de la page. À 12 %, ce bloc passe avec un peu de jeu pour une valeur plus large, et une colonne sur trois à la même hauteur (381 × 359 px, 15 %) ne passe pas : l'orange resterait un fond, plus un signal.
 
-Le paquet tient la borne par la disposition elle-même : le chiffre décisif garde un quart de la rangée, quel que soit le nombre de chiffres, et la rangée fait 324 px de haut. Son bloc couvre 10 % de la diapositive.
+**La feuille tient la borne à une condition : des textes courts.** Le chiffre décisif garde un quart de la rangée, soit 286 px, quel que soit le nombre de chiffres, et la rangée fait 324 px de haut : son bloc couvre 10 % de la diapositive. Mesuré sur la diapositive de 1280 × 720 px :
+
+- **La largeur tient tant que la valeur n'est pas plus large que « 100 % »** : quatre valeurs de cette largeur passent sur une rangée. Une valeur plus large élargit le bloc (« 99 MW », 302 px, 10,6 %).
+- **La hauteur tient tant que le libellé et la note du chiffre le plus long font sept lignes à eux deux** : trois de libellé et quatre de note, soit environ dix et quatorze mots. Ensuite la rangée grandit avec le texte. À neuf lignes, le bloc couvre 11,4 % ; à dix, il atteint 12 %.
+
+Rien ne coupe un texte trop long et `katalyx-doc` ne mesure pas l'orange : au-delà de ces limites, que la Fiche écrit, la borne se juge à la relecture.
 
 `chiffre-decisif-unique` et `texte-sur-orange` ne changent pas, et `aplat-orange-diapo` ne change pas pour les Chiffres clés : un seul chiffre orange, en texte encre, et jamais une diapositive ni un bandeau en orange.
 
@@ -48,7 +53,7 @@ Décidé au grilling du 22/12/2026, ticket [Composant Clavier et Modèle de diap
 ## Conséquences
 
 - La règle nomme l'exception dans le Socle et dans la Fondation Couleur ; la Fiche Chiffres clés décrit l'affiche et son exemple reste sous la borne.
-- Un test mesure le bloc orange pour deux, trois et quatre chiffres. La surface d'un document réel et la règle « une fois par présentation » se jugent à la relecture.
+- Un test mesure le bloc orange pour deux, trois et quatre chiffres, et à la limite des textes. La surface d'un document réel et la règle « une fois par présentation » se jugent à la relecture.
 - Une présentation sans densité garde ses Chiffres clés à 44 px. L'exception la couvre aussi.
 - La Fondation Illustrations renvoie au Clavier, et le Modèle Diapositive de format le porte.
 - Une troisième exception demanderait son propre arbitrage : cet ADR n'ouvre pas de liste.

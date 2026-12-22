@@ -39,10 +39,12 @@ Montrer les trois ou quatre nombres qui résument un document : un prix, une dur
 Dans une présentation en densité lecture (`data-k-densite="lecture"` sur `<html>`), la rangée prend d'elle-même cette disposition, sans classe à ajouter :
 
 - La valeur est en haut, à la taille « affiche » (88 px), sur une seule ligne ; le libellé et la note sont en bas. La rangée fait au moins 324 px de haut.
-- Un filet `trait` sépare les colonnes. Elles sont égales, et une colonne s'élargit quand sa valeur est longue (« 100 % »).
+- Un filet `trait` sépare les colonnes. Elles sont égales, et quatre valeurs de la largeur de « 100 % » tiennent sur une rangée ; une valeur plus large élargit sa colonne.
 - Le chiffre décisif a la même taille que les autres : l'orange suffit à le distinguer. Il garde un quart de la rangée, même quand elle n'a que deux ou trois chiffres.
 
 Son bloc orange fait alors 286 × 324 px sur une diapositive de 1280 × 720 px, soit 10 % de la surface. C'est l'exception nommée dans `orange-plafond`, bornée à 12 % (ADR 0020).
+
+La feuille tient cette surface tant que les textes sont courts : sept lignes de libellé et de note au plus, dans chaque chiffre de la rangée, car le plus long donne sa hauteur à tous. Ensuite la rangée grandit : 11,4 % à neuf lignes, 12 % à dix. Rien n'avertit : c'est à la relecture de le voir.
 
 <!-- exemple chiffres-cles:affiche -->
 
@@ -67,7 +69,8 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **Règle** · Floor · relecture `rien-d-invente` : chaque chiffre a sa source ou sa condition dans sa note ; une valeur inconnue s'écrit `[À compléter]`.
 - **Règle** · Reflex · relecture : le libellé dit ce que le chiffre compte, en trois à cinq mots ; l'unité va dans la valeur (« 3 h », « 300 € HT »).
 - **Règle** · Reflex · relecture : trois chiffres par rangée en A4 quand ce sont des montants (« 12 500 € »), quatre seulement s'ils sont courts (« 3 h », « 12 »).
-- **Règle** · Reflex · relecture : en affiche, quatre chiffres au plus par rangée, et des valeurs de cinq signes au plus (« +5 h », « 100 % ») : une valeur plus longue élargit sa colonne, et l'aplat orange avec elle.
+- **Règle** · Reflex · relecture : en affiche, quatre chiffres au plus par rangée, et des valeurs pas plus larges que « 100 % » (« +5 h », « 99 M€ ») : une valeur plus large élargit sa colonne, et l'aplat orange avec elle.
+- **Règle** · Reflex · relecture `orange-plafond` : en affiche, un libellé de dix mots au plus (trois lignes) et une note de quatorze mots au plus (quatre lignes), dans tous les chiffres de la rangée.
 - **Règle** · Reflex · relecture : un nombre suit la typographie française (espace insécable entre milliers et avant l'unité).
 
 ## Accessibilité
