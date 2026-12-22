@@ -39,7 +39,7 @@ Montrer une idée dont la forme compte autant que les mots : une méthode où la
 
 ## Variantes
 
-- `k-schema--flux` : deux flux opposés autour d'une pyramide de niveaux. Autant d'étapes dans chaque colonne que de niveaux : l'étape et son niveau se font face. Au-delà de cinq niveaux, la pyramide redevient une pile droite.
+- `k-schema--flux` : deux flux opposés autour d'une pyramide de niveaux. Autant d'étapes dans chaque colonne que de niveaux : l'étape et son niveau se font face. Une étape plus longue n'agrandit que son niveau ; quand la hauteur le permet, les niveaux sont égaux. Au-delà de cinq niveaux, la pyramide redevient une pile droite, et une étape ne fait plus exactement face à son niveau que si les textes ont la même longueur.
 - `k-schema--axe` : un axe entre deux pôles, de deux à cinq repères.
 - `k-schema--escalier` : trois offres, de « vos équipes font » à « nous faisons ».
 - `k-schema--escalier` avec `k-schema__tete` : le même, quand le titre de la diapositive tient dans les deux premières colonnes. Le Schéma est alors l'enfant direct de la diapositive, et la remplit.
@@ -58,16 +58,18 @@ Dans l'escalier, **l'aplat dit une progression** : du papier à l'encre, nous fa
 
 ## Comportement
 
-Aucune interactivité. À l'écran, sous 40 rem de large, dans un document qui n'est pas une présentation :
+Aucune interactivité. Un document continu rendu par `katalyx-doc` se replie à l'écran, sous 40 rem de large :
 
-- les deux flux et les niveaux s'empilent sur une colonne, dans l'ordre du document ; les niveaux prennent toute la largeur, sans trapèze ;
+- les deux flux et les niveaux s'empilent sur une colonne, dans l'ordre du document ; les niveaux prennent toute la largeur, sans trapèze ; la colonne qui remonte se lit toujours de bas en haut ;
 - les marches s'empilent dans leur ordre, le premier pôle au-dessus, le second dessous.
+
+Une présentation ne se replie pas : la diapositive garde sa taille, donc sa disposition. Le Schéma n'a pas de rendu web.
 
 ## Impression
 
 - Le Schéma ne se coupe jamais : `break-inside: avoid`.
 - Il se lit en noir et blanc : flèches, libellés, numéros et pôles portent le sens, l'orange n'ajoute qu'un repère.
-- Un texte ne sort jamais du trapèze de son niveau : il va à la ligne avant l'oblique, et la rangée grandit. En diapositive, un nom trop long finit par faire déborder la page, ce que `page-fixe-debordee` refuse.
+- Un texte ne sort jamais du trapèze de son niveau : il va à la ligne avant l'oblique, et la rangée grandit. En diapositive, des textes trop longs finissent par faire déborder la page, ce que `page-fixe-debordee` refuse. En projection, une étape de quinze mots tient sous un titre de deux lignes ; deux étapes de cette longueur face à deux niveaux différents n'y tiennent pas toujours.
 
 ## Rédaction
 

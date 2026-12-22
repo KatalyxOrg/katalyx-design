@@ -523,14 +523,16 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
   const debords = (page: Page) =>
     page.$eval('.k-schema__niveaux', (pyramide) => {
       const cadre = pyramide.getBoundingClientRect()
-      const retrait = /polygon\(([\d.]+)%/.exec(getComputedStyle(pyramide).clipPath)
-      const sommet = (Number(retrait?.[1] ?? Number.NaN) / 100) * cadre.width
       return [...pyramide.querySelectorAll('.k-schema__niveau')].flatMap((niveau) => {
         const boite = niveau.getBoundingClientRect()
+        // Chaque niveau a sa découpe : son retrait en haut, puis le dernier sommet, celui du bas.
+        const decoupe = getComputedStyle(niveau).clipPath
+        const haut = (Number(/polygon\(([\d.]+)%/.exec(decoupe)?.[1]) / 100) * cadre.width
+        const bas = (Number(/([\d.]+)% 100%\)$/.exec(decoupe)?.[1]) / 100) * cadre.width
         const plage = document.createRange()
         plage.selectNodeContents(niveau)
         return [...plage.getClientRects()].map((r) => {
-          const bord = sommet * (1 - (r.top - cadre.top) / cadre.height)
+          const bord = haut + ((bas - haut) * (r.top - boite.top)) / boite.height
           return Math.max(
             cadre.left + bord - r.left,
             r.right - (cadre.right - bord),
@@ -579,7 +581,7 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
     async () => {
       const page = await ouvrir(flux(LONGS), 'screen')
       await page.setViewportSize({ width: 360, height: 800 })
-      expect(await style(page, '.k-schema__niveaux', 'clip-path')).toBe('none')
+      expect(await style(page, '.k-schema__niveau', 'clip-path')).toBe('none')
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         360,
       )
@@ -587,6 +589,96 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
     },
     DELAI,
   )
+
+  const LONGUE =
+    'La direction fixe les règles et les priorités avec les responsables opérationnels de chaque établissement.'
+  /** Un Schéma en deux flux de `n` niveaux ; les étapes de `longues` (de 1 à 2n) portent un long texte. */
+  const fluxDe = (n: number, longues: number[] = []) => {
+    const etape = (i: number) =>
+      `<li class="k-schema__etape"><strong class="k-schema__titre">Étape ${i}</strong> ${longues.includes(i) ? LONGUE : 'En bref.'}</li>`
+    const rangs = Array.from({ length: n }, (_, i) => i + 1)
+    return `<figure class="k-schema k-schema--flux">
+  <div class="k-schema__flux k-schema__flux--descend"><p class="k-schema__sens">Descend</p><ol class="k-schema__etapes">${rangs.map(etape).join('')}</ol></div>
+  <ol class="k-schema__niveaux">${rangs.map((i) => `<li class="k-schema__niveau">Niveau ${i}</li>`).join('')}</ol>
+  <div class="k-schema__flux k-schema__flux--remonte"><p class="k-schema__sens">Remonte</p><ol class="k-schema__etapes" start="${n + 1}">${rangs.map((i) => etape(n + i)).join('')}</ol></div>
+</figure>`
+  }
+  const boites = (page: Page, selecteur: string) =>
+    page.$$eval(selecteur, (es) =>
+      es.map((e) => {
+        const r = e.getBoundingClientRect()
+        return { haut: Math.round(r.top), hauteur: Math.round(r.height) }
+      }),
+    )
+  const hautsDes = async (page: Page, selecteur: string) =>
+    (await boites(page, selecteur)).map((b) => b.haut)
+
+  for (const longue of [1, 2, 3, 4, 5, 6])
+    it(
+      `une étape longue à la place ${longue} n’agrandit que son niveau : la diapositive tient, et tout se fait face`,
+      async () => {
+        const page = await ouvrir(
+          `<section class="k-page diapo"><p class="k-surtitre">La méthode</p><h2>Comment la formation et les idées circulent dans votre entreprise</h2>${fluxDe(3, [longue])}</section>`,
+          'print',
+          { format: 'presentation', tete: TETE },
+        )
+        const niveaux = await boites(page, '.k-schema__niveau')
+        const hauts = niveaux.map((b) => b.haut)
+        expect(await hautsDes(page, '.k-schema__flux--descend .k-schema__etape')).toEqual(hauts)
+        expect(await hautsDes(page, '.k-schema__flux--remonte .k-schema__etape')).toEqual(
+          hauts.toReversed(),
+        )
+        const rang = longue <= 3 ? longue - 1 : 6 - longue
+        for (const [i, b] of niveaux.entries())
+          if (i !== rang) expect(b.hauteur).toBeLessThan((niveaux[rang]?.hauteur ?? 0) * 0.7)
+        expect(Math.max(...(await debords(page)))).toBeLessThanOrEqual(0.5)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  it(
+    'quand la hauteur le permet, les trois niveaux sont égaux',
+    async () => {
+      const page = await ouvrir(`<section class="k-page diapo">${fluxDe(3)}</section>`, 'print', {
+        format: 'presentation',
+        densite: 'lecture',
+        tete: TETE,
+      })
+      const hauteurs = (await boites(page, '.k-schema__niveau')).map((b) => b.hauteur)
+      expect(Math.max(...hauteurs) - Math.min(...hauteurs)).toBeLessThanOrEqual(1)
+      expect(await page.$eval('.k-schema__niveaux', (e) => e.clientHeight)).toBeGreaterThan(280)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  for (const n of [5, 7, 12])
+    for (const [rendu, media, largeur] of [
+      ['A4', 'print', 1280],
+      ['écran', 'screen', 1280],
+      ['écran étroit', 'screen', 360],
+    ] as const)
+      it(
+        `${n} niveaux, ${rendu} : la colonne qui remonte se lit de bas en haut, sans exception`,
+        async () => {
+          const page = await ouvrir(fluxDe(n), media)
+          await page.setViewportSize({ width: largeur, height: 800 })
+          const croissants = (l: number[]) => [...l].sort((a, b) => a - b)
+          const niveaux = await hautsDes(page, '.k-schema__niveau')
+          const descend = await hautsDes(page, '.k-schema__flux--descend .k-schema__etape')
+          const remonte = await hautsDes(page, '.k-schema__flux--remonte .k-schema__etape')
+          expect(new Set(remonte).size).toBe(n)
+          expect(descend).toEqual(croissants(descend))
+          expect(remonte.toReversed()).toEqual(croissants(remonte))
+          if (largeur > 640) {
+            expect(descend).toEqual(niveaux)
+            expect(remonte.toReversed()).toEqual(niveaux)
+          }
+          await page.close()
+        },
+        DELAI,
+      )
 
   it('un niveau reçoit autant d’icônes « user » de Lucide que de personnes, décoratives', () => {
     const source = '<li class="k-schema__niveau" data-k-personnes="3">Direction</li>'
