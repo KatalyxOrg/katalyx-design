@@ -1964,6 +1964,39 @@ describe('katalyx-doc : le Clavier (#134, ADR 0020)', () => {
     DELAI,
   )
 
+  for (const densite of ['', 'lecture'])
+    it(
+      `${densite || 'projection'} : un segment insécable trop long se coupe, aucune ligne ne passe sur le clavier`,
+      async () => {
+        const produit = 'Microsoft\u00a0Dynamics\u00a0365\u00a0Business\u00a0Central'
+        const page = await ouvrir(
+          `<section class="k-page diapo-format"><div class="k-aplat">
+  <div class="propos"><p class="k-surtitre">${produit}\u00a0:\u00a0former\u00a0et\u00a0accompagner\u00a0vos\u00a0équipes</p><h2>Vos équipes maîtrisent ${produit}</h2><p id="texte">Pour ${produit}\u00a0et\u00a0ses\u00a0extensions\u00a0métier.</p></div>
+  ${clavier('partage')}
+</div></section>`,
+          'print',
+          {
+            format: 'presentation',
+            densite,
+            // La grille du Modèle Diapositive de format.
+            tete: '<style>.diapo-format > .k-aplat { display: grid; grid-template-columns: minmax(0, 1fr) 600px; column-gap: var(--k-espace-5); padding: 0 var(--k-marge-page); }</style>',
+          },
+        )
+        const gauche = await page.$eval('.k-clavier', (e) => e.getBoundingClientRect().left)
+        for (const selecteur of ['.k-surtitre', 'h2', '#texte']) {
+          const lignes = await page.$eval(selecteur, (e) => {
+            const plage = document.createRange()
+            plage.selectNodeContents(e)
+            return [...plage.getClientRects()].map((r) => r.right)
+          })
+          expect(lignes.length).toBeGreaterThan(1)
+          expect(Math.max(...lignes)).toBeLessThanOrEqual(gauche - 24 + 0.5)
+        }
+        await page.close()
+      },
+      DELAI,
+    )
+
   it(
     'un état inconnu ou absent est une erreur de contrat, qui donne les états',
     async () => {

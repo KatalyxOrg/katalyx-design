@@ -99,6 +99,12 @@
   height: 1.1em;
 }
 
+/* Le texte garde sa colonne : un segment insécable plus large qu'elle (un nom de produit) se coupe,
+   comme sur la Couverture à photo, et ne passe jamais sur le clavier. */
+.k-aplat:has(.k-clavier) {
+  overflow-wrap: break-word;
+}
+
 /* À côté d'un Clavier, le titre de la diapositive prend le corps d'un titre de niveau 1 et reste un
    `h2` sous le `h1` de la présentation (Diapositive de format). */
 .k-aplat:has(.k-clavier) h2 {

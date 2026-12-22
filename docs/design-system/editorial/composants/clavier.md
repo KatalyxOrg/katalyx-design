@@ -48,7 +48,7 @@ Dans les trois, la touche Entrée reste orange et haute. Tout autre état, ou au
 
 <!-- exemple clavier:katalyx -->
 
-À côté d'un Clavier, dans le même Aplat, le titre `h2` de la diapositive prend le corps d'un titre de niveau 1 (56 px) : la feuille le fait, sans classe à ajouter.
+À côté d'un Clavier, dans le même Aplat, le titre `h2` de la diapositive prend le corps d'un titre de niveau 1 (56 px) : la feuille le fait, sans classe à ajouter. Le texte de l'Aplat garde sa colonne : un nom de produit insécable plus large qu'elle se coupe, et ne passe pas sur le clavier. Mieux vaut alors raccourcir le titre.
 
 ## Comportement
 
