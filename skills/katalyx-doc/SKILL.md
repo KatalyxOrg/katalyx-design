@@ -92,7 +92,7 @@ Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, a
 
 ## 5. Relire
 
-Les règles jugées à la relecture ne sont pas vues par la commande : Temps fort unique, un chiffre décisif au plus par rangée de Chiffres clés, un Billet pour le seul prix que Katalyx propose, pas de sens porté par la couleur seule, registre. Les relire dans le Floor ci-dessous avant de rendre la main.
+Les règles jugées à la relecture ne sont pas vues par la commande : Temps fort unique, un chiffre décisif au plus par rangée de Chiffres clés, une seule rangée en affiche par présentation et son aplat orange sous 12 % de la diapositive (`orange-plafond`, ADR 0020), un Billet pour le seul prix que Katalyx propose, pas de sens porté par la couleur seule, registre. Les relire dans le Floor ci-dessous avant de rendre la main.
 
 ## Floor du Socle
 

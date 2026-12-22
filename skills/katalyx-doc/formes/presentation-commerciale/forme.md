@@ -21,7 +21,7 @@ Une présentation commerciale dit qui est Katalyx, ce que nous proposons, commen
 2. **Qui nous sommes** : d'où nous venons (Diapositive en aplat, illustrée), l'équipe (Diapositive avec photo), et la phrase à retenir.
 3. **L'offre** : les formats rangés sur un axe (Diapositive pleine largeur, Schéma), puis une diapositive par offre (Diapositive en aplat) : pour qui, ce qu'elle apporte, qui fait.
 4. **La méthode** : un Schéma pleine largeur, puis ce qu'elle apporte au lecteur (Diapositives en aplat, illustrées).
-5. **Les preuves** : les Chiffres clés, un seul décisif ; les Références, logos des clients qui ont accepté d'y figurer ; les engagements (Diapositive en aplat, illustrée) ; une Citation au besoin.
+5. **Les preuves** : les Chiffres clés en affiche, une seule fois dans la présentation, un seul décisif ; les Références, logos des clients qui ont accepté d'y figurer ; les engagements (Diapositive en aplat, illustrée) ; une Citation au besoin.
 6. **La synthèse** : un Tableau qui dit quel format pour quel besoin (Diapositive pleine largeur).
 7. **L'appel à l'action** : la Dernière page, un titre qui dit la suite, trois étapes au plus et le Contact en grand, aux liens réels, le Motif dans le coin.
 

@@ -53,3 +53,36 @@
   .k-chiffres__note {
   color: var(--k-sur-aplat-secondaire);
 }
+
+/*
+ * En affiche : la densité « lecture » d'une présentation (ADR 0019, 0020). La valeur en haut, le
+ * libellé et la note en bas. Les colonnes sont égales, et s'élargissent pour une valeur longue
+ * (« 100 % »). Le décisif garde un quart de la rangée, quel que soit le nombre de chiffres : c'est
+ * ce qui tient son aplat sous 12 % de la diapositive.
+ */
+:root[data-k-format="presentation"][data-k-densite="lecture"] {
+  .k-chiffres {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .k-chiffres__chiffre {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: min-content;
+    min-height: 18rem;
+    padding: var(--k-espace-5);
+  }
+
+  .k-chiffres__chiffre--decisif {
+    max-width: 25%;
+  }
+
+  .k-chiffres__valeur {
+    margin-bottom: auto;
+    font-size: var(--k-rendu-affiche);
+    letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+    white-space: nowrap;
+  }
+}

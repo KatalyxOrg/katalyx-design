@@ -306,6 +306,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
               'data-scene': fragment.nom,
               'data-rendu': fichier,
               ...(rendu === 'diapo' ? { 'data-k-format': 'presentation' } : {}),
+              ...(rendu === 'diapo' && fragment.lecture ? { 'data-k-densite': 'lecture' } : {}),
             },
             feuille: `${fichier}.css`,
             // Les images d'un fragment sont à la racine du cadre (`images/`).

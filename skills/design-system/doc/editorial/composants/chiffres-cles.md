@@ -16,13 +16,14 @@ Montrer les trois ou quatre nombres qui résument un document : un prix, une dur
 
 - **Seul le chiffre décisif est en orange** (récit 50) : celui qui décide, un par rangée au plus, en aplat orange avec du texte encre (`chiffre-decisif-unique`).
 - Le prix que Katalyx propose prend le [Billet](billet.md), pas un chiffre décisif.
+- **En affiche, une fois par présentation** : dans une présentation en densité lecture, une seule rangée de Chiffres clés, sur la diapositive des preuves.
 - Un chiffre sans source n'a pas sa place : rien n'est inventé.
 
 ## Anatomie
 
 - `k-chiffres` : la rangée, en grille de colonnes d'au moins 9 rem, séparées par un filet `trait`.
 - `k-chiffres__chiffre` : un chiffre et ses textes.
-- `k-chiffres__valeur` : le nombre, en Bricolage extra-grasse, au corps du chiffre clé du rendu (32 px en A4, 44 px en diapositive), chiffres tabulaires.
+- `k-chiffres__valeur` : le nombre, en Bricolage extra-grasse, au corps du chiffre clé du rendu (32 px en A4, 44 px en diapositive, 88 px en densité lecture), chiffres tabulaires.
 - `k-chiffres__libelle` : ce qu'il compte, en grasse.
 - `k-chiffres__note` : sa source ou sa condition, au corps de la légende, `texte-secondaire`.
 
@@ -32,6 +33,18 @@ Montrer les trois ou quatre nombres qui résument un document : un prix, une dur
 - Dans la [Couverture](couverture.md) ou un [Aplat](aplat.md), les notes des autres chiffres passent en `sur-aplat-secondaire`.
 
 <!-- exemple chiffres-cles:simple -->
+
+### En affiche
+
+Dans une présentation en densité lecture (`data-k-densite="lecture"` sur `<html>`), la rangée prend d'elle-même cette disposition, sans classe à ajouter :
+
+- La valeur est en haut, à la taille « affiche » (88 px), sur une seule ligne ; le libellé et la note sont en bas. La rangée fait au moins 324 px de haut.
+- Un filet `trait` sépare les colonnes. Elles sont égales, et une colonne s'élargit quand sa valeur est longue (« 100 % »).
+- Le chiffre décisif a la même taille que les autres : l'orange suffit à le distinguer. Il garde un quart de la rangée, même quand elle n'a que deux ou trois chiffres.
+
+Son bloc orange fait alors 286 × 324 px sur une diapositive de 1280 × 720 px, soit 10 % de la surface. C'est l'exception nommée dans `orange-plafond`, bornée à 12 % (ADR 0020).
+
+<!-- exemple chiffres-cles:affiche -->
 
 ## Comportement
 
@@ -54,6 +67,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **Règle** · Floor · relecture `rien-d-invente` : chaque chiffre a sa source ou sa condition dans sa note ; une valeur inconnue s'écrit `[À compléter]`.
 - **Règle** · Reflex · relecture : le libellé dit ce que le chiffre compte, en trois à cinq mots ; l'unité va dans la valeur (« 3 h », « 300 € HT »).
 - **Règle** · Reflex · relecture : trois chiffres par rangée en A4 quand ce sont des montants (« 12 500 € »), quatre seulement s'ils sont courts (« 3 h », « 12 »).
+- **Règle** · Reflex · relecture : en affiche, quatre chiffres au plus par rangée, et des valeurs de cinq signes au plus (« +5 h », « 100 % ») : une valeur plus longue élargit sa colonne, et l'aplat orange avec elle.
 - **Règle** · Reflex · relecture : un nombre suit la typographie française (espace insécable entre milliers et avant l'unité).
 
 ## Accessibilité
@@ -69,10 +83,12 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **À faire** · Finish · relecture `chiffres-tabulaires` : garder les chiffres tabulaires de la rangée.
 - **À éviter** · Floor · test `texte-sur-orange` : écrire le chiffre décisif en blanc sur l'orange.
 - **À éviter** · Floor · relecture `mono-decorative` : écrire les chiffres en JetBrains Mono.
+- **À faire** · Reflex · relecture `orange-plafond` : garder le chiffre décisif sous 12 % d'une diapositive, une seule fois par présentation.
+- **À éviter** · Reflex · relecture `orange-plafond` : poser une deuxième rangée en affiche dans la même présentation, ou étirer la rangée sur toute la hauteur de la diapositive.
 
 ## Jetons consommés
 
-`accent`, `sur-accent`, `trait`, `texte-secondaire`, `sur-aplat-secondaire`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `epaisseur-trait`, `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-4`, `espace-5`.
+`accent`, `sur-accent`, `trait`, `texte-secondaire`, `sur-aplat-secondaire`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `crenage-affiche`, `epaisseur-trait`, `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-4`, `espace-5`.
 
 ## Balisage
 

@@ -23,7 +23,7 @@ Les valeurs sont celles de l'ADR 0002 et de ses deux amendements, plus les deux 
 - **Règle** · Floor · relecture `orange-en-texte` : `couleur.orange.aplat` ne se pose jamais en texte sur un fond clair ; le texte orange prend `couleur.orange.texte-clair`, ou `texte-sombre` sur un fond sombre.
 - **Règle** · Floor · test `texte-sur-orange` : le texte posé sur l'orange est l'encre.
 - **Règle** · Floor · lint `orange-en-statut` : l'orange ne marque jamais un statut ; un statut « à faire » prend un neutre fort.
-- **Règle** · Reflex · relecture `orange-plafond` : l'orange couvre moins de 5 % de la surface.
+- **Règle** · Reflex · relecture `orange-plafond` : l'orange couvre moins de 5 % de la surface. Seule exception nommée, écrite dans la règle elle-même : le chiffre décisif des Chiffres clés, jusqu'à 12 % d'une diapositive, une fois par présentation (ADR 0020).
 - **Règle** · Floor · test `noir-ou-blanc-purs` : ni `#000000` ni `#ffffff` dans la source ; le papier est `couleur.neutre.0`, l'encre `couleur.neutre.950`.
 - **Règle** · Floor · relecture `sens-par-la-couleur-seule` : une couleur d'état est toujours doublée d'une forme ou d'un libellé.
 - **Règle** · Reflex · relecture : en sombre, ni texte orange, ni libellé d'état coloré, ni orange des aplats sur la surface relevée ; la ligne sélectionnée prend `selection`, le focus `focus`.

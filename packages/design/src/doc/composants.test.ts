@@ -629,6 +629,84 @@ describe('katalyx-doc : l’échelle de la densité « lecture » (#132)', () =>
     )
 })
 
+describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture » (#133)', () => {
+  const chiffre = (valeur: string, decisif = false) =>
+    `<div class="k-chiffres__chiffre${decisif ? ' k-chiffres__chiffre--decisif' : ''}"><p class="k-chiffres__valeur">${valeur}</p><p class="k-chiffres__libelle">des logiciels vous appartiennent</p><p class="k-chiffres__note">Une note, sur une ligne ou deux</p></div>`
+  const diapo = (valeurs: string[]) =>
+    `<section class="k-page diapo"><h2>Des résultats mesurés</h2><div class="k-chiffres">${valeurs.map((v, i) => chiffre(v, i === 0)).join('')}</div></section>`
+  const options = (densite: string) => ({
+    format: 'presentation',
+    densite,
+    tete: '<style>.diapo { padding: var(--k-espace-9) var(--k-marge-page); }</style>',
+  })
+  /** Les boîtes des chiffres et de leurs parties, et la largeur du texte de chaque valeur. */
+  const mesurer = (page: Page) =>
+    page.$$eval('.k-chiffres__chiffre', (chiffres) =>
+      chiffres.map((c) => {
+        const boite = (e: Element | null) => {
+          const r = e?.getBoundingClientRect() ?? new DOMRect()
+          return { x: r.x, y: r.y, droite: r.right, bas: r.bottom, l: r.width, h: r.height }
+        }
+        const valeur = c.querySelector('.k-chiffres__valeur') as HTMLElement
+        const texte = document.createRange()
+        texte.selectNodeContents(valeur)
+        return {
+          corps: getComputedStyle(valeur).fontSize,
+          chiffre: boite(c),
+          valeur: boite(valeur),
+          libelle: boite(c.querySelector('.k-chiffres__libelle')),
+          note: boite(c.querySelector('.k-chiffres__note')),
+          droiteDuTexte: texte.getBoundingClientRect().right,
+          lignes: texte.getClientRects().length,
+        }
+      }),
+    )
+
+  for (const valeurs of [
+    ['+5 h', '90 j', '100 %', '1'],
+    ['100 %', '90 j', '100 %', '1'],
+    ['100 %', '90 j', '1'],
+    ['+5 h', '90 j'],
+  ])
+    it(
+      `${valeurs.join(', ')} : une rangée, rien ne déborde, le décisif sous 12 % de la diapositive`,
+      async () => {
+        const page = await ouvrir(
+          diapo(valeurs.map((v) => v.replace(' ', '\u00a0'))),
+          'print',
+          options('lecture'),
+        )
+        const mesures = await mesurer(page)
+        for (const m of mesures) {
+          // La même taille pour tous ; la valeur en haut, le libellé et la note en bas.
+          expect(m.corps).toBe('88px')
+          expect(m.lignes).toBe(1)
+          expect(m.droiteDuTexte).toBeLessThanOrEqual(m.chiffre.droite - 16)
+          expect(m.chiffre.y).toBeCloseTo(mesures[0]?.chiffre.y ?? 0, 0)
+          expect(m.valeur.y - m.chiffre.y).toBeLessThan(40)
+          expect(m.libelle.y - m.valeur.bas).toBeGreaterThan(40)
+          expect(m.chiffre.bas - m.note.bas).toBeLessThan(40)
+          expect(m.chiffre.droite).toBeLessThanOrEqual(1280 - 68 + 1)
+        }
+        const decisif = mesures[0]?.chiffre
+        expect(((decisif?.l ?? 0) * (decisif?.h ?? 0)) / (1280 * 720)).toBeLessThan(0.12)
+      },
+      DELAI,
+    )
+
+  it(
+    'sans densité, la rangée garde sa disposition',
+    async () => {
+      const page = await ouvrir(diapo(['+5\u00a0h', '90\u00a0j']), 'print', options(''))
+      const [m] = await mesurer(page)
+      expect(m?.corps).toBe('44px')
+      expect(await style(page, '.k-chiffres', 'display')).toBe('grid')
+      expect((m?.libelle.y ?? 0) - (m?.valeur.bas ?? 0)).toBeCloseTo(8, 0)
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : les logos du paquet', () => {
   it(
     'un <img data-k-logo> reçoit le logo en data URI, et le X géant de la Couverture aussi',
