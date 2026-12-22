@@ -9,10 +9,14 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { type Browser, chromium, type Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { lireLesIllustrations, poserLesClaviers, poserLesPersonnes } from './composants.ts'
+import { lireLesIllustrations, poserLesMarqueurs } from './composants.ts'
 import { rendre } from './rendre.ts'
 
 const DELAI = 60_000
+
+/** Les marqueurs posés, pour ce qui se juge sans rendre un document. */
+const poser = (html: string) =>
+  poserLesMarqueurs(html, { logos: new Map(), illustrations: new Map() })
 
 function documentDEssai(corps: string, { format = '', densite = '', tete = '' } = {}) {
   const dossier = mkdtempSync(join(tmpdir(), 'katalyx-composants-'))
@@ -68,11 +72,23 @@ function grisAuBordDroit(pdf: string): number {
   return pgm[entete + Math.floor(Number(h) / 2) * largeur + largeur - 2] ?? 255
 }
 
-/** Les chiffres seuls en tête de ligne dans le PDF, triés : les numéros écrits par la feuille. */
-const nombresDuPdf = (pdf: string) =>
+/**
+ * Les chiffres seuls en tête de ligne dans le PDF, triés : les numéros que la feuille écrit. Il
+ * prouve leur présence, pas leur ordre : voir `texteLuDansLePdf`.
+ */
+const numerosPresentsDansLePdf = (pdf: string) =>
   [...execFileSync('pdftotext', [pdf, '-'], { encoding: 'utf8' }).matchAll(/^\d(?=\s|$)/gm)]
     .map((m) => Number(m[0]))
     .sort()
+
+/** Le texte du PDF dans l'ordre de ses balises : celui dans lequel un lecteur d'écran le lit. */
+const texteLuDansLePdf = (pdf: string) =>
+  [
+    ...execFileSync('pdfinfo', ['-struct-text', pdf], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).matchAll(/^\s*"(.*)"$/gm),
+  ].map((m) => (m[1] ?? '').trim())
 
 describe('katalyx-doc : la feuille et le JavaScript des Composants', () => {
   it(
@@ -682,9 +698,11 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
 
   it('un niveau reçoit autant d’icônes « user » de Lucide que de personnes, décoratives', () => {
     const source = '<li class="k-schema__niveau" data-k-personnes="3">Direction</li>'
-    const { html, inconnus } = poserLesPersonnes(source)
-    expect(inconnus).toEqual([])
-    expect(html).toMatch(/^<li [^>]*><svg class="k-schema__personnes"[^>]* aria-hidden="true"/)
+    const { html, refus } = poser(flux([source]))
+    expect(refus).toEqual([])
+    expect(html).toMatch(
+      /<li [^>]*data-k-personnes="3"><svg class="k-schema__personnes"[^>]* aria-hidden="true"/,
+    )
     // Le tracé exact de Lucide, tel que lucide-react le publie.
     const lucide = readFileSync(
       join(import.meta.dirname, '../../node_modules/lucide-react/dist/esm/icons/user.mjs'),
@@ -694,8 +712,8 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
     const [, cx, cy, r] = /cx: "(\d+)", cy: "(\d+)", r: "(\d+)"/.exec(lucide) ?? []
     expect(html.split(`<path d="${d}"/><circle cx="${cx}" cy="${cy}" r="${r}"/>`)).toHaveLength(4)
     // Rendre deux fois donne le même HTML ; sans marqueur, rien ne change.
-    expect(poserLesPersonnes(html).html).toBe(html)
-    expect(poserLesPersonnes(NUS.join('')).html).toBe(NUS.join(''))
+    expect(poser(html).html).toBe(html)
+    expect(poser(flux(NUS)).html).toBe(flux(NUS))
   })
 
   it(
@@ -703,10 +721,9 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
     async () => {
       for (const valeur of ['0', '-2', 'cinq', '2.5', '11', ''])
         expect(
-          poserLesPersonnes(`<li class="k-schema__niveau" data-k-personnes="${valeur}">A</li>`)
-            .inconnus,
-        ).toEqual([valeur])
-      expect(poserLesPersonnes('<p data-k-personnes="3">A</p>').inconnus).toEqual(['3'])
+          poser(flux([`<li class="k-schema__niveau" data-k-personnes="${valeur}">A</li>`])).refus,
+        ).toEqual([expect.stringContaining(`data-k-personnes="${valeur}" refusé`)])
+      expect(poser('<p data-k-personnes="3">A</p>').refus).toHaveLength(1)
       const { chemin, sortie } = documentDEssai(
         flux(['<li class="k-schema__niveau" data-k-personnes="400">Terrain</li>']),
       )
@@ -732,8 +749,25 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
       expect(rendu.pages).toBe(1)
-      expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3, 4, 5, 6])
+      expect(numerosPresentsDansLePdf(rendu.pdf ?? '')).toEqual([1, 2, 3, 4, 5, 6])
       expect(grisAuBordDroit(rendu.pdf ?? '')).toBeLessThan(80)
+    },
+    DELAI,
+  )
+
+  it(
+    'le PDF se lit dans l’ordre des étapes, alors que la colonne qui remonte s’affiche de bas en haut',
+    async () => {
+      let n = 0
+      const { chemin, sortie } = documentDEssai(
+        flux(NUS).replace(/Ce que chacun y fait\./g, () => `Détail ${++n}`),
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.erreur).toBeUndefined()
+      const lu = texteLuDansLePdf(rendu.pdf ?? '')
+      const suite = ['Détail 1', 'Détail 2', 'Détail 3', 'Direction', 'Managers', 'Terrain']
+      suite.push('Détail 4', 'Détail 5', 'Détail 6')
+      expect(lu.filter((t) => suite.includes(t))).toEqual(suite)
     },
     DELAI,
   )
@@ -817,7 +851,7 @@ describe('katalyx-doc : l’escalier des offres (#135)', () => {
         const rendu = await rendre(chemin, { sortie })
         expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
         expect(rendu.pages).toBe(1)
-        expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+        expect(numerosPresentsDansLePdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
         const page = await navigateur.newPage()
         await page.goto(pathToFileURL(rendu.html ?? '').href)
         const [une, deux, trois] = await boites(page, '.k-schema__marche')
@@ -905,7 +939,7 @@ describe('katalyx-doc : la synthèse en Grille (#135)', () => {
     async () => {
       const { chemin, sortie } = documentDEssai(synthese)
       const rendu = await rendre(chemin, { sortie })
-      expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+      expect(numerosPresentsDansLePdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
     },
     DELAI,
   )
@@ -1849,17 +1883,17 @@ describe('katalyx-doc : le Clavier (#134, ADR 0020)', () => {
       clavier('partage', ' class="diapo-format__clavier" id="qui-fait"'),
       clavier('katalyx', ` aria-label="Nous codons « l'agent », vous validez"`),
     ]) {
-      const une = poserLesClaviers(`<p>Avant</p>${source}<p>Après</p>`)
-      expect(une.inconnus).toEqual([])
+      const une = poser(`<p>Avant</p>${source}<p>Après</p>`)
+      expect(une.refus).toEqual([])
       expect(une.html).toMatch(/^<p>Avant<\/p><figure class="k-clavier.*<\/figure><p>Après<\/p>$/s)
-      expect(poserLesClaviers(une.html)).toEqual(une)
+      expect(poser(une.html)).toEqual(une)
     }
   })
 
   it('un état changé dans un HTML déjà rendu redonne son dessin, sa légende et son nom', () => {
-    const rendu = poserLesClaviers(clavier('partage')).html
+    const rendu = poser(clavier('partage')).html
     const change = rendu.replace('data-k-clavier="partage"', 'data-k-clavier="katalyx"')
-    expect(poserLesClaviers(change).html).toBe(poserLesClaviers(clavier('katalyx')).html)
+    expect(poser(change).html).toBe(poser(clavier('katalyx')).html)
   })
 
   it(
