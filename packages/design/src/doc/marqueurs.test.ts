@@ -107,6 +107,11 @@ describe('les marqueurs : ce qui n’en est pas un', () => {
 })
 
 describe('les marqueurs : la lecture des attributs', () => {
+  it('une espace insécable ne sépare pas deux classes, comme dans Chrome', () => {
+    const source = niveaux(niveau('2')).replace('k-schema--flux', 'k-schema--flux\u00a0autre')
+    expect(poser(source).refus).toHaveLength(1)
+  })
+
   it('un « > », des guillemets et des entités passent dans le nom accessible, et y restent', () => {
     for (const marqueur of ['data-k-clavier="partage"', 'data-k-illustration="branches"']) {
       const une = poser(
@@ -178,6 +183,18 @@ describe('les marqueurs : le reste de la source garde ses octets', () => {
     const { html, refus } = poser('<section><div data-k-motif/><h2>Partie</h2></section>')
     expect(refus).toEqual([])
     expect(html).toMatch(/^<section><svg class="k-motif"[\s\S]*<\/svg><h2>Partie<\/h2><\/section>$/)
+  })
+
+  it('un élément vide écrit `<div …/>` laisse les blancs qui le suivent', () => {
+    const { html } = poser('<section><div data-k-motif/>\r\n</section>')
+    expect(html).toMatch(/<\/svg>\r\n<\/section>$/)
+    expect(poser('<p><span data-k-motif/></span>x</p>').html).toMatch(/<\/svg>x<\/p>$/)
+  })
+
+  it('un retour chariot écrit en entité reste une entité', () => {
+    const une = poser('<div data-k-clavier="partage" aria-label="a&#13;b"></div>')
+    expect(une.html).toContain('aria-label="a&#13;b"')
+    expect(poser(une.html)).toEqual(une)
   })
 
   it('tous les marqueurs d’un document, rendus deux fois', () => {

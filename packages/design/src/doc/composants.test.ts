@@ -991,6 +991,32 @@ describe('katalyx-doc : la Grille et les Étapes sur un écran étroit (#135)', 
     )
 })
 
+describe('katalyx-doc : une présentation plus large que l’écran (#135)', () => {
+  it(
+    'les deux bords de la diapositive restent accessibles en défilant',
+    async () => {
+      const page = await ouvrir('<section class="k-page"><p>Texte</p></section>', 'screen', {
+        format: 'presentation',
+      })
+      await page.addStyleTag({ content: '.k-page { width: 1280px; height: 720px }' })
+      await page.setViewportSize({ width: 360, height: 800 })
+      const bords = (x: number) =>
+        page.evaluate((x) => {
+          scrollTo(x, 0)
+          const { left, right } = document.querySelector('.k-page')?.getBoundingClientRect() ?? {}
+          return { gauche: left ?? Number.NaN, droite: right ?? Number.NaN }
+        }, x)
+      expect((await bords(-1e5)).gauche).toBeGreaterThanOrEqual(0)
+      expect((await bords(1e5)).droite).toBeLessThanOrEqual(360)
+      await page.setViewportSize({ width: 1600, height: 800 })
+      const { gauche, droite } = await bords(0)
+      expect(Math.abs(gauche - (1600 - droite))).toBeLessThanOrEqual(1)
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : les Références (#94)', () => {
   it(
     'des logos de formats différents, à hauteur égale et en niveaux de gris, entre deux filets',
@@ -1604,9 +1630,10 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
   )
 
   // Ce que la feuille tient, et ce qu'elle ne peut pas tenir (ADR 0020) : la hauteur suit le texte.
-  for (const [texte, lignes, surface] of [
-    ['sept lignes, la limite de la Fiche', [3, 4], 0.101],
-    ['neuf lignes', [4, 5], 0.12],
+  for (const [texte, lignes, min, max] of [
+    ['sept lignes, la limite de la Fiche', [3, 4], 0.09, 0.101],
+    ['neuf lignes', [4, 5], 0.101, 0.12],
+    ['dix lignes, dont cinq de libellé, passent la borne', [5, 5], 0.12, 0.123],
   ] as const)
     it(
       `la hauteur du bloc orange suit le libellé et la note : ${texte}`,
@@ -1617,7 +1644,9 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
           .replace('Une note, sur une ligne ou deux', note ?? '')
         const page = await ouvrir(corps, 'print', options('lecture'))
         const [m] = await mesurer(page)
-        expect(((m?.chiffre.l ?? 0) * (m?.chiffre.h ?? 0)) / (1280 * 720)).toBeLessThan(surface)
+        const surface = ((m?.chiffre.l ?? 0) * (m?.chiffre.h ?? 0)) / (1280 * 720)
+        expect(surface).toBeGreaterThan(min)
+        expect(surface).toBeLessThan(max)
         await page.close()
       },
       DELAI,

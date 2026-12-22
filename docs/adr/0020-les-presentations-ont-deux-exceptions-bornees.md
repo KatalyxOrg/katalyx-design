@@ -15,7 +15,7 @@ La règle et le Composant se contredisaient déjà : dans l'exemple de la 2.0.0,
 **La feuille tient la borne à une condition : des textes courts.** Le chiffre décisif garde un quart de la rangée, soit 286 px, quel que soit le nombre de chiffres, et la rangée fait 324 px de haut : son bloc couvre 10 % de la diapositive. Mesuré sur la diapositive de 1280 × 720 px :
 
 - **La largeur tient tant que la valeur n'est pas plus large que « 100 % »** : quatre valeurs de cette largeur passent sur une rangée. Une valeur plus large élargit le bloc (« 99 MW », 302 px, 10,6 %).
-- **La hauteur tient tant que le libellé et la note du chiffre le plus long font sept lignes à eux deux** : trois de libellé et quatre de note, soit environ dix et quatorze mots. Ensuite la rangée grandit avec le texte. À neuf lignes, le bloc couvre 11,4 % ; à dix, il atteint 12 %.
+- **La hauteur tient tant que le libellé et la note du chiffre le plus long font sept lignes à eux deux** : trois de libellé et quatre de note, soit environ dix et quatorze mots. Ensuite la rangée grandit avec le texte. À neuf lignes, le bloc couvre environ 11,4 % ; à dix, il peut dépasser 12 % (de 11,95 à 12,2 %, selon la part du libellé, dont les lignes sont plus hautes).
 
 Rien ne coupe un texte trop long et `katalyx-doc` ne mesure pas l'orange : au-delà de ces limites, que la Fiche écrit, la borne se juge à la relecture.
 

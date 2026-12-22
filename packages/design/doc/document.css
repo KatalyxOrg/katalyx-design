@@ -170,7 +170,8 @@ a {
   /* La présentation à l'écran : les diapositives empilées, chacune cernée d'un filet. */
   :root[data-k-format="presentation"] body {
     display: grid;
-    justify-content: center;
+    /* Plus large que l'écran, une diapositive part du bord gauche : sinon ce bord serait hors d'atteinte. */
+    justify-content: safe center;
     gap: var(--k-espace-6);
     padding: var(--k-espace-6);
     background: var(--k-fond-discret);

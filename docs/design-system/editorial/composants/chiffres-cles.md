@@ -44,7 +44,7 @@ Dans une présentation en densité lecture (`data-k-densite="lecture"` sur `<htm
 
 Son bloc orange fait alors 286 × 324 px sur une diapositive de 1280 × 720 px, soit 10 % de la surface. C'est l'exception nommée dans `orange-plafond`, bornée à 12 % (ADR 0020).
 
-La feuille tient cette surface tant que les textes sont courts : sept lignes de libellé et de note au plus, dans chaque chiffre de la rangée, car le plus long donne sa hauteur à tous. Ensuite la rangée grandit : 11,4 % à neuf lignes, 12 % à dix. Rien n'avertit : c'est à la relecture de le voir.
+La feuille tient cette surface tant que les textes sont courts : sept lignes de libellé et de note au plus, dans chaque chiffre de la rangée, car le plus long donne sa hauteur à tous. Ensuite la rangée grandit : environ 11,4 % à neuf lignes, et à dix elle peut dépasser 12 %. Rien n'avertit : c'est à la relecture de le voir.
 
 <!-- exemple chiffres-cles:affiche -->
 

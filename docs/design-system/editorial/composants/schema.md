@@ -39,7 +39,7 @@ Montrer une idée dont la forme compte autant que les mots : une méthode où la
 
 ## Variantes
 
-- `k-schema--flux` : deux flux opposés autour d'une pyramide de niveaux. Autant d'étapes dans chaque colonne que de niveaux : l'étape et son niveau se font face. Une étape plus longue n'agrandit que son niveau ; quand la hauteur le permet, les niveaux sont égaux. Au-delà de cinq niveaux, la pyramide redevient une pile droite, et une étape ne fait plus exactement face à son niveau que si les textes ont la même longueur.
+- `k-schema--flux` : deux flux opposés autour d'une pyramide de niveaux. Autant d'étapes dans chaque colonne que de niveaux : l'étape et son niveau se font face. Une étape plus longue agrandit surtout son niveau, et les autres dans une proportion limitée ; quand la hauteur le permet, les niveaux sont égaux. Au-delà de cinq niveaux, la pyramide redevient une pile droite, et une étape ne fait plus exactement face à son niveau que si les textes ont la même longueur.
 - `k-schema--axe` : un axe entre deux pôles, de deux à cinq repères.
 - `k-schema--escalier` : trois offres, de « vos équipes font » à « nous faisons ».
 - `k-schema--escalier` avec `k-schema__tete` : le même, quand le titre de la diapositive tient dans les deux premières colonnes. Le Schéma est alors l'enfant direct de la diapositive, et la remplit.

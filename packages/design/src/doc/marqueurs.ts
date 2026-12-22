@@ -54,8 +54,9 @@ export function lireLesElements(html: string): Element[] {
 export const attribut = (element: Element, nom: string): string | undefined =>
   element.attrs.find((a) => a.name === nom)?.value
 
+/** Les classes, séparées par les seuls blancs de HTML : une espace insécable n'en est pas un. */
 export const classes = (element: Element): string[] =>
-  (attribut(element, 'class') ?? '').split(/\s+/).filter((c) => c !== '')
+  (attribut(element, 'class') ?? '').split(/[\t\n\f\r ]+/).filter((c) => c !== '')
 
 /** Le parent d'un élément, si c'est un élément qui porte cette classe. */
 export function parentDeClasse(element: Element | undefined, classe: string): Element | undefined {
@@ -70,6 +71,8 @@ export const echapper = (valeur: string) =>
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
+    // Écrit tel quel, il serait relu comme un saut de ligne.
+    .replaceAll('\r', '&#13;')
 
 /** La place de la balise ouvrante d'un élément écrit dans la source. */
 export function baliseOuvrante(element: Element): { debut: number; fin: number } {
@@ -89,9 +92,13 @@ export function placeDeLEmplacement(
   dejaPose: (element: Element) => boolean,
 ): { debut: number; fin: number } | undefined {
   const balise = baliseOuvrante(element)
+  const place = element.sourceCodeLocation
+  // Sans balise fermante à lui, HTML lui donne les blancs qui le suivent : ils restent dans la source.
+  const autofermant = html.slice(balise.debut, balise.fin).endsWith('/>') && !place?.endTag
+  if (autofermant && !dejaPose(element)) return balise
   if (contenu(element).length === 0 || dejaPose(element))
-    return { debut: balise.debut, fin: element.sourceCodeLocation?.endOffset ?? balise.fin }
-  return html.slice(balise.debut, balise.fin).endsWith('/>') ? balise : undefined
+    return { debut: balise.debut, fin: place?.endOffset ?? balise.fin }
+  return undefined
 }
 
 /** La source avec ses retouches ; celle qui tombe dans une retouche précédente est sans objet. */
