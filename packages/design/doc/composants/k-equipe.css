@@ -91,10 +91,12 @@
   :root:not([data-k-format="presentation"]) .k-equipe {
     grid-template-rows: none;
     grid-auto-flow: row;
+    padding-bottom: 0;
   }
 
   :root:not([data-k-format="presentation"]) .k-equipe__personne {
     grid-template-rows: var(--k-equipe-portrait) repeat(3, auto);
     grid-row: auto;
+    padding-bottom: var(--k-espace-5);
   }
 }

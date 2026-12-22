@@ -689,7 +689,10 @@ describe('katalyx-doc : l’Équipe et sa diapositive (#137)', () => {
         expect(p.colonne.droite).toBeCloseTo(cadre.droite, 0)
         if (i > 0) expect(p.portrait.y).toBeGreaterThanOrEqual(personnes[i - 1]?.colonne.bas ?? 0)
         expect(p.portrait.bas - p.portrait.y).toBeCloseTo(320, 0)
-        for (const l of p.lignes) expect(l.y).toBeGreaterThanOrEqual(p.portrait.bas)
+        for (const l of p.lignes) {
+          expect(l.y).toBeGreaterThanOrEqual(p.portrait.bas)
+          expect(l.bas).toBeLessThanOrEqual(p.colonne.bas - 16)
+        }
       }
       await page.close()
     },
