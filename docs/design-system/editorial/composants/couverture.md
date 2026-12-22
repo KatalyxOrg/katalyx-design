@@ -27,7 +27,7 @@ Ouvrir un document long (mémo d'analyse, proposition, rapport) par un aplat d'e
 - [Surtitre](surtitre.md) (facultatif) : la Forme ou le sujet du document (« Mémo d'analyse »), juste au-dessus du titre.
 - `k-couverture__titre` : le titre du document, un `h1`, en extra-grasse, au corps du titre de Couverture du rendu (56 px en A4, 44 px à l'écran), crénage d'affiche.
 - `k-couverture__chapo` : une ou deux phrases sous le titre, en `sur-aplat-secondaire`.
-- `k-couverture__photo` (facultative) : une photo réelle de Katalyx (l'équipe, une séance), une [Figure](figure.md) à fond perdu (`k-figure k-figure--fond-perdu k-couverture__photo`) posée sur les 42 % de droite, toute la hauteur. Le texte garde la gauche, et le X géant passe derrière le titre.
+- `k-couverture__photo` (facultative) : une photo réelle de Katalyx (l'équipe, une séance), une [Figure](figure.md) à fond perdu (`k-figure k-figure--fond-perdu k-couverture__photo`) posée à droite, toute la hauteur : 42 % de la largeur, et 52 % en diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). Le texte garde la gauche, et le X géant passe derrière le titre. Le titre ne passe jamais sur la photo : un mot plus large que la colonne se coupe.
 
 ## Variantes
 
@@ -69,7 +69,7 @@ Aucune interactivité. À l'écran, la Couverture est un bloc de la colonne de l
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `police-titre`, `graisse-extra-grasse`, `interligne-serre`, `interligne-corps`, `crenage-affiche`, `taille-couverture-a4`, `taille-couverture-ecran` (par `--k-rendu-couverture`), `taille-chapo-a4`, `taille-chapo-ecran` (par `--k-rendu-chapo`), `logo-largeur`, `marge-page`, `espace-4`, `espace-5`, `espace-6`, `espace-8`.
+`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `police-titre`, `graisse-extra-grasse`, `interligne-serre`, `interligne-corps`, `crenage-affiche`, `taille-couverture-a4`, `taille-couverture-ecran` (par `--k-rendu-couverture`), `taille-chapo-a4`, `taille-chapo-ecran` (par `--k-rendu-chapo`), `logo-largeur`, `marge-page`, `taille-titre-1-diapo` (par `--k-rendu-couverture`), `espace-4`, `espace-5`, `espace-6`, `espace-8`.
 
 ## Balisage
 

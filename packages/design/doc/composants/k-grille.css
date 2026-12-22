@@ -27,6 +27,19 @@
   margin-bottom: var(--k-espace-2);
 }
 
+/* En liste (#138) : une seule colonne, un filet au-dessus de chaque cellule. */
+.k-grille--liste {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-grille--liste > .k-grille__cellule {
+  padding: var(--k-espace-5) 0;
+  border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+
 /*
  * La synthèse (#135) : trois colonnes sur le fond, séparées par des filets, sans aplat. Chaque cellule
  * a quatre parties (tête, « Pour vous si », contenu, résultat), et chaque partie s'aligne d'une
@@ -78,6 +91,7 @@ ol.k-grille--synthese > .k-grille__cellule {
 /* La tête : le nom, une mention au-dessus, et le numéro quand la Grille est une liste ordonnée. */
 .k-grille__tete {
   position: relative;
+  margin: 0 0 var(--k-espace-2);
 }
 
 .k-grille__tete > * {
@@ -103,6 +117,11 @@ ol.k-grille--synthese .k-grille__tete::before {
 .k-grille__mention {
   font-size: var(--k-rendu-legende);
   font-weight: var(--k-graisse-grasse);
+}
+
+/* Hors de la synthèse, la mention précède un titre comme un Surtitre : elle reste en retrait. */
+.k-grille:not(.k-grille--synthese) .k-grille__mention {
+  color: var(--k-texte-secondaire);
 }
 
 .k-grille__resultat {

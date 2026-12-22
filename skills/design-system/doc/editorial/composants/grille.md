@@ -22,7 +22,7 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 ## Anatomie
 
 - `k-grille` : le conteneur, trois colonnes égales par défaut, écart `espace-5` entre les lignes et `espace-6` entre les colonnes.
-- `k-grille__cellule` : une cellule, sans fond, sans filet, sans rayon ; son titre (`h3`) prend la taille du titre de niveau 3 du rendu.
+- `k-grille__cellule` : une cellule, sans fond, sans filet, sans rayon ; son titre (`h3`) prend la taille du titre de niveau 3 du rendu. Une mention peut le précéder (« Parcours dirigeants »), en `texte-secondaire` : la tête et la mention de la synthèse (`k-grille__tete`, `k-grille__mention`).
 - Dans la synthèse, chaque cellule a **quatre parties, toujours les quatre et dans cet ordre** :
   - `k-grille__tete` : le nom (`h3`), et au-dessus une mention facultative (`k-grille__mention`) ;
   - « Pour vous si » : un paragraphe, son début en `<strong>` ;
@@ -33,6 +33,7 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 
 - `k-grille--2` : deux colonnes.
 - `k-grille--4` : quatre colonnes, pour des cellules courtes (un titre, une phrase).
+- `k-grille--liste` : une seule colonne, un filet `trait` au-dessus de chaque cellule ; une liste courte (trois engagements) dans une colonne de diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). Écrite en `<ul>`.
 - `k-grille--synthese` : trois colonnes sur le fond, sous un filet épais, séparées par des filets `trait`, sans aucun aplat. Chaque partie s'aligne d'une colonne à l'autre, quelle que soit la longueur des textes. Écrite en `<ol>`, la Grille numérote ses offres, comme les marches de l'escalier ; en `<div>`, elle n'a pas de numéro.
 - Sans modificateur : trois colonnes.
 
@@ -41,6 +42,8 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 <!-- exemple grille:deux -->
 
 <!-- exemple grille:quatre -->
+
+<!-- exemple grille:liste -->
 
 <!-- exemple grille:synthese -->
 
@@ -87,7 +90,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`texte`, `trait`, `epaisseur-trait`, `epaisseur-indicateur`, `police-titre`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-4`, `espace-5`, `espace-6`.
+`texte`, `texte-secondaire`, `trait`, `epaisseur-trait`, `epaisseur-indicateur`, `police-titre`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-4`, `espace-5`, `espace-6`.
 
 ## Balisage
 

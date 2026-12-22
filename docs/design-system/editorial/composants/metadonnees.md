@@ -5,7 +5,7 @@ statut: Prête
 resume: Qui écrit, pour qui, quand et en quelle version, en une liste de définitions en colonnes.
 rendus: [écran, A4, diapo]
 orange: —
-lies: [Couverture, Mention de diffusion]
+lies: [Couverture, Mention de diffusion, Grille]
 ---
 
 # Métadonnées
@@ -26,9 +26,13 @@ Dire en un coup d'œil d'où vient le document : son auteur, son destinataire, s
 
 ## Variantes
 
-Aucune. Posées dans un [Aplat](aplat.md) ou dans la [Couverture](couverture.md), les intitulés passent en `sur-aplat-secondaire`.
+- `k-meta--lignes` : une entrée par ligne, l'intitulé à gauche au corps du titre de niveau 3, en Bricolage Grotesque, la valeur à droite en texte courant. Les valeurs s'alignent sur le plus long intitulé. Pour dire en une phrase ce qui revient à chacun, dans une colonne de diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
+
+Posées dans un [Aplat](aplat.md) ou dans la [Couverture](couverture.md), les intitulés passent en `sur-aplat-secondaire` ; en lignes, ils gardent la couleur du texte.
 
 <!-- exemple metadonnees:simple -->
+
+<!-- exemple metadonnees:lignes -->
 
 ## Comportement
 
@@ -59,7 +63,7 @@ Aucune interactivité. Les colonnes se replient selon la largeur : quatre en A4,
 
 ## Jetons consommés
 
-`trait`, `texte-secondaire`, `sur-aplat-secondaire`, `graisse-grasse`, `epaisseur-trait`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-4`, `espace-5`.
+`trait`, `texte-secondaire`, `sur-aplat-secondaire`, `police-titre`, `graisse-normale`, `graisse-grasse`, `interligne-titre`, `epaisseur-trait`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-1`, `espace-2`, `espace-4`, `espace-5`, `espace-6`.
 
 ## Balisage
 

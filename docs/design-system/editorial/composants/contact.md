@@ -28,10 +28,13 @@ Dire au lecteur à qui s'adresser pour la suite : la personne qui porte la propo
 
 - Sur l'aplat (dans un `k-aplat` ou un `k-pied`) : le rôle et les liens prennent les couleurs `sur-aplat`.
 - `k-contact--grand` : les coordonnées au corps du titre de niveau 3 du rendu, en Bricolage Grotesque grasse, lisibles de loin ; pour la [Dernière page](../modeles/derniere-page.md), en A4 comme en diapositive (#93). Le rôle garde sa taille.
+- `k-contact--bandeau` : en deux colonnes, dans un [Aplat](aplat.md) au bas de la Dernière page d'une présentation, avec `k-contact--grand` ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). L'e-mail et le téléphone en haut, le nom et l'adresse dessous. L'Aplat prend la marge de la page, et le [Pied de page](pied-de-page.md) (`k-pied--diapo`, logo blanc), posé après le Contact, se range à droite, centré dans la hauteur : un nom long va à la ligne, il ne passe jamais sous le logo. Le titre `h2` de cette diapositive prend le corps d'un titre de niveau 1 (56 px), sans classe à ajouter.
 
 <!-- exemple contact:simple -->
 
 <!-- exemple contact:grand -->
+
+<!-- exemple contact:bandeau -->
 
 ## Comportement
 
@@ -46,7 +49,7 @@ Aucune interactivité, sinon les liens : à l'écran, `mailto:` ouvre la message
 
 Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
-- Rien ne change : les coordonnées s'empilent déjà en colonne ; chaque lien `mailto:` et `tel:` garde une cible d'au moins `cible-minimale` de haut.
+- Le bandeau passe à une colonne. Ailleurs, rien ne change : les coordonnées s'empilent déjà en colonne ; chaque lien `mailto:` et `tel:` garde une cible d'au moins `cible-minimale` de haut.
 
 ## Rédaction
 
@@ -61,14 +64,14 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## À faire / À éviter
 
-- **À faire** · Reflex · relecture : écrire le nom, le rôle, l'e-mail et le téléphone, dans cet ordre.
+- **À faire** · Reflex · relecture : écrire le nom, le rôle, l'e-mail et le téléphone, dans cet ordre ; en bandeau, l'e-mail et le téléphone d'abord, puis le nom et l'adresse.
 - **À éviter** · Floor · relecture `fleche-de-gabarit` : chaîner les coordonnées par des séparateurs (« e-mail / téléphone / site ») ou une flèche.
 - **À faire** · Floor · relecture `rien-d-invente` : reprendre les coordonnées publiques de Katalyx.
 - **À éviter** · Floor · lint `emoji-comme-icone` : précéder l'e-mail ou le téléphone d'un émoji.
 
 ## Jetons consommés
 
-`texte-secondaire`, `sur-aplat`, `sur-aplat-secondaire`, `accent-texte`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-1`, `espace-2`, `espace-5`.
+`texte-secondaire`, `sur-aplat`, `sur-aplat-secondaire`, `accent-texte`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `taille-titre-1-diapo` (par `--k-rendu-titre-1`), `crenage-affiche`, `marge-page`, `espace-1`, `espace-2`, `espace-5`, `espace-6`, `espace-7`.
 
 ## Balisage
 
@@ -89,4 +92,18 @@ Une personne, son rôle, puis ses coordonnées, chacune sur sa ligne.
   <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
   <p><a href="https://katalyx.fr">katalyx.fr</a></p>
 </address>
+```
+
+En bandeau, le Contact et le Pied de page sont les deux enfants de l'Aplat :
+
+```html
+<div class="k-aplat">
+  <address class="k-contact k-contact--grand k-contact--bandeau">
+    <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+    <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+    <p class="k-contact__role">Enguerrand Boulnois, fondateur</p>
+    <p class="k-contact__role">67 cours Mirabeau, 13100 Aix-en-Provence</p>
+  </address>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
+</div>
 ```

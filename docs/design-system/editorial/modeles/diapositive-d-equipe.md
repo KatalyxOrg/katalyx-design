@@ -16,7 +16,7 @@ Une fois par présentation. Pour montrer une séance, les locaux ou le groupe en
 
 ## Composition
 
-- À gauche, sur le fond : un [Surtitre](../composants/surtitre.md) facultatif, le titre (`h2`), puis le récit en deux ou trois courts paragraphes.
+- À gauche, sur le fond : un [Surtitre](../composants/surtitre.md) facultatif, le titre (`h2`), puis le récit en deux ou trois courts paragraphes, et au besoin une [Phrase-clé](../composants/phrase-cle.md) qui le conclut, posée en bas (`k-phrase--seule`).
 - À droite, une [Équipe](../composants/equipe.md) de deux à quatre personnes.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, **posé en dernier dans l'Équipe**, avec le logo blanc : il tombe sur l'aplat.
 
@@ -24,8 +24,8 @@ Une fois par présentation. Pour montrer une séance, les locaux ou le groupe en
 
 ## Disposition
 
-- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes égales ; cette grille s'écrit dans le document, avec des rôles (`diapo-equipe`).
-- Le récit reçoit une marge intérieure de `espace-9` en haut et en bas, de `marge-page` à gauche et de `espace-8` à droite.
+- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes égales, ou 52 % pour un récit au titre long ; cette grille s'écrit dans le document, avec des rôles (`diapo-equipe`).
+- Le récit reçoit une marge intérieure de `espace-9` en haut et en bas (`espace-8` pour un récit de trois paragraphes), de `marge-page` à gauche et de `espace-8` à droite.
 - L'Équipe remplit sa colonne à fond perdu, sans marge extérieure (`margin: 0`) : les portraits partent du haut de la diapositive et prennent la hauteur que le texte leur laisse.
 - Le Modèle sert surtout en densité lecture, où le récit a la place de se dire. En projection, le récit tient en une ou deux phrases, et l'Équipe en trois personnes : à quatre, le texte passe à 20 px et la limite de 50 mots est vite atteinte.
 
@@ -41,7 +41,7 @@ Une fois par présentation. Pour montrer une séance, les locaux ou le groupe en
 
 ## Formes qui l'emploient
 
-- Présentation commerciale : la page fixe y porte `data-k-modele="diapositive-d-equipe"`. Son document d'exemple la reçoit avec [#138](https://github.com/KatalyxOrg/katalyx-design/issues/138).
+- Présentation commerciale : `skills/katalyx-doc/formes/presentation-commerciale/exemple.html`, où la page fixe porte `data-k-modele="diapositive-d-equipe"`.
 
 ## À faire / À éviter
 

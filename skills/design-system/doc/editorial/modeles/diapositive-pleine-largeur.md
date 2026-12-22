@@ -26,6 +26,7 @@ Elle revient dans les présentations : séances de formation et présentation co
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux rangées : le titre en haut, le contenu dessous, centré dans la hauteur qui reste ; une marge intérieure de `espace-9` en haut et de `marge-page` sur les côtés. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.
+- Une pyramide du Schéma ou une synthèse de la Grille remplit la hauteur : le contenu s'étire (`align-self: stretch; display: grid`) au lieu de se centrer. En densité lecture, la marge du haut peut passer à `espace-8`, et un second Composant court suivre le premier : un Aplat d'une phrase sous la pyramide, les Références sous les Chiffres clés.
 - Les tailles sont celles du rendu diapositive : titre de niveau 2 à 44 px, texte courant à 24 px, rien sous 20 px ; en densité lecture, texte courant à 18 px, rien sous 16 px.
 - **Écran** : les diapositives s'empilent, à leur taille.
 

@@ -23,14 +23,8 @@ export const REGLES_LINT_A_VENIR: string[] = []
  * Les Composants P1 (par leur identifiant) et les Modèles P1 (par le nom de leur Fiche) d'Éditorial
  * qu'aucun exemple de Forme ne montre encore. La Diapositive de capture (#127) montre le vrai écran
  * d'un outil : les exemples des Formes, au contenu réel et public, n'en ont pas encore ; elle en
- * sort quand une Forme reçoit une capture réelle. Le Clavier et la Diapositive de format (#134),
- * l'Équipe et sa diapositive (#137) attendent la réécriture de l'exemple de la présentation
- * commerciale (#138).
+ * sort quand une Forme reçoit une capture réelle. La Diapositive avec photo n'y est plus depuis que la
+ * présentation commerciale montre l'équipe sur son ouverture et en portraits (#138) ; elle en sort
+ * avec la photo d'une séance réelle.
  */
-export const EXEMPLES_A_VENIR: string[] = [
-  'diapositive-de-capture',
-  'k-clavier',
-  'diapositive-de-format',
-  'k-equipe',
-  'diapositive-d-equipe',
-]
+export const EXEMPLES_A_VENIR: string[] = ['diapositive-de-capture', 'diapositive-avec-photo']

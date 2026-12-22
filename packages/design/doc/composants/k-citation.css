@@ -28,3 +28,34 @@
   font-size: var(--k-rendu-legende);
   color: var(--k-texte-secondaire);
 }
+
+.k-aplat .k-citation__source {
+  color: var(--k-sur-aplat-secondaire);
+}
+
+/*
+ * En affiche (#138) : la phrase au corps d'un titre de niveau 2, sans filet ni retrait, au milieu de
+ * son Aplat, et sa source en bas. Pour la Diapositive en une phrase en deux parties.
+ */
+.k-citation--affiche {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.k-citation--affiche > .k-citation__texte {
+  margin: auto 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-2);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+  text-wrap: balance;
+}
+
+.k-citation--affiche > .k-citation__source {
+  font-weight: var(--k-graisse-grasse);
+}

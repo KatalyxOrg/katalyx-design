@@ -735,6 +735,10 @@ describe('katalyx-doc : l’escalier des offres (#135)', () => {
         expect(h2?.droite).toBeLessThanOrEqual(trois?.gauche ?? 0)
         expect(h2?.bas).toBeLessThan(deux?.haut ?? 0)
         expect(deux?.haut).toBeLessThan(une?.haut ?? 0)
+        // L'axe finit au-dessus de la place du Pied de page (#138).
+        const [pole] = await boites(page, '.k-schema__pole')
+        const [diapo] = await boites(page, '.k-page')
+        expect((pole?.bas ?? 0) - (diapo?.haut ?? 0)).toBeLessThanOrEqual(640)
         await page.close()
       },
       DELAI,
@@ -856,36 +860,277 @@ describe('katalyx-doc : les Références (#94)', () => {
   )
 })
 
-describe('katalyx-doc : la Diapositive d’ouverture et la photo à fond perdu (#92, #95)', () => {
-  it(
-    'la Couverture remplit la diapositive, sa photo prend la droite, recadrée sur son point focal',
-    async () => {
-      const photo = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#777"/></svg>').toString('base64')}`
-      const page = await ouvrir(
-        `<section class="k-page">
+/** Les lignes de texte d'un élément, et sa boîte : ce que le lecteur voit, pas la largeur du bloc. */
+const encombrement = (page: Page, selecteur: string) =>
+  page.$eval(selecteur, (e) => {
+    const lignes = document.createRange()
+    lignes.selectNodeContents(e)
+    const boites = [...lignes.getClientRects()].filter((r) => r.width > 0)
+    const cadre = e.getBoundingClientRect()
+    return {
+      haut: cadre.top,
+      bas: cadre.bottom,
+      gauche: cadre.left,
+      droite: cadre.right,
+      texteADroite: Math.max(...boites.map((r) => r.right)),
+      texteEnBas: Math.max(...boites.map((r) => r.bottom)),
+    }
+  })
+
+describe('katalyx-doc : la Diapositive d’ouverture et la photo à fond perdu (#92, #95, #138)', () => {
+  const PHOTO = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#777"/></svg>').toString('base64')}`
+  const couverture = (titre: string) => `<section class="k-page">
   <header class="k-couverture">
     <div class="k-couverture__haut"><img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx"></div>
     <p class="k-surtitre">Présentation de Katalyx</p>
-    <h1 class="k-couverture__titre">Faire entrer l’IA dans votre entreprise</h1>
-    <figure class="k-figure k-figure--fond-perdu k-couverture__photo" style="--k-point-focal: 50% 20%"><img src="${photo}" alt="Les trois associés de Katalyx"></figure>
+    <h1 class="k-couverture__titre">${titre}</h1>
+    <figure class="k-figure k-figure--fond-perdu k-couverture__photo" style="--k-point-focal: 50% 20%"><img src="${PHOTO}" alt="Les trois associés de Katalyx"></figure>
   </header>
-</section>`,
-        'print',
-        { format: 'presentation' },
+</section>`
+
+  for (const densite of ['', 'lecture'])
+    for (const titre of [
+      'Faire entrer l’IA dans votre entreprise, à votre façon',
+      // Un mot plus large que la colonne : il se coupe, il ne passe pas sur la photo.
+      'Anticonstitutionnellement-intergouvernementales',
+    ])
+      it(
+        `${densite || 'projection'} : la photo prend 52 % de la diapositive, « ${titre.slice(0, 12)}… » reste à côté`,
+        async () => {
+          const page = await ouvrir(couverture(titre), 'print', { format: 'presentation', densite })
+          const diapo = await encombrement(page, '.k-page')
+          const aplat = await encombrement(page, '.k-couverture')
+          const image = await page.$eval('.k-couverture__photo img', (e) => {
+            const r = e.getBoundingClientRect()
+            return { gauche: r.left, droite: r.right, largeur: r.width, hauteur: r.height }
+          })
+          expect(aplat.bas - aplat.haut).toBeCloseTo(720, 0)
+          expect(image.hauteur).toBeCloseTo(720, 0)
+          expect(image.droite).toBeCloseTo(diapo.droite, 0)
+          expect(image.largeur / 1280).toBeCloseTo(0.52, 2)
+          const h1 = await encombrement(page, '.k-couverture__titre')
+          expect(h1.texteADroite).toBeLessThanOrEqual(image.gauche - 16)
+          expect(await style(page, '.k-couverture__titre', 'font-size')).toBe('56px')
+          expect(await style(page, '.k-couverture__photo img', 'object-position')).toBe('50% 20%')
+          expect(await style(page, '.k-couverture__photo img', 'object-fit')).toBe('cover')
+          await page.close()
+        },
+        DELAI,
       )
-      const boite = async (s: string) =>
-        (await page.locator(s).boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
-      const diapo = await boite('.k-page')
-      const couverture = await boite('.k-couverture')
-      const image = await boite('.k-couverture__photo img')
-      const titre = await boite('.k-couverture__titre')
-      expect(couverture.height).toBeCloseTo(diapo.height, 0)
-      expect(image.height).toBeCloseTo(diapo.height, 0)
-      expect(image.x + image.width).toBeCloseTo(diapo.x + diapo.width, 0)
-      expect(image.width / diapo.width).toBeCloseTo(0.42, 2)
-      expect(titre.x + titre.width).toBeLessThanOrEqual(image.x)
-      expect(await style(page, '.k-couverture__photo img', 'object-position')).toBe('50% 20%')
-      expect(await style(page, '.k-couverture__photo img', 'object-fit')).toBe('cover')
+
+  it(
+    'hors d’une présentation, la photo garde 42 % de la Couverture',
+    async () => {
+      const page = await ouvrir(couverture('Un mémo'), 'print')
+      const aplat = await encombrement(page, '.k-couverture')
+      const photo = await encombrement(page, '.k-couverture__photo')
+      expect((photo.droite - photo.gauche) / (aplat.droite - aplat.gauche)).toBeCloseTo(0.42, 2)
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : la Citation en affiche et sa liste (#138)', () => {
+  const DIAPO = `<section class="k-page diapo">
+  <div class="k-aplat">
+    <figure class="k-citation k-citation--affiche">
+      <blockquote class="k-citation__texte"><p>«&nbsp;Le rôle d’un cabinet, ce n’est pas de rendre votre entreprise plus complexe. C’est de la rendre plus libre.&nbsp;»</p></blockquote>
+      <figcaption class="k-citation__source">Enguerrand Boulnois, fondateur</figcaption>
+    </figure>
+  </div>
+  <div class="droite">
+    <h2>Trois engagements</h2>
+    <ul class="k-grille k-grille--liste">
+      <li class="k-grille__cellule"><h3>Un prix ferme</h3><p>Avant de signer.</p></li>
+      <li class="k-grille__cellule"><h3>Vos données en Europe</h3><p>Et le code est à vous.</p></li>
+      <li class="k-grille__cellule"><h3>Un avis franc</h3><p>Si nous ne sommes pas les mieux placés.</p></li>
+    </ul>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>`
+  const TETE =
+    '<style>.diapo { display: grid; grid-template-columns: 58% 1fr; } .diapo > .k-aplat { margin: 0; padding: var(--k-espace-8) var(--k-espace-8) var(--k-espace-8) var(--k-marge-page); } .droite { padding: var(--k-espace-8); }</style>'
+
+  for (const densite of ['', 'lecture'])
+    it(
+      `${densite || 'projection'} : la phrase centrée et sa source en bas de l’aplat, la liste sur le fond`,
+      async () => {
+        const page = await ouvrir(DIAPO, 'print', { format: 'presentation', densite, tete: TETE })
+        const aplat = await encombrement(page, '.k-aplat')
+        const phrase = await encombrement(page, '.k-citation__texte')
+        const source = await encombrement(page, '.k-citation__source')
+        expect(aplat.bas - aplat.haut).toBeCloseTo(720, 0)
+        expect(await style(page, '.k-citation__texte', 'font-size')).toBe('44px')
+        expect(await style(page, '.k-citation', 'border-left-width')).toBe('0px')
+        expect(phrase.gauche).toBeCloseTo(68, 0)
+        expect(phrase.texteADroite).toBeLessThanOrEqual(aplat.droite - 48)
+        // La phrase est au milieu de la hauteur, la source au bord bas.
+        expect(Math.abs((phrase.haut + phrase.bas) / 2 - 360)).toBeLessThan(40)
+        expect(source.bas).toBeCloseTo(720 - 48, 0)
+        expect(phrase.bas).toBeLessThan(source.haut)
+        // Sur l'aplat, la source prend la couleur claire.
+        expect(await style(page, '.k-citation__source', 'color')).toBe('rgb(203, 198, 197)')
+        const cellules = await page.$$eval('.k-grille--liste > li', (es) =>
+          es.map((e) => {
+            const r = e.getBoundingClientRect()
+            const s = getComputedStyle(e)
+            return { haut: r.top, bas: r.bottom, gauche: r.left, filet: s.borderTopWidth }
+          }),
+        )
+        for (const [i, c] of cellules.entries()) {
+          expect(c.gauche).toBeGreaterThan(aplat.droite)
+          expect(c.filet).toBe('1px')
+          if (i > 0) expect(c.haut).toBeCloseTo(cellules[i - 1]?.bas ?? 0, 0)
+        }
+        await page.close()
+      },
+      DELAI,
+    )
+})
+
+describe('katalyx-doc : la Dernière page et son Contact en bandeau (#138)', () => {
+  const diapo = (role: string) => `<section class="k-page diapo">
+  <div class="haut">
+    <h2>30&nbsp;minutes pour savoir par où commencer chez vous</h2>
+    <ol class="k-etapes k-etapes--affiche">
+      <li><strong class="k-etapes__titre">Échanger</strong> Vos process, vos outils.</li>
+      <li><strong class="k-etapes__titre">Recevoir</strong> Trois pistes priorisées, avec une estimation du gain pour chacune.</li>
+      <li><strong class="k-etapes__titre">Choisir</strong> Votre format, ou aucun.</li>
+    </ol>
+  </div>
+  <div class="k-aplat">
+    <address class="k-contact k-contact--grand k-contact--bandeau">
+      <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+      <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+      <p class="k-contact__role">${role}</p>
+      <p class="k-contact__role">67 cours Mirabeau, 13100 Aix-en-Provence</p>
+    </address>
+    <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
+  </div>
+</section>`
+  const TETE =
+    '<style>.diapo { display: grid; grid-template-rows: 1fr auto; } .haut { padding: var(--k-espace-8) var(--k-marge-page); }</style>'
+
+  for (const densite of ['', 'lecture'])
+    for (const role of [
+      'Enguerrand Boulnois, fondateur',
+      'Marie-Christine Vandenbroucke-Castelnaudary, directrice du développement commercial',
+    ])
+      it(
+        `${densite || 'projection'}, « ${role.slice(0, 10)}… » : le bandeau tient en bas, le pied dedans, sans rien recouvrir`,
+        async () => {
+          // La deuxième diapositive porte un numéro : le pied est à sa plus grande largeur.
+          const page = await ouvrir(
+            `<section class="k-page"><h1>Essai</h1></section>${diapo(role)}`,
+            'print',
+            { format: 'presentation', densite, tete: TETE },
+          )
+          const cadre = await encombrement(page, '.diapo')
+          const bandeau = await encombrement(page, '.k-aplat')
+          const pied = await encombrement(page, '.k-pied')
+          expect(bandeau.gauche).toBeCloseTo(cadre.gauche, 0)
+          expect(bandeau.droite).toBeCloseTo(cadre.droite, 0)
+          expect(bandeau.bas).toBeCloseTo(cadre.bas, 0)
+          // Sobre : un bandeau, pas un aplat plein cadre.
+          expect(bandeau.bas - bandeau.haut).toBeLessThan(260)
+          expect(pied.haut).toBeGreaterThanOrEqual(bandeau.haut + 16)
+          expect(pied.bas).toBeLessThanOrEqual(bandeau.bas - 16)
+          expect((pied.haut + pied.bas) / 2).toBeCloseTo((bandeau.haut + bandeau.bas) / 2, 0)
+          expect(pied.droite).toBeCloseTo(cadre.droite - 68, 0)
+          const contact = await encombrement(page, '.k-contact')
+          expect(contact.gauche).toBeCloseTo(cadre.gauche + 68, 0)
+          expect(contact.texteADroite).toBeLessThan(pied.gauche)
+          expect(contact.texteEnBas).toBeLessThanOrEqual(bandeau.bas - 16)
+          // Le titre au corps d'un titre de niveau 1, les coordonnées en grand.
+          expect(await style(page, 'h2', 'font-size')).toBe('56px')
+          expect(await style(page, '.k-contact a', 'font-size')).toBe('24px')
+          expect(await style(page, '.k-contact a', 'color')).toBe('rgb(253, 252, 252)')
+          await page.close()
+        },
+        DELAI,
+      )
+
+  for (const [densite, taille] of [
+    ['', '44px'],
+    ['lecture', '88px'],
+  ] as const)
+    it(
+      `${densite || 'projection'} : les Étapes en affiche, en colonnes égales, numérotées en grand sans carré`,
+      async () => {
+        const page = await ouvrir(diapo('Enguerrand Boulnois, fondateur'), 'print', {
+          format: 'presentation',
+          densite,
+          tete: TETE,
+        })
+        const etapes = await page.$$eval('.k-etapes > li', (es) =>
+          es.map((e) => {
+            const r = e.getBoundingClientRect()
+            const s = getComputedStyle(e, '::before')
+            return {
+              haut: Math.round(r.top),
+              largeur: Math.round(r.width),
+              gauche: r.left,
+              numero: [s.fontSize, s.backgroundColor, s.position],
+            }
+          }),
+        )
+        expect(new Set(etapes.map((e) => e.haut)).size).toBe(1)
+        expect(new Set(etapes.map((e) => e.largeur)).size).toBe(1)
+        for (const e of etapes) expect(e.numero).toEqual([taille, 'rgba(0, 0, 0, 0)', 'static'])
+        await page.close()
+      },
+      DELAI,
+    )
+})
+
+describe('katalyx-doc : les listes des diapositives en densité « lecture » (#138)', () => {
+  const PRESENTATION = { format: 'presentation', densite: 'lecture' }
+
+  it(
+    'sur un Aplat, le carré des Étapes s’inverse et le trait de la Phrase-clé se voit',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page"><div class="k-aplat">
+  <ol class="k-etapes"><li><strong class="k-etapes__titre">Formation</strong></li></ol>
+  <div class="k-phrase k-phrase--seule"><p class="k-phrase__texte">Notre réussite&nbsp;: le jour où vous n’avez plus besoin de nous.</p></div>
+</div></section>`,
+        'print',
+        PRESENTATION,
+      )
+      const carre = await page.$eval('.k-etapes > li', (e) => {
+        const s = getComputedStyle(e, '::before')
+        return [s.backgroundColor, s.color]
+      })
+      expect(carre).toEqual(['rgb(253, 252, 252)', 'rgb(22, 17, 16)'])
+      expect(await style(page, '.k-phrase', 'border-top-color')).toBe('rgb(253, 252, 252)')
+      expect(await style(page, '.k-phrase__texte', 'font-size')).toBe('24px')
+      expect(await style(page, '.k-phrase__texte', 'font-family')).toContain('Bricolage')
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'les Métadonnées en lignes : l’intitulé à gauche, les valeurs alignées à droite de lui',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page"><dl class="k-meta k-meta--lignes">
+  <div class="k-meta__entree"><dt>Direction</dt><dd>Décider, rencontrer</dd></div>
+  <div class="k-meta__entree"><dt>Équipes de terrain</dt><dd>Être avec les clients</dd></div>
+</dl></section>`,
+        'print',
+        PRESENTATION,
+      )
+      const lignes = await page.$$eval('.k-meta__entree', (es) =>
+        es.map((e) => {
+          const [dt, dd] = [...e.children].map((c) => c.getBoundingClientRect())
+          return { haut: e.getBoundingClientRect().top, dt: dt?.right ?? 0, dd: dd?.left ?? 0 }
+        }),
+      )
+      expect(lignes[1]?.haut).toBeGreaterThan(lignes[0]?.haut ?? 0)
+      expect(lignes[0]?.dd).toBeCloseTo(lignes[1]?.dd ?? 0, 0)
+      for (const l of lignes) expect(l.dd).toBeGreaterThan(l.dt)
       await page.close()
     },
     DELAI,

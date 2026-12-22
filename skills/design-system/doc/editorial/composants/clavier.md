@@ -1,7 +1,7 @@
 ---
 nom: Clavier
 identifiant: [k-clavier]
-statut: Spécifiée
+statut: Prête
 resume: Un clavier en volume dont les touches montrent qui fait le travail d'une offre, vos équipes ou Katalyx, avec sa légende.
 rendus: [diapo]
 orange: repère

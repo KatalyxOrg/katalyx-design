@@ -60,3 +60,39 @@
   </div>
   <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
 </section>
+
+<!-- fragment bandeau [diapo, densité lecture] : Le Contact en bandeau, les Étapes en affiche -->
+<style>
+.derniere-page {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.derniere-page__suite {
+  display: flex;
+  flex-direction: column;
+  padding: var(--k-espace-8) var(--k-marge-page) var(--k-espace-7);
+}
+.derniere-page__suite > .k-etapes {
+  margin: auto 0 0;
+}
+</style>
+<section class="k-page derniere-page" data-k-modele="derniere-page">
+  <div class="derniere-page__suite">
+    <p class="k-surtitre">Prochaine étape</p>
+    <h2>30 minutes pour savoir par où commencer chez vous</h2>
+    <ol class="k-etapes k-etapes--affiche">
+      <li><strong class="k-etapes__titre">Échanger</strong> Vos process, vos outils, ce que vos équipes font déjà avec l'IA.</li>
+      <li><strong class="k-etapes__titre">Recevoir</strong> Trois pistes priorisées, avec le gain estimé de chacune.</li>
+      <li><strong class="k-etapes__titre">Choisir</strong> Votre format, ou aucun : vous gardez la main.</li>
+    </ol>
+  </div>
+  <div class="k-aplat">
+    <address class="k-contact k-contact--grand k-contact--bandeau">
+      <p><a href="mailto:contact@katalyx.fr">contact@katalyx.fr</a></p>
+      <p><a href="tel:+33484496980">04 84 49 69 80</a></p>
+      <p class="k-contact__role">Enguerrand Boulnois, fondateur</p>
+      <p class="k-contact__role">67 cours Mirabeau, 13100 Aix-en-Provence</p>
+    </address>
+    <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
+  </div>
+</section>

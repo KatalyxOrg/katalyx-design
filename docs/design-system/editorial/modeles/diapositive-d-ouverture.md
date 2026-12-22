@@ -17,7 +17,7 @@ Elle ouvre la présentation commerciale ; une séance de formation peut s'en pas
 ## Composition
 
 - [Couverture](../composants/couverture.md), toute la page fixe : en haut, le logo blanc (`k-couverture__haut`, `data-k-logo="logo-blanc"`) ; en bas, un [Surtitre](../composants/surtitre.md), le titre (`h1`, `k-couverture__titre`) et au besoin le chapo.
-- Une photo réelle, facultative, dans une [Figure](../composants/figure.md) à fond perdu (`k-figure--fond-perdu`) qui est aussi `k-couverture__photo` : elle prend les 42 % de droite, toute la hauteur.
+- Une photo réelle, facultative, dans une [Figure](../composants/figure.md) à fond perdu (`k-figure--fond-perdu`) qui est aussi `k-couverture__photo` : elle prend les 52 % de droite, toute la hauteur ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
 - Ou, sans photo, le [Motif](../composants/motif.md) (`data-k-motif`), posé en premier dans la Couverture : il prend la moitié droite et la place du X géant, qu'il reprend ([ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md)). Jamais la photo et le Motif ensemble : une seule image par diapositive.
 - Pas de Pied de page : la Couverture porte déjà le logo, et la première diapositive n'a pas de numéro.
 
@@ -27,7 +27,7 @@ Elle ouvre la présentation commerciale ; une séance de formation peut s'en pas
 
 ## Disposition
 
-- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`, que la Couverture remplit entièrement. Le texte garde la gauche ; avec une photo, le X géant passe derrière le titre. Avec le Motif, le texte garde la moitié gauche (une marge droite de la moitié de la page et `espace-8`, écrite dans le document) : le Motif ne passe jamais derrière lui.
+- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`, que la Couverture remplit entièrement. Le texte garde la gauche ; avec une photo, le X géant passe derrière le titre, qui reste à côté d'elle : à 56 px, une ligne y tient environ dix-huit signes. Avec le Motif, le texte garde la moitié gauche (une marge droite de la moitié de la page et `espace-8`, écrite dans le document) : le Motif ne passe jamais derrière lui.
 - La photo est recadrée par son point focal (`--k-point-focal` sur la Figure), pour ne couper aucun visage.
 
 ## Impression
