@@ -71,9 +71,11 @@ const DOCUMENT = `${ORIGINE}/document.html`
 const DELAI_MS = 60_000
 /** Le plafond de mots d'un titre de diapositive (vérification 13, #89). */
 const MOTS_PAR_TITRE_DE_DIAPOSITIVE = 12
-/** Les seuils des avertissements d'une présentation (#97, #125). */
+/** Le plafond de mots d'une diapositive (`diapo-dense`) : projetée, ou lue seule en PDF (#132). */
+const MOTS_PAR_DIAPOSITIVE = { projection: 50, lecture: 150 }
+type Densite = keyof typeof MOTS_PAR_DIAPOSITIVE
+/** Les autres seuils des avertissements d'une présentation (#97, #125). */
 const SEUILS_DES_AVERTISSEMENTS = {
-  motsParDiapositive: 50,
   memeModeleALaSuite: 3,
   diapositivesParTableau: 3,
 }
@@ -168,6 +170,9 @@ async function lireLeDocument(
   const lu = await page.evaluate(() => ({
     titre: document.title.trim(),
     format: document.documentElement.getAttribute('data-k-format'),
+    densite: document.documentElement.getAttribute('data-k-densite'),
+    /** L'élément qui porte une densité ailleurs que sur <html>, où elle n'aurait aucun effet. */
+    densiteHorsRacine: document.querySelector(':not(:root)[data-k-densite]')?.localName,
     // Les diapositives que le compteur de la feuille numérote : enfants de <body>, affichées.
     diapositives: [...document.querySelectorAll('body > .k-page')].filter(
       (p) => getComputedStyle(p).display !== 'none',
@@ -178,7 +183,7 @@ async function lireLeDocument(
 }
 
 /** Les vérifications dans la page et les polices employées, dans le média courant. */
-async function jugerLeMedia(page: Page, cdp: CDPSession) {
+async function jugerLeMedia(page: Page, cdp: CDPSession, densite: Densite) {
   await attendreLesPolices(page)
   const dansLaPage = await page.evaluate(verifierLaPage, {
     familles: FAMILLES,
@@ -187,7 +192,7 @@ async function jugerLeMedia(page: Page, cdp: CDPSession) {
     nombres: [MILLIERS, UNITE, DUREE],
     jalon: JALON,
     motsParTitre: MOTS_PAR_TITRE_DE_DIAPOSITIVE,
-    seuils: SEUILS_DES_AVERTISSEMENTS,
+    seuils: { ...SEUILS_DES_AVERTISSEMENTS, motsParDiapositive: MOTS_PAR_DIAPOSITIVE[densite] },
   })
   const employees = await policesEmployees(
     cdp,
@@ -281,6 +286,21 @@ export async function rendreEnMemoire(
         `data-k-format="${lu.format}" inconnu : les formats sont ${Object.keys(TAILLES).join(' et ')}`,
       )
 
+    // La densité vaut pour toute une présentation, jamais diapositive par diapositive (ADR 0019).
+    if (lu.densiteHorsRacine !== undefined)
+      return echec(
+        `data-k-densite sur <${lu.densiteHorsRacine}> : la densité vaut pour toute la présentation et se pose sur <html> (ADR 0019)`,
+      )
+    if (lu.densite !== null && lu.densite !== 'lecture')
+      return echec(
+        `data-k-densite="${lu.densite}" inconnu : la seule densité est lecture ; sans l’attribut, la présentation garde les tailles de la projection`,
+      )
+    if (lu.densite !== null && format !== 'presentation')
+      return echec(
+        `data-k-densite dans un document ${format} : la densité lecture est réservée aux présentations (data-k-format="presentation", ADR 0019)`,
+      )
+    const densite: Densite = lu.densite ?? 'projection'
+
     // Les illustrations et le Motif sont réservés aux présentations (ADR 0019).
     if (format !== 'presentation') {
       const marqueur = /<[a-z][^>]*\sdata-k-(illustration|motif)\b/i.exec(texte)?.[1]
@@ -326,9 +346,9 @@ export async function rendreEnMemoire(
       await document.fonts.load('400 8pt "Schibsted Grotesk"').catch(() => undefined)
     })
     const cdp = await page.context().newCDPSession(page)
-    const ecran = await jugerLeMedia(page, cdp)
+    const ecran = await jugerLeMedia(page, cdp, densite)
     await page.emulateMedia({ media: 'print' })
-    const impression = await jugerLeMedia(page, cdp)
+    const impression = await jugerLeMedia(page, cdp, densite)
 
     const fautes = new Map<number, Faute[]>(
       Object.entries(impression.dansLaPage.fautes).map(([n, f]) => [Number(n), f]),

@@ -14,13 +14,13 @@ import { rendre } from './rendre.ts'
 
 const DELAI = 60_000
 
-function documentDEssai(corps: string, { format = '', tete = '' } = {}) {
+function documentDEssai(corps: string, { format = '', densite = '', tete = '' } = {}) {
   const dossier = mkdtempSync(join(tmpdir(), 'katalyx-composants-'))
   const chemin = join(dossier, 'doc.html')
   writeFileSync(
     chemin,
     `<!doctype html>
-<html lang="fr"${format ? ` data-k-format="${format}"` : ''}>
+<html lang="fr"${format ? ` data-k-format="${format}"` : ''}${densite ? ` data-k-densite="${densite}"` : ''}>
 <head>
 <meta charset="utf-8">
 <title>Essai des Composants</title>
@@ -596,6 +596,37 @@ describe('katalyx-doc : le Surtitre balisé (#86)', () => {
     },
     DELAI,
   )
+})
+
+describe('katalyx-doc : l’échelle de la densité « lecture » (#132)', () => {
+  const DIAPO =
+    '<section class="k-page"><h1>Titre</h1><h2>Sous-titre</h2><h3>Niveau 3</h3><p>Texte.</p><p class="k-surtitre">Surtitre</p><table class="k-tableau"><tbody><tr><td>Cellule</td></tr></tbody></table><blockquote class="k-citation__texte">Chapo</blockquote></section>'
+  for (const [densite, attendu] of [
+    ['', [56, 44, 24, 24, 20, 20, 44]],
+    ['lecture', [56, 44, 24, 18, 16, 16, 88]],
+  ] as const)
+    it(
+      `${densite || 'projection'} : les tailles à l’écran et à l’impression`,
+      async () => {
+        for (const media of ['screen', 'print'] as const) {
+          const page = await ouvrir(DIAPO, media, { format: 'presentation', densite })
+          const tailles = []
+          for (const s of ['h1', 'h2', 'h3', 'p', '.k-surtitre', 'td'])
+            tailles.push(Number.parseFloat(await style(page, s, 'font-size')))
+          // `--k-rendu-affiche` sert aux chiffres clés et aux grands numéros.
+          tailles.push(
+            await page.evaluate(() => {
+              const temoin = document.body.appendChild(document.createElement('i'))
+              temoin.style.fontSize = 'var(--k-rendu-affiche)'
+              return Number.parseFloat(getComputedStyle(temoin).fontSize)
+            }),
+          )
+          expect(tailles).toEqual(attendu)
+          await page.close()
+        }
+      },
+      DELAI,
+    )
 })
 
 describe('katalyx-doc : les logos du paquet', () => {

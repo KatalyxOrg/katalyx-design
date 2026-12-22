@@ -1,6 +1,6 @@
 # Forme : présentation
 
-Une présentation est faite de diapositives de 960 × 540 pt, empilées à l'écran et projetées depuis le PDF (récit 45). Elle remplace le diaporama des formations et sa feuille à part (`katalyx-slides.css`) : une diapositive s'assemble avec les mêmes Composants qu'un document, dans un des Modèles de diapositive. Elle se lit du fond de la salle : un texte courant de 24 px, une idée par diapositive, et des images qui disent l'idée plutôt qu'un mur de texte (ADR 0019). Une présentation commerciale, envoyée en PDF et lue seule, a sa propre Forme : [`presentation-commerciale`](../presentation-commerciale/forme.md).
+Une présentation est faite de diapositives de 960 × 540 pt, empilées à l'écran et projetées depuis le PDF (récit 45). Elle remplace le diaporama des formations et sa feuille à part (`katalyx-slides.css`) : une diapositive s'assemble avec les mêmes Composants qu'un document, dans un des Modèles de diapositive. Elle se lit du fond de la salle : un texte courant de 24 px, une idée par diapositive, et des images qui disent l'idée plutôt qu'un mur de texte (ADR 0019). Elle garde la densité de la projection, sans `data-k-densite`. Une présentation commerciale, envoyée en PDF et lue seule, a sa propre Forme, en densité lecture : [`presentation-commerciale`](../presentation-commerciale/forme.md).
 
 | | |
 |---|---|

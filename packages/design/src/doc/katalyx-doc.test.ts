@@ -25,6 +25,7 @@ interface Document {
   titre?: string | null
   lang?: string | null
   format?: string
+  densite?: string
   tete?: string
   corps: string
 }
@@ -34,6 +35,7 @@ function documentDEssai({
   titre = 'Note d’essai',
   lang = 'fr',
   format,
+  densite,
   tete = '',
   corps,
 }: Document) {
@@ -42,6 +44,7 @@ function documentDEssai({
   const attributs = [
     lang === null ? '' : ` lang="${lang}"`,
     format ? ` data-k-format="${format}"` : '',
+    densite === undefined ? '' : ` data-k-densite="${densite}"`,
   ]
   writeFileSync(
     chemin,
@@ -749,6 +752,79 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
       ).toEqual([])
       const a4 = documentDEssai({ corps: `<p>${prose}</p>` })
       expect((await rendre(a4.chemin, { sortie: a4.sortie })).avertissements).toEqual([])
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : la densité « lecture » d’une présentation (#132)', () => {
+  /** Une diapositive d'exactement `n` mots, hors de son pied. */
+  const diapo = (n: number) =>
+    `<section class="k-page"><p>${Array.from({ length: n }, (_, i) => `m${i + 1}`).join(' ')}</p><footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer></section>`
+
+  for (const { densite, plafond } of [
+    { densite: undefined, plafond: 50 },
+    { densite: 'lecture', plafond: 150 },
+  ])
+    it(
+      `${densite ? `en densité ${densite}` : 'sans densité'}, avertit au-delà de ${plafond} mots, pas à ${plafond}`,
+      async () => {
+        const { chemin, sortie } = documentDEssai({
+          format: 'presentation',
+          densite,
+          corps: `${diapo(plafond)}\n${diapo(plafond + 1)}`,
+        })
+        const rendu = await rendre(chemin, { sortie })
+        expect(rendu.ok).toBe(true)
+        expect(rendu.avertissements).toEqual([
+          {
+            regle: 'diapo-dense',
+            message: `la diapositive n° 2 compte ${plafond + 1} mots, ${plafond} au plus conseillés : la couper en deux, ou porter le détail dans un document remis`,
+            passage: { chemin: 'body > section:nth-of-type(2)' },
+          },
+        ])
+      },
+      DELAI,
+    )
+
+  for (const densite of ['projection', ''])
+    it(
+      `refuse une densité inconnue (« ${densite} »)`,
+      async () => {
+        const { chemin, sortie } = documentDEssai({
+          format: 'presentation',
+          densite,
+          corps: diapo(3),
+        })
+        expect((await rendre(chemin, { sortie })).erreur).toBe(
+          `data-k-densite="${densite}" inconnu : la seule densité est lecture ; sans l’attribut, la présentation garde les tailles de la projection`,
+        )
+        expect(existsSync(sortie)).toBe(false)
+      },
+      DELAI,
+    )
+
+  it(
+    'refuse la densité lecture hors d’une présentation',
+    async () => {
+      const { chemin, sortie } = documentDEssai({ densite: 'lecture', corps: '<p>Un mémo.</p>' })
+      expect((await rendre(chemin, { sortie })).erreur).toBe(
+        'data-k-densite dans un document a4 : la densité lecture est réservée aux présentations (data-k-format="presentation", ADR 0019)',
+      )
+    },
+    DELAI,
+  )
+
+  it(
+    'refuse une densité posée sur une diapositive : elle vaut pour tout le document',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        format: 'presentation',
+        corps: diapo(3).replace('<section', '<section data-k-densite="lecture"'),
+      })
+      expect((await rendre(chemin, { sortie })).erreur).toBe(
+        'data-k-densite sur <section> : la densité vaut pour toute la présentation et se pose sur <html> (ADR 0019)',
+      )
     },
     DELAI,
   )

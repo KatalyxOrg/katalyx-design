@@ -7,12 +7,13 @@ Une présentation commerciale dit qui est Katalyx, ce que nous proposons, commen
 | Lecteur | le dirigeant qui reçoit le PDF après un premier échange, puis ceux à qui il le transmet |
 | Registre | vouvoiement, « nous » pour Katalyx (règle `registre`) |
 | Format | `data-k-format="presentation"` sur `<html>` : chaque `.k-page` est une diapositive de 960 × 540 pt ; katalyx-doc numérote « n / N » le pied de chaque diapositive, sauf la première |
+| Densité | lecture par défaut : `data-k-densite="lecture"` sur `<html>`, à côté du format, une fois pour tout le document (texte courant à 18 px, légende et cellule à 16 px, titres inchangés). Retirer l'attribut quand la présentation est projetée dans une grande salle : elle reprend les tailles de la projection (24 px, 50 mots), et ses diapositives se coupent en conséquence |
 | Modèles | Diapositive d'ouverture (`diapositive-d-ouverture`), Diapositive en aplat (`diapositive-en-aplat`), Diapositive pleine largeur (`diapositive-pleine-largeur`), Diapositive avec photo (`diapositive-avec-photo`), Diapositive en une phrase (`diapositive-en-une-phrase`), sur le fond ou sur aplat, Dernière page (`derniere-page`) |
 | Temps fort | l'ouverture, et elle seule (règle `temps-fort-unique`) : la dernière diapositive reste sobre |
 | Références | les clients qui ont accepté de figurer dans un document transmis à des tiers, accord noté (`data-accord`) et vérifié par l'auteur avant l'envoi : c'est la seule exception à la règle « un document remis ne nomme que son client » |
 | Images | seulement des photos de Katalyx ou de ses clients, avec leur accord (règle `photo-hors-katalyx`) ; jamais de banque d'images. Un aplat qui ne porte qu'un titre reçoit l'illustration du paquet qui dit son idée (`data-k-illustration`), une au plus par diapositive |
 | Motif | sur l'ouverture et la dernière page (`data-k-motif`, règle `motif-hors-place`), jamais sous un texte ni à côté de la photo |
-| Débordement | une diapositive qui déborde bloque le rendu (`page-fixe-debordee`), un titre de plus de douze mots aussi (`titre-diapo-long`) ; plus de 50 mots, plus de trois diapositives du même Modèle à la suite, plus d'un Tableau pour trois diapositives ou plus d'une illustration sur une diapositive valent un avertissement (`diapo-dense`, `diapo-monotone`, `tableau-diapo`, `rangee-de-pictogrammes`) : couper ou alléger, jamais réduire le texte |
+| Débordement | une diapositive qui déborde bloque le rendu (`page-fixe-debordee`), un titre de plus de douze mots aussi (`titre-diapo-long`) ; plus de 150 mots (50 sans la densité lecture), plus de trois diapositives du même Modèle à la suite, plus d'un Tableau pour trois diapositives ou plus d'une illustration sur une diapositive valent un avertissement (`diapo-dense`, `diapo-monotone`, `tableau-diapo`, `rangee-de-pictogrammes`) : couper ou alléger, jamais réduire le texte |
 
 ## Ordre des diapositives
 

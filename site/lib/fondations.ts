@@ -155,7 +155,8 @@ export function verifierPaire(
 
 // --- Les tailles de texte par rendu ---------------------------------------------------------------
 
-export type Rendu = 'produit' | 'a4' | 'diapo' | 'ecran' | 'web'
+/** `diapo-lecture` : la diapositive en densité « lecture » (ADR 0019). */
+export type Rendu = 'produit' | 'a4' | 'diapo' | 'diapo-lecture' | 'ecran' | 'web'
 
 export interface RoleDeTaille {
   /** Le rôle sans son rendu : `titre-1`, `texte`, `corps`… */
@@ -171,7 +172,7 @@ export interface RoleDeTaille {
 
 const CRAN = /^\{dimension\.taille-texte-(\d+)\}$/
 const CRAN_FLUIDE = /^dimension\.taille-texte-(\d+)$/
-const RENDUS_EDITORIAUX = ['a4', 'diapo', 'ecran', 'web'] as const
+const RENDUS_EDITORIAUX = ['a4', 'diapo', 'diapo-lecture', 'ecran', 'web'] as const
 
 /**
  * Les rôles de taille de texte des deux Déclinaisons, tels que la source les écrit : chacun est un

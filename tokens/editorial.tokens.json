@@ -340,6 +340,17 @@
       }
     }
   },
+  "taille-texte-diapo-lecture": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-14}",
+    "$description": "La taille du texte courant sur une diapositive en densité lecture : 18 px (ADR 0019).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte courant, en diapositive de densité lecture",
+        "eviter": "une présentation projetée, sans data-k-densite"
+      }
+    }
+  },
   "taille-texte-ecran": {
     "$type": "dimension",
     "$value": "{dimension.taille-texte-6}",
@@ -370,6 +381,17 @@
       "fr.katalyx.design": {
         "usage": "le texte secondaire et la légende, en diapositive",
         "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-legende-diapo-lecture": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-6}",
+    "$description": "La taille du texte secondaire et de la légende sur une diapositive en densité lecture : 16 px, le plancher (ADR 0019).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le texte secondaire et la légende, en diapositive de densité lecture",
+        "eviter": "une présentation projetée, sans data-k-densite"
       }
     }
   },
@@ -406,6 +428,17 @@
       }
     }
   },
+  "taille-cellule-diapo-lecture": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-6}",
+    "$description": "La taille de la cellule de Tableau sur une diapositive en densité lecture : 16 px, le plancher (ADR 0019).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la cellule de Tableau, en diapositive de densité lecture",
+        "eviter": "une présentation projetée, sans data-k-densite"
+      }
+    }
+  },
   "taille-cellule-ecran": {
     "$type": "dimension",
     "$value": "{dimension.taille-texte-5}",
@@ -439,6 +472,17 @@
       }
     }
   },
+  "taille-chapo-diapo-lecture": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "La taille du chapo sur une diapositive en densité lecture : 24 px (ADR 0019).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le chapo, en diapositive de densité lecture",
+        "eviter": "une présentation projetée, sans data-k-densite"
+      }
+    }
+  },
   "taille-chapo-ecran": {
     "$type": "dimension",
     "$value": "{dimension.taille-texte-7}",
@@ -469,6 +513,17 @@
       "fr.katalyx.design": {
         "usage": "le titre de niveau 3, en diapositive",
         "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-titre-3-diapo-lecture": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-8}",
+    "$description": "La taille du titre de niveau 3 sur une diapositive en densité lecture : 24 px (ADR 0019).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre de niveau 3, en diapositive de densité lecture",
+        "eviter": "une présentation projetée, sans data-k-densite"
       }
     }
   },
@@ -579,6 +634,17 @@
       "fr.katalyx.design": {
         "usage": "le chiffre clé, à l’écran continu",
         "eviter": "une taille prise à un autre rendu ou hors de l’échelle"
+      }
+    }
+  },
+  "taille-affiche-diapo-lecture": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-13}",
+    "$description": "La taille d’affiche sur une diapositive en densité lecture : 88 px (ADR 0019).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la valeur des Chiffres clés et les grands numéros, en diapositive de densité lecture, par --k-rendu-affiche",
+        "eviter": "une présentation projetée, sans data-k-densite"
       }
     }
   },

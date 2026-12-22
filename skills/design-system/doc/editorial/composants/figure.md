@@ -82,7 +82,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`texte-secondaire`, `fond-discret`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`, `espace-5`. Un schéma prend en plus `texte`, `trait`, `aplat` et `sur-aplat` pour ses traits et ses boîtes.
+`texte-secondaire`, `fond-discret`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`, `espace-5`. Un schéma prend en plus `texte`, `trait`, `aplat` et `sur-aplat` pour ses traits et ses boîtes.
 
 ## Balisage
 

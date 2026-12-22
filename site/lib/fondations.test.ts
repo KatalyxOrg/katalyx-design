@@ -221,12 +221,12 @@ describe('les tailles de texte par rendu', () => {
     ])
   })
 
-  it('couvre les cinq rendus de la vraie source', () => {
+  it('couvre les cinq rendus de la vraie source, et la densité lecture de la diapositive', () => {
     const lire = (nom: string) =>
       JSON.parse(readFileSync(join(DEPOT, 'tokens', `${nom}.tokens.json`), 'utf8')) as unknown
     const roles = rolesDeTaille({ editorial: lire('editorial'), produit: lire('produit') })
     expect(new Set(roles.map((r) => r.rendu))).toEqual(
-      new Set(['produit', 'a4', 'diapo', 'ecran', 'web']),
+      new Set(['produit', 'a4', 'diapo', 'diapo-lecture', 'ecran', 'web']),
     )
     expect(roles).toContainEqual({
       role: 'titre-1',
@@ -236,6 +236,7 @@ describe('les tailles de texte par rendu', () => {
       variable: '--k-taille-titre-1-web',
     })
     expect(roles).toContainEqual({ role: 'titre-2', rendu: 'diapo', cran: 11 })
+    expect(roles).toContainEqual({ role: 'affiche', rendu: 'diapo-lecture', cran: 13 })
   })
 })
 

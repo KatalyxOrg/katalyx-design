@@ -64,6 +64,7 @@ Déduire la Forme de la demande ; si rien ne permet de trancher, demander. Le tu
 2. Respecter le contrat d'un document :
    - un seul fichier HTML, `<html lang="fr">`, un `<title>` (il donne le pied « titre · n / N » et le titre du PDF) ;
    - `data-k-format="presentation"` sur `<html>` pour des diapositives, rien (ou `a4`) sinon ;
+   - `data-k-densite="lecture"` sur `<html>`, à côté du format, pour une présentation envoyée en PDF et lue seule : le texte passe à 18 px et une diapositive admet 150 mots. Une fois pour tout le document, jamais sur une diapositive ; rien pour une présentation projetée. Une autre valeur, ou un document A4, refuse le rendu ;
    - `class="k-page"` sur ce qui a une taille fixe : une diapositive, une première page ; la chaîne lui donne sa taille et refuse qu'il déborde ;
    - les logos par `<img data-k-logo="logo-blanc|logo-noir|symbole-blanc|symbole-noir" alt="Katalyx">`, sans `src` : la chaîne le pose ;
    - aucune ressource externe : une image s'écrit en `data:` URI ou en SVG en ligne, avec un `alt` ou un `aria-label`.
@@ -85,7 +86,7 @@ Dans le dépôt katalyx-design, la commande du workspace est `pnpm katalyx-doc <
 
 Les treize vérifications : polices chargées et du design system, glyphes couverts, pages fixes sans débordement, images lisibles, aucune requête réseau, aucun `[À compléter]`, polices du PDF, format des pages du PDF, `alt` et noms accessibles, `lang`, typographie française, mots creux, titres de diapositive de douze mots au plus. **Aucune ne se contourne** : corriger le document à partir de l'identifiant de la règle affiché, puis relancer jusqu'au vert. Si une vérification bloque un contenu juste, s'arrêter et le signaler.
 
-Une présentation reçoit aussi quatre **avertissements**, qui ne bloquent pas le rendu : une diapositive de plus de 50 mots (`diapo-dense`), plus de trois diapositives du même Modèle à la suite (`diapo-monotone`), plus d'un Tableau dans trois diapositives à la suite (`tableau-diapo`), plus d'une illustration sur une diapositive (`rangee-de-pictogrammes`). Les lire, et couper ou alterner avant de livrer.
+Une présentation reçoit aussi quatre **avertissements**, qui ne bloquent pas le rendu : une diapositive de plus de 50 mots, ou de 150 en densité lecture (`diapo-dense`), plus de trois diapositives du même Modèle à la suite (`diapo-monotone`), plus d'un Tableau dans trois diapositives à la suite (`tableau-diapo`), plus d'une illustration sur une diapositive (`rangee-de-pictogrammes`). Les lire, et couper ou alterner avant de livrer.
 
 Ouvrir ensuite le HTML livré et le PDF : la première page tient sur sa page, aucun texte de l'exemple ne reste, aucun bloc n'est coupé en deux. Terminer par les chemins du HTML et du PDF, la Forme choisie et le nombre de pages.
 

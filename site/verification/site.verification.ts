@@ -373,7 +373,7 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
   }) => {
     await page.goto('/socle/typographie/')
     const echelle = page.locator('[data-visuel="echelle"]')
-    await expect(echelle.getByText(/^Cran \d+$/)).toHaveCount(12)
+    await expect(echelle.getByText(/^Cran \d+$/)).toHaveCount(14)
     await expect(echelle.getByText('Diapositive :').first()).toBeVisible()
     const mono = echelle.getByRole('button', { name: 'JetBrains Mono' })
     await mono.click()

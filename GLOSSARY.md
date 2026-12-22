@@ -70,6 +70,10 @@ _Avoid_: template, type de document, gabarit
 L'une des surfaces où s'affiche un élément Éditorial : `écran` (un document de `katalyx-doc` lu à l'écran), `A4`, `diapo` et `web` (une page d'un site, katalyx.fr). Chaque rendu choisit ses tailles dans l'échelle unique ; celles du web sont fluides.
 _Avoid_: média, format (réservé au format de page d'une Forme), breakpoint
 
+**Densité**:
+La quantité de texte qu'une présentation admet, et l'échelle de tailles qui va avec. Sans rien déclarer, une présentation est faite pour la projection ; la densité « lecture » est celle d'une présentation envoyée en PDF et lue seule. Elle vaut pour tout le document, jamais pour une seule diapositive. Ce n'est pas un Rendu : les deux densités sont du rendu `diapo`.
+_Avoid_: mode lecture, version PDF, compact ; « densité » pour l'interface de Produit, qui n'en a qu'une
+
 **Écran étroit**:
 Le seul seuil du rendu web : sous 48 rem de large. La rubrique « Écran étroit » d'une Fiche au rendu `web` dit ce qui change en dessous.
 _Avoid_: mobile, responsive, breakpoint

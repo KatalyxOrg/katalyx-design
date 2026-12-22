@@ -49,5 +49,5 @@ Pour deux états d'une même chose : avant et après la méthode, la façon d'hi
 - **À éviter** · Reflex · katalyx-doc `tableau-diapo` : mettre un avant et un après dans un Tableau.
 - **À faire** · Reflex · relecture : centrer le contenu de chaque colonne en hauteur.
 - **À éviter** · Reflex · relecture : laisser une colonne pleine et l'autre presque vide.
-- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 50 mots sur les deux colonnes ensemble.
+- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 50 mots sur les deux colonnes ensemble, ou plus de 150 en densité lecture.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : passer la colonne de droite en orange.

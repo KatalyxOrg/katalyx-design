@@ -24,6 +24,7 @@ export interface EntreeDeLaPage {
   motsParTitre: number
   /** Les seuils des avertissements d'une présentation (#97, #125), qui ne bloquent pas le rendu. */
   seuils: {
+    /** Selon la densité de la présentation (#132). */
     motsParDiapositive: number
     memeModeleALaSuite: number
     /** Un Tableau au plus pour ce nombre de diapositives à la suite (`tableau-diapo`). */

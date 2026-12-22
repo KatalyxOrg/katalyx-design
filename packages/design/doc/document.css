@@ -2,7 +2,8 @@
  * La feuille des documents Éditoriaux (ADR 0016) : la base commune aux Composants `k-`, injectée par
  * `katalyx-doc` après `editorial.css`. Elle ne prend que des rôles d'Éditorial (`--k-*`). Les
  * variables `--k-rendu-*` choisissent, pour chaque rôle typographique, la taille du rendu courant :
- * l'écran continu, la page A4 (impression) ou la diapositive (`data-k-format="presentation"`).
+ * l'écran continu, la page A4 (impression) ou la diapositive (`data-k-format="presentation"`), dans
+ * sa densité de projection ou de lecture (`data-k-densite="lecture"`).
  */
 :root {
   --k-rendu-texte: var(--k-taille-texte-ecran);
@@ -14,6 +15,9 @@
   --k-rendu-titre-1: var(--k-taille-titre-1-ecran);
   --k-rendu-chiffre: var(--k-taille-chiffre-ecran);
   --k-rendu-couverture: var(--k-taille-couverture-ecran);
+  /* L'affiche (valeur des Chiffres clés, grands numéros) n'a sa taille qu'en densité lecture ;
+     ailleurs, elle suit le chiffre clé du rendu. */
+  --k-rendu-affiche: var(--k-rendu-chiffre);
   /* Le crénage des titres ne vaut qu'à 20 px et plus : le titre de niveau 3 en A4 (15 px) n'en a pas. */
   --k-rendu-crenage-3: var(--k-crenage-titre);
 }
@@ -44,6 +48,17 @@
   --k-rendu-chiffre: var(--k-taille-chiffre-diapo);
   --k-rendu-couverture: var(--k-taille-titre-1-diapo);
   --k-rendu-crenage-3: var(--k-crenage-titre);
+}
+
+/* La densité « lecture » (ADR 0019) : une présentation lue seule en PDF. Les titres 1 et 2 et le
+   chiffre du Billet gardent la taille de la projection. */
+:root[data-k-format="presentation"][data-k-densite="lecture"] {
+  --k-rendu-texte: var(--k-taille-texte-diapo-lecture);
+  --k-rendu-legende: var(--k-taille-legende-diapo-lecture);
+  --k-rendu-cellule: var(--k-taille-cellule-diapo-lecture);
+  --k-rendu-chapo: var(--k-taille-chapo-diapo-lecture);
+  --k-rendu-titre-3: var(--k-taille-titre-3-diapo-lecture);
+  --k-rendu-affiche: var(--k-taille-affiche-diapo-lecture);
 }
 
 html {

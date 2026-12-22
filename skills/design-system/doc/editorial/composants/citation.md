@@ -69,7 +69,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`texte-secondaire`, `trait`, `epaisseur-trait`, `interligne-ample`, `taille-chapo-a4`, `taille-chapo-ecran`, `taille-chapo-diapo`, `taille-legende-a4` (par `--k-rendu-*`), `espace-3`, `espace-5`.
+`texte-secondaire`, `trait`, `epaisseur-trait`, `interligne-ample`, `taille-chapo-a4`, `taille-chapo-ecran`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture`, `taille-legende-a4` (par `--k-rendu-*`), `espace-3`, `espace-5`.
 
 ## Balisage
 

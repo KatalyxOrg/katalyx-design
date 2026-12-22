@@ -63,7 +63,7 @@ Aucune interactivité.
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `logo-largeur`, `marge-page`, `taille-legende-a4`, `taille-legende-diapo` (par `--k-rendu-legende`), `espace-5`, `espace-6`, `espace-8`.
+`aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `logo-largeur`, `marge-page`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture` (par `--k-rendu-legende`), `espace-5`, `espace-6`, `espace-8`.
 
 ## Balisage
 

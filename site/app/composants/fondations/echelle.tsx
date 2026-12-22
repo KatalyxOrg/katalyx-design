@@ -24,6 +24,7 @@ const RENDUS: Record<Rendu, string> = {
   produit: 'Produit',
   a4: 'A4',
   diapo: 'Diapositive',
+  'diapo-lecture': 'Diapositive en densité lecture',
   ecran: 'Écran continu',
   web: 'Web',
 }
@@ -39,6 +40,7 @@ const ROLES: Record<string, string> = {
   'titre-2': 'titre de niveau 2',
   'titre-1': 'titre de niveau 1',
   chiffre: 'chiffre clé',
+  affiche: 'affiche',
   couverture: 'titre de couverture',
 }
 

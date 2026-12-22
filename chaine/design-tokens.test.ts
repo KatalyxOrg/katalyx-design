@@ -340,7 +340,7 @@ describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)'
    * et la durée, que Tailwind n'a pas en thème (Produit ne l'expose pas non plus).
    */
   const HORS_DU_PONT =
-    /^(taille-.*-(a4|diapo|ecran)|marge-page|epaisseur-.*|logo-largeur|focus-(epaisseur|decalage)|duree-.*)$/
+    /^(taille-.*-(a4|diapo|diapo-lecture|ecran)|marge-page|epaisseur-.*|logo-largeur|focus-(epaisseur|decalage)|duree-.*)$/
 
   it('expose chaque rôle Éditorial, sauf ceux de l’impression et de la diapositive', async () => {
     const racine = essai()
@@ -353,7 +353,7 @@ describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)'
     const absents = roles.filter((r) => !HORS_DU_PONT.test(r) && !pont.includes(`var(--k-${r})`))
     expect(absents).toEqual([])
     // Ni rendu d'impression, ni rôle de Produit.
-    expect(pont).not.toMatch(/--k-taille-[a-z0-9-]+-(a4|diapo|ecran)\)/)
+    expect(pont).not.toMatch(/--k-taille-[a-z0-9-]+-(a4|diapo|diapo-lecture|ecran)\)/)
     expect(pont).toContain('@import "./editorial-web.css";')
     expect(pont).not.toContain('produit.css')
   })
