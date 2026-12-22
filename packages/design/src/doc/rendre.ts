@@ -35,10 +35,12 @@ import {
   lireLesComposants,
   lireLesIllustrations,
   lireLesLogos,
+  PERSONNES_AU_PLUS,
   poserLesClaviers,
   poserLesIllustrations,
   poserLesLogos,
   poserLesMotifs,
+  poserLesPersonnes,
   VARIANTES,
 } from './composants.ts'
 import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
@@ -267,7 +269,12 @@ export async function rendreEnMemoire(
     return echec(
       `illustration inconnue : data-k-illustration="${avecIllustrations.inconnus[0]}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
     )
-  const avecMotifs = poserLesMotifs(avecIllustrations.html)
+  const avecPersonnes = poserLesPersonnes(avecIllustrations.html)
+  if (avecPersonnes.inconnus.length > 0)
+    return echec(
+      `data-k-personnes="${avecPersonnes.inconnus[0]}" refusé : un nombre entier de 1 à ${PERSONNES_AU_PLUS}, posé sur un niveau du Schéma en deux flux (k-schema__niveau)`,
+    )
+  const avecMotifs = poserLesMotifs(avecPersonnes.html)
   if (avecMotifs.inconnus.length > 0)
     return echec(
       `motif inconnu : data-k-motif="${avecMotifs.inconnus[0]}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,

@@ -20,7 +20,7 @@
     "duplicates": "off"
   },
   // Des outils du système, pas des paquets.
-  "ignoreBinaries": ["uv", "pdffonts", "pdfinfo", "pdftotext"],
+  "ignoreBinaries": ["uv", "pdffonts", "pdfinfo", "pdftoppm", "pdftotext"],
   "workspaces": {
     ".": {
       // Les commandes de l’usine (`pnpm verifier`, `pnpm release`), lancées par le package.json ;

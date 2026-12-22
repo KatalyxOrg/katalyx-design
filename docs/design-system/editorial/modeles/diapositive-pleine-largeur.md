@@ -18,6 +18,7 @@ Elle revient dans les présentations : séances de formation et présentation co
 
 - Un [Surtitre](../composants/surtitre.md) facultatif, puis le titre de la diapositive (`h2`), en haut, sur le fond.
 - En dessous, un seul Composant principal, sur toute la largeur : [Grille](../composants/grille.md), [Comparaison](../composants/comparaison.md), [Schéma](../composants/schema.md), [Tableau](../composants/tableau.md), [Chiffres clés](../composants/chiffres-cles.md), [Références](../composants/references.md) ou [Figure](../composants/figure.md) ; au besoin un repère court ([Métadonnées](../composants/metadonnees.md), [Contact](../composants/contact.md)).
+- Un escalier du [Schéma](../composants/schema.md) peut porter lui-même le surtitre et le titre (`k-schema__tete`) : il est alors l'enfant direct de la diapositive, remplit ses deux rangées, et sa dernière marche monte à côté du titre.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, avec son numéro.
 
 <!-- exemple diapositive-pleine-largeur:simple -->

@@ -34,6 +34,7 @@ import {
   poserLesIllustrations,
   poserLesLogos,
   poserLesMotifs,
+  poserLesPersonnes,
 } from '../../packages/design/src/doc/composants.ts'
 import { feuille, injecter } from '../../packages/design/src/doc/feuille.ts'
 import { planchesDuDepot } from '../../planches/liste.ts'
@@ -261,11 +262,14 @@ export async function construireLeCadreEditorial(): Promise<void> {
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
   const illustrations = lireLesIllustrations(PAQUET)
-  /** Les logos, les illustrations, le Motif et le Clavier posés comme `katalyx-doc` le fait. */
+  /** Les logos, les illustrations, les personnes, le Motif et le Clavier posés comme `katalyx-doc` le fait. */
   const poser = (html: string) =>
     poserLesClaviers(
-      poserLesMotifs(poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html)
-        .html,
+      poserLesMotifs(
+        poserLesPersonnes(
+          poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html,
+        ).html,
+      ).html,
     ).html
   const supplement = readFileSync(join(SITE, 'cadres/editorial.css'), 'utf8')
 

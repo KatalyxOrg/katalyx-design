@@ -3,13 +3,13 @@
 // réseau. On juge le HTML livré tel qu'un lecteur l'ouvre : à l'écran, puis à l'impression, où
 // l'interactivité se dégrade (récit 46, ADR 0016).
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { type Browser, chromium, type Page } from 'playwright-core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { lireLesIllustrations, poserLesClaviers } from './composants.ts'
+import { lireLesIllustrations, poserLesClaviers, poserLesPersonnes } from './composants.ts'
 import { rendre } from './rendre.ts'
 
 const DELAI = 60_000
@@ -58,6 +58,21 @@ async function ouvrir(corps: string, media: 'screen' | 'print', options = {}): P
 
 const style = (page: Page, selecteur: string, propriete: string) =>
   page.$eval(selecteur, (e, p) => getComputedStyle(e).getPropertyValue(p), propriete)
+
+/** Le gris (0 à 255) au bord droit de la première page du PDF, à mi-hauteur : une page rastérisée en PGM. */
+function grisAuBordDroit(pdf: string): number {
+  const pgm = execFileSync('pdftoppm', ['-r', '20', '-gray', '-f', '1', '-l', '1', pdf])
+  const [, l, h] = /^P5\s+(\d+)\s+(\d+)\s+255\s/.exec(pgm.toString('latin1')) ?? []
+  const largeur = Number(l)
+  const entete = pgm.length - largeur * Number(h)
+  return pgm[entete + Math.floor(Number(h) / 2) * largeur + largeur - 2] ?? 255
+}
+
+/** Les chiffres seuls en tête de ligne dans le PDF, triés : les numéros écrits par la feuille. */
+const nombresDuPdf = (pdf: string) =>
+  [...execFileSync('pdftotext', [pdf, '-'], { encoding: 'utf8' }).matchAll(/^\d(?=\s|$)/gm)]
+    .map((m) => Number(m[0]))
+    .sort()
 
 describe('katalyx-doc : la feuille et le JavaScript des Composants', () => {
   it(
@@ -437,21 +452,8 @@ describe('katalyx-doc : le Schéma (#90)', () => {
       )
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.erreur).toBeUndefined()
-      // La page rastérisée en niveaux de gris (PGM) : l'aplat plein cadre doit toucher le bord droit.
-      const pgm = execFileSync('pdftoppm', [
-        '-r',
-        '20',
-        '-gray',
-        '-f',
-        '1',
-        '-l',
-        '1',
-        rendu.pdf ?? '',
-      ])
-      const [, largeur, hauteur] = /^P5\s+(\d+)\s+(\d+)\s+255\s/.exec(pgm.toString('latin1')) ?? []
-      const entete = pgm.length - Number(largeur) * Number(hauteur)
-      const pixel = (x: number, y: number) => pgm[entete + y * Number(largeur) + x]
-      expect(pixel(Number(largeur) - 2, Math.floor(Number(hauteur) / 2))).toBeLessThan(80)
+      // L'aplat plein cadre doit toucher le bord droit.
+      expect(grisAuBordDroit(rendu.pdf ?? '')).toBeLessThan(80)
     },
     DELAI,
   )
@@ -485,6 +487,342 @@ describe('katalyx-doc : le Schéma (#90)', () => {
       expect(await page.$eval('#milieu', (e) => getComputedStyle(e).backgroundImage)).toContain(
         'rgb(232, 84, 49)',
       )
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
+  const etapes = (debut: number) =>
+    [0, 1, 2]
+      .map(
+        (i) =>
+          `<li class="k-schema__etape"><strong class="k-schema__titre">Étape ${debut + i}</strong> Ce que chacun y fait.</li>`,
+      )
+      .join('')
+  const flux = (niveaux: string[]) => `<figure class="k-schema k-schema--flux">
+  <div class="k-schema__flux k-schema__flux--descend"><p class="k-schema__sens">Descend</p><ol class="k-schema__etapes">${etapes(1)}</ol></div>
+  <ol class="k-schema__niveaux">${niveaux.join('')}</ol>
+  <div class="k-schema__flux k-schema__flux--remonte"><p class="k-schema__sens">Remonte</p><ol class="k-schema__etapes" start="4">${etapes(4)}</ol></div>
+</figure>`
+  const NUS = ['Direction', 'Managers', 'Terrain'].map(
+    (n) => `<li class="k-schema__niveau">${n}</li>`,
+  )
+  const LONGS = [
+    ['2', 'Direction générale', 'Dirigeants, comité de direction'],
+    ['5', 'Responsables intermédiaires', "Responsables d'équipe et de site"],
+    ['10', 'Collaborateurs et partenaires du terrain', "Celles et ceux qui s'en servent"],
+  ].map(
+    ([n, nom, precision]) =>
+      `<li class="k-schema__niveau" data-k-personnes="${n}">${nom} <span class="k-schema__precision">${precision}</span></li>`,
+  )
+  const TETE = '<style>.diapo { padding: var(--k-espace-8) var(--k-marge-page); }</style>'
+
+  /** De combien chaque ligne de texte ou rangée d'icônes sort du trapèze de la pyramide. */
+  const debords = (page: Page) =>
+    page.$eval('.k-schema__niveaux', (pyramide) => {
+      const cadre = pyramide.getBoundingClientRect()
+      const retrait = /polygon\(([\d.]+)%/.exec(getComputedStyle(pyramide).clipPath)
+      const sommet = (Number(retrait?.[1] ?? Number.NaN) / 100) * cadre.width
+      return [...pyramide.querySelectorAll('.k-schema__niveau')].flatMap((niveau) => {
+        const boite = niveau.getBoundingClientRect()
+        const plage = document.createRange()
+        plage.selectNodeContents(niveau)
+        return [...plage.getClientRects()].map((r) => {
+          const bord = sommet * (1 - (r.top - cadre.top) / cadre.height)
+          return Math.max(
+            cadre.left + bord - r.left,
+            r.right - (cadre.right - bord),
+            boite.top - r.top,
+            r.bottom - boite.bottom,
+          )
+        })
+      })
+    })
+
+  for (const [rendu, media, options] of [
+    ['écran', 'screen', {}],
+    ['A4', 'print', {}],
+    ['diapositive', 'print', { format: 'presentation', tete: TETE }],
+    ['diapositive en lecture', 'print', { format: 'presentation', densite: 'lecture', tete: TETE }],
+  ] as const)
+    it(
+      `${rendu} : aucun texte ne sort du trapèze, avec un nom seul ou un nom long`,
+      async () => {
+        for (const niveaux of [NUS, LONGS]) {
+          const corps = flux(niveaux)
+          const page = await ouvrir(
+            'format' in options ? `<section class="k-page diapo">${corps}</section>` : corps,
+            media,
+            options,
+          )
+          const mesures = await debords(page)
+          expect(mesures.length).toBeGreaterThanOrEqual(3)
+          expect(Math.max(...mesures)).toBeLessThanOrEqual(0.5)
+          // Une étape fait face à son niveau, même quand les textes n'ont pas la même longueur.
+          const hauts = (s: string) =>
+            page.$$eval(s, (es) => es.map((e) => Math.round(e.getBoundingClientRect().top)))
+          const attendus = await hauts('.k-schema__niveau')
+          expect(await hauts('.k-schema__flux--descend .k-schema__etape')).toEqual(attendus)
+          expect(await hauts('.k-schema__flux--remonte .k-schema__etape')).toEqual(
+            attendus.toReversed(),
+          )
+          await page.close()
+        }
+      },
+      DELAI,
+    )
+
+  it(
+    'sur un écran étroit, les niveaux empilés ne sont plus coupés en trapèze',
+    async () => {
+      const page = await ouvrir(flux(LONGS), 'screen')
+      await page.setViewportSize({ width: 360, height: 800 })
+      expect(await style(page, '.k-schema__niveaux', 'clip-path')).toBe('none')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        360,
+      )
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it('un niveau reçoit autant d’icônes « user » de Lucide que de personnes, décoratives', () => {
+    const source = '<li class="k-schema__niveau" data-k-personnes="3">Direction</li>'
+    const { html, inconnus } = poserLesPersonnes(source)
+    expect(inconnus).toEqual([])
+    expect(html).toMatch(/^<li [^>]*><svg class="k-schema__personnes"[^>]* aria-hidden="true"/)
+    // Le tracé exact de Lucide, tel que lucide-react le publie.
+    const lucide = readFileSync(
+      join(import.meta.dirname, '../../node_modules/lucide-react/dist/esm/icons/user.mjs'),
+      'utf8',
+    )
+    const [, d = '?'] = /d: "([^"]+)"/.exec(lucide) ?? []
+    const [, cx, cy, r] = /cx: "(\d+)", cy: "(\d+)", r: "(\d+)"/.exec(lucide) ?? []
+    expect(html.split(`<path d="${d}"/><circle cx="${cx}" cy="${cy}" r="${r}"/>`)).toHaveLength(4)
+    // Rendre deux fois donne le même HTML ; sans marqueur, rien ne change.
+    expect(poserLesPersonnes(html).html).toBe(html)
+    expect(poserLesPersonnes(NUS.join('')).html).toBe(NUS.join(''))
+  })
+
+  it(
+    'un nombre de personnes absurde, ou posé ailleurs que sur un niveau, refuse le rendu',
+    async () => {
+      for (const valeur of ['0', '-2', 'cinq', '2.5', '11', ''])
+        expect(
+          poserLesPersonnes(`<li class="k-schema__niveau" data-k-personnes="${valeur}">A</li>`)
+            .inconnus,
+        ).toEqual([valeur])
+      expect(poserLesPersonnes('<p data-k-personnes="3">A</p>').inconnus).toEqual(['3'])
+      const { chemin, sortie } = documentDEssai(
+        flux(['<li class="k-schema__niveau" data-k-personnes="400">Terrain</li>']),
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(rendu.erreur).toContain('data-k-personnes="400"')
+      expect(rendu.erreur).toContain('de 1 à 10')
+    },
+    DELAI,
+  )
+
+  it(
+    'le PDF garde sa page entière : ni débord, ni bande blanche à droite',
+    async () => {
+      const { chemin, sortie } = documentDEssai(
+        `<section class="k-page diapo">${flux(LONGS)}</section>`,
+        {
+          format: 'presentation',
+          densite: 'lecture',
+          tete: `${TETE}<style>.diapo { background: var(--k-aplat); color: var(--k-sur-aplat); }</style>`,
+        },
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+      expect(rendu.pages).toBe(1)
+      expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3, 4, 5, 6])
+      expect(grisAuBordDroit(rendu.pdf ?? '')).toBeLessThan(80)
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : l’escalier des offres (#135)', () => {
+  const marche = (nom: string) =>
+    `<li class="k-schema__marche"><p class="k-schema__mention">Formule</p><h3 class="k-schema__titre">${nom}</h3><p>Vos équipes construisent leurs outils avec l'IA. Nous les rendons fiables.</p><p class="k-schema__qui"><strong>Qui fait\u00a0: vos équipes.</strong> Sans engagement.</p></li>`
+  const escalier = (tete = '') => `<figure class="k-schema k-schema--escalier">${tete}
+  <ol class="k-schema__marches">${['Former', 'Faire avec vous', 'Faire pour vous'].map(marche).join('')}</ol>
+  <div class="k-schema__axe"><p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p></div>
+</figure>`
+  const TITRE =
+    '<header class="k-schema__tete"><p class="k-surtitre">Nos formats</p><h2>Trois façons de travailler avec nous, vous choisissez</h2></header>'
+  const TETE =
+    '<style>.diapo { display: grid; grid-template-rows: auto 1fr; padding: var(--k-espace-8) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-5)); }</style>'
+  const boites = (page: Page, selecteur: string) =>
+    page.$$eval(selecteur, (es) =>
+      es.map((e) => {
+        const r = e.getBoundingClientRect()
+        return { haut: r.top, bas: r.bottom, gauche: r.left, droite: r.right }
+      }),
+    )
+  const PRESENTATION = { format: 'presentation', tete: TETE }
+
+  for (const [rendu, media, options] of [
+    ['écran', 'screen', {}],
+    ['A4', 'print', {}],
+    ['diapositive', 'print', PRESENTATION],
+    ['diapositive en lecture', 'print', { ...PRESENTATION, densite: 'lecture' }],
+  ] as const)
+    it(
+      `${rendu} : trois marches qui montent, sur la même base, en trois tons`,
+      async () => {
+        const corps = escalier()
+        const page = await ouvrir(
+          'format' in options
+            ? `<section class="k-page diapo"><h2>Nos formats</h2>${corps}</section>`
+            : corps,
+          media,
+          options,
+        )
+        const [une, deux, trois] = await boites(page, '.k-schema__marche')
+        if (!une || !deux || !trois) throw new Error('trois marches attendues')
+        expect(une.haut - deux.haut).toBeGreaterThan(20)
+        expect(deux.haut - trois.haut).toBeGreaterThan(20)
+        expect(deux.bas).toBeCloseTo(une.bas, 0)
+        expect(trois.bas).toBeCloseTo(une.bas, 0)
+        expect(deux.gauche).toBeCloseTo(une.droite, 0)
+        const fonds = await page.$$eval('.k-schema__marche', (es) =>
+          es.map((e) => getComputedStyle(e).backgroundColor),
+        )
+        expect(fonds).toEqual(['rgb(253, 252, 252)', 'rgb(240, 237, 236)', 'rgb(22, 17, 16)'])
+        // Le numéro à la taille affiche, celle du rendu.
+        const numero = await page.$eval('.k-schema__marche', (e) => {
+          const s = getComputedStyle(e, '::before')
+          return [s.content, s.fontSize]
+        })
+        expect(numero).toEqual([
+          'counter(list-item)',
+          'densite' in options ? '88px' : 'format' in options ? '44px' : '32px',
+        ])
+        // Les deux pôles sous les marches, chacun à son bout.
+        const [gauche, droite] = await boites(page, '.k-schema__pole')
+        expect(gauche?.haut).toBeGreaterThan(une.bas)
+        expect(gauche?.gauche).toBeCloseTo(une.gauche, 0)
+        expect(droite?.droite).toBeCloseTo(trois.droite, 0)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  for (const densite of ['', 'lecture'])
+    it(
+      `${densite || 'projection'} : avec le titre dans le Schéma, la dernière marche monte à côté de lui`,
+      async () => {
+        const { chemin, sortie } = documentDEssai(
+          `<section class="k-page diapo">${escalier(TITRE)}</section>`,
+          { ...PRESENTATION, densite },
+        )
+        const rendu = await rendre(chemin, { sortie })
+        expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+        expect(rendu.pages).toBe(1)
+        expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+        const page = await navigateur.newPage()
+        await page.goto(pathToFileURL(rendu.html ?? '').href)
+        const [une, deux, trois] = await boites(page, '.k-schema__marche')
+        const [titre] = await boites(page, '.k-schema__tete')
+        const [h2] = await boites(page, 'h2')
+        expect(trois?.haut).toBeCloseTo(titre?.haut ?? 0, 0)
+        expect(h2?.droite).toBeLessThanOrEqual(trois?.gauche ?? 0)
+        expect(h2?.bas).toBeLessThan(deux?.haut ?? 0)
+        expect(deux?.haut).toBeLessThan(une?.haut ?? 0)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  it(
+    'sur un écran étroit, les marches s’empilent entre les deux pôles',
+    async () => {
+      const page = await ouvrir(escalier(TITRE), 'screen')
+      await page.setViewportSize({ width: 360, height: 800 })
+      const marches = await boites(page, '.k-schema__marche')
+      const [haut, bas] = await boites(page, '.k-schema__pole')
+      const [titre] = await boites(page, '.k-schema__tete')
+      const suite = [titre, haut, ...marches, bas]
+      for (let i = 1; i < suite.length; i++)
+        expect(suite[i]?.haut).toBeGreaterThanOrEqual(suite[i - 1]?.bas ?? 0)
+      expect(new Set(marches.map((m) => m.gauche)).size).toBe(1)
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : la synthèse en Grille (#135)', () => {
+  // L'exemple de la Fiche, tel que le Site de documentation le montre.
+  const [, synthese = ''] =
+    /<!-- fragment synthese\b[^>]*-->([\s\S]*?)(?=<!-- fragment|$)/.exec(
+      readFileSync(join(import.meta.dirname, '../../../../site/fragments/grille.html'), 'utf8'),
+    ) ?? []
+  const TETE = '<style>.diapo { padding: var(--k-espace-8) var(--k-marge-page); }</style>'
+
+  for (const [rendu, media, options] of [
+    ['écran', 'screen', {}],
+    ['A4', 'print', {}],
+    ['diapositive en lecture', 'print', { format: 'presentation', densite: 'lecture', tete: TETE }],
+  ] as const)
+    it(
+      `${rendu} : trois colonnes sans aplat, dont les lignes s’alignent, en 150 mots`,
+      async () => {
+        const page = await ouvrir(
+          'format' in options
+            ? `<section class="k-page diapo"><h2>Quel format pour bien commencer chez vous\u00a0?</h2>${synthese}</section>`
+            : synthese,
+          media,
+          options,
+        )
+        const cellules = await page.$$eval('.k-grille__cellule', (es) =>
+          es.map((e) => ({
+            fond: getComputedStyle(e).backgroundColor,
+            hauts: [...e.children].map((c) => Math.round(c.getBoundingClientRect().top)),
+          })),
+        )
+        expect(cellules).toHaveLength(3)
+        for (const c of cellules) {
+          expect(c.fond).toBe('rgba(0, 0, 0, 0)')
+          expect(c.hauts).toHaveLength(4)
+          expect(c.hauts).toEqual(cellules[0]?.hauts)
+        }
+        const mots = await page.$eval(
+          'format' in options ? '.k-page' : 'body',
+          (e) =>
+            (e as HTMLElement).innerText.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length,
+        )
+        expect(mots).toBeLessThanOrEqual(150)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  it(
+    'une liste ordonnée numérote ses offres',
+    async () => {
+      const { chemin, sortie } = documentDEssai(synthese)
+      const rendu = await rendre(chemin, { sortie })
+      expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+    },
+    DELAI,
+  )
+
+  it(
+    'sur un écran étroit, les colonnes s’empilent',
+    async () => {
+      const page = await ouvrir(synthese, 'screen')
+      await page.setViewportSize({ width: 360, height: 800 })
+      const gauches = await page.$$eval('.k-grille__cellule', (es) =>
+        es.map((e) => e.getBoundingClientRect().left),
+      )
+      expect(new Set(gauches).size).toBe(1)
       await page.close()
     },
     DELAI,

@@ -26,7 +26,7 @@ Décidé au ticket [Organisation du dépôt et de ses paquets](https://github.co
   Il n'y a pas de `socle.css` : chaque Support relève d'une seule Déclinaison. Le paquet déclare `engines` à `>=22`. La racine exige Node 24.
 - **Le `@source` est porté par le paquet** (précision de l'ADR 0008) : dans Tailwind v4, le chemin d'un `@source` se lit par rapport à la feuille qui le contient. Un Support n'écrit donc plus que `@import "@katalyx/design/tailwind.css"`. À vérifier sur le Pilote parkour.
 - **Le logo des e-mails** est servi par jsDelivr, épinglé à la version du paquet. Il est donc disponible dès la première `0.x`, sans infrastructure. La fonction accepte une URL en paramètre pour qu'un Support puisse la surcharger.
-- **Lucide** reste une peer dependency de `react` seulement (ADR 0008, 0012). Le paquet ne redistribue aucune icône : les Supports Éditoriaux prennent Lucide directement.
+- **Lucide** reste une peer dependency de `react` seulement (ADR 0008, 0012). Le paquet ne redistribue aucune icône, sauf `user`, que `katalyx-doc` répète dans la pyramide du Schéma (précision du ticket [#136](https://github.com/KatalyxOrg/katalyx-design/issues/136)) : les Supports Éditoriaux prennent Lucide directement.
 - **La commande `katalyx-doc`** dépend de `playwright-core`, dépendance normale épinglée exactement, et de `parse5`, qui lit la source pour `--corriger`. `pdffonts` (poppler) reste un outil système : la commande échoue en donnant la commande d'installation s'il manque.
 - **La CI** (GitHub Actions) :
   - `verifier`, sur chaque PR et sur `main` : typecheck, Vitest, test de dérive, tests de la doc, et rendu vérifié des exemples de chaque Forme avec la commande du workspace ;
