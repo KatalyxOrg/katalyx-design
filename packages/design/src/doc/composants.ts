@@ -1,9 +1,23 @@
 // Les Composants Éditoriaux livrés par le paquet (ADR 0016) : leur feuille (`doc/document.css`,
 // puis un fichier par Composant dans `doc/composants/`, dans l'ordre des noms), leur JavaScript
-// d'interactivité (`doc/interactivite.js`) et les logos qu'un document pose par un marqueur.
+// d'interactivité (`doc/interactivite.js`), et ce qu'un document pose par un marqueur : les logos,
+// les illustrations, le Motif, le Clavier et les personnes d'un Schéma.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { dessinerLeClavier, type Touche } from './clavier.ts'
+import {
+  attribut,
+  baliseOuvrante,
+  classes,
+  contenu,
+  type Element,
+  echapper,
+  lireLesElements,
+  parentDeClasse,
+  placeDeLEmplacement,
+  type Retouche,
+  retoucher,
+} from './marqueurs.ts'
 
 export interface Composants {
   css: string
@@ -37,30 +51,6 @@ export function lireLesLogos(paquet: string): Map<string, string> {
   )
 }
 
-const MARQUEUR = /<img\b[^>]*\bdata-k-logo=["']?([^"'\s>]*)["']?[^>]*>/gi
-
-/**
- * Le document dont chaque `<img data-k-logo="<nom>">` reçoit le logo en data URI (son `src` est
- * remplacé ou ajouté). Rendre deux fois donne le même HTML. Un nom inconnu est rendu tel quel et
- * renvoyé dans `inconnus`.
- */
-export function poserLesLogos(
-  html: string,
-  logos: Map<string, string>,
-): { html: string; inconnus: string[] } {
-  const inconnus: string[] = []
-  const pose = html.replace(MARQUEUR, (balise, nom: string) => {
-    const source = logos.get(nom)
-    if (source === undefined) {
-      inconnus.push(nom)
-      return balise
-    }
-    const sansSource = balise.replace(/\s+src=("[^"]*"|'[^']*'|[^\s>]+)/i, '')
-    return sansSource.replace(/^<img\b/i, `<img src="${source}"`)
-  })
-  return { html: pose, inconnus }
-}
-
 /**
  * Les illustrations des présentations (#126, ADR 0019), par nom : le SVG de
  * `illustrations/<nom>.svg`, que la chaîne a copié de `assets/illustrations/` après en avoir
@@ -77,92 +67,27 @@ export function lireLesIllustrations(paquet: string): Map<string, string> {
   )
 }
 
-/** La valeur d'un attribut d'une balise, s'il y est. */
-function attribut(attributs: string, nom: string): string | undefined {
-  const m = new RegExp(`(?:^|\\s)${nom}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(
-    attributs,
-  )
-  return m ? (m[1] ?? m[2] ?? m[3] ?? '') : undefined
-}
-
-const guillemets = (valeur: string) => valeur.replaceAll('"', '&quot;')
-
 /** Les classes de l'élément source, après celles du Composant, sans doublon. */
-const classesAvec = (propres: string[], attributs: string) =>
-  [...propres, ...(attribut(attributs, 'class') ?? '').split(/\s+/)]
-    .filter((c, i, toutes) => c !== '' && toutes.indexOf(c) === i)
-    .join(' ')
+const classesAvec = (propres: string[], element: Element) =>
+  echapper([...new Set([...propres, ...classes(element)])].join(' '))
 
-/**
- * Remplace chaque élément qui porte l'attribut `marqueur` par ce que `fabriquer` donne de sa valeur
- * et de ses attributs. Seul un élément vide se remplace, ou ce qu'un rendu précédent a posé : le
- * `<svg>` lui-même, ou ce que `dejaPose` reconnaît juste après la balise ouvrante, passé à
- * `fabriquer`. Rendre deux fois donne le même HTML. Une valeur dont `fabriquer` ne fait rien est
- * rendue telle quelle et renvoyée dans `inconnus`.
- */
-function remplacerLesMarqueurs(
-  html: string,
-  marqueur: string,
-  fabriquer: (valeur: string, attributs: string, precedent: string) => string | undefined,
-  dejaPose?: RegExp,
-): { html: string; inconnus: string[] } {
-  const balises = new RegExp(
-    `<([a-zA-Z][\\w-]*)\\b([^>]*?\\s${marqueur}(?:\\s*=\\s*["']?([^"'\\s>]*)["']?)?(?=[\\s/>])[^>]*?)\\/?>`,
-    'gi',
-  )
-  const inconnus: string[] = []
-  let pose = ''
-  let curseur = 0
-  for (const m of html.matchAll(balises)) {
-    const [balise, element = '', attributs = '', valeur = ''] = m
-    const debut = m.index ?? 0
-    if (debut < curseur) continue
-    // La fin de l'élément remplacé : sa balise fermante, juste après, ou celle du SVG déjà posé.
-    const svg = element.toLowerCase() === 'svg'
-    let fin = debut + balise.length
-    const suite = html.slice(fin)
-    const precedent = dejaPose?.exec(suite)
-    const fermeture =
-      precedent ??
-      (svg ? /^[\s\S]*?<\/svg\s*>/i : new RegExp(`^\\s*</${element}\\s*>`, 'i')).exec(suite)
-    if (fermeture) fin += fermeture[0].length
-    // Un élément qui a un contenu n'est pas un emplacement : il reste tel quel.
-    else if (!balise.endsWith('/>') && !svg) continue
-    const remplacant = fabriquer(valeur, attributs, precedent?.[0] ?? '')
-    if (remplacant === undefined) {
-      inconnus.push(valeur)
-      continue
-    }
-    pose += html.slice(curseur, debut) + remplacant
-    curseur = fin
-  }
-  return { html: pose + html.slice(curseur), inconnus }
+/** L'`id` de l'élément source, s'il en a un. */
+const idDe = (element: Element) => {
+  const id = attribut(element, 'id')
+  return id ? ` id="${echapper(id)}"` : ''
 }
 
 /**
- * Le document dont chaque élément `data-k-illustration="<nom>"` est remplacé par le SVG de
- * l'illustration, en ligne, pour que ses couleurs suivent les rôles (`currentColor`). Le SVG porte
- * la classe `k-illustration` (avec celles de l'élément source), son `id` et son nom ; il est
- * décoratif (`aria-hidden`), ou une image nommée (`role="img"`) si la source porte un
- * `aria-label`. Un nom inconnu est rendu tel quel et renvoyé dans `inconnus`.
+ * Le SVG d'une illustration, en ligne, pour que ses couleurs suivent les rôles (`currentColor`). Il
+ * porte la classe `k-illustration` (avec celles de l'élément source), son `id` et son nom ; il est
+ * décoratif (`aria-hidden`), ou une image nommée (`role="img"`) si la source porte un `aria-label`.
  */
-export function poserLesIllustrations(
-  html: string,
-  illustrations: Map<string, string>,
-): { html: string; inconnus: string[] } {
-  return remplacerLesMarqueurs(html, 'data-k-illustration', (nom, attributs) => {
-    const svg = illustrations.get(nom)
-    if (svg === undefined) return undefined
-    const id = attribut(attributs, 'id')
-    const nomAccessible = attribut(attributs, 'aria-label')?.trim()
-    const enTete = [
-      `class="${guillemets(classesAvec(['k-illustration'], attributs))}"`,
-      ...(id ? [`id="${guillemets(id)}"`] : []),
-      `data-k-illustration="${nom}"`,
-      nomAccessible ? `role="img" aria-label="${guillemets(nomAccessible)}"` : 'aria-hidden="true"',
-    ].join(' ')
-    return svg.replace(/^<svg\b/, `<svg ${enTete}`)
-  })
+function dessinerLIllustration(svg: string, nom: string, element: Element): string {
+  const nomAccessible = attribut(element, 'aria-label')?.trim()
+  const enTete = `<svg class="${classesAvec(['k-illustration'], element)}"${idDe(element)} data-k-illustration="${nom}" ${
+    nomAccessible ? `role="img" aria-label="${echapper(nomAccessible)}"` : 'aria-hidden="true"'
+  }`
+  return svg.replace(/^<svg\b/, () => enTete)
 }
 
 /**
@@ -182,24 +107,15 @@ const VARIANTES_DU_MOTIF: Record<string, string> = {
   droite: 'xMaxYMid slice',
   coin: 'xMaxYMax slice',
 }
-export const VARIANTES = Object.keys(VARIANTES_DU_MOTIF)
+const VARIANTES = Object.keys(VARIANTES_DU_MOTIF)
 
 /**
- * Le document dont chaque élément `data-k-motif` (`droite` par défaut, ou `coin`) est remplacé par
- * le Motif en ligne : à fond perdu (`data-k-fond-perdu`, que la vérification 3 ne mesure pas) et
- * caché aux lecteurs d'écran. Une variante inconnue est renvoyée dans `inconnus`.
+ * Le Motif en ligne : à fond perdu (`data-k-fond-perdu`, que la vérification 3 ne mesure pas) et
+ * caché aux lecteurs d'écran.
  */
-export function poserLesMotifs(html: string): { html: string; inconnus: string[] } {
-  return remplacerLesMarqueurs(html, 'data-k-motif', (valeur, attributs) => {
-    const variante = valeur === '' ? 'droite' : valeur
-    const ancrage = VARIANTES_DU_MOTIF[variante]
-    if (ancrage === undefined) return undefined
-    const classes = classesAvec(
-      variante === 'droite' ? ['k-motif'] : ['k-motif', `k-motif--${variante}`],
-      attributs,
-    )
-    return `<svg class="${guillemets(classes)}" data-k-motif="${variante}" data-k-fond-perdu aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" preserveAspectRatio="${ancrage}">${DESSIN_DU_MOTIF}</svg>`
-  })
+function dessinerLeMotif(variante: string, element: Element): string {
+  const propres = variante === 'droite' ? ['k-motif'] : ['k-motif', `k-motif--${variante}`]
+  return `<svg class="${classesAvec(propres, element)}" data-k-motif="${variante}" data-k-fond-perdu aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" preserveAspectRatio="${VARIANTES_DU_MOTIF[variante]}">${DESSIN_DU_MOTIF}</svg>`
 }
 
 /**
@@ -220,7 +136,7 @@ const ETATS_DU_CLAVIER: Record<string, { part: number; nom: string }> = {
     nom: 'Katalyx tient tout le clavier, sauf la touche Entrée, qui est votre validation',
   },
 }
-export const ETATS = Object.keys(ETATS_DU_CLAVIER)
+const ETATS = Object.keys(ETATS_DU_CLAVIER)
 
 const LIBELLES_DES_TOUCHES: Record<Touche, string> = {
   equipes: 'Vos équipes',
@@ -228,95 +144,205 @@ const LIBELLES_DES_TOUCHES: Record<Touche, string> = {
   validation: 'Votre validation',
 }
 
-/** Le contenu d'un Clavier déjà posé, jusqu'à la fin de sa figure. */
-const CLAVIER_POSE = /^\s*<svg class="k-clavier__dessin"[^>]*>[\s\S]*?<\/figure\s*>/i
+const NOMS_PAR_DEFAUT = Object.values(ETATS_DU_CLAVIER).map((e) => e.nom)
 
-/**
- * Le document dont chaque élément `data-k-clavier="<état>"` est remplacé par le Clavier : une figure
- * qui porte le dessin en ligne, une image nommée, et sa légende, qui ne liste que les touches
- * présentes. La figure garde le marqueur, les classes et l'`id` de l'élément source ; son
- * `aria-label` passe au dessin. Un état inconnu, ou absent, est renvoyé dans `inconnus`.
- */
-export function poserLesClaviers(html: string): { html: string; inconnus: string[] } {
-  const nomsParDefaut = Object.values(ETATS_DU_CLAVIER).map((e) => e.nom)
-  return remplacerLesMarqueurs(
-    html,
-    'data-k-clavier',
-    (etat, attributs, precedent) => {
-      if (!Object.hasOwn(ETATS_DU_CLAVIER, etat)) return undefined
-      const { part, nom } = ETATS_DU_CLAVIER[etat] as { part: number; nom: string }
-      // Le nom que l'auteur a donné : sur l'élément source, ou sur le dessin d'un rendu précédent.
-      const donne = [
-        attribut(attributs, 'aria-label'),
-        attribut(/^\s*<svg([^>]*)>/i.exec(precedent)?.[1] ?? '', 'aria-label'),
-      ].find((n) => n !== undefined && n.trim() !== '' && !nomsParDefaut.includes(n))
-      const id = attribut(attributs, 'id')
-      const { viewBox, formes, touches } = dessinerLeClavier(part)
-      const enTete = [
-        `class="${guillemets(classesAvec(['k-clavier'], attributs))}"`,
-        ...(id ? [`id="${guillemets(id)}"`] : []),
-        `data-k-clavier="${etat}"`,
-      ].join(' ')
-      const legende = touches
-        .map(
-          (t) => `<li class="k-clavier__cle k-clavier__cle--${t}">${LIBELLES_DES_TOUCHES[t]}</li>`,
-        )
-        .join('')
-      return `<figure ${enTete}><svg class="k-clavier__dessin" role="img" aria-label="${guillemets(donne?.trim() ?? nom)}" xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${formes}</svg><figcaption><ul class="k-clavier__legende">${legende}</ul></figcaption></figure>`
-    },
-    CLAVIER_POSE,
-  )
+/** Le dessin d'un Clavier déjà posé : la figure ne contient que lui et sa légende. */
+function dessinDejaPose(figure: Element): Element | undefined {
+  const [dessin, legende, ...reste] = contenu(figure) as Element[]
+  return figure.tagName === 'figure' &&
+    dessin?.tagName === 'svg' &&
+    classes(dessin).includes('k-clavier__dessin') &&
+    legende?.tagName === 'figcaption' &&
+    reste.length === 0
+    ? dessin
+    : undefined
 }
 
 /**
+ * Le Clavier : une figure qui porte le dessin en ligne, une image nommée, et sa légende, qui ne liste
+ * que les touches présentes. La figure garde le marqueur, les classes et l'`id` de l'élément source ;
+ * son `aria-label` passe au dessin.
+ */
+function dessinerUnClavier(etat: string, element: Element): string {
+  const { part, nom } = ETATS_DU_CLAVIER[etat] as { part: number; nom: string }
+  // Le nom que l'auteur a donné : sur l'élément source, ou sur le dessin d'un rendu précédent.
+  const donne = [element, dessinDejaPose(element)]
+    .map((e) => e && attribut(e, 'aria-label')?.trim())
+    .find((n) => n && !NOMS_PAR_DEFAUT.includes(n))
+  const { viewBox, formes, touches } = dessinerLeClavier(part)
+  const legende = touches
+    .map((t) => `<li class="k-clavier__cle k-clavier__cle--${t}">${LIBELLES_DES_TOUCHES[t]}</li>`)
+    .join('')
+  return `<figure class="${classesAvec(['k-clavier'], element)}"${idDe(element)} data-k-clavier="${etat}"><svg class="k-clavier__dessin" role="img" aria-label="${echapper(donne ?? nom)}" xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${formes}</svg><figcaption><ul class="k-clavier__legende">${legende}</ul></figcaption></figure>`
+}
+
+/**
+ * La notice de Lucide, que sa licence demande dans toute copie : dans ce fichier, donc dans le
+ * paquet, et dans le HTML livré qui porte l'icône, en commentaire.
+ */
+const LICENCE_DE_LUCIDE = `<!--
+Icon "user" from Lucide (https://lucide.dev)
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->`
+/**
  * L'icône `user` de Lucide, au tracé près (`icones-hors-lucide`) : la seule que le paquet
  * redistribue, sous sa licence.
- *
- * ISC License. Copyright (c) 2026 Lucide Icons and Contributors. Permission to use, copy, modify,
- * and/or distribute this software for any purpose with or without fee is hereby granted, provided
- * that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS
- * PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING
- * ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
- * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
- * LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS
- * ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 const PERSONNE =
   '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
 /** Au-delà, la rangée ne se compte plus d'un coup d'œil. */
-export const PERSONNES_AU_PLUS = 10
+const PERSONNES_AU_PLUS = 10
 /** D'une icône à la suivante, sur la grille de 24 de Lucide. */
 const PAS = 28
 
-/** La rangée d'icônes d'un niveau du Schéma. */
-function rangeeDePersonnes(nombre: number): string {
+/** La rangée d'icônes d'un niveau du Schéma, avec la notice de Lucide si elle est la première. */
+function rangeeDePersonnes(nombre: number, premiere: boolean): string {
   const icones = Array.from(
     { length: nombre },
     (_, i) => `<g transform="translate(${i * PAS} 0)">${PERSONNE}</g>`,
   ).join('')
-  return `<svg class="k-schema__personnes" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${nombre * PAS - 4} 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icones}</svg>`
+  return `<svg class="k-schema__personnes" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${nombre * PAS - 4} 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${premiere ? LICENCE_DE_LUCIDE : ''}${icones}</svg>`
+}
+
+/** Un niveau du Schéma en deux flux : `.k-schema--flux > .k-schema__niveaux > li.k-schema__niveau`. */
+const estUnNiveau = (element: Element) =>
+  element.tagName === 'li' &&
+  classes(element).includes('k-schema__niveau') &&
+  parentDeClasse(parentDeClasse(element, 'k-schema__niveaux'), 'k-schema--flux') !== undefined
+
+/** Les marqueurs qu'un dessin remplace : l'élément est un emplacement vide, pour un seul dessin. */
+const DESSINS = ['data-k-illustration', 'data-k-motif', 'data-k-clavier'] as const
+/** Réservés aux présentations (ADR 0019, 0020). */
+export const MARQUEURS_DE_PRESENTATION: readonly string[] = DESSINS
+
+export interface Pose {
+  html: string
+  /** Pourquoi un marqueur n'a pas pu être posé ; son élément est rendu tel quel. */
+  refus: string[]
+  /** Les marqueurs que portent les éléments du document, posés ou refusés. */
+  marqueurs: Set<string>
 }
 
 /**
- * Le document dont chaque niveau du Schéma en deux flux qui porte `data-k-personnes="<nombre>"`
- * commence par autant d'icônes (#136), décoratives : elles disent la taille du niveau, que son nom
- * et sa précision disent en texte. Rendre deux fois donne le même HTML. Un nombre hors de 1 à 10,
- * ou un marqueur posé ailleurs que sur un niveau, est renvoyé dans `inconnus`.
+ * Le document dont chaque marqueur est posé, lu en un passage. Rendre deux fois donne le même HTML.
+ *
+ * - `<img data-k-logo="<nom>">` reçoit le logo en data URI (son `src` est remplacé ou ajouté) ;
+ * - un élément vide `data-k-illustration="<nom>"`, `data-k-motif` (`droite` par défaut, ou `coin`)
+ *   ou `data-k-clavier="<état>"` est remplacé par son dessin ;
+ * - un niveau du Schéma en deux flux qui porte `data-k-personnes="<nombre>"` commence par autant
+ *   d'icônes (#136), décoratives : elles disent la taille du niveau, que son nom et sa précision
+ *   disent en texte.
  */
-export function poserLesPersonnes(html: string): { html: string; inconnus: string[] } {
-  const inconnus: string[] = []
-  const pose = html.replace(
-    /(<[a-z][\w-]*\b([^>]*\sdata-k-personnes(?=[\s=/>])[^>]*)>)(?:\s*<svg class="k-schema__personnes"[\s\S]*?<\/svg>)?/gi,
-    (tout, balise: string, attributs: string) => {
-      const valeur = attribut(attributs, 'data-k-personnes') ?? ''
-      const nombre = /^\d+$/.test(valeur) ? Number(valeur) : 0
-      const niveau = (attribut(attributs, 'class') ?? '').split(/\s+/).includes('k-schema__niveau')
-      if (!niveau || nombre < 1 || nombre > PERSONNES_AU_PLUS) {
-        inconnus.push(valeur)
-        return tout
-      }
-      return `${balise}${rangeeDePersonnes(nombre)}`
+export function poserLesMarqueurs(
+  html: string,
+  { logos, illustrations }: { logos: Map<string, string>; illustrations: Map<string, string> },
+): Pose {
+  const retouches: Retouche[] = []
+  const refus: string[] = []
+  const marqueurs = new Set<string>()
+  let licence = false
+
+  const poserLeLogo = (element: Element, nom: string) => {
+    const source = logos.get(nom)
+    if (source === undefined)
+      return refus.push(
+        `logo inconnu : data-k-logo="${nom}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
+      )
+    const { debut, fin } = baliseOuvrante(element)
+    const src = element.sourceCodeLocation?.attrs?.src
+    const sansSource = src
+      ? html.slice(debut, src.startOffset).trimEnd() + html.slice(src.endOffset, fin)
+      : html.slice(debut, fin)
+    const par = sansSource.replace(/^<[^\s/>]+/, (balise) => `${balise} src="${source}"`)
+    return retouches.push({ debut, fin, par })
+  }
+
+  const poserLesPersonnes = (element: Element, valeur: string) => {
+    const nombre = /^\d+$/.test(valeur) ? Number(valeur) : 0
+    if (!estUnNiveau(element) || nombre < 1 || nombre > PERSONNES_AU_PLUS)
+      return refus.push(
+        `data-k-personnes="${valeur}" refusé : un nombre entier de 1 à ${PERSONNES_AU_PLUS}, posé sur un niveau du Schéma en deux flux (.k-schema--flux > .k-schema__niveaux > li.k-schema__niveau)`,
+      )
+    const debut = baliseOuvrante(element).fin
+    // La rangée d'un rendu précédent, en tête du niveau.
+    const [premier] = contenu(element) as Element[]
+    const dejaPosee = premier?.tagName === 'svg' && classes(premier).includes('k-schema__personnes')
+    const fin = (dejaPosee && premier.sourceCodeLocation?.endOffset) || debut
+    retouches.push({ debut, fin, par: rangeeDePersonnes(nombre, !licence) })
+    licence = true
+  }
+
+  /** Le dessin d'un marqueur, ou le refus de sa valeur. */
+  const dessiner = {
+    'data-k-illustration': (nom: string, element: Element) => {
+      const svg = illustrations.get(nom)
+      return svg === undefined
+        ? {
+            refus: `illustration inconnue : data-k-illustration="${nom}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
+          }
+        : { dessin: dessinerLIllustration(svg, nom, element) }
     },
-  )
-  return { html: pose, inconnus }
+    'data-k-motif': (variante: string, element: Element) =>
+      variante === '' || VARIANTES.includes(variante)
+        ? { dessin: dessinerLeMotif(variante || 'droite', element) }
+        : {
+            refus: `motif inconnu : data-k-motif="${variante}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,
+          },
+    'data-k-clavier': (etat: string, element: Element) =>
+      ETATS.includes(etat)
+        ? { dessin: dessinerUnClavier(etat, element) }
+        : {
+            refus: `clavier inconnu : data-k-clavier="${etat}" (les états du Clavier sont ${ETATS.join(', ')})`,
+          },
+  }
+
+  const poserLeDessin = (element: Element, marqueur: (typeof DESSINS)[number], valeur: string) => {
+    const pose = dessiner[marqueur](valeur, element)
+    if (pose.dessin === undefined) return refus.push(pose.refus)
+    const place = placeDeLEmplacement(html, element, (e) =>
+      marqueur === 'data-k-clavier' ? dessinDejaPose(e) !== undefined : e.tagName === 'svg',
+    )
+    if (place === undefined)
+      return refus.push(
+        `${marqueur}${valeur === '' ? '' : `="${valeur}"`} sur un <${element.tagName}> qui a un contenu : le marqueur se pose sur un élément vide, que katalyx-doc remplace par le dessin`,
+      )
+    return retouches.push({ ...place, par: pose.dessin })
+  }
+
+  for (const element of lireLesElements(html)) {
+    const logo = element.tagName === 'img' ? attribut(element, 'data-k-logo') : undefined
+    if (logo !== undefined) {
+      marqueurs.add('data-k-logo')
+      poserLeLogo(element, logo)
+    }
+    const personnes = attribut(element, 'data-k-personnes')
+    if (personnes !== undefined) {
+      marqueurs.add('data-k-personnes')
+      poserLesPersonnes(element, personnes)
+    }
+    const dessins = DESSINS.filter((d) => attribut(element, d) !== undefined)
+    for (const d of dessins) marqueurs.add(d)
+    const [dessin] = dessins
+    if (dessins.length > 1)
+      refus.push(
+        `${dessins.join(' et ')} sur le même <${element.tagName}> : un emplacement porte un seul dessin`,
+      )
+    else if (dessin) poserLeDessin(element, dessin, attribut(element, dessin) ?? '')
+  }
+  return { html: retoucher(html, retouches), refus, marqueurs }
 }

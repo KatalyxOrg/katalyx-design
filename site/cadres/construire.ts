@@ -30,11 +30,7 @@ import {
   lireLesComposants,
   lireLesIllustrations,
   lireLesLogos,
-  poserLesClaviers,
-  poserLesIllustrations,
-  poserLesLogos,
-  poserLesMotifs,
-  poserLesPersonnes,
+  poserLesMarqueurs,
 } from '../../packages/design/src/doc/composants.ts'
 import { feuille, injecter } from '../../packages/design/src/doc/feuille.ts'
 import { planchesDuDepot } from '../../planches/liste.ts'
@@ -263,14 +259,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
   const illustrations = lireLesIllustrations(PAQUET)
   /** Les logos, les illustrations, les personnes, le Motif et le Clavier posés comme `katalyx-doc` le fait. */
-  const poser = (html: string) =>
-    poserLesClaviers(
-      poserLesMotifs(
-        poserLesPersonnes(
-          poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html,
-        ).html,
-      ).html,
-    ).html
+  const poser = (html: string) => poserLesMarqueurs(html, { logos, illustrations }).html
   const supplement = readFileSync(join(SITE, 'cadres/editorial.css'), 'utf8')
 
   // Une feuille par rendu : celle d'un document A4 pour l'écran et l'A4, d'une présentation pour la

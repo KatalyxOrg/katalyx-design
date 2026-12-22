@@ -31,17 +31,11 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, CDPSession, Page } from 'playwright-core'
 import {
   type Composants,
-  ETATS,
   lireLesComposants,
   lireLesIllustrations,
   lireLesLogos,
-  PERSONNES_AU_PLUS,
-  poserLesClaviers,
-  poserLesIllustrations,
-  poserLesLogos,
-  poserLesMotifs,
-  poserLesPersonnes,
-  VARIANTES,
+  MARQUEURS_DE_PRESENTATION,
+  poserLesMarqueurs,
 } from './composants.ts'
 import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
 import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
@@ -258,32 +252,9 @@ export async function rendreEnMemoire(
   const composants = lireLesComposants(PAQUET)
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
-  const avecLogos = poserLesLogos(texte, logos)
-  if (avecLogos.inconnus.length > 0)
-    return echec(
-      `logo inconnu : data-k-logo="${avecLogos.inconnus[0]}" (les logos du paquet sont ${[...logos.keys()].join(', ')})`,
-    )
   const illustrations = lireLesIllustrations(PAQUET)
-  const avecIllustrations = poserLesIllustrations(avecLogos.html, illustrations)
-  if (avecIllustrations.inconnus.length > 0)
-    return echec(
-      `illustration inconnue : data-k-illustration="${avecIllustrations.inconnus[0]}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
-    )
-  const avecPersonnes = poserLesPersonnes(avecIllustrations.html)
-  if (avecPersonnes.inconnus.length > 0)
-    return echec(
-      `data-k-personnes="${avecPersonnes.inconnus[0]}" refusé : un nombre entier de 1 à ${PERSONNES_AU_PLUS}, posé sur un niveau du Schéma en deux flux (k-schema__niveau)`,
-    )
-  const avecMotifs = poserLesMotifs(avecPersonnes.html)
-  if (avecMotifs.inconnus.length > 0)
-    return echec(
-      `motif inconnu : data-k-motif="${avecMotifs.inconnus[0]}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,
-    )
-  const { html, inconnus } = poserLesClaviers(avecMotifs.html)
-  if (inconnus.length > 0)
-    return echec(
-      `clavier inconnu : data-k-clavier="${inconnus[0]}" (les états du Clavier sont ${ETATS.join(', ')})`,
-    )
+  const { html, refus, marqueurs } = poserLesMarqueurs(texte, { logos, illustrations })
+  if (refus[0] !== undefined) return echec(refus[0])
 
   const navigateur = await lancerChrome()
   if (typeof navigateur === 'string') return echec(navigateur)
@@ -317,10 +288,10 @@ export async function rendreEnMemoire(
 
     // Les illustrations, le Motif et le Clavier sont réservés aux présentations (ADR 0019, 0020).
     if (format !== 'presentation') {
-      const marqueur = /<[a-z][^>]*\sdata-k-(illustration|motif|clavier)\b/i.exec(texte)?.[1]
+      const marqueur = MARQUEURS_DE_PRESENTATION.find((m) => marqueurs.has(m))
       if (marqueur)
         return echec(
-          `data-k-${marqueur} dans un document ${format} : les illustrations, le Motif et le Clavier sont réservés aux présentations (data-k-format="presentation", ADR 0019, 0020)`,
+          `${marqueur} dans un document ${format} : les illustrations, le Motif et le Clavier sont réservés aux présentations (data-k-format="presentation", ADR 0019, 0020)`,
         )
     }
 
