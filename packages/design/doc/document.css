@@ -103,12 +103,12 @@ h2 {
   letter-spacing: calc(var(--k-crenage-titre) * 1em);
 }
 
-/* Sur une diapositive, un texte ne finit pas sur un mot seul, et un titre se coupe en lignes voisines. */
-:root[data-k-format="presentation"] .k-page {
+/* En densité lecture, un texte ne finit pas sur un mot seul, et un titre se coupe en lignes voisines. */
+:root[data-k-format="presentation"][data-k-densite="lecture"] .k-page {
   text-wrap: pretty;
 }
 
-:root[data-k-format="presentation"] :is(h1, h2, h3) {
+:root[data-k-format="presentation"][data-k-densite="lecture"] :is(h1, h2, h3) {
   text-wrap: balance;
 }
 
