@@ -1,6 +1,6 @@
 {
   "name": "@katalyx/design",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Le design system Katalyx : jetons, polices, logos et feuilles des Déclinaisons Éditorial et Produit.",
   "license": "MIT",
   "type": "module",
