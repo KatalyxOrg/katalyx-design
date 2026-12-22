@@ -1,4 +1,4 @@
-/* Grille (`k-grille`) : deux à quatre colonnes de contenu, sans cadre ni rayon. */
+/* Grille (`k-grille`) : deux à quatre colonnes de contenu, sans cadre ni rayon ; et la synthèse. */
 .k-grille {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -27,10 +27,127 @@
   margin-bottom: var(--k-espace-2);
 }
 
+/*
+ * La synthèse (#135) : trois colonnes sur le fond, séparées par des filets, sans aplat. Chaque cellule
+ * a quatre parties (tête, « Pour vous si », contenu, résultat), et chaque partie s'aligne d'une
+ * colonne à l'autre : les cellules partagent les rangées de la Grille.
+ */
+.k-grille--synthese {
+  --k-grille-marge: var(--k-espace-4);
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--k-espace-3) 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--k-epaisseur-indicateur) solid var(--k-texte);
+  break-inside: avoid;
+}
+
+:root[data-k-format="presentation"] .k-grille--synthese {
+  --k-grille-marge: var(--k-espace-5);
+}
+
+ol.k-grille--synthese > .k-grille__cellule {
+  /* Hors `display: list-item`, la cellule compte elle-même son rang. */
+  counter-increment: list-item;
+}
+
+.k-grille--synthese > .k-grille__cellule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  padding: var(--k-espace-4) var(--k-grille-marge) 0;
+}
+
+.k-grille--synthese > .k-grille__cellule:first-child {
+  padding-left: 0;
+}
+
+.k-grille--synthese > .k-grille__cellule:last-child {
+  padding-right: 0;
+}
+
+.k-grille--synthese > .k-grille__cellule + .k-grille__cellule {
+  border-left: var(--k-epaisseur-trait) solid var(--k-trait);
+}
+
+.k-grille--synthese > .k-grille__cellule > * {
+  margin: 0;
+}
+
+/* La tête : le nom, une mention au-dessus, et le numéro quand la Grille est une liste ordonnée. */
+.k-grille__tete {
+  position: relative;
+}
+
+.k-grille__tete > * {
+  margin: 0;
+}
+
+ol.k-grille--synthese .k-grille__tete {
+  padding-left: calc(var(--k-rendu-chiffre) * 1.1);
+}
+
+ol.k-grille--synthese .k-grille__tete::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-chiffre);
+  font-weight: var(--k-graisse-extra-grasse);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.k-grille__mention {
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-grille__resultat {
+  padding-top: var(--k-espace-3);
+  border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+  font-weight: var(--k-graisse-grasse);
+}
+
+.k-grille__resultat > .k-grille__intitule {
+  display: block;
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-normale);
+}
+
 @media screen and (max-width: 40rem) {
   .k-grille,
   .k-grille--2,
   .k-grille--4 {
     grid-template-columns: 1fr;
+  }
+
+  /* La synthèse empilée : un filet entre les cellules, chacune à sa hauteur. */
+  :root:not([data-k-format="presentation"]) .k-grille--synthese {
+    grid-template-rows: none;
+  }
+
+  :root:not([data-k-format="presentation"]) .k-grille--synthese > .k-grille__cellule {
+    display: block;
+    grid-row: auto;
+    padding: var(--k-espace-4) 0;
+    border-left: 0;
+  }
+
+  :root:not([data-k-format="presentation"]) .k-grille--synthese > .k-grille__cellule > * + * {
+    margin-top: var(--k-espace-3);
+  }
+
+  :root:not([data-k-format="presentation"])
+    .k-grille--synthese
+    > .k-grille__cellule
+    + .k-grille__cellule {
+    border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+  }
+
+  :root[data-k-format="presentation"] .k-grille--synthese {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

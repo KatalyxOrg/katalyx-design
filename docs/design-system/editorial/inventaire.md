@@ -32,7 +32,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Barre des statuts | `k-barre-statuts` | écran, A4, diapo | P1 | — | `.legend`, `.legende-certitude` ; calculée à partir du Tableau |
 | Composant | Frise | `k-frise` | écran, A4, diapo, web | P1 | — | `.agenda`, `.timeline`, `.creneaux`, `.phases`, `.weeks`, `.frise`, `.a-der` |
 | Composant | Étapes | `k-etapes` | écran, A4, diapo, web | P1 | — | `ol.steps`, `.steps4`, `.a-ol` ; numéros dans un carré noir |
-| Composant | Grille | `k-grille` | écran, A4, diapo, web | P1 | — | `.cards`, `.grid2/3`, `.cols2/3`, `.cards3` ; sans cadre ni rayon |
+| Composant | Grille | `k-grille` | écran, A4, diapo, web | P1 | — | `.cards`, `.grid2/3`, `.cols2/3`, `.cards3` ; sans cadre ni rayon ; en synthèse, trois offres aux lignes alignées (#135) |
 | Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | — | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat |
 | Composant | Billet | `k-billet` | écran, A4, web | P1 | chiffre | `OfferTicket`, `.prices`, `.scen .price` ; uniquement pour un prix |
 | Composant | Figure | `k-figure` | écran, A4, diapo, web | P1 | — | `figure.figure`, `.capture`, `.b-photo`, `Photo` et `Caption` de katalyx.fr (photo de reportage, #109) ; légende, `alt` exigé, emplacement visible si l'image manque |
@@ -40,7 +40,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Contact | `k-contact` | écran, A4, diapo, web | P1 | — | `.contact` |
 | Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
 | Composant | Références | `k-references` | écran, A4, diapo, web | P1 | — | le bandeau des logos clients de katalyx.fr et des présentations commerciales ; clients réels, accord noté (#94) |
-| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés autour d'une pyramide (#136) et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
+| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés autour d'une pyramide (#136), un axe entre deux pôles et un escalier d'offres (#135) ; promu pour la présentation commerciale (#90) |
 | Composant | Barres | `k-barres` | écran, A4, diapo, web | P1 | chiffre | barres horizontales des rapports, `ImpactReport` de katalyx.fr ; promu au deuxième Support (#109) |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo, web | P1 | — | `.tag` neutre, `ExampleTag` de katalyx.fr ; promue au deuxième Support (#109) |
 | Composant | Motif | `k-motif` | diapo | P1 | repère | le motif de la page 2 de la charte, jamais repris ; les diagonales du X et un disque orange, sixième Signature du Socle (#127, ADR 0001 amendé) |

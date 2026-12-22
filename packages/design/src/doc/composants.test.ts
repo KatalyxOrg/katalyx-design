@@ -647,6 +647,188 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
   )
 })
 
+describe('katalyx-doc : l’escalier des offres (#135)', () => {
+  const marche = (nom: string) =>
+    `<li class="k-schema__marche"><p class="k-schema__mention">Formule</p><h3 class="k-schema__titre">${nom}</h3><p>Vos équipes construisent leurs outils avec l'IA. Nous les rendons fiables.</p><p class="k-schema__qui"><strong>Qui fait\u00a0: vos équipes.</strong> Sans engagement.</p></li>`
+  const escalier = (tete = '') => `<figure class="k-schema k-schema--escalier">${tete}
+  <ol class="k-schema__marches">${['Former', 'Faire avec vous', 'Faire pour vous'].map(marche).join('')}</ol>
+  <div class="k-schema__axe"><p class="k-schema__pole">Vos équipes font</p><p class="k-schema__pole">Nous faisons</p></div>
+</figure>`
+  const TITRE =
+    '<header class="k-schema__tete"><p class="k-surtitre">Nos formats</p><h2>Trois façons de travailler avec nous, vous choisissez</h2></header>'
+  const TETE =
+    '<style>.diapo { display: grid; grid-template-rows: auto 1fr; padding: var(--k-espace-8) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-5)); }</style>'
+  const boites = (page: Page, selecteur: string) =>
+    page.$$eval(selecteur, (es) =>
+      es.map((e) => {
+        const r = e.getBoundingClientRect()
+        return { haut: r.top, bas: r.bottom, gauche: r.left, droite: r.right }
+      }),
+    )
+  const PRESENTATION = { format: 'presentation', tete: TETE }
+
+  for (const [rendu, media, options] of [
+    ['écran', 'screen', {}],
+    ['A4', 'print', {}],
+    ['diapositive', 'print', PRESENTATION],
+    ['diapositive en lecture', 'print', { ...PRESENTATION, densite: 'lecture' }],
+  ] as const)
+    it(
+      `${rendu} : trois marches qui montent, sur la même base, en trois tons`,
+      async () => {
+        const corps = escalier()
+        const page = await ouvrir(
+          'format' in options
+            ? `<section class="k-page diapo"><h2>Nos formats</h2>${corps}</section>`
+            : corps,
+          media,
+          options,
+        )
+        const [une, deux, trois] = await boites(page, '.k-schema__marche')
+        if (!une || !deux || !trois) throw new Error('trois marches attendues')
+        expect(une.haut - deux.haut).toBeGreaterThan(20)
+        expect(deux.haut - trois.haut).toBeGreaterThan(20)
+        expect(deux.bas).toBeCloseTo(une.bas, 0)
+        expect(trois.bas).toBeCloseTo(une.bas, 0)
+        expect(deux.gauche).toBeCloseTo(une.droite, 0)
+        const fonds = await page.$$eval('.k-schema__marche', (es) =>
+          es.map((e) => getComputedStyle(e).backgroundColor),
+        )
+        expect(fonds).toEqual(['rgb(253, 252, 252)', 'rgb(240, 237, 236)', 'rgb(22, 17, 16)'])
+        // Le numéro à la taille affiche, celle du rendu.
+        const numero = await page.$eval('.k-schema__marche', (e) => {
+          const s = getComputedStyle(e, '::before')
+          return [s.content, s.fontSize]
+        })
+        expect(numero).toEqual([
+          'counter(list-item)',
+          'densite' in options ? '88px' : 'format' in options ? '44px' : '32px',
+        ])
+        // Les deux pôles sous les marches, chacun à son bout.
+        const [gauche, droite] = await boites(page, '.k-schema__pole')
+        expect(gauche?.haut).toBeGreaterThan(une.bas)
+        expect(gauche?.gauche).toBeCloseTo(une.gauche, 0)
+        expect(droite?.droite).toBeCloseTo(trois.droite, 0)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  for (const densite of ['', 'lecture'])
+    it(
+      `${densite || 'projection'} : avec le titre dans le Schéma, la dernière marche monte à côté de lui`,
+      async () => {
+        const { chemin, sortie } = documentDEssai(
+          `<section class="k-page diapo">${escalier(TITRE)}</section>`,
+          { ...PRESENTATION, densite },
+        )
+        const rendu = await rendre(chemin, { sortie })
+        expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
+        expect(rendu.pages).toBe(1)
+        expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+        const page = await navigateur.newPage()
+        await page.goto(pathToFileURL(rendu.html ?? '').href)
+        const [une, deux, trois] = await boites(page, '.k-schema__marche')
+        const [titre] = await boites(page, '.k-schema__tete')
+        const [h2] = await boites(page, 'h2')
+        expect(trois?.haut).toBeCloseTo(titre?.haut ?? 0, 0)
+        expect(h2?.droite).toBeLessThanOrEqual(trois?.gauche ?? 0)
+        expect(h2?.bas).toBeLessThan(deux?.haut ?? 0)
+        expect(deux?.haut).toBeLessThan(une?.haut ?? 0)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  it(
+    'sur un écran étroit, les marches s’empilent entre les deux pôles',
+    async () => {
+      const page = await ouvrir(escalier(TITRE), 'screen')
+      await page.setViewportSize({ width: 360, height: 800 })
+      const marches = await boites(page, '.k-schema__marche')
+      const [haut, bas] = await boites(page, '.k-schema__pole')
+      const [titre] = await boites(page, '.k-schema__tete')
+      const suite = [titre, haut, ...marches, bas]
+      for (let i = 1; i < suite.length; i++)
+        expect(suite[i]?.haut).toBeGreaterThanOrEqual(suite[i - 1]?.bas ?? 0)
+      expect(new Set(marches.map((m) => m.gauche)).size).toBe(1)
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
+describe('katalyx-doc : la synthèse en Grille (#135)', () => {
+  // L'exemple de la Fiche, tel que le Site de documentation le montre.
+  const [, synthese = ''] =
+    /<!-- fragment synthese\b[^>]*-->([\s\S]*?)(?=<!-- fragment|$)/.exec(
+      readFileSync(join(import.meta.dirname, '../../../../site/fragments/grille.html'), 'utf8'),
+    ) ?? []
+  const TETE = '<style>.diapo { padding: var(--k-espace-8) var(--k-marge-page); }</style>'
+
+  for (const [rendu, media, options] of [
+    ['écran', 'screen', {}],
+    ['A4', 'print', {}],
+    ['diapositive en lecture', 'print', { format: 'presentation', densite: 'lecture', tete: TETE }],
+  ] as const)
+    it(
+      `${rendu} : trois colonnes sans aplat, dont les lignes s’alignent, en 150 mots`,
+      async () => {
+        const page = await ouvrir(
+          'format' in options
+            ? `<section class="k-page diapo"><h2>Quel format pour bien commencer chez vous\u00a0?</h2>${synthese}</section>`
+            : synthese,
+          media,
+          options,
+        )
+        const cellules = await page.$$eval('.k-grille__cellule', (es) =>
+          es.map((e) => ({
+            fond: getComputedStyle(e).backgroundColor,
+            hauts: [...e.children].map((c) => Math.round(c.getBoundingClientRect().top)),
+          })),
+        )
+        expect(cellules).toHaveLength(3)
+        for (const c of cellules) {
+          expect(c.fond).toBe('rgba(0, 0, 0, 0)')
+          expect(c.hauts).toHaveLength(4)
+          expect(c.hauts).toEqual(cellules[0]?.hauts)
+        }
+        const mots = await page.$eval(
+          'format' in options ? '.k-page' : 'body',
+          (e) =>
+            (e as HTMLElement).innerText.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length,
+        )
+        expect(mots).toBeLessThanOrEqual(150)
+        await page.close()
+      },
+      DELAI,
+    )
+
+  it(
+    'une liste ordonnée numérote ses offres',
+    async () => {
+      const { chemin, sortie } = documentDEssai(synthese)
+      const rendu = await rendre(chemin, { sortie })
+      expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+    },
+    DELAI,
+  )
+
+  it(
+    'sur un écran étroit, les colonnes s’empilent',
+    async () => {
+      const page = await ouvrir(synthese, 'screen')
+      await page.setViewportSize({ width: 360, height: 800 })
+      const gauches = await page.$$eval('.k-grille__cellule', (es) =>
+        es.map((e) => e.getBoundingClientRect().left),
+      )
+      expect(new Set(gauches).size).toBe(1)
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : les Références (#94)', () => {
   it(
     'des logos de formats différents, à hauteur égale et en niveaux de gris, entre deux filets',
