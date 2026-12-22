@@ -86,12 +86,13 @@
   letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
 }
 
+/* L'écran étroit : une seule colonne. Une diapositive garde sa taille, donc sa disposition. */
 @media screen and (max-width: 40rem) {
   :root:not([data-k-format="presentation"]) .k-etapes--affiche {
     grid-auto-flow: row;
   }
 
-  .k-etapes--colonnes {
+  :where(:root:not([data-k-format="presentation"])) .k-etapes--colonnes {
     grid-template-columns: 1fr;
   }
 }

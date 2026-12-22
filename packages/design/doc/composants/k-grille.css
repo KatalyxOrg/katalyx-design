@@ -136,10 +136,9 @@ ol.k-grille--synthese .k-grille__tete::before {
   font-weight: var(--k-graisse-normale);
 }
 
+/* L'écran étroit : une seule colonne. Une diapositive garde sa taille, donc sa disposition. */
 @media screen and (max-width: 40rem) {
-  .k-grille,
-  .k-grille--2,
-  .k-grille--4 {
+  :where(:root:not([data-k-format="presentation"])) :is(.k-grille, .k-grille--2, .k-grille--4) {
     grid-template-columns: 1fr;
   }
 
@@ -164,9 +163,5 @@ ol.k-grille--synthese .k-grille__tete::before {
     > .k-grille__cellule
     + .k-grille__cellule {
     border-top: var(--k-epaisseur-trait) solid var(--k-trait);
-  }
-
-  :root[data-k-format="presentation"] .k-grille--synthese {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

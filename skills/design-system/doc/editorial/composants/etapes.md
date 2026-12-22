@@ -25,7 +25,7 @@ Donner un ordre qui compte : la démarche d'une proposition, les objectifs péda
 
 ## Variantes
 
-- `k-etapes--colonnes` : les étapes sur deux colonnes (des objectifs courts, une diapositive). Sous 40 rem de large à l'écran, une seule colonne.
+- `k-etapes--colonnes` : les étapes sur deux colonnes (des objectifs courts, une diapositive).
 - `k-etapes--affiche` : deux à quatre étapes côte à côte, chacune sous un trait d'encre, le numéro à la taille « affiche » du rendu (88 px en densité lecture, 44 px en projection), sans carré, et le titre au corps du titre de niveau 3. Pour la [Dernière page](../modeles/derniere-page.md) d'une présentation ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
 - Sur un [Aplat](aplat.md), le carré s'inverse : `sur-aplat`, chiffre `aplat`.
 
@@ -37,7 +37,7 @@ Donner un ordre qui compte : la démarche d'une proposition, les objectifs péda
 
 ## Comportement
 
-Aucune interactivité.
+Aucune interactivité. Un document continu rendu par `katalyx-doc` passe à une seule colonne à l'écran, sous 40 rem de large. Une présentation ne se replie pas : la diapositive garde sa taille, donc ses colonnes. Sur le web, voir « Écran étroit ».
 
 ## Impression
 
@@ -46,7 +46,7 @@ Aucune interactivité.
 
 ## Écran étroit
 
-Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+Sur le web, sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
 - Une seule colonne, `k-etapes--colonnes` et `k-etapes--affiche` compris.
 - Le carré du numéro garde 1,9 em ; le titre et sa phrase suivent la taille du texte courant web.

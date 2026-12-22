@@ -49,7 +49,7 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 
 ## Comportement
 
-Aucune interactivité. À l'écran, sous 40 rem de large, la Grille passe à une colonne ; en synthèse, un filet sépare les cellules empilées. Une synthèse garde ses trois colonnes dans une présentation.
+Aucune interactivité. Un document continu rendu par `katalyx-doc` (mémo, proposition) se replie à l'écran sous 40 rem de large : toutes les Grilles passent à une colonne, `k-grille--4` comprise, et un filet sépare les cellules empilées d'une synthèse. Une présentation ne se replie pas : la diapositive garde sa taille, donc ses colonnes. Sur le web, voir « Écran étroit ».
 
 ## Impression
 
@@ -59,7 +59,7 @@ Aucune interactivité. À l'écran, sous 40 rem de large, la Grille passe à une
 
 ## Écran étroit
 
-Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+Sur le web, sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
 - `k-grille` et `k-grille--2` passent à une colonne, `k-grille--4` à deux.
 - `k-grille--synthese` passe à une colonne ; un filet horizontal `trait` remplace les filets verticaux.

@@ -925,6 +925,38 @@ describe('katalyx-doc : la synthèse en Grille (#135)', () => {
   )
 })
 
+describe('katalyx-doc : la Grille et les Étapes sur un écran étroit (#135)', () => {
+  for (const [format, largeur, colonnes] of [
+    ['', 700, [3, 2, 4, 2]],
+    ['', 360, [1, 1, 1, 1]],
+    ['presentation', 360, [3, 2, 4, 2]],
+  ] as const)
+    it(
+      `${format || 'document continu'}, ${largeur} px : ${colonnes.join(', ')} colonnes`,
+      async () => {
+        const page = await ouvrir(
+          [
+            'k-grille',
+            'k-grille k-grille--2',
+            'k-grille k-grille--4',
+            'k-etapes k-etapes--colonnes',
+          ]
+            .map((classes) => `<ol class="${classes}"><li>A</li><li>B</li></ol>`)
+            .join(''),
+          'screen',
+          { format },
+        )
+        await page.setViewportSize({ width: largeur, height: 800 })
+        const lues = await page.$$eval('ol', (es) =>
+          es.map((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length),
+        )
+        expect(lues).toEqual(colonnes)
+        await page.close()
+      },
+      DELAI,
+    )
+})
+
 describe('katalyx-doc : les Références (#94)', () => {
   it(
     'des logos de formats différents, à hauteur égale et en niveaux de gris, entre deux filets',
