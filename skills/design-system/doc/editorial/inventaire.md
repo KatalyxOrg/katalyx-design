@@ -40,7 +40,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Contact | `k-contact` | écran, A4, diapo, web | P1 | — | `.contact` |
 | Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
 | Composant | Références | `k-references` | écran, A4, diapo, web | P1 | — | le bandeau des logos clients de katalyx.fr et des présentations commerciales ; clients réels, accord noté (#94) |
-| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
+| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés autour d'une pyramide (#136) et un axe entre deux pôles ; promu pour la présentation commerciale (#90) |
 | Composant | Barres | `k-barres` | écran, A4, diapo, web | P1 | chiffre | barres horizontales des rapports, `ImpactReport` de katalyx.fr ; promu au deuxième Support (#109) |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo, web | P1 | — | `.tag` neutre, `ExampleTag` de katalyx.fr ; promue au deuxième Support (#109) |
 | Composant | Motif | `k-motif` | diapo | P1 | repère | le motif de la page 2 de la charte, jamais repris ; les diagonales du X et un disque orange, sixième Signature du Socle (#127, ADR 0001 amendé) |

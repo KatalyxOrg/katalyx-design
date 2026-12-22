@@ -12,7 +12,7 @@ Les Icônes fixent le jeu d'icônes de Katalyx : **Lucide**, pris tel quel, sans
 
 - **Dans Produit**, une icône accompagne un libellé ou fait un bouton à elle seule, avec un nom accessible.
 - **Dans Éditorial**, une icône a une **fonction** : menu, lien externe, téléchargement. Elle ne décore jamais une liste, une carte ou un titre ; le carré orange reste la seule puce.
-- Le paquet ne redistribue aucune icône : Lucide est une peer dependency de `@katalyx/design/react`, et un Support Éditorial le prend directement (ADR 0014).
+- Le paquet ne redistribue aucune icône, sauf `user`, que `katalyx-doc` répète pour dire la taille d'un groupe dans un document : Lucide est une peer dependency de `@katalyx/design/react`, et un Support Éditorial le prend directement (ADR 0014).
 
 Les valeurs sont fixées par l'ADR 0012 ; rien n'est à arbitrer.
 

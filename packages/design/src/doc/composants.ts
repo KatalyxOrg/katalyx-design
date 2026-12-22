@@ -196,3 +196,56 @@ export function poserLesMotifs(html: string): { html: string; inconnus: string[]
     return `<svg class="${guillemets(classes)}" data-k-motif="${variante}" data-k-fond-perdu aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" preserveAspectRatio="${ancrage}">${DESSIN_DU_MOTIF}</svg>`
   })
 }
+
+/**
+ * L'icône `user` de Lucide, au tracé près (`icones-hors-lucide`) : la seule que le paquet
+ * redistribue, sous sa licence.
+ *
+ * ISC License. Copyright (c) 2026 Lucide Icons and Contributors. Permission to use, copy, modify,
+ * and/or distribute this software for any purpose with or without fee is hereby granted, provided
+ * that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS
+ * PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING
+ * ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+ * LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS
+ * ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+const PERSONNE =
+  '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
+/** Au-delà, la rangée ne se compte plus d'un coup d'œil. */
+export const PERSONNES_AU_PLUS = 10
+/** D'une icône à la suivante, sur la grille de 24 de Lucide. */
+const PAS = 28
+
+/** La rangée d'icônes d'un niveau du Schéma. */
+function rangeeDePersonnes(nombre: number): string {
+  const icones = Array.from(
+    { length: nombre },
+    (_, i) => `<g transform="translate(${i * PAS} 0)">${PERSONNE}</g>`,
+  ).join('')
+  return `<svg class="k-schema__personnes" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${nombre * PAS - 4} 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icones}</svg>`
+}
+
+/**
+ * Le document dont chaque niveau du Schéma en deux flux qui porte `data-k-personnes="<nombre>"`
+ * commence par autant d'icônes (#136), décoratives : elles disent la taille du niveau, que son nom
+ * et sa précision disent en texte. Rendre deux fois donne le même HTML. Un nombre hors de 1 à 10,
+ * ou un marqueur posé ailleurs que sur un niveau, est renvoyé dans `inconnus`.
+ */
+export function poserLesPersonnes(html: string): { html: string; inconnus: string[] } {
+  const inconnus: string[] = []
+  const pose = html.replace(
+    /(<[a-z][\w-]*\b([^>]*\sdata-k-personnes(?=[\s=/>])[^>]*)>)(?:\s*<svg class="k-schema__personnes"[\s\S]*?<\/svg>)?/gi,
+    (tout, balise: string, attributs: string) => {
+      const valeur = attribut(attributs, 'data-k-personnes') ?? ''
+      const nombre = /^\d+$/.test(valeur) ? Number(valeur) : 0
+      const niveau = (attribut(attributs, 'class') ?? '').split(/\s+/).includes('k-schema__niveau')
+      if (!niveau || nombre < 1 || nombre > PERSONNES_AU_PLUS) {
+        inconnus.push(valeur)
+        return tout
+      }
+      return `${balise}${rangeeDePersonnes(nombre)}`
+    },
+  )
+  return { html: pose, inconnus }
+}

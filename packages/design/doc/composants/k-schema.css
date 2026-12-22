@@ -1,7 +1,7 @@
 /*
  * Schéma (`k-schema`, #90) : une idée qui se dessine, en HTML et en rôles, sans image. Deux cas :
- * deux flux opposés autour d'une pile de niveaux (`k-schema--flux`), et un axe entre deux pôles
- * (`k-schema--axe`). Le sens se lit sans la couleur : des flèches, des libellés, des numéros.
+ * deux flux opposés autour d'une pyramide de niveaux (`k-schema--flux`, #136), et un axe
+ * entre deux pôles (`k-schema--axe`). Le sens se lit sans la couleur : des flèches, des libellés, des numéros.
  */
 .k-schema {
   margin: 0 0 var(--k-espace-5);
@@ -16,11 +16,22 @@
   color: var(--k-texte-secondaire);
 }
 
-/* Deux flux opposés : une colonne qui descend, la pile des niveaux, une colonne qui remonte. */
+/*
+ * Deux flux opposés : une colonne qui descend, la pyramide des niveaux, une colonne qui remonte. Les
+ * trois listes ont des rangées égales, sur la même hauteur : chaque étape fait face à son niveau,
+ * et le Schéma remplit la hauteur que sa disposition lui donne.
+ */
 .k-schema--flux {
+  --k-schema-ecart: var(--k-espace-2);
+  --k-schema-gouttiere: calc(var(--k-rendu-chiffre) * 1.1);
+  --k-schema-fleche: 1.25em;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(6em, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
+  column-gap: var(--k-espace-4);
+}
+
+:root[data-k-format="presentation"] .k-schema--flux {
   column-gap: var(--k-espace-5);
 }
 
@@ -40,62 +51,84 @@
 
 .k-schema__flux--remonte > .k-schema__sens {
   grid-column: 3;
+  /* Le sens s'aligne sur ses étapes, après la flèche. */
+  padding-left: calc(var(--k-schema-fleche) + var(--k-espace-4));
 }
 
 .k-schema__etapes,
 .k-schema__niveaux {
   grid-row: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--k-espace-3);
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--k-schema-ecart);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* En lecture, la pyramide a la hauteur d'une affiche, même avec un nom seul par niveau. */
+:root[data-k-format="presentation"][data-k-densite="lecture"] .k-schema__niveaux {
+  min-height: 20rem;
+}
+
+.k-schema__etapes {
+  position: relative;
+}
+
 .k-schema__flux--descend > .k-schema__etapes {
   grid-column: 1;
-  /* La flèche est à droite de la colonne, contre la pile. */
-  position: relative;
-  padding-right: var(--k-espace-5);
+  /* La flèche est à droite de la colonne, contre la pyramide. */
+  padding-right: calc(var(--k-schema-fleche) + var(--k-espace-4));
 }
 
-/* La colonne qui remonte se lit de bas en haut : la première étape est en bas, contre le terrain. */
 .k-schema__flux--remonte > .k-schema__etapes {
   grid-column: 3;
-  flex-direction: column-reverse;
-  position: relative;
-  padding-left: var(--k-espace-5);
+  padding-left: calc(var(--k-schema-fleche) + var(--k-espace-4));
 }
 
-.k-schema__niveaux {
-  grid-column: 2;
-}
-
-.k-schema__etape,
-.k-schema__niveau {
-  flex: 1 1 0;
+/*
+ * La colonne qui remonte se lit de bas en haut : la première étape est en bas, contre le terrain. Le
+ * DOM garde l'ordre de lecture, de la première à la dernière.
+ */
+.k-schema__flux--remonte > .k-schema__etapes > .k-schema__etape {
+  &:nth-child(1) {
+    order: 5;
+  }
+  &:nth-child(2) {
+    order: 4;
+  }
+  &:nth-child(3) {
+    order: 3;
+  }
+  &:nth-child(4) {
+    order: 2;
+  }
+  &:nth-child(5) {
+    order: 1;
+  }
 }
 
 .k-schema__etape {
   position: relative;
-  min-height: 1.9em;
-  padding-left: 2.6em;
+  align-content: center;
+  min-width: 0;
+  padding: var(--k-espace-2) 0 var(--k-espace-2) var(--k-schema-gouttiere);
+  border-top: var(--k-epaisseur-trait) solid var(--k-trait);
+  font-size: var(--k-rendu-cellule);
+  overflow-wrap: break-word;
 }
 
-/* Le numéro, dans un carré noir comme celui des Étapes ; il suit l'attribut `start` de la liste. */
+/* Le numéro, en grand ; il suit l'attribut `start` de la liste. */
 .k-schema__etape::before {
   content: counter(list-item);
   position: absolute;
   top: 0;
+  bottom: 0;
   left: 0;
   display: grid;
-  place-items: center;
-  width: 1.9em;
-  height: 1.9em;
-  background: var(--k-aplat);
-  color: var(--k-sur-aplat);
+  align-items: center;
   font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-chiffre);
   font-weight: var(--k-graisse-extra-grasse);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -103,58 +136,132 @@
 
 .k-schema__titre {
   display: block;
+  margin: 0 0 var(--k-espace-1);
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
   font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+}
+
+/*
+ * La pyramide : une seule découpe pour toute la pile, de `--k-schema-sommet` de retrait en haut à
+ * toute la largeur en bas. Chaque niveau est un bloc plein, et son retrait est celui de la pyramide
+ * à son bord haut, le plus étroit : son texte va à la ligne avant d'atteindre l'oblique.
+ */
+.k-schema__niveaux {
+  --k-schema-sommet: 29%;
+  --k-schema-total: 1;
+  grid-column: 2;
+  clip-path: polygon(
+    var(--k-schema-sommet) 0,
+    calc(100% - var(--k-schema-sommet)) 0,
+    100% 100%,
+    0 100%
+  );
+  &:has(> :nth-child(2)) {
+    --k-schema-total: 2;
+  }
+  &:has(> :nth-child(3)) {
+    --k-schema-total: 3;
+  }
+  &:has(> :nth-child(4)) {
+    --k-schema-total: 4;
+  }
+  &:has(> :nth-child(5)) {
+    --k-schema-total: 5;
+  }
+  /* Au-delà de cinq niveaux, une pile droite : rien n'est coupé. */
+  &:has(> :nth-child(6)) {
+    --k-schema-sommet: 0%;
+  }
 }
 
 .k-schema__niveau {
-  display: grid;
-  place-items: center;
-  padding: var(--k-espace-3) var(--k-espace-4);
+  --k-schema-rang: 0;
+  align-content: center;
+  min-width: 0;
+  padding: var(--k-espace-2)
+    calc(
+      var(--k-espace-2) +
+      var(--k-schema-sommet) *
+      (1 - var(--k-schema-rang) / var(--k-schema-total))
+    );
   background: var(--k-aplat);
   color: var(--k-sur-aplat);
   font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
   font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
   text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  &:nth-child(2) {
+    --k-schema-rang: 1;
+  }
+  &:nth-child(3) {
+    --k-schema-rang: 2;
+  }
+  &:nth-child(4) {
+    --k-schema-rang: 3;
+  }
+  &:nth-child(5) {
+    --k-schema-rang: 4;
+  }
 }
 
-/* La flèche de chaque flux : un trait vertical et sa pointe, dans le sens de la lecture. */
+.k-schema__precision {
+  display: block;
+  margin-top: var(--k-espace-1);
+  color: var(--k-sur-aplat-secondaire);
+  font-family: var(--k-police-texte);
+  font-size: var(--k-rendu-legende);
+  font-weight: var(--k-graisse-normale);
+}
+
+/* L'icône `user` de Lucide, répétée par `data-k-personnes` : la taille du niveau, décorative. */
+.k-schema__personnes {
+  display: block;
+  width: auto;
+  height: 1.1em;
+  max-width: 100%;
+  margin: 0 auto var(--k-espace-1);
+}
+
+/* La flèche de chaque flux, trait et pointe, dans le sens de la lecture, contre la pyramide. */
 .k-schema__flux > .k-schema__etapes::after {
+  --k-schema-pointe: var(--k-schema-fleche);
   content: "";
   position: absolute;
   top: 0;
-  bottom: 0.6em;
-  width: var(--k-epaisseur-indicateur);
-  background: var(--k-texte);
-}
-
-.k-schema__flux > .k-schema__etapes::before {
-  content: "";
-  position: absolute;
-  width: 0.8em;
-  height: 0.6em;
+  bottom: 0;
+  width: var(--k-schema-fleche);
   background: var(--k-texte);
 }
 
 .k-schema__flux--descend > .k-schema__etapes::after {
   right: 0;
-}
-
-.k-schema__flux--descend > .k-schema__etapes::before {
-  right: calc(var(--k-epaisseur-indicateur) / 2 - 0.4em);
-  bottom: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  clip-path: polygon(
+    36% 0,
+    64% 0,
+    64% calc(100% - var(--k-schema-pointe)),
+    100% calc(100% - var(--k-schema-pointe)),
+    50% 100%,
+    0 calc(100% - var(--k-schema-pointe)),
+    36% calc(100% - var(--k-schema-pointe))
+  );
 }
 
 .k-schema__flux--remonte > .k-schema__etapes::after {
   left: 0;
-  top: 0.6em;
-  bottom: 0;
-}
-
-.k-schema__flux--remonte > .k-schema__etapes::before {
-  left: calc(var(--k-epaisseur-indicateur) / 2 - 0.4em);
-  top: 0;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  clip-path: polygon(
+    50% 0,
+    100% var(--k-schema-pointe),
+    64% var(--k-schema-pointe),
+    64% 100%,
+    36% 100%,
+    36% var(--k-schema-pointe),
+    0 var(--k-schema-pointe)
+  );
 }
 
 /* Un axe entre deux pôles : les pôles aux deux bouts, un filet, des repères posés dessus. */
@@ -237,16 +344,28 @@
   font-weight: var(--k-graisse-grasse);
 }
 
+/* L'écran étroit : une seule colonne. Une diapositive garde sa taille, donc sa disposition. */
 @media screen and (max-width: 40rem) {
-  .k-schema--flux {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    row-gap: var(--k-espace-4);
-  }
-  .k-schema--flux .k-schema__flux > .k-schema__sens,
-  .k-schema--flux .k-schema__flux > .k-schema__etapes,
-  .k-schema--flux > .k-schema__niveaux {
-    grid-column: 1;
-    grid-row: auto;
+  :root:not([data-k-format="presentation"]) {
+    .k-schema--flux {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: var(--k-espace-4);
+    }
+    .k-schema--flux .k-schema__flux > .k-schema__sens,
+    .k-schema--flux .k-schema__flux > .k-schema__etapes,
+    .k-schema--flux > .k-schema__niveaux {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .k-schema__flux > .k-schema__sens {
+      margin-bottom: 0;
+      padding-left: 0;
+    }
+    /* Les niveaux empilés sur toute la largeur, sans trapèze qui couperait leur texte. */
+    .k-schema__niveaux {
+      --k-schema-sommet: 0%;
+      clip-path: none;
+    }
   }
 }
