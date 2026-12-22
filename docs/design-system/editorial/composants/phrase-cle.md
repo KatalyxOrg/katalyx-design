@@ -27,10 +27,14 @@ Donner la conclusion du document, ou de la proposition, en une phrase que le lec
 ## Variantes
 
 - `k-phrase--affiche` : la phrase seule, sans trait ni intitulé, au corps du titre de niveau 1 du rendu ; pour une diapositive ou une page de garde de partie. L'intitulé peut alors être omis.
+- `k-phrase--seule` : sans intitulé, la phrase au corps du titre de niveau 3, en Bricolage Grotesque, sous son trait ; pour conclure une colonne de diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
+- Dans un [Aplat](aplat.md), le trait passe en `sur-aplat`.
 
 <!-- exemple phrase-cle:simple -->
 
 <!-- exemple phrase-cle:affiche -->
+
+<!-- exemple phrase-cle:seule -->
 
 ## Comportement
 
@@ -69,7 +73,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `police-titre`, `graisse-grasse`, `interligne-titre`, `interligne-ample`, `crenage-affiche`, `epaisseur-indicateur`, `taille-titre-3-a4`, `taille-chapo-a4`, `taille-titre-1-diapo` (par `--k-rendu-*`), `espace-4`, `espace-5`, `espace-6`.
+`aplat`, `sur-aplat`, `police-titre`, `graisse-grasse`, `interligne-titre`, `interligne-ample`, `crenage-affiche`, `epaisseur-indicateur`, `taille-titre-3-a4`, `taille-chapo-a4`, `taille-titre-1-diapo` (par `--k-rendu-*`), `espace-4`, `espace-5`, `espace-6`.
 
 ## Balisage
 

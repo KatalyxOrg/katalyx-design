@@ -23,7 +23,7 @@ Les valeurs sont celles de l'ADR 0002 et de ses deux amendements, plus les deux 
 - **Règle** · Floor · relecture `orange-en-texte` : `couleur.orange.aplat` ne se pose jamais en texte sur un fond clair ; le texte orange prend `couleur.orange.texte-clair`, ou `texte-sombre` sur un fond sombre.
 - **Règle** · Floor · test `texte-sur-orange` : le texte posé sur l'orange est l'encre.
 - **Règle** · Floor · lint `orange-en-statut` : l'orange ne marque jamais un statut ; un statut « à faire » prend un neutre fort.
-- **Règle** · Reflex · relecture `orange-plafond` : l'orange couvre moins de 5 % de la surface.
+- **Règle** · Reflex · relecture `orange-plafond` : l'orange couvre moins de 5 % de la surface. Seule exception nommée, écrite dans la règle elle-même : le chiffre décisif des Chiffres clés, jusqu'à 12 % d'une diapositive, une fois par présentation (ADR 0020).
 - **Règle** · Floor · test `noir-ou-blanc-purs` : ni `#000000` ni `#ffffff` dans la source ; le papier est `couleur.neutre.0`, l'encre `couleur.neutre.950`.
 - **Règle** · Floor · relecture `sens-par-la-couleur-seule` : une couleur d'état est toujours doublée d'une forme ou d'un libellé.
 - **Règle** · Reflex · relecture : en sombre, ni texte orange, ni libellé d'état coloré, ni orange des aplats sur la surface relevée ; la ligne sélectionnée prend `selection`, le focus `focus`.
@@ -45,7 +45,7 @@ Douze pas en OKLCH, à la teinte de l'orange (34,5°), d'un chroma de 0,0015 pou
 | `couleur.neutre.300` | `#cbc6c5` | le trait d'Éditorial ; le texte secondaire en sombre |
 | `couleur.neutre.400` | `#a9a3a2` | rien en texte sur un fond clair (2,4:1 sur le papier) |
 | `couleur.neutre.500` | `#888280` | rien en texte (3,7:1 sur le papier) |
-| `couleur.neutre.600` | `#6b6463` | le texte secondaire en clair |
+| `couleur.neutre.600` | `#6b6463` | le texte secondaire en clair ; la touche de Katalyx du Clavier, sur l'aplat |
 | `couleur.neutre.700` | `#524b49` | la surface relevée en sombre ; le trait en sombre |
 | `couleur.neutre.800` | `#38312f` | la surface en sombre |
 | `couleur.neutre.900` | `#251f1d` | le fond en sombre |
@@ -121,6 +121,7 @@ Le tableau ci-dessous donne les paires des primitives, calculées par la chaîne
 | `couleur.neutre.500` | `couleur.neutre.0` | 4,5:1 | 3,69:1 | non | jamais en texte : d'où le texte secondaire en `600` |
 | `couleur.neutre.0` | `couleur.neutre.950` | 4,5:1 | 18,28:1 | oui | le texte sur l'aplat |
 | `couleur.neutre.950` | `couleur.orange.aplat` | 4,5:1 | 5,12:1 | oui | le texte sur l'orange |
+| `couleur.neutre.600` | `couleur.neutre.950` | 3:1 | 3,23:1 | oui | la touche de Katalyx du Clavier, sur l'aplat |
 | `couleur.neutre.0` | `couleur.orange.aplat` | 4,5:1 | 3,57:1 | non | jamais : le blanc sur l'orange |
 | `couleur.orange.aplat` | `couleur.neutre.0` | 4,5:1 | 3,57:1 | non | jamais : l'orange en texte sur le papier |
 | `couleur.orange.texte-clair` | `couleur.neutre.0` | 4,5:1 | 5,71:1 | oui | le texte orange sur le papier |

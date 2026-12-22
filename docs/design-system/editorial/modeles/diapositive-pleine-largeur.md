@@ -18,6 +18,7 @@ Elle revient dans les présentations : séances de formation et présentation co
 
 - Un [Surtitre](../composants/surtitre.md) facultatif, puis le titre de la diapositive (`h2`), en haut, sur le fond.
 - En dessous, un seul Composant principal, sur toute la largeur : [Grille](../composants/grille.md), [Comparaison](../composants/comparaison.md), [Schéma](../composants/schema.md), [Tableau](../composants/tableau.md), [Chiffres clés](../composants/chiffres-cles.md), [Références](../composants/references.md) ou [Figure](../composants/figure.md) ; au besoin un repère court ([Métadonnées](../composants/metadonnees.md), [Contact](../composants/contact.md)).
+- Un escalier du [Schéma](../composants/schema.md) peut porter lui-même le surtitre et le titre (`k-schema__tete`) : il est alors l'enfant direct de la diapositive, remplit ses deux rangées, et sa dernière marche monte à côté du titre.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, avec son numéro.
 
 <!-- exemple diapositive-pleine-largeur:simple -->
@@ -25,7 +26,8 @@ Elle revient dans les présentations : séances de formation et présentation co
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux rangées : le titre en haut, le contenu dessous, centré dans la hauteur qui reste ; une marge intérieure de `espace-9` en haut et de `marge-page` sur les côtés. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.
-- Les tailles sont celles du rendu diapositive : titre de niveau 2 à 44 px, texte courant à 24 px, rien sous 20 px.
+- Une pyramide du Schéma ou une synthèse de la Grille remplit la hauteur : le contenu s'étire (`align-self: stretch; display: grid`) au lieu de se centrer. En densité lecture, la marge du haut peut passer à `espace-8`, et un second Composant court suivre le premier : un Aplat d'une phrase sous la pyramide, les Références sous les Chiffres clés.
+- Les tailles sont celles du rendu diapositive : titre de niveau 2 à 44 px, texte courant à 24 px, rien sous 20 px ; en densité lecture, texte courant à 18 px, rien sous 16 px.
 - **Écran** : les diapositives s'empilent, à leur taille.
 
 ## Impression

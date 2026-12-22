@@ -1,0 +1,113 @@
+/* Clavier (`k-clavier`) : un clavier en volume, dont les touches disent qui fait le travail (#134,
+   ADR 0020). Injecté par katalyx-doc depuis `data-k-clavier`, sur un Aplat, en présentation
+   seulement. La hauteur des touches double leur couleur : elle est dans le dessin
+   (`src/doc/clavier.ts`). La légende se pose dans le coin bas droit, que la projection laisse vide.
+
+   Les teintes des faces se calculent depuis les rôles : 100 % de la teinte de la touche dessus, 72 %
+   à droite, 48 % à gauche, le reste en `aplat`. Elles ne sont permises que dans ce Composant. */
+.k-clavier {
+  display: grid;
+  width: 100%;
+  margin: 0;
+}
+
+.k-clavier > * {
+  grid-area: 1 / 1;
+}
+
+.k-clavier__dessin {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.k-clavier__socle {
+  --k-clavier-teinte: color-mix(in srgb, var(--k-sur-aplat) 13%, var(--k-aplat));
+}
+
+.k-clavier__touche--equipes,
+.k-clavier__cle--equipes {
+  --k-clavier-teinte: var(--k-sur-aplat);
+}
+
+.k-clavier__touche--katalyx,
+.k-clavier__cle--katalyx {
+  --k-clavier-teinte: var(--k-touche-katalyx);
+}
+
+/* La touche Entrée, la seule en orange (`aplat-orange-diapo`). */
+.k-clavier__touche--validation,
+.k-clavier__cle--validation {
+  --k-clavier-teinte: var(--k-accent);
+}
+
+.k-clavier__socle,
+.k-clavier__touche {
+  stroke: var(--k-aplat);
+  stroke-linejoin: round;
+}
+
+.k-clavier__face {
+  stroke-width: 1.2;
+}
+
+.k-clavier__face--dessus {
+  fill: var(--k-clavier-teinte);
+}
+
+.k-clavier__face--droite {
+  fill: color-mix(in srgb, var(--k-clavier-teinte) 72%, var(--k-aplat));
+}
+
+.k-clavier__face--gauche {
+  fill: color-mix(in srgb, var(--k-clavier-teinte) 48%, var(--k-aplat));
+}
+
+.k-clavier > figcaption {
+  align-self: end;
+  justify-self: end;
+}
+
+.k-clavier__legende {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--k-rendu-legende);
+  line-height: var(--k-interligne-corps);
+}
+
+/* Le repère de chaque touche a sa teinte et sa hauteur : la légende se lit aussi en gris. */
+.k-clavier__cle {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--k-espace-2);
+}
+
+.k-clavier__cle::before {
+  content: "";
+  width: 0.875em;
+  height: 0.75em;
+  margin-bottom: 0.3em;
+  background: var(--k-clavier-teinte);
+}
+
+.k-clavier__cle--katalyx::before {
+  height: 0.3em;
+}
+
+.k-clavier__cle--validation::before {
+  height: 1.1em;
+}
+
+/* Le texte garde sa colonne : un segment insécable plus large qu'elle (un nom de produit) se coupe,
+   comme sur la Couverture à photo, et ne passe jamais sur le clavier. */
+.k-aplat:has(.k-clavier) {
+  overflow-wrap: break-word;
+}
+
+/* À côté d'un Clavier, le titre de la diapositive prend le corps d'un titre de niveau 1 et reste un
+   `h2` sous le `h1` de la présentation (Diapositive de format). */
+.k-aplat:has(.k-clavier) h2 {
+  font-size: var(--k-rendu-titre-1);
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}

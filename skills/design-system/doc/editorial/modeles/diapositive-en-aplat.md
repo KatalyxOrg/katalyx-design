@@ -26,7 +26,7 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes : l'Aplat prend un peu plus du tiers de la largeur et toute la hauteur ; le Surtitre et le titre s'y posent **en haut**, là où la salle les voit par-dessus les têtes (#89). La colonne de droite reçoit une marge intérieure de `marge-page`. Cette grille s'écrit dans le document, avec des rôles : un Modèle n'a pas de code dans le paquet.
-- Les tailles sont celles du rendu diapositive (titre de niveau 2 à 44 px, texte courant, texte courant à 24 px, légende et cellule à 20 px), choisies par la feuille du paquet.
+- Les tailles sont celles du rendu diapositive (titre de niveau 2 à 44 px, texte courant à 24 px, légende et cellule à 20 px ; en densité lecture, texte courant à 18 px, légende et cellule à 16 px), choisies par la feuille du paquet.
 - **L'illustration de l'Aplat** : environ 190 px de côté (`diapo-aplat__dessin`), posée en bas de l'Aplat, sous le titre, par une marge haute automatique ; l'Aplat devient une colonne flexible. Son trait passe en `sur-aplat`, l'accent reste orange. Une illustration au plus. Sur l'ouverture d'une séance seulement, l'Aplat porte le [Motif](../composants/motif.md) dans son coin (`data-k-motif="coin"`) à la place de l'illustration ; jamais sur une diapositive de contenu (`motif-hors-place`).
 - **Écran** : les diapositives s'empilent, chacune cernée d'un filet, à leur taille.
 - Pas d'A4 : un document imprimé ouvre sur une [Première page](premiere-page.md).
@@ -50,7 +50,7 @@ Une présentation projetée doit se lire de loin et se reconnaître comme Kataly
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : tenir une diapositive en un titre et un seul Composant principal, plus au besoin un repère court (Métadonnées, Contact).
-- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 50 mots sur une diapositive.
+- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 50 mots sur une diapositive, ou plus de 150 en densité lecture.
 - **À éviter** · Reflex · relecture : poser trois paragraphes de prose sur une diapositive, même courts ; `katalyx-doc` ne compte que les mots.
 - **À éviter** · Reflex · katalyx-doc `diapo-monotone` : enchaîner plus de trois Diapositives en aplat.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : passer l'aplat de la diapositive en orange.

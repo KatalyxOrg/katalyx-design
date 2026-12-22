@@ -15,6 +15,8 @@
 .k-etapes > li {
   position: relative;
   min-height: 1.9em;
+  /* Une étape d'une seule ligne se centre sur son carré. */
+  align-content: center;
   padding-left: 2.6em;
   counter-increment: k-etapes;
   break-inside: avoid;
@@ -42,8 +44,55 @@
   font-weight: var(--k-graisse-grasse);
 }
 
+/* Sur un Aplat, le carré s'inverse : il y disparaîtrait. */
+.k-aplat .k-etapes > li::before {
+  background: var(--k-sur-aplat);
+  color: var(--k-aplat);
+}
+
+/*
+ * En affiche (#138) : deux à quatre étapes côte à côte, chacune sous un trait d'encre, le numéro à la
+ * taille affiche du rendu, sans carré. Pour la Dernière page d'une présentation.
+ */
+.k-etapes--affiche {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.k-etapes--affiche > li {
+  padding: var(--k-espace-5) 0 0;
+  border-top: var(--k-epaisseur-indicateur) solid currentColor;
+}
+
+.k-etapes--affiche > li::before,
+.k-aplat .k-etapes--affiche > li::before {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin-bottom: var(--k-espace-5);
+  background: none;
+  color: inherit;
+  font-size: var(--k-rendu-affiche);
+  line-height: 0.8;
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}
+
+.k-etapes--affiche .k-etapes__titre {
+  margin-bottom: var(--k-espace-2);
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  line-height: var(--k-interligne-titre);
+  letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+}
+
+/* L'écran étroit : une seule colonne. Une diapositive garde sa taille, donc sa disposition. */
 @media screen and (max-width: 40rem) {
-  .k-etapes--colonnes {
+  :root:not([data-k-format="presentation"]) .k-etapes--affiche {
+    grid-auto-flow: row;
+  }
+
+  :where(:root:not([data-k-format="presentation"])) .k-etapes--colonnes {
     grid-template-columns: 1fr;
   }
 }

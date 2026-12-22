@@ -1,5 +1,7 @@
 /* Couverture (`k-couverture`) : l'aplat d'encre de la première page, le X géant pour Temps fort. */
 .k-couverture {
+  /* La part de la largeur que prend la photo, à droite. */
+  --k-couverture-photo: 42%;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -74,19 +76,21 @@
 
 /*
  * La photo réelle d'une Couverture (l'équipe, une séance), à fond perdu sur la droite : une Figure,
- * jamais une image générée. Le texte garde la gauche, et le X géant passe derrière le titre.
+ * jamais une image générée. Le texte garde la gauche, et le X géant passe derrière le titre. Un mot
+ * plus large que la colonne se coupe : le titre ne passe jamais sur la photo.
  */
 .k-couverture > .k-couverture__photo {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 42%;
+  width: var(--k-couverture-photo);
   margin: 0;
 }
 
 .k-couverture:has(> .k-couverture__photo) {
-  padding-right: calc(42% + var(--k-espace-8));
+  padding-right: calc(var(--k-couverture-photo) + var(--k-espace-8));
+  overflow-wrap: break-word;
 }
 
 .k-couverture:has(> .k-couverture__photo)::before {
@@ -94,8 +98,10 @@
   left: 18%;
 }
 
-/* En diapositive, la Couverture est toute la page fixe : la Diapositive d'ouverture (#92). */
+/* En diapositive, la Couverture est toute la page fixe : la Diapositive d'ouverture (#92). Sa photo
+   en prend un peu plus de la moitié (#138). */
 :root[data-k-format="presentation"] .k-page > .k-couverture {
+  --k-couverture-photo: 52%;
   height: 100%;
   min-height: 0;
   margin: 0;
@@ -103,7 +109,7 @@
 }
 
 :root[data-k-format="presentation"] .k-page > .k-couverture:has(> .k-couverture__photo) {
-  padding-right: calc(42% + var(--k-espace-8));
+  padding-right: calc(var(--k-couverture-photo) + var(--k-espace-5));
 }
 
 @media print {

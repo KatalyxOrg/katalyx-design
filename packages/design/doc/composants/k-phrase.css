@@ -40,6 +40,25 @@
   letter-spacing: calc(var(--k-crenage-affiche) * 1em);
 }
 
+/* Sur un Aplat, le trait passe au clair : l'encre y disparaîtrait. */
+.k-aplat .k-phrase {
+  border-top-color: var(--k-sur-aplat);
+}
+
+/* Seule (#138) : sans intitulé, la phrase au corps d'un titre de niveau 3, sous son trait. */
+.k-phrase--seule {
+  display: block;
+}
+
+.k-phrase--seule .k-phrase__texte {
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+  letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+  text-wrap: balance;
+}
+
 @media screen and (max-width: 40rem) {
   .k-phrase {
     grid-template-columns: 1fr;

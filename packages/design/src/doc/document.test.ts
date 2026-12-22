@@ -230,6 +230,10 @@ describe('@katalyx/design/doc, depuis le paquet empaqueté', () => {
             realpathSync(join(PAQUET, 'node_modules', dependance)),
             join(support, 'node_modules', dependance),
           )
+        // La notice de Lucide part avec le code qui porte son icône (#136).
+        expect(readFileSync(join(installe, 'dist/doc/composants.js'), 'utf8')).toMatch(
+          /Copyright \(c\) \d{4} Lucide Icons and Contributors[\s\S]*this permission notice appear in all copies/,
+        )
         const types = readFileSync(join(installe, 'dist/doc/index.d.ts'), 'utf8')
         expect(types).toContain('rendreDocument')
         expect(types).toContain('lancerNavigateur')

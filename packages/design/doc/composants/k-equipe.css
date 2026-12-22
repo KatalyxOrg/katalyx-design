@@ -1,0 +1,102 @@
+/*
+ * Équipe (`k-equipe`) : deux à quatre personnes, leurs portraits à fond perdu côte à côte, puis sur
+ * l'aplat le rôle (un Surtitre), le nom et une phrase (#137). Les quatre rangées sont communes aux
+ * personnes : les portraits ont la même hauteur, et les noms s'alignent même si un rôle passe à la
+ * ligne. Le portrait n'a pas de hauteur propre : il remplit sa rangée, qui grandit avec le bloc.
+ */
+.k-equipe {
+  --k-equipe-marge: var(--k-espace-4);
+  --k-equipe-portrait: 20rem;
+  display: grid;
+  grid-template-rows: minmax(var(--k-equipe-portrait), 1fr) repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0 0 var(--k-espace-5);
+  padding-bottom: var(--k-espace-5);
+  background: var(--k-aplat);
+  color: var(--k-sur-aplat);
+  break-inside: avoid;
+}
+
+.k-equipe__personne {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: 1 / -1;
+  align-content: start;
+  break-inside: avoid;
+}
+
+.k-equipe__personne > :not(.k-equipe__portrait) {
+  margin-inline: var(--k-equipe-marge);
+  overflow-wrap: break-word;
+}
+
+.k-equipe__portrait {
+  display: block;
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: var(--k-point-focal, 50% 50%);
+}
+
+.k-equipe .k-surtitre {
+  margin-top: var(--k-espace-5);
+  color: var(--k-sur-aplat-secondaire);
+}
+
+.k-equipe .k-equipe__nom {
+  margin-bottom: var(--k-espace-2);
+  color: var(--k-sur-aplat);
+}
+
+.k-equipe__phrase {
+  margin-bottom: 0;
+}
+
+/* Sur une diapositive : un portrait d'un tiers de sa hauteur au moins, quelle que soit la densité. */
+:root[data-k-format="presentation"] .k-equipe {
+  --k-equipe-portrait: 240px;
+}
+
+/* À quatre dans une demi-diapositive, les colonnes sont étroites : texte à la légende, marges courtes. */
+:root[data-k-format="presentation"] .k-equipe:has(> .k-equipe__personne:nth-child(4)) {
+  --k-equipe-marge: var(--k-espace-3);
+}
+
+/* Un rôle long (« Responsable ») s'y coupe à la syllabe. */
+:root[data-k-format="presentation"] .k-equipe:has(> .k-equipe__personne:nth-child(4)) .k-surtitre {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+}
+
+:root[data-k-format="presentation"]
+  .k-equipe:has(> .k-equipe__personne:nth-child(4))
+  :is(.k-equipe__nom, .k-equipe__phrase) {
+  font-size: var(--k-rendu-legende);
+}
+
+/* La place du Pied de page de diapositive, posé sur l'aplat. */
+.k-equipe:has(> .k-pied--diapo) {
+  padding-bottom: calc(var(--k-espace-9) + var(--k-espace-5));
+}
+
+.k-equipe .k-pied--diapo {
+  color: var(--k-sur-aplat-secondaire);
+}
+
+/* À l'écran étroit, les personnes s'empilent, chacune sous son portrait. */
+@media screen and (max-width: 40rem) {
+  :root:not([data-k-format="presentation"]) .k-equipe {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    padding-bottom: 0;
+  }
+
+  :root:not([data-k-format="presentation"]) .k-equipe__personne {
+    grid-template-rows: var(--k-equipe-portrait) repeat(3, auto);
+    grid-row: auto;
+    padding-bottom: var(--k-espace-5);
+  }
+}

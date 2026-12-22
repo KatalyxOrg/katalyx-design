@@ -1,4 +1,4 @@
-<!-- fragment flux : Deux flux opposés autour d'une pile de niveaux -->
+<!-- fragment flux : Deux flux opposés autour d'une pyramide de niveaux -->
 <figure class="k-schema k-schema--flux">
   <div class="k-schema__flux k-schema__flux--descend">
     <p class="k-schema__sens">La formation descend</p>
@@ -9,9 +9,9 @@
     </ol>
   </div>
   <ol class="k-schema__niveaux">
-    <li class="k-schema__niveau">Direction</li>
-    <li class="k-schema__niveau">Managers</li>
-    <li class="k-schema__niveau">Terrain</li>
+    <li class="k-schema__niveau" data-k-personnes="2">Direction <span class="k-schema__precision">Dirigeant, comité de direction</span></li>
+    <li class="k-schema__niveau" data-k-personnes="5">Managers <span class="k-schema__precision">Responsables d'équipe</span></li>
+    <li class="k-schema__niveau" data-k-personnes="9">Terrain <span class="k-schema__precision">Celles et ceux qui s'en servent</span></li>
   </ol>
   <div class="k-schema__flux k-schema__flux--remonte">
     <p class="k-schema__sens">Les idées remontent</p>
@@ -34,3 +34,73 @@
   </ol>
   <figcaption class="k-schema__legende">De gauche à droite, vos équipes font de moins en moins elles-mêmes.</figcaption>
 </figure>
+
+<!-- fragment escalier : L'escalier des offres, du papier à l'encre -->
+<figure class="k-schema k-schema--escalier">
+  <ol class="k-schema__marches">
+    <li class="k-schema__marche">
+      <p class="k-schema__mention" lang="en">Do it yourself</p>
+      <h3 class="k-schema__titre">Former</h3>
+      <p>Vos équipes apprennent à faire elles-mêmes, chacune sur ses vrais dossiers.</p>
+      <p class="k-schema__qui"><strong>Qui fait : vos équipes.</strong> Formations de 4 h 30 à 2 jours.</p>
+    </li>
+    <li class="k-schema__marche">
+      <p class="k-schema__mention" lang="en">Done with you</p>
+      <h3 class="k-schema__titre">Faire avec vous</h3>
+      <p>Vos équipes construisent leurs outils avec l'IA. Nous les rendons fiables.</p>
+      <p class="k-schema__qui"><strong>Qui fait : vos équipes, avec nous.</strong> À temps partagé, sans engagement.</p>
+    </li>
+    <li class="k-schema__marche">
+      <p class="k-schema__mention" lang="en">Done for you</p>
+      <h3 class="k-schema__titre">Faire pour vous</h3>
+      <p>Nous développons pour vous : agents sur mesure, logiciels métier, reprise ou refonte.</p>
+      <p class="k-schema__qui"><strong>Qui fait : nous. Vous validez.</strong> Premier agent en 90 jours.</p>
+    </li>
+  </ol>
+  <div class="k-schema__axe">
+    <p class="k-schema__pole">Vos équipes font</p>
+    <p class="k-schema__pole">Nous faisons</p>
+  </div>
+</figure>
+
+<!-- fragment escalier-titre [diapo, densité lecture] : La dernière marche monte à côté du titre -->
+<style>
+.diapo-pleine {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: var(--k-espace-8) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-6));
+}
+</style>
+<section class="k-page diapo-pleine" data-k-modele="diapositive-pleine-largeur">
+<figure class="k-schema k-schema--escalier">
+  <header class="k-schema__tete">
+    <p class="k-surtitre">Nos trois formats</p>
+    <h2>Trois façons de travailler avec nous : vous choisissez qui fait</h2>
+  </header>
+  <ol class="k-schema__marches">
+    <li class="k-schema__marche">
+      <p class="k-schema__mention" lang="en">Do it yourself</p>
+      <h3 class="k-schema__titre">Former</h3>
+      <p>Vos équipes apprennent à faire elles-mêmes, chacune sur ses vrais dossiers.</p>
+      <p class="k-schema__qui"><strong>Qui fait : vos équipes.</strong> Formations de 4 h 30 à 2 jours.</p>
+    </li>
+    <li class="k-schema__marche">
+      <p class="k-schema__mention" lang="en">Done with you</p>
+      <h3 class="k-schema__titre">Faire avec vous</h3>
+      <p>Vos équipes construisent leurs outils avec l'IA. Nous les rendons fiables.</p>
+      <p class="k-schema__qui"><strong>Qui fait : vos équipes, avec nous.</strong> À temps partagé, sans engagement.</p>
+    </li>
+    <li class="k-schema__marche">
+      <p class="k-schema__mention" lang="en">Done for you</p>
+      <h3 class="k-schema__titre">Faire pour vous</h3>
+      <p>Nous développons pour vous : agents sur mesure, logiciels métier, reprise ou refonte.</p>
+      <p class="k-schema__qui"><strong>Qui fait : nous. Vous validez.</strong> Premier agent en 90 jours.</p>
+    </li>
+  </ol>
+  <div class="k-schema__axe">
+    <p class="k-schema__pole">Vos équipes font</p>
+    <p class="k-schema__pole">Nous faisons</p>
+  </div>
+</figure>
+<footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>

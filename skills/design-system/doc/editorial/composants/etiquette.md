@@ -63,7 +63,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`trait`, `texte-secondaire`, `sur-aplat-secondaire`, `epaisseur-trait`, `graisse-grasse`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-ecran` (par `--k-rendu-*`), `taille-legende-web` (sur le web), `espace-1`, `espace-2`.
+`trait`, `texte-secondaire`, `sur-aplat-secondaire`, `epaisseur-trait`, `graisse-grasse`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-*`), `taille-legende-web` (sur le web), `espace-1`, `espace-2`.
 
 ## Balisage
 

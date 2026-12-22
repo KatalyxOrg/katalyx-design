@@ -2,7 +2,7 @@
 
 Les diaporamas de formation étaient vides et monotones, et la présentation commerciale aussi. Le diaporama de la séance 1 d'Enguerrand en est le cas d'école. Son texte courant faisait 16 px sur une diapositive de 960 × 540 pt, et le contenu n'en occupait qu'un quart. Il n'employait que deux dispositions, avec un Tableau sur près d'une diapositive sur deux. Surtout, il n'avait aucune image : le paquet n'offrait ni illustration ni motif, et une photo d'ambiance n'a pas sa place dans une formation. Ce qui fait vivre la présentation commerciale, c'est sa photo à demi-cadre ([#124](https://github.com/KatalyxOrg/katalyx-design/issues/124)).
 
-**L'échelle de la diapositive grandit.** Le texte courant passe à 24 px, la cellule de Tableau et la légende à 20 px, le chapo à 28 px ; les titres restent à 44 et 56 px. `diapo-dense` avertit dès 50 mots au lieu de 70. Un document déjà rendu peut déborder s'il est rendu à nouveau, et `page-fixe-debordee` le bloque alors : le lot paraît donc en **2.0.0**. Chaque document épingle sa version, rien ne casse en silence.
+**L'échelle de la diapositive grandit.** Le texte courant passe à 24 px, la cellule de Tableau et la légende à 20 px, le chapo à 28 px ; les titres restent à 44 et 56 px. `diapo-dense` avertit au-delà de 50 mots au lieu de 70 (une densité « lecture » s'y ajoute, voir l'amendement). Un document déjà rendu peut déborder s'il est rendu à nouveau, et `page-fixe-debordee` le bloque alors : le lot paraît donc en **2.0.0**. Chaque document épingle sa version, rien ne casse en silence.
 
 **Les présentations ont une bibliothèque fermée d'illustrations.** Ce sont des SVG versionnés dans le paquet, comme les logos, posés par leur nom (`data-k-illustration`) et injectés en ligne par `katalyx-doc`. Leur couleur suit ainsi les rôles : `texte` sur le fond, `sur-aplat` sur l'aplat. Leur grammaire est celle de Lucide, notre seul jeu d'icônes : un trait de 4 px à la taille d'affichage, les extrémités arrondies, un seul accent orange (un disque ou un carré), pas de texte, pas de dégradé, pas d'ombre, pas de pastille. Chaque dessin remplit son carré. Une illustration s'ajoute par PR, quand un Support en a besoin, et un document ne dessine pas son propre SVG. **C'est la porte 80 de Hallmark (« l'illustration dessinée »), assumée** comme une décision d'identité, et bornée :
 
@@ -45,3 +45,19 @@ Décidé à la spec [Des diapositives qui portent des images](https://github.com
 - Le diaporama S1 d'Enguerrand est le pilote formation du lot.
 - Les Supports restés en 1.x gardent l'ancienne échelle jusqu'à leur prochaine montée de version. Il faudra alors relire chaque diapositive.
 - La bibliothèque grandit au rythme des Supports : une illustration demandée par une seule présentation entre dans la bibliothèque, puisqu'elle ne peut pas vivre ailleurs.
+
+## Amendement : une densité « lecture »
+
+L'échelle de 24 px est faite pour le fond d'une salle. Une présentation commerciale, elle, est surtout envoyée en PDF et lue seule, sur un écran d'ordinateur : à 24 px et 50 mots, elle restait moins dense et moins marquante que le deck interne qu'elle remplace ([#131](https://github.com/KatalyxOrg/katalyx-design/issues/131)).
+
+**Une présentation peut se déclarer en densité « lecture »**, par `data-k-densite="lecture"` sur `<html>`, à côté de `data-k-format="presentation"`. Le texte courant y passe à 18 px, la légende et la cellule à 16 px, le chapo à 24 px ; le titre de niveau 3 reste à 24 px, et ceux de niveau 1 et 2 à 56 et 44 px. 16 px est le plancher. `diapo-dense` avertit au-delà de 150 mots au lieu de 50.
+
+**Elle ajoute une taille « affiche » de 88 px**, pour la valeur des Chiffres clés et les grands numéros. Avec un texte plus petit, il faut un écart plus grand entre les tailles pour qu'une diapositive garde un point d'entrée.
+
+- **C'est le défaut de la Forme `presentation-commerciale`.** Elle revient à la projection quand elle est montrée dans une grande salle. Les autres présentations gardent 24 px et 50 mots.
+- **Elle vaut pour tout le document.** `katalyx-doc` refuse une densité inconnue, posée hors d'une présentation ou sur une seule diapositive.
+- **Sans la déclarer, rien ne change** : une présentation déjà écrite se rend comme avant.
+
+Pistes écartées : **une densité par diapositive**, qui mélange 24 et 18 px et donne un deck irrégulier ; **un nouveau Format**, alors que la page, ses Modèles et ses Composants sont les mêmes ; **18 px pour toutes les présentations**, qui ne se lisent plus du fond de la salle.
+
+Décidé au grilling du 22/12/2026, ticket [Densité « lecture » des présentations](https://github.com/KatalyxOrg/katalyx-design/issues/132).

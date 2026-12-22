@@ -5,7 +5,7 @@ statut: Prête
 resume: Des options côte à côte, dont la recommandée se lit en aplat.
 rendus: [écran, A4, diapo, web]
 orange: —
-lies: [Grille, Aplat, Billet]
+lies: [Grille, Aplat, Billet, Schéma]
 ---
 
 # Comparaison
@@ -14,7 +14,8 @@ lies: [Grille, Aplat, Billet]
 
 Montrer deux à quatre options et celle que Katalyx recommande : deux formats de formation, deux architectures, trois scénarios. La recommandation se voit sans lire : l'option est en aplat d'encre.
 
-- Sans option recommandée, prendre la [Grille](grille.md).
+- **Ici, l'aplat dit « recommandé »**, et rien d'autre. Des offres rangées de « vos équipes font » à « nous faisons » prennent l'escalier du [Schéma](schema.md), où l'aplat dit une progression.
+- Sans option recommandée, prendre la [Grille](grille.md), et sa synthèse pour trois offres entre lesquelles le lecteur choisit.
 - Pour comparer des options sur plusieurs critères chiffrés, prendre le [Tableau](tableau.md), et la Comparaison pour la conclusion.
 - Le prix de l'option retenue va dans le [Billet](billet.md), pas dans la Comparaison.
 
@@ -69,7 +70,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `trait`, `texte-secondaire`, `epaisseur-trait`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-ecran` (par `--k-rendu-*`), `espace-2`, `espace-3`, `espace-5`.
+`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `trait`, `texte-secondaire`, `epaisseur-trait`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-*`), `espace-2`, `espace-3`, `espace-5`.
 
 ## Balisage
 

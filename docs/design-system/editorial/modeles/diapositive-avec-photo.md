@@ -1,6 +1,6 @@
 ---
 nom: Diapositive avec photo
-statut: Prête
+statut: Spécifiée
 resume: Une diapositive dont une moitié est une photo réelle de Katalyx à fond perdu, l'autre le titre et le contenu.
 rendus: [diapo]
 orange: —
@@ -13,6 +13,8 @@ orange: —
 Une présentation commerciale montre qui fait le travail et comment : l'équipe, les locaux, une séance réelle. Sans photo, tout est dit, rien n'est montré. Celle-ci pose une photo à fond perdu sur une moitié de la diapositive, à la place de l'aplat de la [Diapositive en aplat](diapositive-en-aplat.md) ; le titre et le contenu prennent l'autre moitié (#95).
 
 Seulement des photos de Katalyx ou de ses clients, prises avec leur accord : jamais une photo de banque d'images, qui laisserait croire à de vraies séances, ni une image générée.
+
+Pour présenter les personnes une à une, par leur portrait, prendre la [Diapositive d'équipe](diapositive-d-equipe.md).
 
 ## Composition
 
@@ -39,7 +41,7 @@ Seulement des photos de Katalyx ou de ses clients, prises avec leur accord : jam
 
 ## Formes qui l'emploient
 
-- Présentation commerciale : `skills/katalyx-doc/formes/presentation-commerciale/exemple.html`, où la page fixe porte `data-k-modele="diapositive-avec-photo"`.
+- Aucun exemple pour l'instant : celui de la présentation commerciale montre l'équipe en photo sur son ouverture et en portraits sur la [Diapositive d'équipe](diapositive-d-equipe.md) ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). Elle y revient avec la photo d'une séance réelle ; la page fixe porte alors `data-k-modele="diapositive-avec-photo"`.
 
 ## À faire / À éviter
 

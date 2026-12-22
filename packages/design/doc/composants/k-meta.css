@@ -27,3 +27,34 @@
 :is(.k-couverture, .k-aplat) .k-meta__entree > dt {
   color: var(--k-sur-aplat-secondaire);
 }
+
+/*
+ * En lignes (#138) : une entrée par ligne, l'intitulé en titre de niveau 3 à gauche, sa valeur en texte
+ * courant à droite. Les valeurs partagent leur colonne, large comme le plus long intitulé.
+ */
+.k-meta--lignes {
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 0 var(--k-espace-6);
+}
+
+.k-meta--lignes > .k-meta__entree {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: var(--k-espace-4) 0;
+}
+
+.k-meta--lignes > .k-meta__entree > dt {
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-grasse);
+  line-height: var(--k-interligne-titre);
+  letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+  color: inherit;
+}
+
+.k-meta--lignes > .k-meta__entree > dd {
+  margin: 0;
+  font-weight: var(--k-graisse-normale);
+}

@@ -41,6 +41,17 @@ describe('editorial.css : les rôles des Composants Éditoriaux', () => {
       roles.forEach((role, i) => {
         expect(css).toContain(`--k-taille-${role}-${rendu}: ${tailles[i]}px;`)
       })
+    // La densité « lecture » d'une présentation (#132) : les titres 1 et 2 gardent la taille diapo.
+    for (const [role, px] of Object.entries({
+      texte: 18,
+      legende: 16,
+      cellule: 16,
+      chapo: 24,
+      'titre-3': 24,
+      affiche: 88,
+    }))
+      expect(css).toContain(`--k-taille-${role}-diapo-lecture: ${px}px;`)
+    expect(css).not.toMatch(/--k-taille-titre-[12]-diapo-lecture/)
     expect(css).toContain('--k-taille-couverture-a4: 56px;')
     expect(css).toContain('--k-taille-couverture-ecran: 44px;')
   })

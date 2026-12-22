@@ -24,6 +24,7 @@ export interface EntreeDeLaPage {
   motsParTitre: number
   /** Les seuils des avertissements d'une présentation (#97, #125), qui ne bloquent pas le rendu. */
   seuils: {
+    /** Selon la densité de la présentation (#132). */
     motsParDiapositive: number
     memeModeleALaSuite: number
     /** Un Tableau au plus pour ce nombre de diapositives à la suite (`tableau-diapo`). */
@@ -551,13 +552,14 @@ export async function verifierLaPage({
       precedente = j
     })
 
-    // Une illustration du paquet au plus par diapositive (#125) : pas de rangée de pictogrammes.
+    // Un dessin du paquet au plus par diapositive, illustration ou Clavier (#125, #134) : pas de rangée
+    // de pictogrammes.
     diapositives.forEach((diapositive, i) => {
-      const illustrations = diapositive.querySelectorAll('[data-k-illustration]').length
-      if (illustrations > 1)
+      const dessins = diapositive.querySelectorAll('[data-k-illustration], [data-k-clavier]').length
+      if (dessins > 1)
         avertissements.push({
           regle: 'rangee-de-pictogrammes',
-          message: `la diapositive n° ${i + 1} porte ${illustrations} illustrations, une au plus : trois idées se disent par une seule illustration et des Étapes numérotées`,
+          message: `la diapositive n° ${i + 1} porte ${dessins} dessins (illustrations et claviers), un au plus : trois idées se disent par une seule illustration et des Étapes numérotées`,
           passage: { chemin: chemin(diapositive) },
         })
     })

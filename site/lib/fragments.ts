@@ -10,7 +10,8 @@
 // deux-points le titre de l'exemple. Le balisage affiché sous l'exemple est exactement celui du
 // fragment, et le cadre Éditorial (`site/cadres/editorial.ts`) le rend avec la feuille de
 // `katalyx-doc`. Un fragment peut restreindre ses rendus entre crochets, quand il ne vaut que pour
-// une partie de ceux de sa Fiche : `<!-- fragment diapo [diapo] : Le pied d'une diapositive -->`.
+// une partie de ceux de sa Fiche : `<!-- fragment diapo [diapo] : Le pied d'une diapositive -->`. Il
+// y dit aussi la densité de sa présentation : `[diapo, densité lecture]` (ADR 0019).
 
 /** Les rendus qu'un exemple Éditorial montre : le web n'a pas de Composants livrés (ADR 0016, 0017). */
 export const RENDUS = ['écran', 'A4', 'diapo'] as const
@@ -31,6 +32,8 @@ export interface FragmentLu {
   titre: string
   /** Les rendus du fragment, s'il restreint ceux de sa Fiche. */
   rendus?: Rendu[]
+  /** Vrai si sa présentation est en densité « lecture ». */
+  lecture?: true
   /** Le balisage, tel qu'écrit dans le fichier, sans sa marge. */
   code: string
 }
@@ -51,6 +54,7 @@ export function lireFragments(source: string): FragmentLu[] {
       nom: m[1] ?? '',
       titre: (m[3] ?? '').replace(/\s+/g, ' '),
       ...(rendus?.length ? { rendus } : {}),
+      ...(/densité lecture/.test(m[2] ?? '') ? { lecture: true as const } : {}),
       code: source.slice(debut, fin).replace(/^\n+|\s+$/g, ''),
     }
   })

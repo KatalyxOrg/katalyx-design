@@ -41,6 +41,7 @@
   --radius-k: var(--k-rayon);
   --color-fond-discret: var(--k-fond-discret);
   --color-sur-aplat-secondaire: var(--k-sur-aplat-secondaire);
+  --color-touche-katalyx: var(--k-touche-katalyx);
   --color-focus: var(--k-focus);
   --text-corps: var(--k-taille-texte-web);
   --text-corps--line-height: var(--k-interligne-corps);

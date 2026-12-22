@@ -46,7 +46,7 @@ Les instances statiques de Bricolage Grotesque sont figées à la chasse 100 et 
 
 ### L'échelle des tailles
 
-Douze crans en px. La colonne « Écartée » garde l'option que l'arbitrage n'a pas retenue.
+Quatorze crans en px, dans l'ordre des tailles. Le cran 14 (18 px), venu après les autres, se range entre les crans 6 et 7 : renuméroter l'échelle aurait changé le sens de chaque cran déjà cité. Les crans 13 et 14 ne servent qu'à la densité lecture d'une présentation. La colonne « Écartée » garde l'option que l'arbitrage n'a pas retenue.
 
 <!-- jetons:debut taille-texte -->
 | Jeton | Valeur | Écartée | Relevés repris (px) | Provenance |
@@ -57,12 +57,14 @@ Douze crans en px. La colonne « Écartée » garde l'option que l'arbitrage n'a
 | `dimension.taille-texte-4` | 13 px | — | PR 13 (tables, boutons, champs) et 13,5 ; ED 10 pt = 13,3 (phrase-clé) | PR:l.80, 119, 125 ; ED:l.88 |
 | `dimension.taille-texte-5` | 15 px | 14 px | PR 14 (`body`), 14,5 et 15 (h3) ; ED 11 pt = 14,7 (chapo, h3) | PR:l.71, 163 ; ED:l.76, 89 |
 | `dimension.taille-texte-6` | 16 px | — | ED 12 pt = 16 (texte et séquence de diapositive, h3 en trois colonnes) ; ED 13 pt = 17,3 (carré de section) | ED:l.92, 106, 135, 143 |
+| `dimension.taille-texte-14` | 18 px | — | aucun : le texte courant en densité lecture | [#132](https://github.com/KatalyxOrg/katalyx-design/issues/132) |
 | `dimension.taille-texte-7` | 20 px | — | ED 15 pt = 20 (intro de diapositive) ; ED 14 pt = 18,7 (h2 de programme) | ED:l.124, 138 |
 | `dimension.taille-texte-8` | 24 px | 22 px | PR 22 (h2 de fiche, chiffre de compteur) ; ED 19 pt = 25,3 (h3 de diapositive) | PR:l.116, 153 ; ED:l.142 |
 | `dimension.taille-texte-9` | 28 px | 26 px | ED 21 pt = 28 (titre de section) ; PR 26 (h1 de page) | ED:l.93 ; PR:l.108 |
 | `dimension.taille-texte-10` | 32 px | — | ED 23 pt = 30,7 (chiffre clé) ; 25 pt = 33,3 (chiffre de programme) | ED:l.84, 117 |
 | `dimension.taille-texte-11` | 44 px | 40 px | ED 32 pt = 42,7 (h1 de programme) | ED:l.110 |
 | `dimension.taille-texte-12` | 56 px | 60 px | ED 42 pt = 56 (titre de diapositive) ; 44 pt = 58,7 (h1 de couverture) | ED:l.75, 136 |
+| `dimension.taille-texte-13` | 88 px | — | aucun : l'affiche en densité lecture | [#132](https://github.com/KatalyxOrg/katalyx-design/issues/132) |
 <!-- jetons:fin -->
 
 ### Les interlignes
@@ -106,18 +108,19 @@ En em, négatif : il resserre les titres.
 
 Chaque Déclinaison donne ces rôles à ses Composants et à ses Formes. Une ligne se lit : cran (taille en px) / interligne, graisse. Les graisses employées sont 400, 600 et 700 dans Produit, 400, 700 et 800 dans chaque rendu d'Éditorial.
 
-| Rôle | Interface dense (Produit) | A4 (Éditorial) | Diapositive (Éditorial) | Écran continu (Éditorial) | Web (Éditorial) |
-|---|---|---|---|---|---|
-| texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 8 (24) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
-| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 7 (20) / corps, normale | 4 (13) / corps, normale | 4 (13) / corps, normale |
-| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 7 (20) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
-| bouton | 4 (13) / corps, demi-grasse | — | — | — | — |
-| chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 9 (28) / titre, normale | 7 (20) / corps, normale | 6 → 7 (16 → 20) / corps, normale |
-| titre de niveau 3 | 5 (15) / sous-titre, demi-grasse | 5 (15) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse | 7 → 8 (20 → 24) / titre, grasse |
-| titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 11 (44) / serre, grasse | 9 (28) / titre, grasse | 9 → 11 (28 → 44) / titre, grasse |
-| titre de niveau 1 | 9 (28) / titre, grasse | 11 (44) / serre, grasse | 12 (56) / serre, grasse | 11 (44) / serre, grasse | 10 → 12 (32 → 56) / serre, grasse |
-| chiffre clé, compteur | 8 (24) / serre, demi-grasse, tabulaire | 10 (32) / serre, extra-grasse | 11 (44) / serre, extra-grasse | 10 (32) / serre, extra-grasse | 10 → 12 (32 → 56) / serre, extra-grasse |
-| titre de couverture | — | 12 (56) / serre, extra-grasse, affiche | — | 11 (44) / serre, extra-grasse, affiche | — |
+| Rôle | Interface dense (Produit) | A4 (Éditorial) | Diapositive (Éditorial) | Diapositive, lecture (Éditorial) | Écran continu (Éditorial) | Web (Éditorial) |
+|---|---|---|---|---|---|---|
+| texte courant | 4 (13) / corps, normale | 4 (13) / corps, normale | 8 (24) / corps, normale | 14 (18) / corps, normale | 6 (16) / corps, normale | 6 (16) / corps, normale |
+| texte secondaire, légende | 3 (12) / corps, normale | 1 (10) / corps, normale | 7 (20) / corps, normale | 6 (16) / corps, normale | 4 (13) / corps, normale | 4 (13) / corps, normale |
+| cellule de table | 4 (13) / corps ; en-tête demi-grasse | 2 (11) / corps ; en-tête grasse | 7 (20) / corps ; en-tête grasse | 6 (16) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse | 5 (15) / corps ; en-tête grasse |
+| bouton | 4 (13) / corps, demi-grasse | — | — | — | — | — |
+| chapo | 5 (15) / corps, normale | 5 (15) / corps, normale | 9 (28) / titre, normale | 8 (24) / titre, normale | 7 (20) / corps, normale | 6 → 7 (16 → 20) / corps, normale |
+| titre de niveau 3 | 5 (15) / sous-titre, demi-grasse | 5 (15) / titre, grasse | 8 (24) / titre, grasse | 8 (24) / titre, grasse | 7 (20) / titre, grasse | 7 → 8 (20 → 24) / titre, grasse |
+| titre de niveau 2 | 8 (24) / titre, grasse | 9 (28) / serre, grasse | 11 (44) / serre, grasse | comme la diapositive | 9 (28) / titre, grasse | 9 → 11 (28 → 44) / titre, grasse |
+| titre de niveau 1 | 9 (28) / titre, grasse | 11 (44) / serre, grasse | 12 (56) / serre, grasse | comme la diapositive | 11 (44) / serre, grasse | 10 → 12 (32 → 56) / serre, grasse |
+| chiffre clé, compteur | 8 (24) / serre, demi-grasse, tabulaire | 10 (32) / serre, extra-grasse | 11 (44) / serre, extra-grasse | 11 (44) / serre, extra-grasse | 10 (32) / serre, extra-grasse | 10 → 12 (32 → 56) / serre, extra-grasse |
+| titre de couverture | — | 12 (56) / serre, extra-grasse, affiche | — | — | 11 (44) / serre, extra-grasse, affiche | — |
+| affiche | — | — | — | 13 (88) / serre, extra-grasse, affiche | — | — |
 
 La colonne « Web » (#109) est **fluide** : « 10 → 12 » se lit « du cran 10 sur l'écran le plus étroit au cran 12 sur le plus large ». La taille suit une droite entre 360 et 1280 px de large et sort en `clamp()` en rem, que la chaîne calcule à partir des deux crans : aucun Support n'écrit de `clamp()`. Le texte courant, la légende et la cellule ne varient pas. Le titre de niveau 1 est celui d'une Ouverture de page d'Éditorial : 56 px au plus, pas 60, écarté en #26. Le web n'a pas de titre de couverture, et le mot-symbole géant du footer de katalyx.fr reste son Temps fort, hors de l'échelle.
 
@@ -126,6 +129,8 @@ La colonne « Écran continu » n'a **aucun relevé** : les prototypes ne montre
 La colonne « Diapositive » a été revue en [#89](https://github.com/KatalyxOrg/katalyx-design/issues/89) : une diapositive est projetée, et 12 px ne se lisent pas au fond d'une salle. Le titre de la diapositive (`h2`) passe au cran 11 (44 px), et rien ne descend sous 16 px, ni la légende, ni les notes des Chiffres clés, ni les cellules de Tableau.
 
 Elle a grandi en [#125](https://github.com/KatalyxOrg/katalyx-design/issues/125) ([ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md)) : à 16 px, le contenu n'occupait qu'un quart de la diapositive. Le texte courant passe au cran 8 (24 px), la légende et la cellule au cran 7 (20 px), le chapo au cran 9 (28 px) ; les titres et le chiffre ne changent pas. Une diapositive qui ne tient plus se coupe en deux, elle ne se réduit pas.
+
+La colonne « Diapositive, lecture » est la **densité lecture** ([#132](https://github.com/KatalyxOrg/katalyx-design/issues/132), ADR 0019 amendé) : une présentation envoyée en PDF et lue seule, déclarée par `data-k-densite="lecture"` sur `<html>`. 16 px y est le plancher. Les titres de niveau 1 et 2 gardent la taille de la projection. L'**affiche** (88 px) porte la valeur des Chiffres clés et les grands numéros ; un Composant la prend par `--k-rendu-affiche`, qui suit le chiffre clé dans les autres rendus.
 
 ### Tranché
 

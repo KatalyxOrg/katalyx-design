@@ -30,9 +30,7 @@ import {
   lireLesComposants,
   lireLesIllustrations,
   lireLesLogos,
-  poserLesIllustrations,
-  poserLesLogos,
-  poserLesMotifs,
+  poserLesMarqueurs,
 } from '../../packages/design/src/doc/composants.ts'
 import { feuille, injecter } from '../../packages/design/src/doc/feuille.ts'
 import { planchesDuDepot } from '../../planches/liste.ts'
@@ -260,9 +258,8 @@ export async function construireLeCadreEditorial(): Promise<void> {
   const logos = lireLesLogos(PAQUET)
   const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
   const illustrations = lireLesIllustrations(PAQUET)
-  /** Les logos, les illustrations et le Motif posés comme `katalyx-doc` le fait. */
-  const poser = (html: string) =>
-    poserLesMotifs(poserLesIllustrations(poserLesLogos(html, logos).html, illustrations).html).html
+  /** Les logos, les illustrations, les personnes, le Motif et le Clavier posés comme `katalyx-doc` le fait. */
+  const poser = (html: string) => poserLesMarqueurs(html, { logos, illustrations }).html
   const supplement = readFileSync(join(SITE, 'cadres/editorial.css'), 'utf8')
 
   // Une feuille par rendu : celle d'un document A4 pour l'écran et l'A4, d'une présentation pour la
@@ -289,7 +286,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
     logLevel: 'error',
   })
 
-  // Chaque fragment dans chaque rendu, ses logos, ses illustrations et son Motif posés comme `katalyx-doc` le fait.
+  // Chaque fragment dans chaque rendu, ses dessins posés comme `katalyx-doc` le fait.
   for (const composant of ids(FRAGMENTS, '.html'))
     for (const fragment of lireFragments(
       readFileSync(join(FRAGMENTS, `${composant}.html`), 'utf8'),
@@ -306,6 +303,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
               'data-scene': fragment.nom,
               'data-rendu': fichier,
               ...(rendu === 'diapo' ? { 'data-k-format': 'presentation' } : {}),
+              ...(rendu === 'diapo' && fragment.lecture ? { 'data-k-densite': 'lecture' } : {}),
             },
             feuille: `${fichier}.css`,
             // Les images d'un fragment sont à la racine du cadre (`images/`).

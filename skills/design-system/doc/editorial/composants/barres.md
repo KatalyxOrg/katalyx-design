@@ -75,7 +75,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `accent`, `fond-discret`, `texte`, `texte-secondaire`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-ecran` (par `--k-rendu-*`), `taille-titre-3-web`, `taille-legende-web`, `duree-lente`, `courbe-entree` (sur le web), `espace-2`, `espace-3`, `espace-4`, `espace-5`.
+`aplat`, `accent`, `fond-discret`, `texte`, `texte-secondaire`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-*`), `taille-titre-3-web`, `taille-legende-web`, `duree-lente`, `courbe-entree` (sur le web), `espace-2`, `espace-3`, `espace-4`, `espace-5`.
 
 ## Balisage
 

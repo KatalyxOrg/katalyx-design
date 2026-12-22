@@ -26,6 +26,7 @@ Pour deux états d'une même chose : avant et après la méthode, la façon d'hi
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes égales, toute la hauteur ; chacune reçoit une marge intérieure de `espace-9` en haut et en bas, de `marge-page` à gauche et de `espace-8` à droite. Cette grille s'écrit dans le document, avec des rôles (`diapo-colonnes`).
 - Le contenu de chaque colonne est **centré en hauteur** : les deux titres se font face, et aucune colonne ne laisse un grand vide en bas.
+- **En densité lecture**, une colonne a la place d'un paragraphe et d'une liste : les deux titres se font face en haut, les listes ([Métadonnées](../composants/metadonnees.md) en lignes, [Étapes](../composants/etapes.md)) descendent en bas, et le contenu remplit la hauteur. L'Aplat peut porter une illustration à côté de ses Étapes, et finir sur une [Phrase-clé](../composants/phrase-cle.md) (`k-phrase--seule`) ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
 - Les deux colonnes ont la même structure, et des Puces de longueur voisine : l'œil compare ligne à ligne.
 
 ## Impression
@@ -42,12 +43,13 @@ Pour deux états d'une même chose : avant et après la méthode, la façon d'hi
 ## Formes qui l'emploient
 
 - Présentation : `skills/katalyx-doc/formes/presentation/exemple.html`, où la page fixe porte `data-k-modele="diapositive-en-deux-colonnes"`.
+- Présentation commerciale : `skills/katalyx-doc/formes/presentation-commerciale/exemple.html`, en densité lecture.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : mettre l'avant sur le fond, à gauche, et l'après sur l'aplat, à droite.
 - **À éviter** · Reflex · katalyx-doc `tableau-diapo` : mettre un avant et un après dans un Tableau.
-- **À faire** · Reflex · relecture : centrer le contenu de chaque colonne en hauteur.
+- **À faire** · Reflex · relecture : centrer le contenu de chaque colonne en hauteur, ou le faire remplir la hauteur en densité lecture.
 - **À éviter** · Reflex · relecture : laisser une colonne pleine et l'autre presque vide.
-- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 50 mots sur les deux colonnes ensemble.
+- **À éviter** · Reflex · katalyx-doc `diapo-dense` : écrire plus de 50 mots sur les deux colonnes ensemble, ou plus de 150 en densité lecture.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : passer la colonne de droite en orange.

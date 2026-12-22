@@ -34,3 +34,43 @@
 :is(.k-couverture, .k-aplat, .k-pied) .k-contact__role {
   color: var(--k-sur-aplat-secondaire);
 }
+
+/*
+ * En bandeau (#138) : le Contact dans un Aplat au bas de la Dernière page d'une présentation, sur deux
+ * colonnes, le Pied de page à sa droite. Les deux se partagent la largeur : un nom long va à la ligne,
+ * il ne passe pas sous le logo.
+ */
+.k-contact--bandeau {
+  grid-template-columns: repeat(2, minmax(0, auto));
+  justify-content: start;
+  gap: var(--k-espace-2) var(--k-espace-7);
+  min-width: 0;
+  margin: 0;
+}
+
+.k-aplat:has(> .k-contact--bandeau) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-espace-7);
+  margin: 0;
+  padding: var(--k-espace-6) var(--k-marge-page);
+}
+
+.k-contact--bandeau ~ .k-pied--diapo {
+  position: static;
+  flex: none;
+}
+
+/* La diapositive que ce bandeau ferme : son titre prend le corps d'un titre de niveau 1 et reste un
+   `h2` sous le `h1` de la présentation, comme à côté d'un Clavier. */
+.k-page:has(> .k-aplat > .k-contact--bandeau) h2 {
+  font-size: var(--k-rendu-titre-1);
+  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+}
+
+@media screen and (max-width: 40rem) {
+  :root:not([data-k-format="presentation"]) .k-contact--bandeau {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

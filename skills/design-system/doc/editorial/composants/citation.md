@@ -5,7 +5,7 @@ statut: Prête
 resume: Les mots d'un autre, rapportés tels quels entre guillemets, en retrait sous un filet, avec leur source.
 rendus: [écran, A4, diapo, web]
 orange: —
-lies: [Phrase-clé, Encadré]
+lies: [Phrase-clé, Encadré, Aplat]
 ---
 
 # Citation
@@ -26,9 +26,12 @@ Rapporter les mots exacts d'un autre, quand leur formulation compte autant que l
 
 ## Variantes
 
-Aucune.
+- `k-citation--affiche` : la phrase au corps du titre de niveau 2 du rendu (44 px en diapositive), en Bricolage Grotesque grasse, sans filet ni retrait, centrée dans la hauteur de son [Aplat](aplat.md) ; la source en bas, en grasse. Pour la [Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md) en deux parties ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). La phrase d'une personne de Katalyx y a sa place : elle est signée, comme celle d'un client.
+- Dans un Aplat, la source passe en `sur-aplat-secondaire`.
 
 <!-- exemple citation:simple -->
+
+<!-- exemple citation:affiche -->
 
 ## Comportement
 
@@ -57,7 +60,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - `<blockquote>` dit au lecteur d'écran qu'il s'agit d'une citation ; la `<figcaption>` est lue après le passage, comme sa source.
 - Un passage dans une autre langue porte `lang` (`lang-manquante`), pour être lu avec la bonne prononciation.
-- `texte-secondaire` tient 4,5:1 sur `fond` (paire déclarée) ; le filet est décoratif.
+- `texte-secondaire` tient 4,5:1 sur `fond`, `sur-aplat` et `sur-aplat-secondaire` sur `aplat` (paires déclarées) ; le filet est décoratif.
 
 ## À faire / À éviter
 
@@ -69,7 +72,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`texte-secondaire`, `trait`, `epaisseur-trait`, `interligne-ample`, `taille-chapo-a4`, `taille-chapo-ecran`, `taille-chapo-diapo`, `taille-legende-a4` (par `--k-rendu-*`), `espace-3`, `espace-5`.
+`texte-secondaire`, `sur-aplat-secondaire`, `trait`, `epaisseur-trait`, `police-titre`, `graisse-grasse`, `crenage-affiche`, `interligne-titre`, `interligne-ample`, `taille-titre-2-a4`, `taille-titre-2-ecran`, `taille-titre-2-diapo` (par `--k-rendu-titre-2`), `taille-chapo-a4`, `taille-chapo-ecran`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture`, `taille-legende-a4` (par `--k-rendu-*`), `espace-3`, `espace-5`.
 
 ## Balisage
 
@@ -82,4 +85,15 @@ Les guillemets sont écrits dans le texte ; la source suit le passage dans le DO
   </blockquote>
   <figcaption class="k-citation__source">Règlement (UE) 2016/679, article 5, paragraphe 1, point c</figcaption>
 </figure>
+```
+
+En affiche, dans un Aplat qui prend toute la hauteur de la diapositive :
+
+```html
+<div class="k-aplat">
+  <figure class="k-citation k-citation--affiche">
+    <blockquote class="k-citation__texte"><p>« Le rôle d'un cabinet, ce n'est pas de rendre votre entreprise plus complexe. C'est de la rendre plus libre. »</p></blockquote>
+    <figcaption class="k-citation__source">Enguerrand Boulnois, fondateur</figcaption>
+  </figure>
+</div>
 ```

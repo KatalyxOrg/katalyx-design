@@ -15,12 +15,13 @@ const FEUILLE_DU_DOCUMENT = 'packages/design/doc/document.css'
 /** Les classes `k-` qui ne sont pas des Composants : la page fixe, posée par `katalyx-doc`. */
 const HORS_COMPOSANTS = ['k-page']
 /**
- * Les Composants que `katalyx-doc` injecte depuis un marqueur (#126, #127) : un document ne les
+ * Les Composants que `katalyx-doc` injecte depuis un marqueur (#126, #127, #134) : un document ne les
  * écrit pas par leur classe, mais par leur attribut, que l'exemple d'une Forme montre.
  */
 const INJECTES: Record<string, string> = {
   'k-illustration': 'data-k-illustration',
   'k-motif': 'data-k-motif',
+  'k-clavier': 'data-k-clavier',
 }
 
 const bloc = (classe: string) => classe.replace(/(__|--).*$/, '')

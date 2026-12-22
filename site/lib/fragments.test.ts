@@ -29,6 +29,13 @@ describe('les fragments Éditoriaux', () => {
     ])
   })
 
+  it('lit la densité de la présentation d’un fragment', () => {
+    const [f] = lireFragments(
+      '<!-- fragment affiche [diapo, densité lecture] : En affiche -->\n<p></p>',
+    )
+    expect(f).toMatchObject({ nom: 'affiche', rendus: ['diapo'], lecture: true })
+  })
+
   it('montre les rendus de la Fiche, hors web, ou ceux que le fragment restreint', () => {
     expect(rendusDe(['écran', 'A4', 'diapo', 'web'])).toEqual(['écran', 'A4', 'diapo'])
     expect(rendusDe(['A4', 'diapo'], ['diapo'])).toEqual(['diapo'])
