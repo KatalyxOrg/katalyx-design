@@ -14,6 +14,8 @@ Une présentation commerciale montre qui fait le travail et comment : l'équipe,
 
 Seulement des photos de Katalyx ou de ses clients, prises avec leur accord : jamais une photo de banque d'images, qui laisserait croire à de vraies séances, ni une image générée.
 
+Pour présenter les personnes une à une, par leur portrait, prendre la [Diapositive d'équipe](diapositive-d-equipe.md).
+
 ## Composition
 
 - Une [Figure](../composants/figure.md) à fond perdu (`k-figure--fond-perdu`), son `alt` et son point focal (`--k-point-focal`).

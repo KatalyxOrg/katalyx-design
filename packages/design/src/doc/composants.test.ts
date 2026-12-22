@@ -554,6 +554,149 @@ describe('katalyx-doc : la Diapositive d’ouverture et la photo à fond perdu (
   )
 })
 
+describe('katalyx-doc : l’Équipe et sa diapositive (#137)', () => {
+  const PORTRAIT = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="700" height="819"><rect width="700" height="819" fill="#777"/></svg>').toString('base64')}`
+  // Quatre personnes d'essai, aux noms longs : aucune n'existe.
+  const PERSONNES = [
+    ['Fondatrice', 'Marie-Christine Vandenbroucke', 'Ingénieure, dix ans en aéronautique.'],
+    ['Associé', 'Maximilien Montgolfier', 'Développeur, architecte de nos agents IA.'],
+    ['Responsable formation', 'Anne-Sophie Castelnaudary', 'Informatique et finance.'],
+    ['Associé', 'Paul Roy', 'Garant des délais.'],
+  ]
+  const equipe = (nombre: number, pied = '') =>
+    `<div class="k-equipe">${PERSONNES.slice(0, nombre)
+      .map(
+        ([role, nom, phrase], i) =>
+          `<div class="k-equipe__personne"><img class="k-equipe__portrait" style="--k-point-focal: 50% ${20 + i}%" src="${PORTRAIT}" alt="Portrait de ${nom}"><p class="k-surtitre">${role}</p><h3 class="k-equipe__nom">${nom}</h3><p class="k-equipe__phrase">${phrase}</p></div>`,
+      )
+      .join('')}${pied}</div>`
+  const diapo = (nombre: number) =>
+    `<section class="k-page diapo-equipe"><div><h2>Notre histoire</h2><p>Un récit court.</p></div>${equipe(nombre, '<footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>')}</section>`
+  const DISPOSITION =
+    '<style>.diapo-equipe { display: grid; grid-template-columns: 1fr 1fr; } .diapo-equipe > .k-equipe { margin: 0; }</style>'
+
+  /** La boîte de l'Équipe, et pour chaque personne : sa colonne, son portrait, les lignes de son texte. */
+  const mesurer = (page: Page) =>
+    page.$eval('.k-equipe', (e) => {
+      const boite = (r: DOMRect) => ({ x: r.left, y: r.top, droite: r.right, bas: r.bottom })
+      return {
+        equipe: boite(e.getBoundingClientRect()),
+        personnes: [...e.querySelectorAll('.k-equipe__personne')].map((p) => {
+          const portrait = p.querySelector('.k-equipe__portrait') as HTMLElement
+          const style = getComputedStyle(portrait)
+          return {
+            colonne: boite(p.getBoundingClientRect()),
+            portrait: boite(portrait.getBoundingClientRect()),
+            nom: (p.querySelector('.k-equipe__nom') as HTMLElement).getBoundingClientRect().top,
+            lignes: [...p.querySelectorAll('p, h3')].flatMap((t) => {
+              const texte = document.createRange()
+              texte.selectNodeContents(t)
+              return [...texte.getClientRects()].map(boite)
+            }),
+            motsCoupes: (() => {
+              const nom = p.querySelector('.k-equipe__nom')?.firstChild as Text
+              return [...nom.data.matchAll(/[^\s-]+/g)]
+                .filter((m) => {
+                  const mot = document.createRange()
+                  mot.setStart(nom, m.index)
+                  mot.setEnd(nom, m.index + m[0].length)
+                  return mot.getClientRects().length > 1
+                })
+                .map((m) => m[0])
+            })(),
+            focal: style.objectPosition,
+            forme: [style.objectFit, style.borderRadius, style.boxShadow],
+          }
+        }),
+      }
+    })
+  type Mesures = Awaited<ReturnType<typeof mesurer>>
+
+  /** Côte à côte et à fond perdu, de même hauteur, chaque texte dans sa colonne et dans l'Équipe. */
+  const verifierLaRangee = ({ equipe, personnes }: Mesures) => {
+    expect(personnes[0]?.colonne.x).toBeCloseTo(equipe.x, 0)
+    expect(personnes.at(-1)?.colonne.droite).toBeCloseTo(equipe.droite, 0)
+    for (const [i, p] of personnes.entries()) {
+      if (i > 0) expect(p.colonne.x).toBeCloseTo(personnes[i - 1]?.colonne.droite ?? 0, 0)
+      expect(p.portrait.x).toBeCloseTo(p.colonne.x, 0)
+      expect(p.portrait.droite).toBeCloseTo(p.colonne.droite, 0)
+      expect(p.portrait.y).toBeCloseTo(equipe.y, 0)
+      expect(p.portrait.bas).toBeCloseTo(personnes[0]?.portrait.bas ?? 0, 0)
+      expect(p.nom).toBeCloseTo(personnes[0]?.nom ?? 0, 0)
+      expect(p.motsCoupes).toEqual([])
+      expect(p.focal).toBe(`50% ${20 + i}%`)
+      expect(p.forme).toEqual(['cover', '0px', 'none'])
+      for (const l of p.lignes) {
+        expect(l.x).toBeGreaterThanOrEqual(p.colonne.x + 4)
+        expect(l.droite).toBeLessThanOrEqual(p.colonne.droite)
+        expect(l.y).toBeGreaterThanOrEqual(p.portrait.bas)
+        expect(l.bas).toBeLessThanOrEqual(equipe.bas)
+      }
+    }
+  }
+
+  for (const densite of ['', 'lecture'])
+    for (const nombre of [2, 3, 4])
+      it(
+        `${nombre} personnes en demi-diapositive, ${densite || 'projection'} : le texte tient dans sa colonne, au-dessus du pied`,
+        async () => {
+          const page = await ouvrir(diapo(nombre), 'print', {
+            format: 'presentation',
+            densite,
+            tete: DISPOSITION,
+          })
+          const mesures = await mesurer(page)
+          verifierLaRangee(mesures)
+          expect(mesures.equipe.bas - mesures.equipe.y).toBeCloseTo(720, 0)
+          const pied = await page.locator('.k-pied').boundingBox()
+          for (const p of mesures.personnes) {
+            expect(p.portrait.bas - p.portrait.y).toBeGreaterThanOrEqual(240)
+            for (const l of p.lignes) expect(l.bas).toBeLessThanOrEqual(pied?.y ?? 0)
+          }
+          // Le pied tombe sur l'encre : le numéro prend la couleur claire de l'aplat.
+          expect(pied?.x).toBeGreaterThan(mesures.equipe.x)
+          expect(await style(page, '.k-equipe', 'background-color')).toBe('rgb(22, 17, 16)')
+          expect(await style(page, '.k-pied', 'color')).toBe(
+            await style(page, '.k-equipe .k-surtitre', 'color'),
+          )
+          expect(await style(page, '.k-equipe__nom', 'color')).toBe('rgb(253, 252, 252)')
+          await page.close()
+        },
+        DELAI,
+      )
+
+  for (const nombre of [2, 3, 4])
+    it(
+      `${nombre} personnes en A4 : la rangée tient dans la colonne`,
+      async () => {
+        const page = await ouvrir(equipe(nombre), 'print')
+        // La largeur utile d'une page A4, aux marges de la feuille.
+        await page.setViewportSize({ width: 658, height: 1000 })
+        verifierLaRangee(await mesurer(page))
+        await page.close()
+      },
+      DELAI,
+    )
+
+  it(
+    'à l’écran étroit, les personnes s’empilent, chacune sous son portrait',
+    async () => {
+      const page = await ouvrir(equipe(3), 'screen')
+      await page.setViewportSize({ width: 375, height: 800 })
+      const { equipe: cadre, personnes } = await mesurer(page)
+      for (const [i, p] of personnes.entries()) {
+        expect(p.colonne.x).toBeCloseTo(cadre.x, 0)
+        expect(p.colonne.droite).toBeCloseTo(cadre.droite, 0)
+        if (i > 0) expect(p.portrait.y).toBeGreaterThanOrEqual(personnes[i - 1]?.colonne.bas ?? 0)
+        expect(p.portrait.bas - p.portrait.y).toBeCloseTo(320, 0)
+        for (const l of p.lignes) expect(l.y).toBeGreaterThanOrEqual(p.portrait.bas)
+      }
+      await page.close()
+    },
+    DELAI,
+  )
+})
+
 describe('katalyx-doc : le Surtitre balisé (#86)', () => {
   it(
     'un passage balisé (lang, strong, lien) garde l’espace normale, et le carré reste sur la première ligne',
