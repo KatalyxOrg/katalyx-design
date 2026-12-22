@@ -72,11 +72,23 @@ function grisAuBordDroit(pdf: string): number {
   return pgm[entete + Math.floor(Number(h) / 2) * largeur + largeur - 2] ?? 255
 }
 
-/** Les chiffres seuls en tête de ligne dans le PDF, triés : les numéros écrits par la feuille. */
-const nombresDuPdf = (pdf: string) =>
+/**
+ * Les chiffres seuls en tête de ligne dans le PDF, triés : les numéros que la feuille écrit. Il
+ * prouve leur présence, pas leur ordre : voir `texteLuDansLePdf`.
+ */
+const numerosPresentsDansLePdf = (pdf: string) =>
   [...execFileSync('pdftotext', [pdf, '-'], { encoding: 'utf8' }).matchAll(/^\d(?=\s|$)/gm)]
     .map((m) => Number(m[0]))
     .sort()
+
+/** Le texte du PDF dans l'ordre de ses balises : celui dans lequel un lecteur d'écran le lit. */
+const texteLuDansLePdf = (pdf: string) =>
+  [
+    ...execFileSync('pdfinfo', ['-struct-text', pdf], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).matchAll(/^\s*"(.*)"$/gm),
+  ].map((m) => (m[1] ?? '').trim())
 
 describe('katalyx-doc : la feuille et le JavaScript des Composants', () => {
   it(
@@ -645,8 +657,25 @@ describe('katalyx-doc : la pyramide du Schéma en deux flux (#136)', () => {
       const rendu = await rendre(chemin, { sortie })
       expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
       expect(rendu.pages).toBe(1)
-      expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3, 4, 5, 6])
+      expect(numerosPresentsDansLePdf(rendu.pdf ?? '')).toEqual([1, 2, 3, 4, 5, 6])
       expect(grisAuBordDroit(rendu.pdf ?? '')).toBeLessThan(80)
+    },
+    DELAI,
+  )
+
+  it(
+    'le PDF se lit dans l’ordre des étapes, alors que la colonne qui remonte s’affiche de bas en haut',
+    async () => {
+      let n = 0
+      const { chemin, sortie } = documentDEssai(
+        flux(NUS).replace(/Ce que chacun y fait\./g, () => `Détail ${++n}`),
+      )
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.erreur).toBeUndefined()
+      const lu = texteLuDansLePdf(rendu.pdf ?? '')
+      const suite = ['Détail 1', 'Détail 2', 'Détail 3', 'Direction', 'Managers', 'Terrain']
+      suite.push('Détail 4', 'Détail 5', 'Détail 6')
+      expect(lu.filter((t) => suite.includes(t))).toEqual(suite)
     },
     DELAI,
   )
@@ -730,7 +759,7 @@ describe('katalyx-doc : l’escalier des offres (#135)', () => {
         const rendu = await rendre(chemin, { sortie })
         expect(rendu.verifications.flatMap((v) => v.fautes)).toEqual([])
         expect(rendu.pages).toBe(1)
-        expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+        expect(numerosPresentsDansLePdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
         const page = await navigateur.newPage()
         await page.goto(pathToFileURL(rendu.html ?? '').href)
         const [une, deux, trois] = await boites(page, '.k-schema__marche')
@@ -818,7 +847,7 @@ describe('katalyx-doc : la synthèse en Grille (#135)', () => {
     async () => {
       const { chemin, sortie } = documentDEssai(synthese)
       const rendu = await rendre(chemin, { sortie })
-      expect(nombresDuPdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
+      expect(numerosPresentsDansLePdf(rendu.pdf ?? '')).toEqual([1, 2, 3])
     },
     DELAI,
   )
