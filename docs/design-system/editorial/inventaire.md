@@ -36,6 +36,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | — | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat |
 | Composant | Billet | `k-billet` | écran, A4, web | P1 | chiffre | `OfferTicket`, `.prices`, `.scen .price` ; uniquement pour un prix |
 | Composant | Figure | `k-figure` | écran, A4, diapo, web | P1 | — | `figure.figure`, `.capture`, `.b-photo`, `Photo` et `Caption` de katalyx.fr (photo de reportage, #109) ; légende, `alt` exigé, emplacement visible si l'image manque |
+| Composant | Équipe | `k-equipe` | écran, A4, diapo | P1 | repère | `.histoire__equipe` du deck commercial, la photo de groupe et ses Puces ; deux à quatre portraits à fond perdu, le rôle, le nom et une phrase sur l'aplat (#137) |
 | Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
 | Composant | Contact | `k-contact` | écran, A4, diapo, web | P1 | — | `.contact` |
 | Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) |
@@ -52,6 +53,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Modèle | Diapositive pleine largeur | — | diapo | P1 | — | le titre en haut sur le fond, le contenu sur toute la largeur (#91) |
 | Modèle | Diapositive d'ouverture | — | diapo | P1 | — | la Couverture en diapo, Temps fort d'une présentation, photo réelle (#92) |
 | Modèle | Diapositive avec photo | — | diapo | P1 | — | une photo de Katalyx à fond perdu sur une moitié (#95) |
+| Modèle | Diapositive d'équipe | — | diapo | P1 | — | la photo de groupe et ses Puces ; le récit sur le fond, une Équipe en portraits à droite (#137) |
 | Modèle | Diapositive intercalaire | — | diapo | P1 | repère | rien : les parties d'une séance s'enchaînaient sans marque ; le numéro en très grand, un carré orange, le Motif (#127, ADR 0019) |
 | Modèle | Diapositive en deux colonnes | — | diapo | P1 | — | le Tableau avant / après ; le fond contre l'aplat, contenus centrés (#127, ADR 0019) |
 | Modèle | Diapositive illustrée | — | diapo | P1 | — | rien : l'aplat noir et vide sous un titre ; une illustration du paquet en demi-cadre, comme la photo commerciale (#127, ADR 0019) |

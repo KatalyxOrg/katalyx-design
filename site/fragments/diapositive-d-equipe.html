@@ -1,0 +1,42 @@
+<!-- fragment simple [diapo, densité lecture] : La Diapositive d'équipe, le récit à gauche, les associés à droite -->
+<style>
+.diapo-equipe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diapo-equipe__recit {
+  padding: var(--k-espace-9) var(--k-espace-8) var(--k-espace-9) var(--k-marge-page);
+}
+.diapo-equipe > .k-equipe {
+  margin: 0;
+}
+</style>
+<section class="k-page diapo-equipe" data-k-modele="diapositive-d-equipe">
+  <div class="diapo-equipe__recit">
+    <p class="k-surtitre">Notre histoire</p>
+    <h2>Des industriels et des développeurs</h2>
+    <p>Nous avons d'abord été une agence de développement : logiciels métier, applications, SaaS livrés en production. L'IA est entrée dans notre façon de coder, puis dans nos propres logiciels, que nous éditons et utilisons chaque jour.</p>
+    <p>Aujourd'hui, <strong>nous transmettons à vos équipes ce que nous pratiquons nous-mêmes</strong>, et nous construisons les outils qui vont avec.</p>
+  </div>
+  <div class="k-equipe">
+    <div class="k-equipe__personne">
+      <img class="k-equipe__portrait" style="--k-point-focal: 42% 25%" src="images/portrait-enguerrand-boulnois.jpg" alt="Portrait d'Enguerrand Boulnois">
+      <p class="k-surtitre">Fondateur</p>
+      <h3 class="k-equipe__nom">Enguerrand Boulnois</h3>
+      <p class="k-equipe__phrase">Ingénieur, dix ans dans l'aéronautique et l'industrie.</p>
+    </div>
+    <div class="k-equipe__personne">
+      <img class="k-equipe__portrait" style="--k-point-focal: 50% 25%" src="images/portrait-victor-denis.jpg" alt="Portrait de Victor Denis">
+      <p class="k-surtitre">Associé</p>
+      <h3 class="k-equipe__nom">Victor Denis</h3>
+      <p class="k-equipe__phrase">Développeur, architecte de nos agents IA.</p>
+    </div>
+    <div class="k-equipe__personne">
+      <img class="k-equipe__portrait" style="--k-point-focal: 50% 25%" src="images/portrait-sebastien-rousseau.jpg" alt="Portrait de Sébastien Rousseau">
+      <p class="k-surtitre">Associé</p>
+      <h3 class="k-equipe__nom">Sébastien Rousseau</h3>
+      <p class="k-equipe__phrase">Informatique et finance, garant des délais.</p>
+    </div>
+    <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
+  </div>
+</section>

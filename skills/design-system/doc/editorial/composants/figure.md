@@ -17,6 +17,7 @@ Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une captur
 - Un schéma s'écrit en SVG dans le document, avec les rôles d'Éditorial pour couleurs : il reste net à l'impression et ne fait aucune requête.
 - Une image (capture, photo) s'embarque en data URI : le document reste autonome (`document-non-autonome`).
 - Une image qui manque encore se pose comme un emplacement visible : le rendu refuse alors le document tant qu'il reste (`a-completer-restant`). Rien n'est remplacé par une image d'illustration.
+- Présenter des personnes une à une, chacune avec son nom et son rôle, est le travail de l'[Équipe](equipe.md), pas de plusieurs Figures côte à côte.
 
 ## Anatomie
 
