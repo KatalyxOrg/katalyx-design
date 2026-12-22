@@ -31,7 +31,7 @@ interface Commun {
   corrections?: number
   /**
    * Les avertissements Reflex d’une présentation (une diapositive trop dense, trop de diapositives
-   * du même Modèle à la suite, #97 ; trop de Tableaux ou d'illustrations, #125) : ils ne bloquent
+   * du même Modèle à la suite, #97 ; trop de Tableaux ou de dessins, #125) : ils ne bloquent
    * jamais le rendu.
    */
   avertissements: Faute[]
@@ -49,7 +49,8 @@ export type DocumentRendu =
   | (Commun & {
       ok: false
       /**
-       * Une entrée hors contrat (sans `<head>`, sans `<title>`, format, logo ou illustration inconnus) ou un outil
+       * Une entrée hors contrat (sans `<head>`, sans `<title>`, format, logo, illustration ou état du Clavier
+       * inconnus) ou un outil
        * manquant (Chromium, poppler) : aucune vérification n'a pu se faire.
        */
       erreur?: string

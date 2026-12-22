@@ -53,4 +53,4 @@ Pour l'idée qui porte une partie : les usages que l'on apprend, ce qu'il faut v
 - **À faire** · Reflex · relecture : donner à l'illustration au moins 60 % de la hauteur du cadre.
 - **À éviter** · Reflex · relecture : laisser un dessin petit au milieu d'un grand cadre coloré.
 - **À éviter** · Reflex · katalyx-doc `rangee-de-pictogrammes` : poser plus d'une illustration sur la diapositive.
-- **À éviter** · Floor · relecture : dessiner un SVG dans le document plutôt que prendre une illustration du paquet.
+- **À éviter** · Reflex · relecture `composant-hors-paquet` : dessiner un SVG dans le document plutôt que prendre une illustration du paquet.

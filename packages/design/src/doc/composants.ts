@@ -3,6 +3,7 @@
 // d'interactivité (`doc/interactivite.js`) et les logos qu'un document pose par un marqueur.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { dessinerLeClavier, type Touche } from './clavier.ts'
 
 export interface Composants {
   css: string
@@ -94,14 +95,16 @@ const classesAvec = (propres: string[], attributs: string) =>
 
 /**
  * Remplace chaque élément qui porte l'attribut `marqueur` par ce que `fabriquer` donne de sa valeur
- * et de ses attributs. Seul un élément vide se remplace, ou le `<svg>` d'un rendu précédent : rendre
- * deux fois donne le même HTML. Une valeur dont `fabriquer` ne fait rien est rendue telle quelle et
- * renvoyée dans `inconnus`.
+ * et de ses attributs. Seul un élément vide se remplace, ou ce qu'un rendu précédent a posé : le
+ * `<svg>` lui-même, ou ce que `dejaPose` reconnaît juste après la balise ouvrante, passé à
+ * `fabriquer`. Rendre deux fois donne le même HTML. Une valeur dont `fabriquer` ne fait rien est
+ * rendue telle quelle et renvoyée dans `inconnus`.
  */
 function remplacerLesMarqueurs(
   html: string,
   marqueur: string,
-  fabriquer: (valeur: string, attributs: string) => string | undefined,
+  fabriquer: (valeur: string, attributs: string, precedent: string) => string | undefined,
+  dejaPose?: RegExp,
 ): { html: string; inconnus: string[] } {
   const balises = new RegExp(
     `<([a-zA-Z][\\w-]*)\\b([^>]*?\\s${marqueur}(?:\\s*=\\s*["']?([^"'\\s>]*)["']?)?(?=[\\s/>])[^>]*?)\\/?>`,
@@ -117,13 +120,15 @@ function remplacerLesMarqueurs(
     // La fin de l'élément remplacé : sa balise fermante, juste après, ou celle du SVG déjà posé.
     const svg = element.toLowerCase() === 'svg'
     let fin = debut + balise.length
-    const fermeture = (
-      svg ? /^[\s\S]*?<\/svg\s*>/i : new RegExp(`^\\s*</${element}\\s*>`, 'i')
-    ).exec(html.slice(fin))
+    const suite = html.slice(fin)
+    const precedent = dejaPose?.exec(suite)
+    const fermeture =
+      precedent ??
+      (svg ? /^[\s\S]*?<\/svg\s*>/i : new RegExp(`^\\s*</${element}\\s*>`, 'i')).exec(suite)
     if (fermeture) fin += fermeture[0].length
     // Un élément qui a un contenu n'est pas un emplacement : il reste tel quel.
     else if (!balise.endsWith('/>') && !svg) continue
-    const remplacant = fabriquer(valeur, attributs)
+    const remplacant = fabriquer(valeur, attributs, precedent?.[0] ?? '')
     if (remplacant === undefined) {
       inconnus.push(valeur)
       continue
@@ -195,4 +200,70 @@ export function poserLesMotifs(html: string): { html: string; inconnus: string[]
     )
     return `<svg class="${guillemets(classes)}" data-k-motif="${variante}" data-k-fond-perdu aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" preserveAspectRatio="${ancrage}">${DESSIN_DU_MOTIF}</svg>`
   })
+}
+
+/**
+ * Les états du Clavier (#134, ADR 0020) : la part de la largeur que tiennent les équipes du client,
+ * et le nom accessible du dessin, que l'auteur peut remplacer par un `aria-label`.
+ */
+const ETATS_DU_CLAVIER: Record<string, { part: number; nom: string }> = {
+  'vos-equipes': {
+    part: 1,
+    nom: 'Vos équipes tiennent tout le clavier, et la touche Entrée est votre validation',
+  },
+  partage: {
+    part: 0.6,
+    nom: 'Vos équipes et Katalyx se partagent le clavier, et la touche Entrée est votre validation',
+  },
+  katalyx: {
+    part: 0,
+    nom: 'Katalyx tient tout le clavier, sauf la touche Entrée, qui est votre validation',
+  },
+}
+export const ETATS = Object.keys(ETATS_DU_CLAVIER)
+
+const LIBELLES_DES_TOUCHES: Record<Touche, string> = {
+  equipes: 'Vos équipes',
+  katalyx: 'Katalyx',
+  validation: 'Votre validation',
+}
+
+/** Le contenu d'un Clavier déjà posé, jusqu'à la fin de sa figure. */
+const CLAVIER_POSE = /^\s*<svg class="k-clavier__dessin"[^>]*>[\s\S]*?<\/figure\s*>/i
+
+/**
+ * Le document dont chaque élément `data-k-clavier="<état>"` est remplacé par le Clavier : une figure
+ * qui porte le dessin en ligne, une image nommée, et sa légende, qui ne liste que les touches
+ * présentes. La figure garde le marqueur, les classes et l'`id` de l'élément source ; son
+ * `aria-label` passe au dessin. Un état inconnu, ou absent, est renvoyé dans `inconnus`.
+ */
+export function poserLesClaviers(html: string): { html: string; inconnus: string[] } {
+  const nomsParDefaut = Object.values(ETATS_DU_CLAVIER).map((e) => e.nom)
+  return remplacerLesMarqueurs(
+    html,
+    'data-k-clavier',
+    (etat, attributs, precedent) => {
+      if (!Object.hasOwn(ETATS_DU_CLAVIER, etat)) return undefined
+      const { part, nom } = ETATS_DU_CLAVIER[etat] as { part: number; nom: string }
+      // Le nom que l'auteur a donné : sur l'élément source, ou sur le dessin d'un rendu précédent.
+      const donne = [
+        attribut(attributs, 'aria-label'),
+        attribut(/^\s*<svg([^>]*)>/i.exec(precedent)?.[1] ?? '', 'aria-label'),
+      ].find((n) => n !== undefined && n.trim() !== '' && !nomsParDefaut.includes(n))
+      const id = attribut(attributs, 'id')
+      const { viewBox, formes, touches } = dessinerLeClavier(part)
+      const enTete = [
+        `class="${guillemets(classesAvec(['k-clavier'], attributs))}"`,
+        ...(id ? [`id="${guillemets(id)}"`] : []),
+        `data-k-clavier="${etat}"`,
+      ].join(' ')
+      const legende = touches
+        .map(
+          (t) => `<li class="k-clavier__cle k-clavier__cle--${t}">${LIBELLES_DES_TOUCHES[t]}</li>`,
+        )
+        .join('')
+      return `<figure ${enTete}><svg class="k-clavier__dessin" role="img" aria-label="${guillemets(donne?.trim() ?? nom)}" xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${formes}</svg><figcaption><ul class="k-clavier__legende">${legende}</ul></figcaption></figure>`
+    },
+    CLAVIER_POSE,
+  )
 }

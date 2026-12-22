@@ -1,6 +1,6 @@
 # Inventaire d'Éditorial
 
-La liste des Composants, des Modèles et des Formes de la Déclinaison Éditorial, et leur priorité. Elle a la forme de l'inventaire de Produit, avec deux colonnes propres à Éditorial : **Rendus** (`écran`, `A4`, `diapo`, `web`) et **Orange** (`chiffre` : le chiffre décisif, le Billet et la barre décisive des Barres ; `repère` : le carré orange des Puces et du Surtitre ; `—`). Décidé au ticket [Inventaire des Composants et Modèles Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/17), consigné dans l'[ADR 0016](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0016-inventaire-editorial.md).
+La liste des Composants, des Modèles et des Formes de la Déclinaison Éditorial, et leur priorité. Elle a la forme de l'inventaire de Produit, avec deux colonnes propres à Éditorial : **Rendus** (`écran`, `A4`, `diapo`, `web`) et **Orange** (`chiffre` : le chiffre décisif, le Billet et la barre décisive des Barres ; `repère` : le carré orange des Puces et du Surtitre, la touche Entrée du Clavier ; `—`). Décidé au ticket [Inventaire des Composants et Modèles Éditorial](https://github.com/KatalyxOrg/katalyx-design/issues/17), consigné dans l'[ADR 0016](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0016-inventaire-editorial.md).
 
 - **Chaque Forme est un Support Éditorial** : un élément présent dans deux Formes remplit la règle du deuxième Support. katalyx.fr en est un de plus ; ce qui n'appartient qu'à lui reste dans son dépôt.
 - **P1** : présente dans deux Supports, ou nécessaire à la preuve du Pilote `katalyx-doc` (un mémo réel reproduit en « Aplats »). L'ordre des P1 est celui de la migration des Formes du Pilote : le mémo d'abord, puis la proposition.
@@ -45,6 +45,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo, web | P1 | — | `.tag` neutre, `ExampleTag` de katalyx.fr ; promue au deuxième Support (#109) |
 | Composant | Motif | `k-motif` | diapo | P1 | repère | le motif de la page 2 de la charte, jamais repris ; les diagonales du X et un disque orange, sixième Signature du Socle (#127, ADR 0001 amendé) |
 | Composant | Illustration | `k-illustration` | diapo | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, présentations seulement (#126, ADR 0019) |
+| Composant | Clavier | `k-clavier` | diapo | P1 | repère | les photos d'ambiance de l'ancien deck commercial ; qui fait le travail, en trois états, présentations commerciales seulement (#134, ADR 0020) |
 | Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
 | Modèle | Diapositive en aplat | — | diapo | P1 | — | `.slide.title`, `.a-slide` ; une illustration facultative en bas de l'aplat (#127) |
 | Modèle | Diapositive en une phrase | — | diapo | P1 | — | `.slide.key` ; sur le fond, ou sur un aplat d'encre plein cadre (#96) |
@@ -55,6 +56,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Modèle | Diapositive en deux colonnes | — | diapo | P1 | — | le Tableau avant / après ; le fond contre l'aplat, contenus centrés (#127, ADR 0019) |
 | Modèle | Diapositive illustrée | — | diapo | P1 | — | rien : l'aplat noir et vide sous un titre ; une illustration du paquet en demi-cadre, comme la photo commerciale (#127, ADR 0019) |
 | Modèle | Diapositive de capture | — | diapo | P1 | — | l'outil décrit au lieu d'être montré ; la capture sur 60 % de la largeur, ses repères à côté (#127, ADR 0019) |
+| Modèle | Diapositive de format | — | diapo | P1 | repère | la Diapositive en aplat pour chaque offre ; le Clavier dans un aplat en haut, le détail en trois colonnes dessous (#134, ADR 0020) |
 | Modèle | Dernière page | — | A4, diapo | P1 | — | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93) |
 | Modèle | Ouverture de page | — | web | P1 | — | les heros de katalyx.fr (`OfferPageHero`, `*-hero-section`) ; sur le fond, sans Temps fort, photo ou Billet d'offre à droite (#109) |
 | Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |
