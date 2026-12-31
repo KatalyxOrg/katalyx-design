@@ -334,6 +334,19 @@ describe('pnpm design:tokens : les sorties', () => {
   })
 })
 
+describe('le gris Pierre : les rôles des documents (#141, ADR 0021)', () => {
+  it('sort dans la feuille des documents, jamais dans une feuille du web ni de Produit', async () => {
+    const racine = essai()
+    expect((await designTokens(racine)).fautes).toEqual([])
+    const documents = lire(racine, 'packages/design/editorial.css')
+    expect(documents).toContain('--k-fond-pierre: #d3cec7;')
+    expect(documents).toContain('--k-fond-pierre-clair: #ece9e5;')
+    expect(documents).toContain('--k-sur-pierre-secondaire: #524b49;')
+    for (const feuille of SORTIES.filter((f) => !f.endsWith('/editorial.css')))
+      expect(lire(racine, feuille), feuille).not.toMatch(/pierre|#d3cec7|#ece9e5/)
+  })
+})
+
 describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)', () => {
   /**
    * Les rôles d'Éditorial qu'aucun utilitaire ne porte : ceux de l'impression et de la diapositive,
@@ -482,6 +495,22 @@ describe('pnpm design:tokens : les contrôles refusent d’écrire', () => {
       j['texte-secondaire'].$value = '{couleur.neutre.600}'
     })
     await refuse(racine, /texte-secondaire sur surface \(sombre, produit\) : [\d.]+:1 sous 4\.5:1/)
+  })
+
+  it('une paire interdite sur Pierre, dès qu’un rôle la déclare (#141)', async () => {
+    for (const [role, min, ratio] of [
+      ['texte-secondaire', 4.5, '3.70'],
+      ['accent', 3, '2.34'],
+    ] as const) {
+      const racine = essai()
+      fausser(racine, 'editorial.tokens.json', (j) => {
+        j[role].$extensions['fr.katalyx.design'].contraste.push({ sur: 'fond-pierre', min })
+      })
+      await refuse(
+        racine,
+        new RegExp(`${role} sur fond-pierre \\(clair, editorial\\) : ${ratio}:1 sous ${min}:1`),
+      )
+    }
   })
 
   it('un rôle de couleur sans paires de contraste déclarées', async () => {
@@ -660,6 +689,13 @@ describe('pnpm design:tokens : les logos déclinés', () => {
     expect(ids(noir)).not.toEqual([])
     expect(ids(noir).filter((id) => ids(blanc).includes(id))).toEqual([])
     for (const id of ids(noir)) expect(noir).toContain(`url(#${id})`)
+    // Le logo tout encre (#141) : le dessin du logo noir, d'une seule couleur.
+    const encre = lire(racine, 'packages/design/logos/logo-encre.svg')
+    expect(new Set([...encre.matchAll(/fill="(#[^"]+)"/g)].map((m) => m[1]))).toEqual(
+      new Set(['#1B1B1E']),
+    )
+    const traces = (svg: string) => [...svg.matchAll(/\bd="([^"]+)"/g)].map((m) => m[1])
+    expect(traces(encre)).toEqual(traces(lire(racine, 'packages/design/logos/logo-noir.svg')))
     const png = readFileSync(join(racine, 'packages/design/logos/logo-email.png'))
     expect(png.subarray(1, 4).toString()).toBe('PNG')
     // Largeur 320 px (affiché à 160 px, au-dessus du minimum de 140 px), sans transparence.
