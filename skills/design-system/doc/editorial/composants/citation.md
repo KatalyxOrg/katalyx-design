@@ -26,7 +26,7 @@ Rapporter les mots exacts d'un autre, quand leur formulation compte autant que l
 
 ## Variantes
 
-- `k-citation--affiche` : la phrase au corps du titre de niveau 2 du rendu (44 px en diapositive), en Bricolage Grotesque grasse, sans filet ni retrait, centrée dans la hauteur de son [Aplat](aplat.md) ; la source en bas, en grasse. Pour la [Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md) en deux parties ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). La phrase d'une personne de Katalyx y a sa place : elle est signée, comme celle d'un client.
+- `k-citation--affiche` : la phrase au corps du titre de niveau 2 du rendu (52 px en diapositive), en Bricolage Grotesque grasse, sans filet ni retrait, centrée dans la hauteur de son [Aplat](aplat.md) ; la source en bas, en grasse. Pour la [Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md) en deux parties ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). La phrase d'une personne de Katalyx y a sa place : elle est signée, comme celle d'un client.
 - Dans un Aplat, la source passe en `sur-aplat-secondaire`.
 
 <!-- exemple citation:simple -->

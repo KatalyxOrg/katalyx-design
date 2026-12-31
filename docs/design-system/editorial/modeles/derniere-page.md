@@ -20,7 +20,7 @@ Ce n'est pas un Temps fort : celui d'une présentation commerciale est son ouver
 - [Étapes](../composants/etapes.md), trois au plus.
 - [Contact](../composants/contact.md) en variante `k-contact--grand` : liens `mailto:` et `tel:`, et le site.
 - **En bandeau**, la disposition d'une présentation commerciale ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)) : les Étapes en affiche (`k-etapes--affiche`), numérotées en grand ; le Contact en bandeau (`k-contact--bandeau`) dans un [Aplat](../composants/aplat.md) en bas de la diapositive, avec le Pied de page dedans, logo blanc. Sans Motif.
-- **Côte à côte**, en diapositive, le [Motif](../composants/motif.md), facultatif, dans le coin (`data-k-motif="coin"`).
+- **Côte à côte**, en diapositive, le [Motif](../composants/motif.md), facultatif (`data-k-motif`) ; un texte ne passe dessus que par un bloc opaque, un [Cartouche](../composants/cartouche.md).
 - [Pied de page](../composants/pied-de-page.md) : le bloc en A4, la variante `k-pied--diapo` en diapositive.
 
 <!-- exemple derniere-page:a4 -->
@@ -32,8 +32,8 @@ Ce n'est pas un Temps fort : celui d'une présentation commerciale est son ouver
 ## Disposition
 
 - **A4** : la dernière Section du document (`k-section k-section--saut`), qui commence une page ; le Pied de page la suit. Les Étapes et le Contact côte à côte, en deux colonnes ; cette grille s'écrit dans le document, avec des rôles.
-- **Diapositive, en bandeau** : deux rangées. En haut, sur le fond, le Surtitre et le titre, que la feuille passe à 56 px, puis les trois Étapes en colonnes, posées juste au-dessus du bandeau. En bas, le bandeau, à la hauteur du Contact : jamais plus d'un quart de la diapositive.
-- **Diapositive, côte à côte** : la dernière page fixe d'une présentation, au titre en haut sur le fond, comme la [Diapositive pleine largeur](diapositive-pleine-largeur.md) ; les Étapes à gauche, le Contact à droite, lisible de loin. Avec le Motif dans le coin, les Étapes et le Contact tiennent dans les deux tiers de gauche, et le Pied de page passe à gauche : le Motif ne passe jamais sous un texte. Le Motif reste un repère, pas un second Temps fort.
+- **Diapositive, en bandeau** : deux rangées. En haut, sur le fond, le Surtitre et le titre, que la feuille passe à 62 px, puis les trois Étapes en colonnes, posées juste au-dessus du bandeau. En bas, le bandeau, à la hauteur du Contact : jamais plus d'un quart de la diapositive.
+- **Diapositive, côte à côte** : la dernière page fixe d'une présentation, au titre en haut sur le fond, comme la [Diapositive pleine largeur](diapositive-pleine-largeur.md) ; les Étapes à gauche, le Contact à droite, lisible de loin. Avec le Motif, le Pied de page passe à gauche, sur le fond uni.
 
 ## Impression
 

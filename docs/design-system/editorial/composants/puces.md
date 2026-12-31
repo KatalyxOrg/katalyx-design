@@ -2,7 +2,7 @@
 nom: Puces
 identifiant: [k-puces]
 statut: Prête
-resume: Une liste sans ordre, dont la seule puce est le carré orange.
+resume: Une liste sans ordre, dont la seule puce est un carré, orange, ou à l'encre sur Pierre.
 rendus: [écran, A4, diapo, web]
 orange: repère
 lies: [Étapes, Surtitre]
@@ -26,7 +26,7 @@ lies: [Étapes, Surtitre]
 
 ## Variantes
 
-Aucune. Sur un [Aplat](aplat.md), le carré reste orange et le texte passe en `sur-aplat`.
+Aucune. Sur un [Aplat](aplat.md), le carré reste orange et le texte passe en `sur-aplat`. Sur Pierre, le carré passe à l'encre ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 
 <!-- exemple puces:simple -->
 
@@ -66,7 +66,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`accent`, `espace-2`, `espace-4`.
+`accent`, `texte`, `espace-2`, `espace-4`.
 
 ## Balisage
 

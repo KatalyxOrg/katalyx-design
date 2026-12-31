@@ -28,7 +28,7 @@ Dire au lecteur à qui s'adresser pour la suite : la personne qui porte la propo
 
 - Sur l'aplat (dans un `k-aplat` ou un `k-pied`) : le rôle et les liens prennent les couleurs `sur-aplat`.
 - `k-contact--grand` : les coordonnées au corps du titre de niveau 3 du rendu, en Bricolage Grotesque grasse, lisibles de loin ; pour la [Dernière page](../modeles/derniere-page.md), en A4 comme en diapositive (#93). Le rôle garde sa taille.
-- `k-contact--bandeau` : en deux colonnes, dans un [Aplat](aplat.md) au bas de la Dernière page d'une présentation, avec `k-contact--grand` ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). L'e-mail et le téléphone en haut, le nom et l'adresse dessous. L'Aplat prend la marge de la page, et le [Pied de page](pied-de-page.md) (`k-pied--diapo`, logo blanc), posé après le Contact, se range à droite, centré dans la hauteur : un nom long va à la ligne, il ne passe jamais sous le logo. Le titre `h2` de cette diapositive prend le corps d'un titre de niveau 1 (56 px), sans classe à ajouter.
+- `k-contact--bandeau` : en deux colonnes, dans un [Aplat](aplat.md) au bas de la Dernière page d'une présentation, avec `k-contact--grand` ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). L'e-mail et le téléphone en haut, le nom et l'adresse dessous. L'Aplat prend la marge de la page, et le [Pied de page](pied-de-page.md) (`k-pied--diapo`, logo blanc), posé après le Contact, se range à droite, centré dans la hauteur : un nom long va à la ligne, il ne passe jamais sous le logo. Le titre `h2` de cette diapositive prend le corps d'un titre de niveau 1 (62 px), sans classe à ajouter.
 
 <!-- exemple contact:simple -->
 

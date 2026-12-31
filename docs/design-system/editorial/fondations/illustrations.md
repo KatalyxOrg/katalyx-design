@@ -24,7 +24,7 @@ La Fondation ne fixe pas les photos : une photo réelle de Katalyx se pose dans 
 - **Règle** · Reflex · katalyx-doc `rangee-de-pictogrammes` : une diapositive porte une illustration au plus ; un Clavier compte comme une illustration.
 - **Règle** · Reflex · relecture : une illustration dit une idée du texte de sa diapositive ; elle n'est jamais un décor.
 - **Règle** · Reflex · relecture : une illustration ne remplace jamais une capture du vrai outil (« montrer, ne pas décrire ») ; elle ne dessine ni interface, ni fenêtre de navigateur, ni écran.
-- **Règle** · Reflex · relecture : dans un demi-cadre, l'illustration occupe au moins 60 % de la hauteur du cadre (porte 81 de Hallmark, le cadre coloré presque vide).
+- **Règle** · Reflex · relecture : une illustration se pose dans un [Disque](../composants/disque.md), dont elle prend les trois cinquièmes ; en grand (440 px) sur une Diapositive illustrée, en petit (270 px) au bas d'un Panneau, ou au centre du X sur une ouverture sans photo.
 
 ## Échelle ou valeurs
 
@@ -35,9 +35,9 @@ La grammaire est celle de [Lucide](../../socle/fondations/icones.md), notre seul
 - **un carré de 200** (`viewBox="0 0 200 200"`), que le dessin remplit : il occupe son carré, pas une bande au milieu ;
 - **un trait de 4 px à la taille d'affichage**, quelle que soit la taille de l'illustration : la feuille pose `vector-effect: non-scaling-stroke` sur chaque forme ;
 - **les extrémités et les jointures arrondies** (`round`) : à 4 px, la différence avec des extrémités carrées ne se voit pas, et Lucide les arrondit ;
-- **`currentColor`** pour le trait et pour les formes pleines (`plein`) : `texte` sur le fond, `sur-aplat` sur l'aplat ;
+- **`currentColor`** pour le trait et pour les formes pleines (`plein`) : `texte` sur le papier et dans un Disque, `sur-aplat` sur l'aplat ;
 - **un seul accent orange**, un disque ou un carré plein, sans trait (`accent`) ;
-- **ni texte, ni dégradé, ni ombre, ni filtre, ni image, ni pastille** sous le dessin.
+- **ni texte, ni dégradé, ni ombre, ni filtre, ni image** dans le dessin ; le Disque qui le porte est un Composant, pas une pastille du dessin.
 
 ### Le contrat de format
 

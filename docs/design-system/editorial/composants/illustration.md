@@ -5,7 +5,7 @@ statut: Prête
 resume: Une illustration de la bibliothèque du paquet, posée par son nom et injectée en ligne, qui suit la couleur de son fond.
 rendus: [diapo]
 orange: repère
-lies: [Aplat, Figure]
+lies: [Disque, Aplat, Figure]
 ---
 
 # Illustration
@@ -30,7 +30,8 @@ Donner à une idée d'une diapositive une image, quand le texte seul ferait un m
 Aucune classe de variante : la couleur suit le fond.
 
 - **Sur le fond** : le trait en `texte`.
-- **Sur l'aplat** : dans un [Aplat](aplat.md) ou une [Couverture](couverture.md), le trait passe en `sur-aplat`, l'accent reste orange.
+- **Sur l'aplat** : dans un [Aplat](aplat.md), le trait passe en `sur-aplat`, l'accent reste orange.
+- **Dans un [Disque](disque.md)**, de papier ou de Pierre, sur les trois cinquièmes de sa largeur : c'est sa place sur une diapositive ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 
 <!-- exemple illustration:fond -->
 

@@ -20,12 +20,12 @@ Clore un document par un bloc sobre : le logo et une mention (raison sociale, ad
 ## Anatomie
 
 - `k-pied` : le bloc, un `<footer>` en `aplat`, texte en `sur-aplat-secondaire` au corps de la légende, logo et mention de part et d'autre.
-- `k-pied__logo` : le logotype blanc (noir dans la variante diapositive), 140 px de large (`logo-largeur`).
+- `k-pied__logo` : le logotype blanc, 140 px de large (`logo-largeur`) ; sur une diapositive, celui de son fond.
 - `k-pied__mention` : un paragraphe court, 34 em au plus.
 
 ## Variantes
 
-- `k-pied--diapo` : une ligne posée en bas à droite d'une diapositive (position absolue dans la `.k-page`), sur le fond, sans aplat, texte en `texte-secondaire`, logo noir (`data-k-logo="logo-noir"`). Posé dans un [Aplat](aplat.md) plein cadre (la Diapositive en une phrase sur aplat), il prend `sur-aplat-secondaire` et le logo blanc (`data-k-logo="logo-blanc"`). Après un [Contact](contact.md) en bandeau, il se range à droite du bandeau, centré dans sa hauteur. À gauche du logo, katalyx-doc écrit le numéro « n / N » de la diapositive, en chiffres tabulaires, sur toutes sauf la première (#88) : N est le nombre de diapositives affichées, compté au rendu. Une diapositive est un enfant direct de `<body>` : une page fixe enveloppée ou masquée n'est ni numérotée ni comptée.
+- `k-pied--diapo` : une ligne posée en bas à droite d'une diapositive (position absolue dans la `.k-page`), **toujours sur un fond uni**, jamais sur une bande ni une forme ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Le texte suit le fond ; l'auteur choisit le logo : `logo-noir` sur le papier, `logo-blanc` sur l'encre, `logo-encre` sur Pierre et sur l'orange. Sur une diapositive qui porte le [Motif](motif.md), il passe à gauche. Après un [Contact](contact.md) en bandeau, il se range à droite du bandeau, centré dans sa hauteur. À gauche du logo, katalyx-doc écrit le numéro « n / N » de la diapositive, en chiffres tabulaires, sur toutes sauf la première (#88) : N est le nombre de diapositives affichées, compté au rendu. Une diapositive est un enfant direct de `<body>` : une page fixe enveloppée ou masquée n'est ni numérotée ni comptée.
 
 <!-- exemple pied-de-page:a4 -->
 
@@ -51,7 +51,7 @@ Aucune interactivité.
 
 - `<footer>` : le lecteur d'écran l'annonce comme pied du document, lu en dernier.
 - Le logo porte `alt="Katalyx"`.
-- `sur-aplat-secondaire` tient 4,5:1 sur `aplat`, `texte-secondaire` sur `fond` (paires déclarées).
+- `sur-aplat-secondaire` tient 4,5:1 sur `aplat`, `texte-secondaire` sur `fond`, `sur-pierre-secondaire` sur `fond-pierre`, `sur-accent` sur `accent` (paires déclarées).
 
 ## À faire / À éviter
 
@@ -59,11 +59,12 @@ Aucune interactivité.
 - **À éviter** · Floor · lint `degrade-ou-halo` : reprendre le halo et le grain du footer du site dans un document.
 - **À faire** · Reflex · relecture : laisser katalyx-doc écrire le pied courant « titre · n / N » et le numéro des diapositives.
 - **À éviter** · Floor · relecture `temps-fort-unique` : faire du pied un second Temps fort (grand « Katalyx. », X géant).
+- **À faire** · Floor · relecture `logo-deforme` : sur Pierre et sur l'orange, prendre le logo tout encre du paquet (`logo-encre`).
 - **À éviter** · Floor · relecture `logo-sans-zone` : coller la mention au logo, dans sa zone de protection.
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `logo-largeur`, `marge-page`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture` (par `--k-rendu-legende`), `espace-5`, `espace-6`, `espace-8`.
+`aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `sur-pierre-secondaire`, `sur-accent`, `logo-largeur`, `marge-page`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture` (par `--k-rendu-legende`), `espace-5`, `espace-6`, `espace-8`.
 
 ## Balisage
 

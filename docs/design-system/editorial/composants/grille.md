@@ -2,9 +2,9 @@
 nom: Grille
 identifiant: [k-grille]
 statut: Prête
-resume: Deux à quatre colonnes de contenu égales, sans cadre ni rayon ; en synthèse, trois colonnes aux lignes alignées.
+resume: Deux à quatre colonnes de contenu égales, sans cadre ni rayon ; en fiches numérotées ; en synthèse, trois colonnes aux lignes alignées.
 rendus: [écran, A4, diapo, web]
-orange: —
+orange: repère
 lies: [Comparaison, Aplat, Schéma]
 ---
 
@@ -33,6 +33,7 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 
 - `k-grille--2` : deux colonnes.
 - `k-grille--4` : quatre colonnes, pour des cellules courtes (un titre, une phrase).
+- `k-grille--fiches` : quatre rubriques sur du papier, deux par deux, chacune avec son numéro dans un disque orange de 66 px, sur une diapositive de Pierre ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Écrite en `<ol>`. Sans ombre : elles sont posées seules sur le fond.
 - `k-grille--liste` : une seule colonne, un filet `trait` au-dessus de chaque cellule ; une liste courte (trois engagements) dans une colonne de diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). Écrite en `<ul>`.
 - `k-grille--synthese` : trois colonnes sur le fond, sous un filet épais, séparées par des filets `trait`, sans aucun aplat. Chaque partie s'aligne d'une colonne à l'autre, quelle que soit la longueur des textes. Écrite en `<ol>`, la Grille numérote ses offres, comme les marches de l'escalier ; en `<div>`, elle n'a pas de numéro.
 - Sans modificateur : trois colonnes.
@@ -42,6 +43,8 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 <!-- exemple grille:deux -->
 
 <!-- exemple grille:quatre -->
+
+<!-- exemple grille:fiches -->
 
 <!-- exemple grille:liste -->
 
@@ -90,7 +93,7 @@ Sur le web, sous 48 rem de large (voir la Fondation [Espacement](../../socle/fon
 
 ## Jetons consommés
 
-`texte`, `texte-secondaire`, `trait`, `epaisseur-trait`, `epaisseur-indicateur`, `police-titre`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-4`, `espace-5`, `espace-6`.
+`fond`, `accent`, `sur-accent` (en fiches), `texte`, `texte-secondaire`, `trait`, `epaisseur-trait`, `epaisseur-indicateur`, `police-titre`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-4`, `espace-5`, `espace-6`.
 
 ## Balisage
 

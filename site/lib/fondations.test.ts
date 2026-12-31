@@ -236,7 +236,7 @@ describe('les tailles de texte par rendu', () => {
       depuis: 10,
       variable: '--k-taille-titre-1-web',
     })
-    expect(roles).toContainEqual({ role: 'titre-2', rendu: 'diapo', cran: 11 })
+    expect(roles).toContainEqual({ role: 'titre-2', rendu: 'diapo', cran: 17 })
     expect(roles).toContainEqual({ role: 'affiche', rendu: 'diapo-lecture', cran: 13 })
   })
 })

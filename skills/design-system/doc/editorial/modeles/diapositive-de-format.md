@@ -16,7 +16,7 @@ Une par offre, à la suite, dans une présentation commerciale en densité lectu
 
 ## Composition
 
-- En haut, un [Aplat](../composants/aplat.md) sur toute la largeur. À gauche, un [Surtitre](../composants/surtitre.md) (le numéro et le nom du format), le titre (`h2`, à 56 px) et un paragraphe. À droite, le [Clavier](../composants/clavier.md) dans l'état de l'offre.
+- En haut, un [Aplat](../composants/aplat.md) sur toute la largeur. À gauche, un [Surtitre](../composants/surtitre.md) (le numéro et le nom du format), le titre (`h2`, à 62 px) et un paragraphe. À droite, le [Clavier](../composants/clavier.md) dans l'état de l'offre.
 - Dessous, sur le fond, une [Grille](../composants/grille.md) de trois colonnes : ce que l'offre comprend, un titre (`h3`), au besoin une mention au-dessus (`k-grille__mention`), et une ou deux phrases par colonne.
 - Puis, sous un filet, des [Métadonnées](../composants/metadonnees.md), deux ou trois entrées alignées sur les colonnes : qui fait, et ce que le client garde.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, logo noir.
@@ -33,7 +33,7 @@ Une par offre, à la suite, dans une présentation commerciale en densité lectu
 - **L'Aplat a deux colonnes** : le texte, puis 600 px pour le Clavier. Chacun garde la sienne, et le titre ne passe jamais sur le clavier. Il tient en trois lignes au plus : environ dix-huit signes par ligne.
 - Le Surtitre commence à `espace-8` du haut, à la même place d'une offre à l'autre ; le Clavier est centré en hauteur.
 - Le détail reçoit une marge intérieure de `espace-5` en haut et `marge-page` sur les côtés. La Grille et les Métadonnées ont les mêmes trois colonnes, séparées de `espace-6`.
-- Les tailles viennent de la feuille du paquet : le titre passe à 56 px parce qu'il accompagne un Clavier, le texte est à 18 px, l'intitulé des Métadonnées et la légende à 16 px.
+- Les tailles viennent de la feuille du paquet : le titre passe à 62 px parce qu'il accompagne un Clavier, le texte est à 20 px, l'intitulé des Métadonnées et la légende à 16 px.
 
 ## Impression
 

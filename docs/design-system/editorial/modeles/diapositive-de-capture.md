@@ -1,37 +1,37 @@
 ---
 nom: Diapositive de capture
-statut: Spécifiée
-resume: Une diapositive qui montre la capture du vrai outil sur environ 60 % de sa largeur, et ses repères en Puces à côté.
+statut: Prête
+resume: Une diapositive qui montre la capture du vrai outil, posée devant le Bandeau, et ses repères en Puces à côté.
 rendus: [diapo]
-orange: —
+orange: repère
 ---
 
 # Diapositive de capture
 
 ## Problème et usage
 
-Une formation à un outil qui le décrit au lieu de le montrer laisse la salle chercher, le lendemain, où se trouve ce dont on a parlé (« montrer, ne pas décrire »). La Diapositive de capture montre le vrai écran, en grand, et à côté ce qu'il faut y voir ([ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md), #127).
+Une formation à un outil qui le décrit au lieu de le montrer laisse la salle chercher, le lendemain, où se trouve ce dont on a parlé (« montrer, ne pas décrire »). La Diapositive de capture montre le vrai écran, en grand, qui recouvre le Bandeau et s'en détache par son ombre, et à côté ce qu'il faut y voir ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 
-Pour chaque écran que l'on manipule en séance : une page GitHub, un réglage de confidentialité, le résultat d'une demande. Une illustration ne remplace jamais cette capture : elle ne dessine ni interface, ni fenêtre de navigateur.
+Pour chaque écran que l'on manipule en séance : une page GitHub, un réglage de confidentialité, une page du site. Une illustration ne remplace jamais cette capture.
 
 ## Composition
 
-- Un [Surtitre](../composants/surtitre.md) et le titre (`h2`), en haut, sur toute la largeur.
-- Une [Figure](../composants/figure.md) : la capture, en data URI, avec un `alt` qui dit ce qu'elle montre.
-- Ses repères en [Puces](../composants/puces.md), trois au plus, à côté de la capture : ce qu'il faut y voir, dans l'ordre de l'écran.
-- [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`.
+- Un [Bandeau](../composants/bandeau.md) : un [Surtitre](../composants/surtitre.md) et le titre (`h2`), deux lignes au plus.
+- Une [Figure](../composants/figure.md) en variante `k-figure--devant` : la capture, en data URI, avec un `alt` qui dit ce qu'elle montre.
+- Ses repères en [Puces](../composants/puces.md), quatre au plus : ce qu'il faut y voir, dans l'ordre de l'écran.
+- [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, logo tout encre sur Pierre.
 
 <!-- exemple diapositive-de-capture:simple -->
 
 ## Disposition
 
-- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Le titre en haut, comme la [Diapositive pleine largeur](diapositive-pleine-largeur.md) ; dessous, deux colonnes centrées en hauteur : la capture sur **60 % de la largeur**, les Puces dans le reste, séparées par `espace-8`. Cette grille s'écrit dans le document, avec des rôles (`diapo-capture`).
-- La capture remplit sa colonne (`width: 100%` sur son image, dans la disposition), même plus étroite que la colonne : la Figure seule la laisserait à sa largeur naturelle. Elle garde ses proportions ; une capture trop haute se recadre sur la partie utile avant d'entrer dans le document, jamais en CSS.
+- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`, de Pierre de préférence. Le paquet passe le Bandeau à 230 px, pose la capture dessus, sur 720 px de large, et les Puces à côté, sous le Bandeau. Aucune règle CSS à écrire.
+- La capture garde ses proportions, jusqu'à 450 px de haut ; plus haute, elle se recadre sur la partie utile avant d'entrer dans le document.
 
 ## Impression
 
 - Une page du PDF de 960 × 540 pt (`pdf-format`) ; son Pied de page porte le numéro « n / N ».
-- La capture est en data URI (`document-non-autonome`) : la compresser avant, et la prendre à une largeur qui reste nette à 60 % de la diapositive.
+- La capture est en data URI (`document-non-autonome`) : la compresser avant, et la prendre assez large pour rester nette, assez serrée pour que son texte se lise de la salle.
 
 ## Accessibilité
 
@@ -40,12 +40,11 @@ Pour chaque écran que l'on manipule en séance : une page GitHub, un réglage d
 
 ## Formes qui l'emploient
 
-- Présentation : le diaporama de la séance 1 de « Développer avec l'IA, avancé », pilote du lot (#129), où la page fixe porte `data-k-modele="diapositive-de-capture"`. L'exemple de la Forme présentation, une séance de la Formation IA Dirigeants, n'a pas de capture réelle à montrer.
+- Présentation : `skills/katalyx-doc/formes/presentation/exemple.html`, où la page fixe porte `data-k-modele="diapositive-de-capture"` : la page publique de la formation, sur katalyx.fr.
 
 ## À faire / À éviter
 
 - **À faire** · Floor · relecture `rien-d-invente` : montrer la capture du vrai outil, telle qu'il s'affiche, sans retouche.
 - **À éviter** · Reflex · relecture : dessiner l'interface, ou la remplacer par une illustration.
-- **À faire** · Reflex · relecture : écrire à côté ce qu'il faut voir sur la capture, trois repères au plus.
+- **À faire** · Reflex · relecture : écrire à côté ce qu'il faut voir sur la capture, quatre repères au plus.
 - **À éviter** · Reflex · relecture : réduire la capture jusqu'à ce qu'elle ne se lise plus de la salle.
-- **À éviter** · Floor · katalyx-doc `page-fixe-debordee` : laisser une capture trop haute pousser les repères hors de la diapositive.

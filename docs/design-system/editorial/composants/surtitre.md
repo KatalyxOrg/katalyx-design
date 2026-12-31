@@ -2,7 +2,7 @@
 nom: Surtitre
 identifiant: [k-surtitre]
 statut: Prête
-resume: Ce qui précède un titre et le situe, en casse normale, après un carré orange.
+resume: Ce qui précède un titre et le situe, en casse normale, après un carré orange, ou à l'encre sur Pierre.
 rendus: [écran, A4, diapo, web]
 orange: repère
 lies: [Puces, Section]
@@ -20,12 +20,12 @@ Situer un titre quand le titre seul ne suffit pas : la séquence d'une diapositi
 ## Anatomie
 
 - `k-surtitre` : un paragraphe court, au corps de la légende, en grasse, `texte-secondaire`.
-- `k-surtitre::before` : le carré orange (`accent`), de 0,6 em de côté, posé par la feuille dans le retrait du Surtitre et centré sur sa première ligne.
+- `k-surtitre::before` : le carré, `accent`, ou `texte` sur Pierre et sur un Disque orange, de 0,6 em de côté, posé par la feuille dans le retrait du Surtitre et centré sur sa première ligne.
 - Le texte s'écoule comme celui d'un paragraphe : un passage balisé (`<span lang="en">`, `<strong>`, un lien) garde ses espaces ordinaires, sans enveloppe.
 
 ## Variantes
 
-Aucune. Dans la [Couverture](couverture.md), un [Aplat](aplat.md) ou l'option recommandée d'une [Comparaison](comparaison.md), le texte passe en `sur-aplat-secondaire` ; le carré reste orange.
+Aucune. Dans la [Couverture](couverture.md), un [Aplat](aplat.md) ou l'option recommandée d'une [Comparaison](comparaison.md), le texte passe en `sur-aplat-secondaire` ; le carré reste orange. Sur Pierre, le texte passe en `sur-pierre-secondaire` et le carré à l'encre, où l'orange ne tient pas 3:1 ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 
 <!-- exemple surtitre:simple -->
 
@@ -52,7 +52,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - C'est un paragraphe placé avant le titre : il est lu avant lui, à sa place dans l'ordre du DOM.
 - Le carré est un pseudo-élément décoratif : il n'est pas lu.
-- `texte-secondaire` tient 4,5:1 sur `fond`, `sur-aplat-secondaire` sur `aplat` (paires déclarées).
+- `texte-secondaire` tient 4,5:1 sur `fond`, `sur-aplat-secondaire` sur `aplat`, `sur-pierre-secondaire` sur `fond-pierre` (paires déclarées).
 
 ## À faire / À éviter
 
@@ -63,7 +63,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`accent`, `texte-secondaire`, `sur-aplat-secondaire`, `graisse-grasse`, `interligne-corps`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`.
+`accent`, `texte`, `texte-secondaire`, `sur-aplat-secondaire`, `sur-pierre-secondaire`, `sur-accent`, `graisse-grasse`, `interligne-corps`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`.
 
 ## Balisage
 
