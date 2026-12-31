@@ -75,7 +75,7 @@ Un élément d'interface ou de document, avec sa Fiche, qui sert dans au moins d
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle**:
-Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS). Un Modèle est une Fiche et un exemple, jamais du code livré par le paquet : il s'assemble dans le Support. Comme celle d'un Composant, sa Fiche naît au deuxième Support de sa Déclinaison.
+Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS). Un Modèle est une Fiche et un exemple, sans code à lui dans le paquet : il s'assemble dans le Support, mais la géométrie et la place des formes d'un document viennent des Composants, que le paquet livre (ADR 0021). Comme celle d'un Composant, sa Fiche naît au deuxième Support de sa Déclinaison.
 _Avoid_: template, gabarit (réservé au patron d'une Fiche), pattern
 
 **Forme**:

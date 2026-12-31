@@ -55,6 +55,7 @@ Sur Pierre, le texte, les puces, les repères et l'anneau de focus sont à l'enc
 
 - **Le Disque ne reçoit que de vraies photos**, sinon un chiffre ou une illustration de la bibliothèque. Une photo n'est ni teintée ni passée en duotone, et aucun bloc ne recouvre un visage.
 - **L'Encadré se pose sur Pierre ; sa variante « attention » passe sur l'Aplat**, avec son carré et son titre dans la couleur d'attention du fond sombre (10,2:1). Le prototype y mettait un point orange : on ne le reprend pas, `orange-en-statut` tient.
+- **La géométrie et la place des formes sont dans le paquet**, portées par les Composants ; un Modèle n'est qu'un assemblage, que le document écrit sans rien redessiner.
 - **Un logo tout encre** (`logo-encre.svg`) sert sur Pierre et sur l'orange, où les parties orange du logo se lisent mal. C'est le logo noir de la charte, d'une seule couleur. La charte prévoyait cette version pour l'impression en une couleur ; on l'étend à ces deux fonds. On prend le fichier livré, on ne recolore pas le logo soi-même.
 
 ## Le niveau d'une règle de style
