@@ -92,7 +92,7 @@ Une présentation ne se replie pas : la diapositive garde sa taille, donc sa dis
 - **À éviter** · Reflex · relecture : remplacer le Schéma par des Étapes en deux colonnes lues colonne par colonne, ambiguës dans l'ordre de lecture.
 - **À faire** · Reflex · relecture : ranger des offres sur un axe entre deux pôles plutôt que de les décrire en une phrase.
 - **À éviter** · Floor · lint `degrade-ou-halo` : peindre l'axe en dégradé d'un pôle à l'autre.
-- **À éviter** · Floor · lint `icone-sur-pastille` : poser une icône sur une pastille à chaque étape ou à chaque niveau.
+- **À éviter** · Reflex · lint `icone-sur-pastille` : poser une icône sur une pastille à chaque étape ou à chaque niveau.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : mettre un niveau, une étape ou une flèche en orange ; l'orange n'est qu'un repère de l'axe.
 - **À faire** · Reflex · relecture : garder les trois tons de l'escalier, que la feuille pose.
 - **À éviter** · Reflex · relecture : poser une marche sur un fond en `trait` : des puces orange y tomberaient à 2,16:1, sous le seuil de 3:1.

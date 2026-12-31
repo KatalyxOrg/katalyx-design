@@ -66,7 +66,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : poser l'option recommandée en aplat orange.
 - **À faire** · Reflex · relecture : limiter la Comparaison à quatre options.
 - **À éviter** · Reflex · relecture : recommander deux options dans la même Comparaison.
-- **À éviter** · Floor · relecture `kit-de-cartes` : faire de chaque option une carte encadrée et arrondie.
+- **À éviter** · Reflex · relecture `kit-de-cartes` : faire de chaque option une carte encadrée et arrondie.
 
 ## Jetons consommés
 

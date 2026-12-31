@@ -81,7 +81,7 @@ Sur le web, sous 48 rem de large (voir la Fondation [Espacement](../../socle/fon
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : garder des cellules de même longueur, pour que les colonnes s'alignent.
-- **À éviter** · Floor · relecture `kit-de-cartes` : poser une icône au-dessus de chaque titre, ou encadrer chaque cellule comme une carte.
+- **À éviter** · Reflex · relecture `kit-de-cartes` : poser une icône au-dessus de chaque titre, ou encadrer chaque cellule comme une carte.
 - **À faire** · Reflex · relecture : prendre `k-grille--2` quand les cellules dépassent trois lignes en A4.
 - **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir ou ombrer une cellule pour la détacher.
 - **À éviter** · Floor · test, relecture `filet-gauche-pastel` : marquer une cellule d'un filet gauche coloré.

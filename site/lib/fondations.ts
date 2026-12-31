@@ -25,6 +25,7 @@ export type Visuel =
 const VISUELS: Record<string, Visuel> = {
   'couleur-neutres': 'nuancier',
   'couleur-orange': 'nuancier',
+  'couleur-pierre': 'nuancier',
   'couleur-etats': 'nuancier',
   'couleur-selection': 'nuancier',
   contraste: 'paires',

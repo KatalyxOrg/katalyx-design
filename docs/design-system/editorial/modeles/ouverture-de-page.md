@@ -60,6 +60,6 @@ Aucune Forme de `katalyx-doc` : le Modèle ne vit que sur le web. Il s'emploie d
 - **À faire** · Floor · relecture `temps-fort-unique` : laisser au footer le seul Temps fort de la page, sans X ni mot-symbole géant dans l'Ouverture.
 - **À éviter** · Floor · lint `degrade-ou-halo` : poser un dégradé, un halo ou un grain derrière le titre.
 - **À faire** · Floor · relecture `photo-hors-katalyx` : prendre une photo de Katalyx ou d'un client, avec l'accord des personnes.
-- **À éviter** · Floor · relecture `titre-colore` : mettre un mot du titre en orange, en italique ou dans une autre graisse.
+- **À éviter** · Reflex · relecture `titre-colore` : mettre un mot du titre en orange, en italique ou dans une autre graisse.
 - **À faire** · Reflex · relecture : écrire un titre qui dit ce que la page promet, en une ou deux lignes au plus large.
 - **À éviter** · Reflex · relecture : faire clignoter un point ou défiler un bandeau au-dessus du titre.

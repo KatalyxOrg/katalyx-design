@@ -61,3 +61,12 @@ L'échelle de 24 px est faite pour le fond d'une salle. Une présentation commer
 Pistes écartées : **une densité par diapositive**, qui mélange 24 et 18 px et donne un deck irrégulier ; **un nouveau Format**, alors que la page, ses Modèles et ses Composants sont les mêmes ; **18 px pour toutes les présentations**, qui ne se lisent plus du fond de la salle.
 
 Décidé au grilling du 22/12/2026, ticket [Densité « lecture » des présentations](https://github.com/KatalyxOrg/katalyx-design/issues/132).
+
+## Amendement : le X en pleines formes, les illustrations et l'échelle
+
+- **Le Motif devient le X en pleines formes** : ses diagonales à l'encre et à l'orange, sans opacité, et un disque qui peut porter une photo, un chiffre ou une illustration. Il reste à fond perdu et décoratif, et se dessine depuis le symbole du paquet. Un texte ne passe sur lui que par un bloc opaque. Il s'étend à la couverture d'un document A4. Le disque n'est plus un repère d'environ 70 pt.
+- **Une illustration est permise sur la couverture d'un document A4**, et nulle part ailleurs dans ce document. Une diapositive en garde une au plus.
+- **L'échelle retrouve l'écart perdu en 2.0.0.** En densité lecture, le texte passe à 20 px. Dans les deux densités, le titre 3 passe à 27 px, le titre 2 à 52 px, le titre 1 à 62 px et le titre d'intercalaire à 74 px. La projection garde son texte à 24 px. Le plancher de 16 px et les seuils de `diapo-dense` ne changent pas.
+- **La porte 3 s'entrouvre** : une rangée égale de cartes à icône devient un Reflex. Trois idées se disent par des Feuilles ou des Étapes numérotées.
+
+Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).

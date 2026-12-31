@@ -102,7 +102,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête. La Tab
 - **À faire** · Finish · relecture `chiffres-tabulaires` : une colonne de nombres en `numeric`.
 - **À éviter** · Reflex · relecture : un tri posé sur l'en-tête entier par un `onClick`, sans bouton.
 - **À faire** · Reflex · relecture : une hauteur de ligne minimale, jamais fixe, pour que le texte agrandi tienne.
-- **À éviter** · Floor · relecture `kit-de-cartes` : une rangée de cartes égales à la place d'une Table.
+- **À éviter** · Reflex · relecture `kit-de-cartes` : une rangée de cartes égales à la place d'une Table.
 - **À faire** · Reflex · relecture : la ligne de la fiche ouverte en `activeRowKey`.
 - **À éviter** · Floor · lint `orange-en-statut` : une ligne ou une cellule orange pour dire un statut.
 - **À faire** · Reflex · relecture : la sélection multiple par `selection`, en première colonne, et la case « tout » dans l'en-tête.

@@ -13,7 +13,7 @@ Les Illustrations fixent la **bibliothèque fermée** de dessins que les présen
 - **Présentations seulement.** Une illustration ne paraît que sur une diapositive. Elle est interdite sur katalyx.fr, dans Produit, dans les e-mails et dans les documents A4 ; un nouveau Support ne s'y ajoute que par une décision écrite. `katalyx-doc` refuse de rendre un document qui n'est pas une présentation et pose une illustration.
 - **Une bibliothèque fermée.** Un document ne dessine jamais son propre SVG : une illustration s'ajoute au paquet par PR, quand un Support en a besoin, dans la grammaire ci-dessous. Celle qu'une seule présentation demande y entre aussi, puisqu'elle ne peut pas vivre ailleurs.
 - **Un seul dessin est en volume, et ce n'est pas une illustration** : le [Clavier](../composants/clavier.md), qui montre qui fait le travail dans une présentation commerciale. Il est généré, a ses propres règles, et n'ouvre pas de famille d'illustrations en volume ([ADR 0020](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0020-les-presentations-ont-deux-exceptions-bornees.md)).
-- **C'est la porte 80 de Hallmark (« l'illustration dessinée »), assumée** comme une décision d'identité, et bornée par les règles de cette Fiche. La porte 3 (le kit de cartes) reste fermée : jamais de rangée de pictogrammes.
+- **C'est la porte 80 de Hallmark (« l'illustration dessinée »), assumée** comme une décision d'identité, et bornée par les règles de cette Fiche. Une rangée de pictogrammes reste refusée (porte 3, le kit de cartes).
 
 La Fondation ne fixe pas les photos : une photo réelle de Katalyx se pose dans une [Figure](../composants/figure.md), et une capture du vrai outil aussi.
 

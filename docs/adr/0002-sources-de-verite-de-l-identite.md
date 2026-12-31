@@ -51,3 +51,9 @@ Direction visuelle Produit a vérifié la rampe et les couleurs d'état fixées 
 - **Texte orange sombre** : `#fb906a` (40°). L'orange `#E85431` reste celui des aplats, avec du texte `#161110` dessus (5,1:1).
 
 Décidé au ticket [Direction visuelle Produit](https://github.com/KatalyxOrg/katalyx-design/issues/10).
+
+## Amendement : un ton intermédiaire, le gris Pierre
+
+Le noir et le blanc s'opposaient à 18,3:1, sans rien entre les deux : le fond discret est à 1,14:1 du papier. Le Socle reçoit donc deux primitives, **Pierre `#d3cec7`** et **Pierre clair `#ece9e5`**, employées par les documents d'Éditorial. La rampe des neutres, le papier, l'encre et l'orange ne changent pas, et les couleurs secondaires de la charte restent écartées. Le logo gagne une version tout encre, pour Pierre et pour l'orange.
+
+Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).

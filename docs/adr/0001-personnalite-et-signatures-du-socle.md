@@ -1,6 +1,6 @@
 # Personnalité et Signatures du Socle
 
-Katalyx n'a aujourd'hui qu'un point commun visible, l'orange, et quatre identités qui ne se reconnaissent pas entre elles. Le Socle fixe donc **une seule personnalité pour les deux Déclinaisons**, avec trois adjectifs : **concret, net, proche**. Il fixe aussi cinq **Signatures** (six depuis l'amendement de l'ADR 0019) : le logo et ses règles, l'orange comme signal, le noir en aplats entiers, une seule famille de polices pour tous les Supports (voir l'amendement plus bas), et la liste des tics interdits.
+Katalyx n'a aujourd'hui qu'un point commun visible, l'orange, et quatre identités qui ne se reconnaissent pas entre elles. Le Socle fixe donc **une seule personnalité pour les deux Déclinaisons**, avec trois adjectifs : **concret, net, proche**. Il fixe aussi cinq **Signatures** (la liste a changé depuis, voir les amendements des ADR 0019 et 0021) : le logo et ses règles, l'orange comme signal, le noir en aplats entiers, une seule famille de polices pour tous les Supports (voir l'amendement plus bas), et la liste des tics interdits.
 
 L'ensemble des Signatures doit faire reconnaître Katalyx **sans l'orange**, y compris sur un document imprimé en noir et blanc. Changer une Signature demande un nouvel ADR, ou un amendement de celui-ci. Une Déclinaison n'a pas de Signature propre. Les valeurs (quelle police, quelle nuance d'orange) ne sont pas fixées ici.
 
@@ -49,3 +49,12 @@ Décidé au ticket [Questions transverses du Socle : icônes, Rédaction, e-mail
 Le motif du symbole devient la sixième Signature : les diagonales du X, à la pente du symbole, avec au plus un disque orange, reprises de la charte. Comme le logo, il appartient au Socle et non à une Déclinaison. La Fiche du Motif fixe où il paraît : aujourd'hui, seulement dans les présentations, sur l'ouverture, l'intercalaire, la phrase-clé et la dernière page. Ses valeurs (épaisseurs, opacités, taille du disque) ne sont pas fixées ici.
 
 Décidé à la spec [Des diapositives qui portent des images](https://github.com/KatalyxOrg/katalyx-design/issues/124) (ADR 0019).
+
+## Amendement : cinq Signatures, et un test de lisibilité
+
+- **La liste des tics interdits n'est plus une Signature.** Une liste d'interdits ne fait reconnaître personne. Elle reste un ensemble de règles, chacune à son niveau. Les Signatures sont donc cinq : le logo et ses règles, l'orange, le noir en aplats, le couple typographique et le X du symbole.
+- **« Faire reconnaître Katalyx sans l'orange » devient un test de lisibilité** : un document en noir et blanc reste lisible. L'orange compte à nouveau dans la reconnaissance.
+- **Le X se pose en pleines formes**, à l'encre et à l'orange, et non plus en diagonales légères. Il paraît aussi sur la couverture d'un document A4.
+- **Le Temps fort n'est plus unique dans une présentation** : le X peut revenir à chaque partie. Un document A4 et une page web en gardent un au plus, Produit aucun.
+
+Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).

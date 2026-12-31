@@ -1,5 +1,6 @@
 // Les Principes (récit 53) : la personnalité « concret, net, proche », les Signatures et le pourquoi
-// des deux Déclinaisons, écrits pour une personne à partir des ADR 0001, 0003, 0004 et 0005.
+// des deux Déclinaisons, écrits pour une personne à partir des ADR 0001, 0003, 0004, 0005 et
+// 0021.
 import type { Metadata } from 'next'
 import { GITHUB } from '../../lib/fiche.ts'
 import { HautDePage, Rubrique } from '../composants/recit.tsx'
@@ -30,8 +31,8 @@ export default function Principes() {
               ou de néon.
             </li>
             <li>
-              <strong>Net</strong> : une idée par phrase, des aplats entiers plutôt que des cadres
-              et des ombres, un seul signal orange.
+              <strong>Net</strong> : une idée par phrase, une idée par page, des contrastes tranchés
+              plutôt que des cadres, un seul signal orange.
             </li>
             <li>
               <strong>Proche</strong> : on parle au lecteur, sans jargon ni flatterie. Katalyx écrit
@@ -53,8 +54,8 @@ export default function Principes() {
         <Rubrique id="signatures" titre="Les Signatures">
           <p>
             Une Signature est un trait du Socle qui fait reconnaître Katalyx au premier coup d’œil,
-            sur tout Support. Ensemble, elles doivent suffire sans l’orange, même sur une page
-            imprimée en noir et blanc. En changer une demande une décision écrite, un ADR.
+            sur tout Support. En changer une demande une décision écrite, un ADR. Un document reste
+            lisible en noir et blanc, sans l’orange.
           </p>
           <ol>
             <li>
@@ -62,8 +63,9 @@ export default function Principes() {
               avec sa zone de protection. Voir la <a href="/socle/logo/">Fondation Logo</a>.
             </li>
             <li>
-              <strong>L’orange comme signal</strong> : il marque l’action principale, la sélection
-              ou le chiffre décisif, jamais un statut ni un texte sur fond clair. Voir la{' '}
+              <strong>L’orange</strong> : un signal, qui marque l’action principale, la sélection ou
+              le chiffre décisif, jamais un statut ni un texte sur fond clair. Dans un document, il
+              prend une grande surface à trois endroits nommés, jamais ailleurs. Voir la{' '}
               <a href="/socle/couleur/">Fondation Couleur</a>.
             </li>
             <li>
@@ -76,12 +78,16 @@ export default function Principes() {
               Voir la <a href="/socle/typographie/">Fondation Typographie</a>.
             </li>
             <li>
-              <strong>Les tics interdits</strong> : ni dégradé ni halo, ni rangée de cartes à icône,
-              ni libellé en capitales espacées, ni flèche collée à un lien. Ils sont listés, avec
-              leur raison, dans les{' '}
-              <a href={`${GITHUB}docs/design-system/socle/regles.md`}>règles du Socle</a>.
+              <strong>Le X du symbole</strong> : ses diagonales, à leur pente, sur les pages d’un
+              document qui montrent, comme une couverture ou une ouverture. Voir le{' '}
+              <a href="/editorial/motif/">Motif</a>.
             </li>
           </ol>
+          <p>
+            Les tics interdits (dégradé, halo, capitales espacées, carte dans une carte) ne sont pas
+            une Signature : ils sont listés, avec leur niveau et leur raison, dans les{' '}
+            <a href={`${GITHUB}docs/design-system/socle/regles.md`}>règles du Socle</a>.
+          </p>
         </Rubrique>
 
         <Rubrique id="declinaisons" titre="Pourquoi deux Déclinaisons">
@@ -95,9 +101,10 @@ export default function Principes() {
             <li>
               <a href="/editorial/">Éditorial</a> sert ce qu’on lit, imprime ou présente : le site
               katalyx.fr, les mémos d’analyse, les propositions, les programmes de formation, les
-              présentations. La hiérarchie vient d’aplats noirs, sans aucun arrondi, et la page se
-              reconnaît encore imprimée en noir et blanc (
-              <a href={adr('0004-editorial-structure-par-les-aplats')}>ADR 0004</a>).
+              présentations. La hiérarchie vient d’aplats noirs, sans aucun arrondi (
+              <a href={adr('0004-editorial-structure-par-les-aplats')}>ADR 0004</a>) ; les documents
+              y ajoutent un gris, Pierre, et des plans superposés (
+              <a href={adr('0021-la-direction-d-contraste-des-documents')}>ADR 0021</a>).
             </li>
             <li>
               <a href="/produit/">Produit</a> sert ce qu’on utilise pour travailler : les outils

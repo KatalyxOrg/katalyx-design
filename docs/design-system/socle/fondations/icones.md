@@ -21,7 +21,7 @@ Les valeurs sont fixées par l'ADR 0012 ; rien n'est à arbitrer.
 - **Règle** · Floor · lint `emoji-comme-icone` : aucun émoji en guise d'icône.
 - **Règle** · Floor · relecture `icone-decorative` : une icône est décorative ; le nom accessible est porté par son contrôle.
 - **Règle** · Floor · lint `bouton-icone-sans-nom` : un bouton fait d'une seule icône porte un nom accessible.
-- **Règle** · Floor · lint `icone-sur-pastille` : aucune icône posée sur une pastille orange clair.
+- **Règle** · Reflex · lint `icone-sur-pastille` : aucune icône posée sur une pastille orange clair.
 - **Règle** · Reflex · relecture `icones-hors-lucide` : un seul jeu, Lucide.
 - **Règle** · Reflex · relecture : dans Éditorial, une icône a une fonction ; jamais au-dessus d'un titre ni devant chaque puce.
 - **Règle** · Reflex · relecture : le trait est de 2, jamais réglé à la main (le prototype Produit le dessine à 1,75, PR:l.78 : ce n'est pas la référence).
@@ -49,7 +49,7 @@ Le trait de Lucide est de 2 par défaut (`stroke-width`), sur une grille de 24 :
 - **À faire** · Floor · lint `bouton-icone-sans-nom` : nommer un bouton d'icône seule « Fermer la fiche ».
 - **À éviter** · Floor · lint `emoji-comme-icone` : écrire ✅, 🚀 ou ⚠️ en guise d'icône.
 - **À faire** · Reflex · relecture : marquer un lien externe d'Éditorial par l'icône `external-link`.
-- **À éviter** · Floor · lint `icone-sur-pastille` : poser une icône dans un rond orange pâle au-dessus d'un chiffre clé.
+- **À éviter** · Reflex · lint `icone-sur-pastille` : poser une icône dans un rond orange pâle au-dessus d'un chiffre clé.
 
 ## Jetons
 

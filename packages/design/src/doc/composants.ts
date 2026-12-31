@@ -91,7 +91,7 @@ function dessinerLIllustration(svg: string, nom: string, element: Element): stri
 }
 
 /**
- * Le Motif du symbole (#127, ADR 0019), la sixième Signature du Socle : les diagonales du X, à la
+ * Le Motif du symbole (#127, ADR 0019), une Signature du Socle : les diagonales du X, à la
  * pente du symbole (64 / 50), et un disque orange, dessinés pour la moitié droite d'une diapositive
  * (480 × 540 pt). Des formes pleines, sans trait : la feuille `k-motif.css` les teinte.
  */

@@ -64,4 +64,4 @@ Sa variante **sur aplat** pose la phrase sur un aplat d'encre plein cadre : elle
 - **À éviter** · Floor · relecture `temps-fort-unique` : poser le X géant ou une photo sur la variante sur aplat, qui n'est pas un Temps fort.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : poser la phrase sur un aplat orange (la diapositive « partage coupé », écartée).
 - **À faire** · Floor · relecture `temps-fort-unique` : garder le Temps fort de la présentation pour une seule diapositive.
-- **À éviter** · Floor · relecture `titre-colore` : mettre un mot de la phrase en orange ou en italique.
+- **À éviter** · Reflex · relecture `titre-colore` : mettre un mot de la phrase en orange ou en italique.

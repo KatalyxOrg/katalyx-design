@@ -70,7 +70,7 @@ L'exemple assemblé est `planches/demonstration/liste-et-sa-fiche.exemple.tsx`, 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : la ligne de la fiche ouverte en ligne active.
-- **À éviter** · Floor · relecture `kit-de-cartes` : une grille de cartes à la place de la Table.
+- **À éviter** · Reflex · relecture `kit-de-cartes` : une grille de cartes à la place de la Table.
 - **À faire** · Reflex · relecture : le filtre par statut par les Compteurs, avec leurs nombres.
 - **À éviter** · Floor · lint `element-deprecie` : une `FilterBar` ou une `Sheet` recopiée.
 - **À éviter** · Floor · lint `orange-en-statut` : un statut orange dans la liste ou dans la fiche.

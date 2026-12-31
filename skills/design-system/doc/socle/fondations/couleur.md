@@ -1,20 +1,20 @@
 ---
 nom: Couleur
 statut: Prête
-resume: Les couleurs primitives du Socle (la rampe des neutres, l'orange, les quatre états, la sélection) et les paires de contraste qu'elles tiennent.
+resume: Les couleurs primitives du Socle (la rampe des neutres, l'orange, le gris Pierre, les quatre états, la sélection) et les paires de contraste qu'elles tiennent.
 ---
 
 # Couleur
 
 ## Rôle
 
-La Couleur fixe toutes les valeurs brutes de couleur de Katalyx : une rampe de douze neutres, de l'encre au papier, l'orange et ses deux textes, quatre couleurs d'état en clair et en sombre. Une Déclinaison n'en crée aucune : elle les choisit par des rôles (`fond`, `aplat`, `texte`, `accent`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
+La Couleur fixe toutes les valeurs brutes de couleur de Katalyx : une rampe de douze neutres, de l'encre au papier, l'orange et ses deux textes, le gris Pierre et sa teinte claire, quatre couleurs d'état en clair et en sombre. Une Déclinaison n'en crée aucune : elle les choisit par des rôles (`fond`, `aplat`, `texte`, `accent`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
 
-- L'orange est un **signal**, pas un fond : il marque l'action principale, la sélection et le focus dans Produit, le chiffre décisif et le repère dans Éditorial. C'est une Signature (ADR 0001).
+- L'orange est un **signal**, pas un fond : il marque l'action principale, la sélection et le focus dans Produit, le chiffre décisif et le repère dans Éditorial. Un document lui donne en plus une grande surface à trois endroits nommés (ADR 0021). C'est une Signature (ADR 0001).
 - Le noir en aplats entiers est une autre Signature : l'aplat prend l'encre la plus profonde, `couleur.neutre.950`, dans les deux thèmes.
 - Elle ne fixe pas : le voile et l'ombre ([Élévation](elevation.md)), ni les rôles de chaque Déclinaison, qui vivent dans la source (`tokens/editorial.tokens.json`, `tokens/produit.tokens.json`, `tokens/produit-sombre.tokens.json`).
 
-Les valeurs sont celles de l'ADR 0002 et de ses deux amendements, plus les deux fonds de sélection de Produit, arbitrés en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26).
+Les valeurs sont celles de l'ADR 0002 et de ses deux amendements, plus les deux fonds de sélection de Produit, arbitrés en [#26](https://github.com/KatalyxOrg/katalyx-design/issues/26), et le gris Pierre de l'ADR 0021.
 
 ## Règles
 
@@ -23,9 +23,11 @@ Les valeurs sont celles de l'ADR 0002 et de ses deux amendements, plus les deux 
 - **Règle** · Floor · relecture `orange-en-texte` : `couleur.orange.aplat` ne se pose jamais en texte sur un fond clair ; le texte orange prend `couleur.orange.texte-clair`, ou `texte-sombre` sur un fond sombre.
 - **Règle** · Floor · test `texte-sur-orange` : le texte posé sur l'orange est l'encre.
 - **Règle** · Floor · lint `orange-en-statut` : l'orange ne marque jamais un statut ; un statut « à faire » prend un neutre fort.
-- **Règle** · Reflex · relecture `orange-plafond` : l'orange couvre moins de 5 % de la surface. Seule exception nommée, écrite dans la règle elle-même : le chiffre décisif des Chiffres clés, jusqu'à 12 % d'une diapositive, une fois par présentation (ADR 0020).
+- **Règle** · Reflex · relecture `orange-plafond` : dans Produit et sur le web, l'orange couvre moins de 5 % de la surface ; dans un document d'Éditorial, une liste fermée de trois endroits remplace le plafond (ADR 0021).
 - **Règle** · Floor · test `noir-ou-blanc-purs` : ni `#000000` ni `#ffffff` dans la source ; le papier est `couleur.neutre.0`, l'encre `couleur.neutre.950`.
 - **Règle** · Floor · relecture `sens-par-la-couleur-seule` : une couleur d'état est toujours doublée d'une forme ou d'un libellé.
+- **Règle** · Floor · relecture : sur Pierre, le texte, les puces, les repères et l'anneau de focus sont à l'encre, le texte secondaire est en `sur-pierre-secondaire`, et aucun Statut n'est posé.
+- **Règle** · Reflex · relecture : Pierre et Pierre clair ne servent qu'aux documents d'Éditorial ; ni katalyx.fr, ni Produit ne les reçoivent.
 - **Règle** · Reflex · relecture : en sombre, ni texte orange, ni libellé d'état coloré, ni orange des aplats sur la surface relevée ; la ligne sélectionnée prend `selection`, le focus `focus`.
 - **Règle** · Reflex · relecture : le thème sombre parcourt la rampe à l'envers ; il ne l'inverse pas, et l'aplat y reste l'encre la plus profonde, plus sombre que le fond.
 
@@ -60,6 +62,17 @@ Douze pas en OKLCH, à la teinte de l'orange (34,5°), d'un chroma de 0,0015 pou
 | `couleur.orange.aplat` | `#e85431` | l'action principale, la sélection, le focus, le chiffre décisif, le repère |
 | `couleur.orange.texte-clair` | `#b53a1c` | le texte orange sur un fond clair |
 | `couleur.orange.texte-sombre` | `#fb906a` | le texte orange sur un fond sombre (40°) |
+<!-- jetons:fin -->
+
+### Le gris Pierre
+
+Le ton intermédiaire des documents d'Éditorial ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) : il porte une surface entre le papier et l'encre, là où le fond discret, à 1,14:1 du papier, ne se voit presque pas. Il est un peu plus chaud que la rampe et n'en fait pas partie. Éditorial le prend par ses rôles `fond-pierre` et `fond-pierre-clair`, qui ne sortent que dans `editorial.css`, la feuille de `katalyx-doc`.
+
+<!-- jetons:debut couleur-pierre -->
+| Jeton | Valeur | Emploi |
+|---|---|---|
+| `couleur.pierre.moyen` | `#d3cec7` | le fond d'une page qui montre, d'une diapositive en alternance avec le papier ; la marge et l'Encadré d'un A4 |
+| `couleur.pierre.clair` | `#ece9e5` | un bloc discret d'un document, dont le Bloc à copier |
 <!-- jetons:fin -->
 
 ### Les couleurs d'état
@@ -141,6 +154,19 @@ Le tableau ci-dessous donne les paires des primitives, calculées par la chaîne
 | `couleur.attention.sombre` | `couleur.neutre.700` | 4,5:1 | 4,63:1 | oui | l'attention sur la surface relevée sombre |
 | `couleur.info.sombre` | `couleur.neutre.800` | 4,5:1 | 5,72:1 | oui | l'information sur la surface sombre |
 | `couleur.info.sombre` | `couleur.neutre.700` | 4,5:1 | 3,83:1 | non | jamais : l'information en texte sur la surface relevée sombre |
+| `couleur.neutre.950` | `couleur.pierre.moyen` | 4,5:1 | 11,96:1 | oui | le texte, les puces et les repères sur Pierre |
+| `couleur.neutre.700` | `couleur.pierre.moyen` | 4,5:1 | 5,45:1 | oui | le texte secondaire sur Pierre |
+| `couleur.neutre.600` | `couleur.pierre.moyen` | 4,5:1 | 3,69:1 | non | jamais : d'où le texte secondaire en `700` sur Pierre |
+| `couleur.orange.aplat` | `couleur.pierre.moyen` | 3:1 | 2,33:1 | non | une forme décorative seulement : ni puce, ni repère, ni focus |
+| `couleur.neutre.950` | `couleur.pierre.clair` | 4,5:1 | 15,46:1 | oui | le texte sur Pierre clair |
+| `couleur.neutre.700` | `couleur.pierre.clair` | 4,5:1 | 7,05:1 | oui | le texte secondaire de Pierre, sur Pierre clair |
+| `couleur.neutre.600` | `couleur.pierre.clair` | 4,5:1 | 4,78:1 | oui | le texte secondaire sur Pierre clair |
+| `couleur.orange.aplat` | `couleur.pierre.clair` | 3:1 | 3,02:1 | oui | un repère, l'anneau de focus |
+| `couleur.erreur.clair` | `couleur.pierre.moyen` | 4,5:1 | 4,21:1 | non | jamais : un Statut ne se pose pas sur Pierre |
+| `couleur.succes.clair` | `couleur.pierre.moyen` | 4,5:1 | 4,08:1 | non | jamais : un Statut ne se pose pas sur Pierre |
+| `couleur.attention.clair` | `couleur.pierre.moyen` | 4,5:1 | 3,44:1 | non | jamais : un Statut ne se pose pas sur Pierre |
+| `couleur.info.clair` | `couleur.pierre.moyen` | 4,5:1 | 5,06:1 | oui | non plus : les quatre états se posent ensemble, ou pas du tout |
+| `couleur.attention.clair` | `couleur.pierre.clair` | 4,5:1 | 4,44:1 | non | jamais : l'attention sur Pierre clair |
 | `couleur.neutre.950` | `couleur.selection.clair` | 4,5:1 | 16,19:1 | oui | le texte sur la ligne sélectionnée claire |
 | `couleur.neutre.600` | `couleur.selection.clair` | 4,5:1 | 5,00:1 | oui | le texte secondaire sur la ligne sélectionnée claire |
 | `couleur.orange.texte-clair` | `couleur.selection.clair` | 4,5:1 | 5,06:1 | oui | le texte orange sur la ligne sélectionnée claire |
@@ -173,6 +199,8 @@ Le tableau ci-dessous donne les paires des primitives, calculées par la chaîne
 - **À faire** · Floor · test `texte-sur-orange` : poser l'encre sur l'orange, pour un bouton comme pour le chiffre décisif.
 - **À éviter** · Floor · relecture `orange-en-texte` : écrire en `#E85431` sur le papier ; prendre le texte orange.
 - **À faire** · Floor · relecture `sens-par-la-couleur-seule` : dire un statut par un carré de couleur suivi d'un libellé coloré.
+- **À faire** · Floor · relecture : écrire à l'encre sur Pierre, puces comprises.
+- **À éviter** · Floor · relecture : poser un Statut, ou `texte-secondaire`, sur Pierre.
 - **À éviter** · Floor · lint `orange-en-statut` : marquer un statut, une étape en cours ou « Nouveau » en orange.
 - **À faire** · Reflex · relecture : choisir un rôle de la Déclinaison (`texte-secondaire`, `trait`) plutôt qu'un pas de la rampe.
 - **À éviter** · Floor · lint `couleur-en-dur` : recopier un hex de cette Fiche dans un Support.

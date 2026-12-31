@@ -65,7 +65,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : écrire le nom, le rôle, l'e-mail et le téléphone, dans cet ordre ; en bandeau, l'e-mail et le téléphone d'abord, puis le nom et l'adresse.
-- **À éviter** · Floor · relecture `fleche-de-gabarit` : chaîner les coordonnées par des séparateurs (« e-mail / téléphone / site ») ou une flèche.
+- **À éviter** · Reflex · relecture `fleche-de-gabarit` : chaîner les coordonnées par des séparateurs (« e-mail / téléphone / site ») ou une flèche.
 - **À faire** · Floor · relecture `rien-d-invente` : reprendre les coordonnées publiques de Katalyx.
 - **À éviter** · Floor · lint `emoji-comme-icone` : précéder l'e-mail ou le téléphone d'un émoji.
 

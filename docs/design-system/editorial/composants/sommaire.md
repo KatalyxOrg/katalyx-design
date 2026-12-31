@@ -63,7 +63,7 @@ Les liens sont de simples ancres (`href="#id"`) : le Sommaire marche sans JavaSc
 - **À faire** · Reflex · relecture : faire pointer chaque entrée vers l'`id` de sa Section.
 - **À éviter** · Reflex · relecture : ajouter des numéros de page ou des points de conduite.
 - **À faire** · Floor · relecture `anneau-de-focus` : garder l'anneau de focus des liens à l'écran.
-- **À éviter** · Floor · relecture `fleche-de-gabarit` : coller une flèche à chaque entrée.
+- **À éviter** · Reflex · relecture `fleche-de-gabarit` : coller une flèche à chaque entrée.
 - **À faire** · Reflex · relecture : donner un `id` à chaque intertitre cité au second niveau, cible de son entrée.
 - **À éviter** · Reflex · relecture : ajouter un troisième niveau, ou un second niveau à un document qu'on lit d'un trait.
 

@@ -69,7 +69,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **À faire** · Reflex · relecture : écrire la phrase en dernier, une fois le document fini, pour qu'elle en dise la conclusion.
 - **À éviter** · Reflex · relecture : enchaîner deux phrases ou une liste dans le texte de la Phrase-clé.
 - **À faire** · Reflex · relecture : nommer dans l'intitulé ce que la phrase résume (« La proposition en une phrase »).
-- **À éviter** · Floor · relecture `titre-colore` : mettre un mot de la phrase en orange, en italique ou en gras pour le faire ressortir.
+- **À éviter** · Reflex · relecture `titre-colore` : mettre un mot de la phrase en orange, en italique ou en gras pour le faire ressortir.
 
 ## Jetons consommés
 

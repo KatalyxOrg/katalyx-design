@@ -20,7 +20,7 @@ Le Mouvement fixe comment une interface change d'état : trois durées, deux cou
 
 - **Règle** · Reflex · relecture `transition-hors-liste` : une transition n'anime que `transform` et `opacity`, avec un jeton de durée et de courbe ; jamais `transition: all`.
 - **Règle** · Floor · relecture `mouvement-reduit-ignore` : en mouvement réduit, une transition devient instantanée, ou un fondu d'opacité de `duree.rapide` au plus.
-- **Règle** · Floor · relecture `fondu-d-apparition` : aucun bloc n'apparaît en fondu ou en glissant à son entrée dans la page.
+- **Règle** · Reflex · relecture `fondu-d-apparition` : aucun bloc n'apparaît en fondu ou en glissant à son entrée dans la page.
 - **Règle** · Reflex · relecture `rebond` : pas de rebond ni de dépassement sur un état d'interface.
 - **Règle** · Floor · relecture `anneau-de-focus` : le focus apparaît instantanément, jamais en fondu.
 - **Règle** · Floor · relecture `defilement-automatique` : rien ne bouge seul sans pause possible.
@@ -62,7 +62,7 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 - **À faire** · Reflex · relecture `transition-hors-liste` : ouvrir un Menu par `opacity` et `transform`, en `duree.moyenne`.
 - **À éviter** · Reflex · relecture `transition-hors-liste` : écrire `transition: all 0.3s`, ou animer une hauteur.
 - **À faire** · Floor · relecture `mouvement-reduit-ignore` : couper la transition d'une Fenêtre en mouvement réduit.
-- **À éviter** · Floor · relecture `fondu-d-apparition` : faire glisser les sections d'une page à l'arrivée.
+- **À éviter** · Reflex · relecture `fondu-d-apparition` : faire glisser les sections d'une page à l'arrivée.
 
 ## Jetons
 

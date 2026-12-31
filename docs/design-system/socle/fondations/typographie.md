@@ -21,7 +21,7 @@ Les polices sont fixées par l'ADR 0002. L'échelle, les interlignes, les graiss
 
 - **Règle** · Floor · lint, katalyx-doc `police-hors-design-system` : aucune police hors des trois du Socle, et aucune chargée depuis le réseau.
 - **Règle** · Floor · relecture `mono-decorative` : JetBrains Mono pour le code et les identifiants seulement.
-- **Règle** · Floor · relecture `titre-colore` : aucun mot d'un titre mis en valeur par la couleur, l'italique ou la graisse.
+- **Règle** · Reflex · relecture `titre-colore` : aucun mot d'un titre mis en valeur par la couleur, l'italique ou la graisse.
 - **Règle** · Floor · relecture `capitales-espacees` : aucun libellé en capitales espacées ni en petites capitales.
 - **Règle** · Reflex · relecture : une taille prend un cran `taille-texte-*` ; une valeur hors de l'échelle demande une Levée.
 - **Règle** · Reflex · relecture : trois graisses au plus par rendu : Produit prend `normale`, `demi-grasse` et `grasse` (400, 600, 700) ; chaque rendu d'Éditorial prend `normale`, `grasse` et `extra-grasse` (400, 700, 800).

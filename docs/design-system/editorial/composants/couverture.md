@@ -49,7 +49,7 @@ Aucune interactivité. À l'écran, la Couverture est un bloc de la colonne de l
 
 - **Règle** · Reflex · relecture : le titre donne la conclusion du document (« Une seule chaîne pour tous nos documents »), pas son sujet (« Analyse des chaînes de rendu »).
 - **Règle** · Reflex · relecture : le chapo tient en deux phrases au plus et dit ce que le lecteur trouvera ou décidera.
-- **Règle** · Floor · relecture `titre-colore` : aucun mot du titre mis en valeur par la couleur, l'italique ou la graisse.
+- **Règle** · Reflex · relecture `titre-colore` : aucun mot du titre mis en valeur par la couleur, l'italique ou la graisse.
 
 ## Accessibilité
 

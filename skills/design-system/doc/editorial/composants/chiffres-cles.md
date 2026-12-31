@@ -42,9 +42,9 @@ Dans une présentation en densité lecture (`data-k-densite="lecture"` sur `<htm
 - Un filet `trait` sépare les colonnes. Elles sont égales, et quatre valeurs de la largeur de « 100 % » tiennent sur une rangée ; une valeur plus large élargit sa colonne.
 - Le chiffre décisif a la même taille que les autres : l'orange suffit à le distinguer. Il garde un quart de la rangée, même quand elle n'a que deux ou trois chiffres.
 
-Son bloc orange fait alors 286 × 324 px sur une diapositive de 1280 × 720 px, soit 10 % de la surface. C'est l'exception nommée dans `orange-plafond`, bornée à 12 % (ADR 0020).
+Son bloc orange fait alors 286 × 324 px sur une diapositive de 1280 × 720 px, soit 10 % de la surface. C'est une des trois grandes surfaces orange d'un document (`aplat-orange-diapo`, ADR 0021).
 
-La feuille tient cette surface tant que les textes sont courts : sept lignes de libellé et de note au plus, dans chaque chiffre de la rangée, car le plus long donne sa hauteur à tous. Ensuite la rangée grandit : environ 11,4 % à neuf lignes, et à dix elle peut dépasser 12 %. Rien n'avertit : c'est à la relecture de le voir.
+La feuille tient cette surface tant que les textes sont courts : sept lignes de libellé et de note au plus, dans chaque chiffre de la rangée, car le plus long donne sa hauteur à tous. Ensuite la rangée grandit : environ 11,4 % à neuf lignes, et plus de 12 % à dix. Rien n'avertit : c'est à la relecture de le voir.
 
 <!-- exemple chiffres-cles:affiche -->
 
@@ -70,7 +70,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **Règle** · Reflex · relecture : le libellé dit ce que le chiffre compte, en trois à cinq mots ; l'unité va dans la valeur (« 3 h », « 300 € HT »).
 - **Règle** · Reflex · relecture : trois chiffres par rangée en A4 quand ce sont des montants (« 12 500 € »), quatre seulement s'ils sont courts (« 3 h », « 12 »).
 - **Règle** · Reflex · relecture : en affiche, quatre chiffres au plus par rangée, et des valeurs pas plus larges que « 100 % » (« +5 h », « 99 M€ ») : une valeur plus large élargit sa colonne, et l'aplat orange avec elle.
-- **Règle** · Reflex · relecture `orange-plafond` : en affiche, un libellé de dix mots au plus (trois lignes) et une note de quatorze mots au plus (quatre lignes), dans tous les chiffres de la rangée.
+- **Règle** · Reflex · relecture : en affiche, un libellé de dix mots au plus (trois lignes) et une note de quatorze mots au plus (quatre lignes), dans tous les chiffres de la rangée.
 - **Règle** · Reflex · relecture : un nombre suit la typographie française (espace insécable entre milliers et avant l'unité).
 
 ## Accessibilité
@@ -86,8 +86,8 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **À faire** · Finish · relecture `chiffres-tabulaires` : garder les chiffres tabulaires de la rangée.
 - **À éviter** · Floor · test `texte-sur-orange` : écrire le chiffre décisif en blanc sur l'orange.
 - **À éviter** · Floor · relecture `mono-decorative` : écrire les chiffres en JetBrains Mono.
-- **À faire** · Reflex · relecture `orange-plafond` : garder le chiffre décisif sous 12 % d'une diapositive, une seule fois par présentation.
-- **À éviter** · Reflex · relecture `orange-plafond` : poser une deuxième rangée en affiche dans la même présentation, ou étirer la rangée sur toute la hauteur de la diapositive.
+- **À faire** · Reflex · relecture : garder l'affiche pour une seule rangée de la présentation, avec des textes courts.
+- **À éviter** · Reflex · relecture : poser une deuxième rangée en affiche dans la même présentation, ou étirer la rangée sur toute la hauteur de la diapositive.
 
 ## Jetons consommés
 

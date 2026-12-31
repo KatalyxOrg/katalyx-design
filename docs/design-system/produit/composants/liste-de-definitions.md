@@ -58,7 +58,7 @@ Aucune touche : la liste n'est pas interactive.
 - **À faire** · Reflex · relecture : un `<dl>` pour les données d'une fiche.
 - **À éviter** · Floor · lint `element-deprecie` : un `InfoBlock` recopié.
 - **À faire** · Reflex · relecture : la variante `stacked` dans un Panneau étroit.
-- **À éviter** · Floor · relecture `kit-de-cartes` : une Carte par donnée.
+- **À éviter** · Reflex · relecture `kit-de-cartes` : une Carte par donnée.
 
 ## Jetons consommés
 

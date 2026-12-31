@@ -67,7 +67,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : numéroter les Sections sur deux chiffres, dans l'ordre du Sommaire.
-- **À éviter** · Floor · relecture `titre-colore` : mettre un mot du titre en orange ou en italique pour le faire ressortir.
+- **À éviter** · Reflex · relecture `titre-colore` : mettre un mot du titre en orange ou en italique pour le faire ressortir.
 - **À faire** · Reflex · relecture : donner à chaque Section un `id` court en ASCII, cible du Sommaire.
 - **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir le carré du numéro, ou le remplacer par une pastille ronde.
 - **À éviter** · Floor · relecture `mono-decorative` : écrire le numéro en JetBrains Mono.

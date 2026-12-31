@@ -52,9 +52,10 @@ Aucune touche : la Carte n'est pas interactive.
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : un vrai titre, choisi par l'appelant.
-- **À éviter** · Floor · relecture `kit-de-cartes` : une Carte dans une Carte, ou une rangée de Cartes égales faites d'une icône au-dessus d'un titre.
+- **À éviter** · Floor · relecture `carte-dans-une-carte` : une Carte dans une Carte.
+- **À éviter** · Reflex · relecture `kit-de-cartes` : une rangée de Cartes égales faites d'une icône au-dessus d'un titre.
 - **À faire** · Floor · relecture `ombre-hors-flottant` : un trait, jamais d'ombre.
-- **À éviter** · Floor · lint `icone-sur-pastille` : une icône sur pastille en tête de Carte.
+- **À éviter** · Reflex · lint `icone-sur-pastille` : une icône sur pastille en tête de Carte.
 
 ## Jetons consommés
 

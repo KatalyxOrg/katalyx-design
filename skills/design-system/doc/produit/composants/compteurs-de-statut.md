@@ -78,7 +78,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À éviter** · Floor · lint `orange-en-statut` : un compteur orange pour « Nouveau » ou « À traiter ».
 - **À faire** · Reflex · relecture : un nombre exact, mis à jour avec la liste.
 - **À éviter** · Floor · lint `element-deprecie` : une `FilterBar` recopiée pour filtrer par statut.
-- **À éviter** · Floor · lint `icone-sur-pastille` : une icône sur pastille à côté du nombre.
+- **À éviter** · Reflex · lint `icone-sur-pastille` : une icône sur pastille à côté du nombre.
 
 ## Jetons consommés
 
