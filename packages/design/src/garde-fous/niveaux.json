@@ -356,6 +356,7 @@
   "motif-hors-place": {
     "niveau": "Reflex",
     "verificateurs": [
+      "katalyx-doc",
       "relecture"
     ],
     "partie": "editorial"

@@ -35,9 +35,9 @@
   max-width: 18em;
   font-family: var(--k-police-titre);
   font-size: var(--k-rendu-titre-1);
-  font-weight: var(--k-graisse-grasse);
-  line-height: var(--k-interligne-titre);
-  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 1.02;
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
 }
 
 /* Sur un Aplat, le trait passe au clair : l'encre y disparaîtrait. */

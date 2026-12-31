@@ -51,6 +51,18 @@
   color: var(--k-sur-aplat);
 }
 
+/* Sous un portrait étroit, un nom de famille long tient sur sa ligne : le nom prend la taille du chapo
+   en A4, celle du texte de la projection sur une diapositive. */
+:root[data-k-format="presentation"] .k-equipe .k-equipe__nom {
+  font-size: var(--k-taille-texte-diapo);
+}
+
+@media print {
+  :root:not([data-k-format="presentation"]) .k-equipe .k-equipe__nom {
+    font-size: var(--k-rendu-chapo);
+  }
+}
+
 .k-equipe__phrase {
   margin-bottom: 0;
 }
@@ -75,6 +87,13 @@
   .k-equipe:has(> .k-equipe__personne:nth-child(4))
   :is(.k-equipe__nom, .k-equipe__phrase) {
   font-size: var(--k-rendu-legende);
+}
+
+/* La graisse d'un titre y couperait un nom de famille long. */
+:root[data-k-format="presentation"]
+  .k-equipe:has(> .k-equipe__personne:nth-child(4))
+  .k-equipe__nom {
+  font-weight: var(--k-graisse-grasse);
 }
 
 /* La place du Pied de page de diapositive, posé sur l'aplat. */

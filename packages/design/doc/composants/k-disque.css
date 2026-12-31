@@ -1,0 +1,107 @@
+/*
+ * Disque (`k-disque`) : la seule forme ronde d'un document (ADR 0021). Il cadre une vraie photo, un
+ * chiffre, un numéro ou une illustration du paquet, sur le papier. Sa taille est
+ * `--k-disque-taille` ; tout ce qu'il contient s'y mesure. L'orange est réservé à trois Disques :
+ * le numéro d'une partie, la phrase-clé, le chiffre décisif (`k-disque--accent`).
+ */
+.k-disque {
+  --k-disque-taille: 270px;
+  --k-borne: forme;
+  display: grid;
+  place-content: center;
+  place-items: center;
+  width: var(--k-disque-taille);
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  text-align: center;
+  break-inside: avoid;
+}
+
+/* Une photo le remplit, recadrée autour de son point focal : ni teinte, ni duotone. */
+.k-disque > img {
+  display: block;
+  width: var(--k-disque-taille);
+  max-width: none;
+  height: var(--k-disque-taille);
+  object-fit: cover;
+  object-position: var(--k-point-focal, 50% 50%);
+}
+
+.k-disque > .k-illustration {
+  width: calc(var(--k-disque-taille) * 0.6);
+  overflow: visible;
+}
+
+.k-disque__chiffre {
+  margin: 0;
+  font-family: var(--k-police-titre);
+  font-size: calc(var(--k-disque-taille) * 0.34);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 0.9;
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
+  white-space: nowrap;
+}
+
+.k-disque__libelle {
+  max-width: calc(var(--k-disque-taille) * 0.62);
+  margin: calc(var(--k-disque-taille) * 0.04) 0 0;
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: var(--k-interligne-titre);
+  letter-spacing: calc(var(--k-crenage-titre) * 1em);
+  text-wrap: balance;
+}
+
+/* Le numéro d'une partie ou d'une section, dans un Disque orange. */
+.k-disque--numero {
+  font-family: var(--k-police-titre);
+  font-size: calc(var(--k-disque-taille) * 0.9);
+  font-weight: var(--k-graisse-extra-grasse);
+  font-variant-numeric: lining-nums;
+  line-height: 0.8;
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
+  padding-bottom: calc(var(--k-disque-taille) * 0.035);
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Au centre du X : la photo, le chiffre ou l'illustration de l'ouverture, le numéro de la partie. */
+.k-motif--ouverture ~ .k-disque {
+  --k-disque-taille: 590px;
+  position: absolute;
+  top: 65px;
+  left: 735px;
+}
+
+.k-motif--intercalaire ~ .k-disque {
+  --k-disque-taille: 580px;
+  position: absolute;
+  top: 70px;
+  left: 630px;
+}
+
+/*
+ * La phrase-clé : un cercle de 1 060 px, plus haut que la diapositive, découpé à sa taille. Le texte
+ * qu'il contient y tient tout entier, le Pied de page se pose sous lui, sur l'orange.
+ */
+.k-disque--phrase {
+  --k-borne: contenu;
+  position: absolute;
+  top: 0;
+  left: 0;
+  place-content: center start;
+  place-items: start;
+  width: 920px;
+  height: 720px;
+  aspect-ratio: auto;
+  padding: 88px 72px 88px var(--k-marge-page);
+  overflow: visible;
+  border-radius: 0;
+  clip-path: circle(530px at 380px 360px);
+  text-align: left;
+}

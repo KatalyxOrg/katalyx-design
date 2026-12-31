@@ -74,7 +74,7 @@ const MOTS_PAR_DIAPOSITIVE = { projection: 50, lecture: 150 }
 type Densite = keyof typeof MOTS_PAR_DIAPOSITIVE
 /** Les autres seuils des avertissements d'une présentation (#97, #125). */
 const SEUILS_DES_AVERTISSEMENTS = {
-  memeModeleALaSuite: 3,
+  memeModeleALaSuite: 2,
   diapositivesParTableau: 3,
 }
 
@@ -286,12 +286,12 @@ export async function rendreEnMemoire(
       )
     const densite: Densite = lu.densite ?? 'projection'
 
-    // Les illustrations, le Motif et le Clavier sont réservés aux présentations (ADR 0019, 0020).
+    // Les illustrations et le Clavier sont réservés aux présentations (ADR 0019, 0020).
     if (format !== 'presentation') {
       const marqueur = MARQUEURS_DE_PRESENTATION.find((m) => marqueurs.has(m))
       if (marqueur)
         return echec(
-          `${marqueur} dans un document ${format} : les illustrations, le Motif et le Clavier sont réservés aux présentations (data-k-format="presentation", ADR 0019, 0020)`,
+          `${marqueur} dans un document ${format} : les illustrations et le Clavier sont réservés aux présentations (data-k-format="presentation", ADR 0019, 0020)`,
         )
     }
 

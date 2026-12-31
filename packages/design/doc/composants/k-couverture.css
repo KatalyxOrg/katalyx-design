@@ -53,8 +53,8 @@
   font-size: var(--k-rendu-couverture);
   font-weight: var(--k-graisse-extra-grasse);
   line-height: var(--k-interligne-serre);
-  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
-  color: var(--k-sur-aplat);
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
+  color: var(--k-ici-texte);
 }
 
 .k-couverture > .k-surtitre {
@@ -71,7 +71,7 @@
   margin: var(--k-espace-5) 0 0;
   font-size: var(--k-rendu-chapo);
   line-height: var(--k-interligne-corps);
-  color: var(--k-sur-aplat-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 /*
@@ -98,20 +98,6 @@
   left: 18%;
 }
 
-/* En diapositive, la Couverture est toute la page fixe : la Diapositive d'ouverture (#92). Sa photo
-   en prend un peu plus de la moitié (#138). */
-:root[data-k-format="presentation"] .k-page > .k-couverture {
-  --k-couverture-photo: 52%;
-  height: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: var(--k-espace-9) var(--k-marge-page);
-}
-
-:root[data-k-format="presentation"] .k-page > .k-couverture:has(> .k-couverture__photo) {
-  padding-right: calc(var(--k-couverture-photo) + var(--k-espace-5));
-}
-
 @media print {
   .k-couverture {
     min-height: 0;
@@ -121,5 +107,49 @@
   .k-page > .k-couverture {
     height: 56%;
     margin: 0;
+  }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * La Diapositive d'ouverture (ADR 0021) : la Couverture est un bloc de papier à fond perdu à gauche,
+ * posé devant le X et son Disque, avec son ombre. Le X géant ton sur ton n'y est plus : le Motif le
+ * remplace.
+ */
+:root[data-k-format="presentation"] .k-page > .k-couverture {
+  --k-borne: contenu;
+  position: absolute;
+  top: 0;
+  bottom: 94px;
+  left: 0;
+  display: block;
+  width: 730px;
+  height: fit-content;
+  min-height: 0;
+  max-height: 570px;
+  margin: auto 0;
+  padding: 44px 48px 38px var(--k-marge-page);
+  overflow: visible;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  box-shadow: var(--k-ombre-recouvrement);
+
+  &::before {
+    content: none;
+  }
+
+  & > .k-couverture__titre {
+    max-width: none;
+    margin: 0;
+    line-height: var(--k-interligne-serre);
+  }
+
+  & > * + :is(p, ul, ol, dl):not(.k-surtitre) {
+    margin-top: var(--k-espace-5);
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
   }
 }

@@ -1,7 +1,8 @@
-/* Étapes (`k-etapes`) : une suite ordonnée, chaque numéro dans un carré noir. */
+/* Étapes (`k-etapes`) : une suite ordonnée, chaque numéro dans un disque orange (ADR 0021). */
 .k-etapes {
   display: grid;
   gap: var(--k-espace-3) var(--k-espace-6);
+  align-items: start;
   margin: 0 0 var(--k-espace-5);
   padding: 0;
   list-style: none;
@@ -15,7 +16,7 @@
 .k-etapes > li {
   position: relative;
   min-height: 1.9em;
-  /* Une étape d'une seule ligne se centre sur son carré. */
+  /* Une étape d'une seule ligne se centre sur son numéro. */
   align-content: center;
   padding-left: 2.6em;
   counter-increment: k-etapes;
@@ -31,8 +32,9 @@
   place-items: center;
   width: 1.9em;
   height: 1.9em;
-  background: var(--k-aplat);
-  color: var(--k-sur-aplat);
+  border-radius: 50%;
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
   font-family: var(--k-police-titre);
   font-weight: var(--k-graisse-extra-grasse);
   font-variant-numeric: tabular-nums;
@@ -44,47 +46,75 @@
   font-weight: var(--k-graisse-grasse);
 }
 
-/* Sur un Aplat, le carré s'inverse : il y disparaîtrait. */
-.k-aplat .k-etapes > li::before {
-  background: var(--k-sur-aplat);
-  color: var(--k-aplat);
-}
-
 /*
- * En affiche (#138) : deux à quatre étapes côte à côte, chacune sous un trait d'encre, le numéro à la
- * taille affiche du rendu, sans carré. Pour la Dernière page d'une présentation.
+ * En affiche (#138) : deux à quatre étapes côte à côte, chacune sous son numéro dans un grand disque.
+ * Pour la fin d'une présentation.
  */
 .k-etapes--affiche {
+  --k-etapes-numero: calc(var(--k-rendu-affiche) * 1.4);
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
 }
 
 .k-etapes--affiche > li {
-  padding: var(--k-espace-5) 0 0;
-  border-top: var(--k-epaisseur-indicateur) solid currentColor;
+  align-content: start;
+  padding: 0;
 }
 
-.k-etapes--affiche > li::before,
-.k-aplat .k-etapes--affiche > li::before {
+.k-etapes--affiche > li::before {
   position: static;
-  display: block;
-  width: auto;
-  height: auto;
+  width: var(--k-etapes-numero);
+  height: var(--k-etapes-numero);
   margin-bottom: var(--k-espace-5);
-  background: none;
-  color: inherit;
-  font-size: var(--k-rendu-affiche);
-  line-height: 0.8;
-  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+  font-size: calc(var(--k-etapes-numero) * 0.62);
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
 }
 
 .k-etapes--affiche .k-etapes__titre {
   margin-bottom: var(--k-espace-2);
   font-family: var(--k-police-titre);
   font-size: var(--k-rendu-titre-3);
+  font-weight: var(--k-graisse-extra-grasse);
   line-height: var(--k-interligne-titre);
   letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+:root[data-k-format="presentation"] {
+  .k-etapes {
+    gap: 18px var(--k-espace-7);
+  }
+
+  .k-etapes:not(.k-etapes--affiche) > li {
+    padding-left: 3.1em;
+  }
+
+  .k-etapes:not(.k-etapes--affiche) > li::before {
+    width: 1.76em;
+    height: 1.76em;
+    font-size: 1.25em;
+  }
+
+  .k-etapes--affiche {
+    --k-etapes-numero: 88px;
+  }
+
+  &[data-k-densite="lecture"] .k-etapes--affiche {
+    --k-etapes-numero: 120px;
+  }
+
+  .k-etapes__titre {
+    margin-bottom: 3px;
+    font-family: var(--k-police-titre);
+    font-size: var(--k-rendu-titre-3);
+    font-weight: var(--k-graisse-extra-grasse);
+    line-height: var(--k-interligne-titre);
+    letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+  }
+}
+
+/* ── Écran étroit ────────────────────────────────────────────────────────────────────────────── */
 
 /* L'écran étroit : une seule colonne. Une diapositive garde sa taille, donc sa disposition. */
 @media screen and (max-width: 40rem) {

@@ -121,3 +121,40 @@
     margin-top: var(--k-espace-2);
   }
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Des barres épaisses, à l'encre, et l'heure en titre : le déroulé se lit de loin. */
+:root[data-k-format="presentation"] {
+  .k-frise__etape {
+    grid-template-columns: 110px minmax(0, 1fr) 380px;
+    align-items: center;
+    margin-inline: calc(-1 * var(--k-espace-2));
+    padding: 10px var(--k-espace-2);
+    border-bottom-color: var(--k-ici-secondaire);
+  }
+
+  .k-frise__etape::before,
+  .k-frise__etape::after {
+    height: 22px;
+  }
+
+  .k-frise__etape:not(.k-frise__etape--en-cours, [data-k-maintenant])::before {
+    background: var(--k-fond-pierre-clair);
+  }
+
+  .k-frise__etape:not(
+      .k-frise__etape--en-cours,
+      .k-frise__etape--pause,
+      [data-k-maintenant]
+    )::after {
+    background: var(--k-aplat);
+  }
+
+  .k-frise__quand {
+    font-family: var(--k-police-titre);
+    font-size: 22px;
+    font-weight: var(--k-graisse-extra-grasse);
+    color: inherit;
+  }
+}

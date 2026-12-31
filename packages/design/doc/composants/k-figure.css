@@ -29,6 +29,18 @@
   object-fit: cover;
 }
 
+/* Devant un Bandeau (la capture d'une Diapositive de capture) : l'ombre dit qu'elle le recouvre. */
+.k-figure--devant {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.k-figure--devant > img {
+  width: 100%;
+  box-shadow: var(--k-ombre-recouvrement);
+}
+
 .k-figure__legende {
   margin-top: var(--k-espace-2);
   font-size: var(--k-rendu-legende);
@@ -49,4 +61,28 @@
   color: var(--k-texte-secondaire);
   font-size: var(--k-rendu-legende);
   text-align: center;
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* La capture, 720 px de large, monte de 44 px sur le Bandeau ; ses repères à côté. */
+:root[data-k-format="presentation"] .k-page:has(> .k-bandeau):has(> .k-figure--devant) {
+  grid-template-columns: 720px minmax(0, 1fr);
+  column-gap: var(--k-espace-8);
+  align-content: start;
+  padding-top: calc(var(--k-bandeau-hauteur) - 44px);
+
+  & > .k-figure--devant > img {
+    max-height: 450px;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  & > .k-puces {
+    margin-top: 84px;
+  }
+
+  & > .k-puces > li {
+    margin-bottom: 14px;
+  }
 }

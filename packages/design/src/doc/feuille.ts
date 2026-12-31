@@ -49,6 +49,12 @@ interface Page {
   marge: string
 }
 
+/**
+ * Une page fixe ne se fragmente pas : sans cela, une forme plus haute qu'elle (un Disque à fond perdu)
+ * est coupée en deux par la pagination de Chrome, et rendue fausse (spec #140, récit 30).
+ */
+const D_UN_SEUL_BLOC = 'contain: size;'
+
 const PAGES: Record<Format, (page: Page) => string> = {
   a4: ({ titre, couleur, marge }) => `@page {
   size: A4;
@@ -74,6 +80,9 @@ const PAGES: Record<Format, (page: Page) => string> = {
   page: k-page;
   width: 210mm;
   height: 297mm;
+}
+@media print {
+  .k-page { ${D_UN_SEUL_BLOC} }
 }`,
   presentation: ({ diapositives }) => `@page {
   size: 960pt 540pt;
@@ -82,6 +91,7 @@ const PAGES: Record<Format, (page: Page) => string> = {
 .k-page {
   width: 960pt;
   height: 540pt;
+  ${D_UN_SEUL_BLOC}
 }${
     diapositives === undefined
       ? ''

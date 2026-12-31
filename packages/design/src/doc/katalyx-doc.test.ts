@@ -686,14 +686,13 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
   const prose = Array.from({ length: 54 }, (_, i) => `mot${i + 1}`).join(' ')
 
   it(
-    'avertit d’une diapositive de plus de 50 mots et de quatre diapositives du même Modèle à la suite, sans refuser le rendu',
+    'avertit d’une diapositive de plus de 50 mots et de trois diapositives du même Modèle à la suite, sans refuser le rendu',
     async () => {
       const { chemin, sortie, dossier } = documentDEssai({
         format: 'presentation',
         corps: [
           diapo('diapositive-en-aplat'),
           diapo('diapositive-en-aplat', prose),
-          diapo('diapositive-en-aplat'),
           diapo('diapositive-en-aplat'),
           diapo('diapositive-en-une-phrase'),
           diapo('diapositive-en-aplat'),
@@ -711,7 +710,7 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
         {
           regle: 'diapo-monotone',
           message:
-            'les diapositives n° 1 à 4 suivent toutes le Modèle « diapositive-en-aplat », 3 de suite au plus conseillées : alterner avec un autre Modèle',
+            'les diapositives n° 1 à 3 suivent toutes le Modèle « diapositive-en-aplat », 2 de suite au plus conseillées : alterner avec un autre Modèle',
           passage: { chemin: 'body > section:nth-of-type(1)' },
         },
       ])
@@ -741,11 +740,11 @@ describe('katalyx-doc : les avertissements de densité et de rythme (#97)', () =
   )
 
   it(
-    'n’avertit de rien hors d’une présentation, ni pour trois diapositives du même Modèle',
+    'n’avertit de rien hors d’une présentation, ni pour deux diapositives du même Modèle',
     async () => {
       const presentation = documentDEssai({
         format: 'presentation',
-        corps: [1, 2, 3].map(() => diapo('diapositive-en-aplat')).join('\n'),
+        corps: [1, 2].map(() => diapo('diapositive-en-aplat')).join('\n'),
       })
       expect(
         (await rendre(presentation.chemin, { sortie: presentation.sortie })).avertissements,
@@ -1252,12 +1251,8 @@ describe('katalyx-doc : la commande', () => {
   )
 })
 
-describe('katalyx-doc : les illustrations, le motif et le clavier, en présentation seulement (ADR 0019, 0020)', () => {
-  for (const marqueur of [
-    'data-k-illustration="branches"',
-    'data-k-motif',
-    'data-k-clavier="partage"',
-  ]) {
+describe('katalyx-doc : les illustrations et le clavier, en présentation seulement (ADR 0019, 0020)', () => {
+  for (const marqueur of ['data-k-illustration="branches"', 'data-k-clavier="partage"']) {
     it(
       `un ${marqueur.split('=')[0]} dans un document A4 refuse le rendu`,
       async () => {

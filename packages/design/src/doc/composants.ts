@@ -91,31 +91,85 @@ function dessinerLIllustration(svg: string, nom: string, element: Element): stri
 }
 
 /**
- * Le Motif du symbole (#127, ADR 0019), une Signature du Socle : les diagonales du X, à la
- * pente du symbole (64 / 50), et un disque orange, dessinés pour la moitié droite d'une diapositive
- * (480 × 540 pt). Des formes pleines, sans trait : la feuille `k-motif.css` les teinte.
+ * Le Motif (ADR 0021), une Signature du Socle : le X du symbole en pleines formes. Ses tracés sont
+ * ceux de `logos/symbole-noir.svg`, sans les disques du symbole ; un test garde l'égalité.
  */
-const DESSIN_DU_MOTIF = [
-  '<polygon class="k-motif__forme" points="330,-20 450,-20 -3,560 -123,560"/>',
-  '<polygon class="k-motif__forme" points="560,-20 604,-20 151,560 107,560"/>',
-  '<polygon class="k-motif__forme" points="250,560 294,560 747,-20 703,-20"/>',
-  '<circle class="k-motif__disque" cx="340" cy="170" r="35"/>',
-].join('')
+const DIAGONALES = [
+  {
+    classe: 'k-motif__encre',
+    d: 'M147.471 74.6037C152.169 78.8191 156.051 83.9168 158.825 89.6682L220.257 0.032678H194.647L147.471 74.6363V74.6037ZM81.7325 147.247C77.2631 143.129 73.5438 138.228 70.8686 132.705L0.62793 236H25.6184L81.7325 147.247ZM99.8719 64.4082C86.3981 68.7543 75.4362 78.7865 69.8899 91.6616L5.94575 0H58.8628L99.8719 64.4082ZM127.015 158.586C140.424 155.155 151.614 146.136 158.009 134.208L228.609 236H175.365L127.048 158.586H127.015Z',
+  },
+  {
+    classe: 'k-motif__orange',
+    d: 'M179.183 0H169.329L128.973 64.1794C131.648 64.9964 134.193 66.0094 136.64 67.2512L179.15 0H179.183Z',
+  },
+  {
+    classe: 'k-motif__orange',
+    d: 'M41.0825 236H51.2287L99.8066 157.769C97.2619 156.952 94.8151 155.939 92.4662 154.729L41.0825 236Z',
+  },
+]
+/** Le symbole fait 229 × 236. */
+const LARGEUR_DU_SYMBOLE = 229
 
-/** Les variantes de placement du Motif, et l'ancrage de son dessin. */
-const VARIANTES_DU_MOTIF: Record<string, string> = {
-  droite: 'xMaxYMid slice',
-  coin: 'xMaxYMax slice',
+interface PlaceDuMotif {
+  variante: string
+  format: 'presentation' | 'a4'
+  /** Le X dans la page, en px : sa largeur, puis son coin haut gauche. */
+  x: { largeur: number; gauche: number; haut: number }
+  /** La hauteur où il s'arrête, quand la page porte autre chose dessous (le sommaire d'un A4). */
+  bas?: number
 }
-const VARIANTES = Object.keys(VARIANTES_DU_MOTIF)
+
+/** Les places du Motif : le Modèle de la page fixe donne sa variante et son cadrage. */
+const PLACES_DU_MOTIF: Record<string, PlaceDuMotif> = {
+  'diapositive-d-ouverture': {
+    variante: 'ouverture',
+    format: 'presentation',
+    x: { largeur: 1500, gauche: 278, haut: -368 },
+  },
+  'diapositive-intercalaire': {
+    variante: 'intercalaire',
+    format: 'presentation',
+    x: { largeur: 1500, gauche: 168, haut: -368 },
+  },
+  'diapositive-en-une-phrase': {
+    variante: 'phrase',
+    format: 'presentation',
+    x: { largeur: 1000, gauche: 640, haut: -160 },
+  },
+  'derniere-page': {
+    variante: 'derniere-page',
+    format: 'presentation',
+    x: { largeur: 1500, gauche: 278, haut: -368 },
+  },
+  'premiere-page': {
+    variante: 'couverture',
+    format: 'a4',
+    x: { largeur: 1050, gauche: -4, haut: -172 },
+    bas: 710,
+  },
+}
+const VARIANTES_DU_MOTIF = Object.values(PLACES_DU_MOTIF).map((p) => p.variante)
+/** Les Modèles d'un format qui portent le Motif, pour un message. */
+const lesModeles = (format: PlaceDuMotif['format']) =>
+  Object.entries(PLACES_DU_MOTIF)
+    .filter(([, p]) => p.format === format)
+    .map(([modele]) => modele)
+    .join('", "')
+const PAGES_DU_MOTIF = { presentation: [1280, 720], a4: [794, 1123] } as const
 
 /**
- * Le Motif en ligne : à fond perdu (`data-k-fond-perdu`, que la vérification 3 ne mesure pas) et
- * caché aux lecteurs d'écran.
+ * Le Motif en ligne, à la taille de sa page fixe : son `viewBox` place le X, et la page le coupe. À
+ * fond perdu (`data-k-fond-perdu`, que la vérification 3 ne mesure pas) et caché aux lecteurs d'écran.
  */
-function dessinerLeMotif(variante: string, element: Element): string {
-  const propres = variante === 'droite' ? ['k-motif'] : ['k-motif', `k-motif--${variante}`]
-  return `<svg class="${classesAvec(propres, element)}" data-k-motif="${variante}" data-k-fond-perdu aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" preserveAspectRatio="${VARIANTES_DU_MOTIF[variante]}">${DESSIN_DU_MOTIF}</svg>`
+function dessinerLeMotif({ variante, format, x, bas }: PlaceDuMotif, element: Element): string {
+  const unite = LARGEUR_DU_SYMBOLE / x.largeur
+  const [largeur, hauteur] = PAGES_DU_MOTIF[format]
+  const cadre = [-x.gauche * unite, -x.haut * unite, largeur * unite, hauteur * unite]
+  const formes = DIAGONALES.map((f) => `<path class="${f.classe}" d="${f.d}"/>`).join('')
+  const coupe =
+    bas === undefined ? '' : ` style="clip-path: inset(0 0 ${100 - (bas / hauteur) * 100}% 0)"`
+  return `<svg class="${classesAvec(['k-motif', `k-motif--${variante}`], element)}" data-k-motif="${variante}" data-k-fond-perdu aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="${cadre.map((n) => Number(n.toFixed(3))).join(' ')}" preserveAspectRatio="xMinYMin slice"${coupe}>${formes}</svg>`
 }
 
 /**
@@ -227,8 +281,10 @@ const estUnNiveau = (element: Element) =>
 
 /** Les marqueurs qu'un dessin remplace : l'élément est un emplacement vide, pour un seul dessin. */
 const DESSINS = ['data-k-illustration', 'data-k-motif', 'data-k-clavier'] as const
-/** Réservés aux présentations (ADR 0019, 0020). */
-export const MARQUEURS_DE_PRESENTATION: readonly string[] = DESSINS
+/** Réservés aux présentations (ADR 0019, 0020). Le Motif, lui, a ses places dans les deux formats. */
+export const MARQUEURS_DE_PRESENTATION: readonly string[] = DESSINS.filter(
+  (d) => d !== 'data-k-motif',
+)
 
 export interface Pose {
   html: string
@@ -242,8 +298,9 @@ export interface Pose {
  * Le document dont chaque marqueur est posé, lu en un passage. Rendre deux fois donne le même HTML.
  *
  * - `<img data-k-logo="<nom>">` reçoit le logo en data URI (son `src` est remplacé ou ajouté) ;
- * - un élément vide `data-k-illustration="<nom>"`, `data-k-motif` (`droite` par défaut, ou `coin`)
- *   ou `data-k-clavier="<état>"` est remplacé par son dessin ;
+ * - un élément vide `data-k-illustration="<nom>"` ou `data-k-clavier="<état>"` est remplacé par son
+ *   dessin ; `data-k-motif` aussi, enfant direct d'une page fixe dont le Modèle (`data-k-modele`) dit
+ *   sa place : hors de ses places, il est refusé (`motif-hors-place`) ;
  * - un niveau du Schéma en deux flux qui porte `data-k-personnes="<nombre>"` commence par autant
  *   d'icônes (#136), décoratives : elles disent la taille du niveau, que son nom et sa précision
  *   disent en texte.
@@ -287,6 +344,11 @@ export function poserLesMarqueurs(
     licence = true
   }
 
+  const elements = lireLesElements(html)
+  // Un fragment n'a pas de racine : sa page dit seule la place du Motif.
+  const racine = elements.find((e) => e.tagName === 'html')
+  const format = racine && (attribut(racine, 'data-k-format') ?? 'a4')
+
   /** Le dessin d'un marqueur, ou le refus de sa valeur. */
   const dessiner = {
     'data-k-illustration': (nom: string, element: Element) => {
@@ -297,12 +359,24 @@ export function poserLesMarqueurs(
           }
         : { dessin: dessinerLIllustration(svg, nom, element) }
     },
-    'data-k-motif': (variante: string, element: Element) =>
-      variante === '' || VARIANTES.includes(variante)
-        ? { dessin: dessinerLeMotif(variante || 'droite', element) }
-        : {
-            refus: `motif inconnu : data-k-motif="${variante}" (les variantes du Motif sont ${VARIANTES.join(', ')})`,
-          },
+    'data-k-motif': (variante: string, element: Element) => {
+      if (variante !== '' && !VARIANTES_DU_MOTIF.includes(variante))
+        return {
+          refus: `motif inconnu : data-k-motif="${variante}" (les variantes du Motif sont ${VARIANTES_DU_MOTIF.join(', ')} ; sans valeur, le Modèle de la page la donne)`,
+        }
+      const page = parentDeClasse(element, 'k-page')
+      const modele = page && attribut(page, 'data-k-modele')
+      const place = modele === undefined ? undefined : PLACES_DU_MOTIF[modele]
+      if (
+        !place ||
+        (format && place.format !== format) ||
+        (variante && place.variante !== variante)
+      )
+        return {
+          refus: `data-k-motif hors de sa place${modele === undefined ? '' : ` (data-k-modele="${modele}")`} : il se pose en enfant direct d'une page fixe, sur l'ouverture, l'intercalaire, la phrase-clé ou la dernière page d'une présentation (data-k-modele="${lesModeles('presentation')}"), ou sur la couverture d'un A4 (data-k-modele="${lesModeles('a4')}") (motif-hors-place, ADR 0021)`,
+        }
+      return { dessin: dessinerLeMotif(place, element) }
+    },
     'data-k-clavier': (etat: string, element: Element) =>
       ETATS.includes(etat)
         ? { dessin: dessinerUnClavier(etat, element) }
@@ -324,7 +398,7 @@ export function poserLesMarqueurs(
     return retouches.push({ ...place, par: pose.dessin })
   }
 
-  for (const element of lireLesElements(html)) {
+  for (const element of elements) {
     const logo = element.tagName === 'img' ? attribut(element, 'data-k-logo') : undefined
     if (logo !== undefined) {
       marqueurs.add('data-k-logo')

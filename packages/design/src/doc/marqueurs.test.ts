@@ -17,6 +17,9 @@ const niveaux = (contenu: string) =>
 const niveau = (nombre: string) =>
   `<li class="k-schema__niveau" data-k-personnes="${nombre}">Direction</li>`
 
+/** Une page fixe où le Motif a sa place (ADR 0021). */
+const INTERCALAIRE = '<section class="k-page" data-k-modele="diapositive-intercalaire">'
+
 describe('les marqueurs : ce qui refuse le rendu', () => {
   for (const [cas, source, refus] of [
     [
@@ -51,7 +54,7 @@ describe('les marqueurs : ce qui refuse le rendu', () => {
     ],
     [
       'un Motif sur un élément non vide',
-      '<div data-k-motif><p>Texte</p></div>',
+      `${INTERCALAIRE}<div data-k-motif><p>Texte</p></div></section>`,
       /^data-k-motif sur un <div> qui a un contenu/,
     ],
     [
@@ -180,15 +183,19 @@ describe('les marqueurs : le reste de la source garde ses octets', () => {
   })
 
   it('un élément vide écrit `<div …/>` se remplace, et ce qui le suit reste', () => {
-    const { html, refus } = poser('<section><div data-k-motif/><h2>Partie</h2></section>')
+    const { html, refus } = poser(`${INTERCALAIRE}<div data-k-motif/><h2>Partie</h2></section>`)
     expect(refus).toEqual([])
-    expect(html).toMatch(/^<section><svg class="k-motif"[\s\S]*<\/svg><h2>Partie<\/h2><\/section>$/)
+    expect(html).toMatch(
+      /^<section [^>]*><svg class="k-motif k-motif--intercalaire"[\s\S]*<\/svg><h2>Partie<\/h2><\/section>$/,
+    )
   })
 
   it('un élément vide écrit `<div …/>` laisse les blancs qui le suivent', () => {
-    const { html } = poser('<section><div data-k-motif/>\r\n</section>')
+    const { html } = poser(`${INTERCALAIRE}<div data-k-motif/>\r\n</section>`)
     expect(html).toMatch(/<\/svg>\r\n<\/section>$/)
-    expect(poser('<p><span data-k-motif/></span>x</p>').html).toMatch(/<\/svg>x<\/p>$/)
+    expect(poser('<p><span data-k-clavier="partage"/></span>x</p>').html).toMatch(
+      /<\/figure>x<\/p>$/,
+    )
   })
 
   it('un retour chariot écrit en entité reste une entité', () => {
@@ -199,7 +206,7 @@ describe('les marqueurs : le reste de la source garde ses octets', () => {
 
   it('tous les marqueurs d’un document, rendus deux fois', () => {
     const une = poser(
-      `<img data-k-logo="logo-noir" alt="Katalyx"><div data-k-motif="coin"></div><p data-k-illustration="branches" id="b"></p>${niveaux(niveau('2') + niveau('3'))}<div data-k-clavier="katalyx"></div>`,
+      `<img data-k-logo="logo-noir" alt="Katalyx">${INTERCALAIRE}<div data-k-motif="intercalaire"></div></section><p data-k-illustration="branches" id="b"></p>${niveaux(niveau('2') + niveau('3'))}<div data-k-clavier="katalyx"></div>`,
     )
     expect(une.refus).toEqual([])
     expect([...une.marqueurs]).toEqual([
@@ -256,6 +263,6 @@ describe('katalyx-doc : les marqueurs d’un document A4', () => {
 
   it('un vrai marqueur y refuse le rendu, même après un attribut qui contient un « > »', async () => {
     const rendu = await rendreEnA4('<div title="a > b" data-k-motif></div>')
-    expect(rendu.erreur).toMatch(/^data-k-motif dans un document a4/)
+    expect(rendu.erreur).toMatch(/^data-k-motif hors de sa place/)
   }, 60_000)
 })

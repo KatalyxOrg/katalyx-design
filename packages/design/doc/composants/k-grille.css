@@ -1,4 +1,4 @@
-/* Grille (`k-grille`) : deux à quatre colonnes de contenu, sans cadre ni rayon ; et la synthèse. */
+/* Grille (`k-grille`) : deux à quatre colonnes de contenu, sans cadre ni rayon ; en fiches ; et la synthèse. */
 .k-grille {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -25,6 +25,45 @@
 
 .k-grille__cellule > :is(h3, h4) {
   margin-bottom: var(--k-espace-2);
+}
+
+/*
+ * En fiches (ADR 0021) : quatre rubriques sur du papier, deux par deux, chacune avec son numéro dans un
+ * disque orange. Sur une diapositive de Pierre ; posées seules sur le fond, elles n'ont pas d'ombre.
+ */
+.k-grille--fiches {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: k-fiches;
+}
+
+.k-grille--fiches > .k-grille__cellule {
+  position: relative;
+  min-height: 176px;
+  padding: var(--k-espace-5) 28px 22px 116px;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  counter-increment: k-fiches;
+}
+
+.k-grille--fiches > .k-grille__cellule::before {
+  content: counter(k-fiches);
+  position: absolute;
+  top: var(--k-espace-5);
+  left: var(--k-espace-5);
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
+  font-family: var(--k-police-titre);
+  font-size: 38px;
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 1;
 }
 
 /* En liste (#138) : une seule colonne, un filet au-dessus de chaque cellule. */

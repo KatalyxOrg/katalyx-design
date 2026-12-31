@@ -1,0 +1,29 @@
+/*
+ * Cartouche (`k-cartouche`) : le bloc opaque qui porte le titre d'une partie devant le X, à fond perdu
+ * à gauche, avec son ombre (ADR 0021). Papier sur une diapositive d'encre ; `k-cartouche--encre` sur
+ * une diapositive de Pierre. Présentations seulement.
+ */
+.k-cartouche {
+  --k-borne: contenu;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 650px;
+  height: fit-content;
+  max-height: 540px;
+  margin: auto 0;
+  padding: 46px 50px 52px var(--k-marge-page);
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  box-shadow: var(--k-ombre-recouvrement);
+}
+
+.k-cartouche h2 {
+  margin: 0;
+  font-size: var(--k-taille-intercalaire-diapo);
+}
+
+.k-cartouche > :last-child {
+  margin-bottom: 0;
+}
