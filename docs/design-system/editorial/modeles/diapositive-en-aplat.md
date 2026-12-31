@@ -42,7 +42,7 @@ Pour les Étapes et les Puces d'une séance, et pour la dernière diapositive, c
 ## Formes qui l'emploient
 
 - Présentation : `skills/katalyx-doc/formes/presentation/exemple.html`, où la page fixe porte `data-k-modele="diapositive-en-aplat"`.
-- Présentation commerciale : `skills/katalyx-doc/formes/presentation-commerciale/exemple.html`.
+- Présentation commerciale : `skills/katalyx-doc/formes/presentation-commerciale/exemple.html`, pour la deuxième offre, avec un [Clavier](../composants/clavier.md) au bas du Panneau et une [Grille](../composants/grille.md) en liste à côté.
 
 ## À faire / À éviter
 

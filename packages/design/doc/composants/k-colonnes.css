@@ -60,6 +60,11 @@
   margin-bottom: 0;
 }
 
+/* La colonne de gauche est étroite : une liste en lignes s'y resserre. */
+.k-colonnes .k-meta--lignes > .k-meta__entree {
+  padding-block: var(--k-espace-3);
+}
+
 /* Le Pied de page tombe sur l'encre. */
 .k-colonnes > .k-pied--diapo {
   color: var(--k-sur-aplat-secondaire);

@@ -28,7 +28,7 @@ Ouvrir un document par un aplat d'encre qui porte son titre : c'est la première
 - [Surtitre](surtitre.md) (facultatif) : la Forme ou le sujet du document (« Mémo d'analyse »), juste au-dessus du titre.
 - `k-couverture__titre` : le titre du document, un `h1`, en extra-grasse, au corps du titre de Couverture du rendu (58 px en A4, 44 px en bandeau et à l'écran, 62 px en diapositive), crénage `document`.
 - `k-couverture__chapo` : une ou deux phrases sous le titre.
-- Une photo réelle de Katalyx (l'équipe, une séance) va dans le [Disque](disque.md). `k-couverture__photo`, une [Figure](figure.md) à fond perdu sur 42 % de la largeur, reste lue pour les documents d'avant la 3.0.0.
+- Une photo réelle de Katalyx (l'équipe, une séance) va dans le [Disque](disque.md).
 
 ## Variantes
 

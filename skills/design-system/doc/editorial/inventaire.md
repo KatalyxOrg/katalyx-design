@@ -23,7 +23,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Surtitre | `k-surtitre` | écran, A4, diapo, web | P1 | repère | `.eyebrow`, `.kicker` |
 | Composant | Puces | `k-puces` | écran, A4, diapo, web | P1 | repère | `ul.sq`, `.puces` ; les puces rondes disparaissent |
 | Composant | Sommaire | `k-sommaire` | écran, A4 | P1 | — | `.toc`, panneau `recap` ; cliquable, sans numéros de page |
-| Composant | Chiffres clés | `k-chiffres` | écran, A4, diapo, web | P1 | chiffre | `.kpis`, `.big`, `.a-fig`, `.bandeau__chiffres`, `Facts` ; seul le décisif est orange |
+| Composant | Chiffres clés | `k-chiffres` | écran, A4, diapo, web | P1 | chiffre | `.kpis`, `.big`, `.a-fig`, `.bandeau__chiffres`, `Facts` ; seul le décisif est orange, dans un disque en A4 (#144), dans un grand Disque coupé par le bord sur une diapositive (#143) |
 | Composant | Aplat | `k-aplat` | écran, A4, diapo, web | P1 | — | `.encart`, `.box.dark`, `.banner`, `.bandeau`, `.card.dark` |
 | Composant | Phrase-clé | `k-phrase` | écran, A4, diapo, web | P1 | — | callout « en une phrase », `.a-phrase`, `.bandeau__promesse` ; en A4, sur un aplat qui déborde sur la marge (#144) ; en diapo, dans un Disque orange (#142) |
 | Composant | Encadré | `k-encadre` | écran, A4, web | P1 | — | `.callout.*`, `.alerte`, `.box`, `.note`, `.encadre` |
@@ -33,21 +33,21 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Frise | `k-frise` | écran, A4, diapo, web | P1 | — | `.agenda`, `.timeline`, `.creneaux`, `.phases`, `.weeks`, `.frise`, `.a-der` |
 | Composant | Étapes | `k-etapes` | écran, A4, diapo, web | P1 | repère | `ol.steps`, `.steps4`, `.a-ol` ; numéros dans un disque orange (#142), un carré noir sur le web ; en affiche, en colonnes sous leur grand disque (#138) |
 | Composant | Grille | `k-grille` | écran, A4, diapo, web | P1 | repère | `.cards`, `.grid2/3`, `.cols2/3`, `.cards3` ; sans cadre ni rayon ; en synthèse, trois offres aux lignes alignées (#135) ; en fiches numérotées sur Pierre (#142) |
-| Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | repère | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat |
+| Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | repère | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat, devant les autres dans un document (#143, #144) |
 | Composant | Billet | `k-billet` | écran, A4, web | P1 | chiffre | `OfferTicket`, `.prices`, `.scen .price` ; uniquement pour un prix |
 | Composant | Figure | `k-figure` | écran, A4, diapo, web | P1 | — | `figure.figure`, `.capture`, `.b-photo`, `Photo` et `Caption` de katalyx.fr (photo de reportage, #109) ; légende, `alt` exigé, emplacement visible si l'image manque ; une capture devant un Bandeau (#142) |
-| Composant | Équipe | `k-equipe` | écran, A4, diapo | P1 | repère | `.histoire__equipe` du deck commercial, la photo de groupe et ses Puces ; deux à quatre portraits à fond perdu, le rôle, le nom et une phrase sur l'aplat (#137) |
+| Composant | Équipe | `k-equipe` | écran, A4, diapo | P1 | repère | `.histoire__equipe` du deck commercial, la photo de groupe et ses Puces ; deux à quatre portraits à fond perdu, le rôle, le nom et une phrase sur l'aplat (#137) ; à fond perdu sous un Bandeau (#143) |
 | Composant | Bloc à copier | `k-code` | écran, A4 | P1 | repère | `.code`, `.mail`, `pre.prompt`, `.prompt` |
-| Composant | Contact | `k-contact` | écran, A4, diapo, web | P1 | — | `.contact` ; en bandeau sur la dernière diapositive (#138) |
-| Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) ; en affiche sur l'aplat d'une diapositive (#138) |
+| Composant | Contact | `k-contact` | écran, A4, diapo, web | P1 | — | `.contact` ; en bandeau sur la dernière diapositive (#138), dans la conclusion (#143) |
+| Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) ; en affiche sur l'aplat d'une diapositive (#138), dans un Panneau (#143) |
 | Composant | Références | `k-references` | écran, A4, diapo, web | P1 | — | le bandeau des logos clients de katalyx.fr et des présentations commerciales ; clients réels, accord noté (#94) |
-| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés autour d'une pyramide (#136), un axe entre deux pôles et un escalier d'offres (#135) ; promu pour la présentation commerciale (#90) |
+| Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés autour d'une pyramide (#136), un axe entre deux pôles et un escalier d'offres (#135), en feuilles superposées sur une diapositive (#143) ; promu pour la présentation commerciale (#90) |
 | Composant | Barres | `k-barres` | écran, A4, diapo, web | P1 | chiffre | barres horizontales des rapports, `ImpactReport` de katalyx.fr ; promu au deuxième Support (#109) |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo, web | P1 | — | `.tag` neutre, `ExampleTag` de katalyx.fr ; promue au deuxième Support (#109) |
 | Composant | Motif | `k-motif` | A4, diapo | P1 | repère | le motif de la page 2 de la charte ; le X du symbole en pleines formes, sur les pages qui montrent, Signature du Socle (#142, ADR 0021) |
 | Composant | Disque | `k-disque` | écran, A4, diapo | P1 | repère | les photos en demi-cadre et le numéro nu des intercalaires ; une photo réelle, un chiffre, un numéro, une phrase ou une illustration (#142, ADR 0021) |
 | Composant | Bandeau | `k-bandeau` | écran, A4, diapo | P1 | repère | le titre nu en haut d'une diapositive ; en diagonale, avec sa bande orange, et en conclusion (#142, ADR 0021) |
-| Composant | Feuilles | `k-feuilles` | diapo | P1 | repère | la rangée de trois colonnes de texte ; trois feuilles superposées, numérotées, avec leur conclusion (#142, ADR 0021) |
+| Composant | Feuilles | `k-feuilles` | diapo | P1 | repère | la rangée de trois colonnes de texte ; trois feuilles superposées, numérotées, avec leur conclusion (#142, ADR 0021) ; une feuille large devant un Aplat (#143) |
 | Composant | Panneau | `k-panneau` | diapo | P1 | repère | le CSS recopié de la Diapositive en aplat et de la Diapositive illustrée ; un bord diagonal (#142, ADR 0021) |
 | Composant | Deux colonnes | `k-colonnes` | diapo | P1 | repère | le CSS recopié de la Diapositive en deux colonnes ; séparées par la diagonale (#142, ADR 0021) |
 | Composant | Cartouche | `k-cartouche` | diapo | P1 | — | rien : un titre passait à côté du Motif ; le bloc opaque du titre d'une partie, devant le X (#142, ADR 0021) |
@@ -55,18 +55,18 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Clavier | `k-clavier` | diapo | P1 | repère | les photos d'ambiance de l'ancien deck commercial ; qui fait le travail, en trois états, présentations commerciales seulement (#134, ADR 0020) |
 | Modèle | Première page | — | écran, A4 | P1 | repère | Couverture, Motif, Disque, Sommaire, Diffusion |
 | Modèle | Diapositive en aplat | — | diapo | P1 | repère | `.slide.title`, `.a-slide` ; un Panneau à bord diagonal, son illustration dans un Disque, la liste à côté (#142) |
-| Modèle | Diapositive en une phrase | — | diapo | P1 | repère | `.slide.key` ; la phrase dans un grand Disque orange, sur le X (#142), ou en deux parties, une Citation et une liste (#138) |
+| Modèle | Diapositive en une phrase | — | diapo | P1 | repère | `.slide.key` ; la phrase dans un grand Disque orange, sur le X (#142), ou en deux parties, une Citation dans un Panneau et une liste (#138, #143) |
 | Modèle | Diapositive pleine largeur | — | diapo | P1 | repère | le titre dans un Bandeau, le contenu sur toute la largeur (#91, #142) |
 | Modèle | Diapositive en feuilles | — | diapo | P1 | repère | trois colonnes de texte au milieu du blanc ; trois Feuilles sous un Bandeau (#142, ADR 0021) |
 | Modèle | Diapositive d'ouverture | — | diapo | P1 | repère | le X en grand, une photo réelle, un chiffre ou une illustration dans son Disque, le titre sur du papier (#92, #142) |
 | Modèle | Diapositive avec photo | — | diapo | P1 | — | une photo de Katalyx à fond perdu sur une moitié (#95) |
-| Modèle | Diapositive d'équipe | — | diapo | P1 | — | la photo de groupe et ses Puces ; le récit sur le fond, une Équipe en portraits à droite (#137) |
+| Modèle | Diapositive d'équipe | — | diapo | P1 | repère | la photo de groupe et ses Puces ; le titre dans un Bandeau, le récit sur le fond, une Équipe en portraits à droite (#137, #143) |
 | Modèle | Diapositive intercalaire | — | diapo | P1 | repère | rien : les parties d'une séance s'enchaînaient sans marque ; le numéro dans un Disque orange, au centre du X (#127, #142) |
 | Modèle | Diapositive en deux colonnes | — | diapo | P1 | repère | le Tableau avant / après ; le fond contre l'encre, séparés par la diagonale (#127, #142) |
 | Modèle | Diapositive illustrée | — | diapo | P1 | repère | rien : l'aplat noir et vide sous un titre ; une illustration du paquet dans un grand Disque (#127, #142) |
 | Modèle | Diapositive de capture | — | diapo | P1 | repère | l'outil décrit au lieu d'être montré ; la capture devant le Bandeau, ses repères à côté (#127, #142) |
-| Modèle | Diapositive de format | — | diapo | P1 | repère | la Diapositive en aplat pour chaque offre ; le Clavier dans un aplat en haut, le détail en trois colonnes dessous (#134, ADR 0020) |
-| Modèle | Dernière page | — | A4, diapo | P1 | — | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93), le Contact en bandeau (#138) |
+| Modèle | Diapositive de format | — | diapo | P1 | repère | la Diapositive en aplat pour chaque offre ; le Clavier dans un aplat en haut, le détail sur une feuille large devant lui (#134, #143, ADR 0020) |
+| Modèle | Dernière page | — | A4, diapo | P1 | repère | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93), le Contact en bandeau (#138), un Bandeau pour le titre (#143) |
 | Modèle | Ouverture de page | — | web | P1 | — | les heros de katalyx.fr (`OfferPageHero`, `*-hero-section`) ; sur le fond, sans Temps fort, photo ou Billet d'offre à droite (#109) |
 | Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |
 | Forme | Proposition | `proposition` | écran, A4 | P1 | — | `formes/proposition.html` de l'ancien skill |

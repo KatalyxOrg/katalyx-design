@@ -3,13 +3,18 @@
  * coupé par une diagonale raide et sa bande orange, à côté de quatre à six étapes (ADR 0021). La
  * classe se pose sur la page fixe. Présentations seulement.
  */
+/* La largeur du panneau, à son bord haut ; la bande et le contenu la suivent. */
+.k-panneau {
+  --k-panneau-largeur: 560px;
+}
+
 .k-panneau__cadre {
   --k-borne: contenu;
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 560px;
+  width: var(--k-panneau-largeur);
   padding: 64px 80px 56px var(--k-marge-page);
   color: var(--k-ici-texte);
   isolation: isolate;
@@ -31,7 +36,7 @@
   z-index: -1;
   top: 0;
   bottom: 0;
-  left: 438px;
+  left: calc(var(--k-panneau-largeur) - 122px);
   width: 216px;
   background: var(--k-accent);
   clip-path: polygon(150px 0, 100% 0, 66px 100%, 0 100%);
@@ -59,11 +64,20 @@
   top: 0;
   right: 60px;
   bottom: 0;
-  left: 650px;
+  left: calc(var(--k-panneau-largeur) + 90px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: var(--k-espace-8) 0 80px;
+}
+
+/* Une liste en filets y commence sans filet : la diagonale la sépare déjà. */
+.k-panneau__contenu > .k-grille--liste > .k-grille__cellule {
+  padding: var(--k-espace-4) 0;
+}
+
+.k-panneau__contenu > .k-grille--liste:first-child > .k-grille__cellule:first-child {
+  border-top: 0;
 }
 
 .k-panneau__contenu > :last-child {
@@ -78,8 +92,15 @@
   content: none;
 }
 
+.k-panneau--illustre {
+  --k-panneau-largeur: 600px;
+}
+
+.k-panneau--illustre > .k-panneau__contenu {
+  left: 650px;
+}
+
 .k-panneau--illustre > .k-panneau__cadre {
-  width: 600px;
   padding: 0;
 }
 

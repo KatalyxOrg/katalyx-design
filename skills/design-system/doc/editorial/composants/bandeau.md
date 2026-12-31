@@ -26,8 +26,8 @@ Donner du poids au titre d'une page qui se lit sans remplir la page : l'encre s'
 
 ## Variantes
 
-- **Sa hauteur** suit ce qui le recouvre, sur une diapositive : 176 px, 290 px sous des [Feuilles](feuilles.md), 230 px sous une capture (`k-figure--devant`). L'auteur ne la règle pas.
-- `k-bandeau--conclusion` : une phrase en texte courant, au bas de la diapositive, coupée du même biais, sans bande orange. Le Pied de page reste à sa droite, sur le fond.
+- **Sa hauteur** suit ce qui le recouvre, sur une diapositive : 176 px, 290 px sous des [Feuilles](feuilles.md) ou un escalier du [Schéma](schema.md), 230 px sous une capture (`k-figure--devant`), 128 px au-dessus d'une synthèse de la [Grille](grille.md), dont le titre tient alors sur une ligne. L'auteur ne la règle pas.
+- `k-bandeau--conclusion` : une phrase en texte courant, au bas de la diapositive, coupée du même biais, sans bande orange. Le Pied de page reste à sa droite, sur le fond. Elle peut commencer par un titre court (`h3`), posé à gauche de la phrase, ou porter le [Contact](contact.md) d'une Dernière page.
 
 <!-- exemple bandeau:simple -->
 

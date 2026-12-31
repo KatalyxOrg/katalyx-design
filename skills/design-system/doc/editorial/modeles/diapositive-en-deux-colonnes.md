@@ -17,7 +17,7 @@ Pour deux états d'une même chose : avant et après la méthode, avant et penda
 ## Composition
 
 - Les [Deux colonnes](../composants/deux-colonnes.md), posées sur la page fixe (`k-page k-colonnes`), de papier ou de Pierre.
-- Dans chacune : un [Surtitre](../composants/surtitre.md) (« Avant », « Après »), un titre (`h2`), des [Puces](../composants/puces.md), trois ou quatre.
+- Dans chacune : un [Surtitre](../composants/surtitre.md) (« Avant », « Après »), un titre (`h2`), des [Puces](../composants/puces.md), trois ou quatre. En densité lecture, un court paragraphe et des [Métadonnées](../composants/metadonnees.md) en lignes ou des [Étapes](../composants/etapes.md) peuvent les remplacer.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, logo blanc : il tombe sur l'encre.
 
 <!-- exemple diapositive-en-deux-colonnes:simple -->

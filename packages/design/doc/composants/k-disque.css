@@ -105,3 +105,19 @@
   clip-path: circle(530px at 380px 360px);
   text-align: left;
 }
+
+/*
+ * Une photo de groupe à l'ouverture (`k-disque--groupe`) : les visages sont en haut de la photo, là où
+ * le cercle se resserre. Le Disque, de 740 px, sort de 50 px par le haut, et la photo commence au bord
+ * de la page : aucun visage n'est coupé.
+ */
+.k-motif--ouverture ~ .k-disque--groupe {
+  --k-disque-taille: 740px;
+  top: -50px;
+  left: 640px;
+  place-content: end center;
+}
+
+.k-motif--ouverture ~ .k-disque--groupe > img {
+  height: calc(var(--k-disque-taille) - 50px);
+}

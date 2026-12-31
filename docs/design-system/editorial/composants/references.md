@@ -25,7 +25,7 @@ Montrer qui fait déjà confiance à Katalyx, d'un coup d'œil : une phrase de n
 
 ## Variantes
 
-Aucune.
+Aucune classe à choisir. Sur une diapositive, la rangée suit son fond : ses filets se voient sur Pierre ; sur l'encre, elle se pose sur une bande de papier, car les logos y disparaîtraient ; sous des [Chiffres clés](chiffres-cles.md) et leur Disque, elle se place d'elle-même au-dessus du Pied de page, sans filets.
 
 <!-- exemple references:simple -->
 
@@ -67,7 +67,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`trait`, `epaisseur-trait`, `espace-5`, `espace-7`.
+`trait`, `marge-page`, `fond`, `epaisseur-trait`, `espace-5`, `espace-7`.
 
 ## Balisage
 

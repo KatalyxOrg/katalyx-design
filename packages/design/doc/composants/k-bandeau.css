@@ -87,6 +87,7 @@
  */
 :root[data-k-format="presentation"] {
   .k-page {
+    --k-bandeau-conclusion: 106px;
     --k-bandeau-hauteur: 176px;
   }
 
@@ -121,7 +122,7 @@
   .k-bandeau--conclusion {
     top: auto;
     bottom: 0;
-    height: 106px;
+    height: var(--k-bandeau-conclusion);
     min-height: 0;
   }
 
@@ -135,10 +136,29 @@
   }
 
   .k-page:has(> .k-bandeau--conclusion) {
-    padding-bottom: 126px;
+    padding-bottom: calc(var(--k-bandeau-conclusion) + 20px);
   }
 
   .k-page:has(> .k-bandeau) > * {
     margin-bottom: 0;
+  }
+
+  /* Une conclusion titrée, ou le Contact de la Dernière page : un peu plus haute. */
+  .k-page:has(> .k-bandeau--conclusion > :is(h3, .k-contact)) {
+    --k-bandeau-conclusion: 112px;
+  }
+
+  .k-bandeau--conclusion:has(> h3) {
+    --k-bandeau-reserve: 84px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: var(--k-espace-6);
+    align-content: center;
+    align-items: center;
+    padding-block: var(--k-espace-2);
+
+    & > * {
+      margin: 0;
+    }
   }
 }

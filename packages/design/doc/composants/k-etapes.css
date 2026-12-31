@@ -113,6 +113,7 @@
   }
 
   .k-etapes:not(.k-etapes--affiche) > li {
+    min-height: 2.2em;
     padding-left: 3.1em;
   }
 

@@ -26,11 +26,7 @@
 .k-citation__source {
   margin: var(--k-espace-3) 0 0;
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
-}
-
-.k-aplat .k-citation__source {
-  color: var(--k-sur-aplat-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 /*
@@ -68,8 +64,22 @@
     font-weight: var(--k-graisse-grasse);
     line-height: var(--k-interligne-corps);
   }
+}
 
-  .k-citation__source {
-    color: var(--k-ici-secondaire);
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* En affiche dans un Panneau, plus large : la phrase au milieu, sa source en bas (Diapositive en une
+   phrase, en deux parties). */
+.k-panneau:has(> .k-panneau__cadre > .k-citation--affiche) {
+  --k-panneau-largeur: 740px;
+
+  & > .k-panneau__cadre {
+    padding: var(--k-espace-8) 140px var(--k-espace-7) var(--k-marge-page);
+  }
+
+  & .k-citation__texte {
+    font-weight: var(--k-graisse-extra-grasse);
+    line-height: 1.06;
+    letter-spacing: calc(var(--k-crenage-document) * 1em);
   }
 }

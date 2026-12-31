@@ -61,7 +61,7 @@
 /*
  * Les quatre fonds d'un document (ADR 0021) : le papier, le Pierre, l'encre et l'orange d'un Disque.
  * Chaque bloc qui pose un fond est dans une de ces listes, et tout ce qu'il contient prend sa couleur
- * de texte, son texte secondaire, son trait, son repère (le carré des Puces et du Surtitre), son lien
+ * de texte, son texte secondaire, son repère (le carré des Puces et du Surtitre), son lien
  * et son anneau de focus par `--k-ici-*`, sans savoir où il est posé. L'orange n'est pas un repère sur
  * Pierre : il n'y tient pas 3:1.
  */
@@ -69,14 +69,18 @@
 .k-cartouche,
 .k-disque,
 .k-feuilles__feuille,
-:where(:root:not([data-k-format="presentation"])) .k-code__contenu,
+:where(:root:not([data-k-format="presentation"])) :is(.k-code__contenu, .k-comparaison__option),
+.k-feuilles--large,
 .k-grille--fiches > .k-grille__cellule,
-:root[data-k-format="presentation"] .k-page > .k-couverture {
+:root[data-k-format="presentation"] .k-page > .k-couverture,
+:where(
+    :root[data-k-format="presentation"] .k-comparaison:has(> .k-comparaison__option--recommandee)
+  )
+  > .k-comparaison__option {
   --k-ici-fond: var(--k-fond);
   --k-ici-texte: var(--k-texte);
   --k-ici-secondaire: var(--k-texte-secondaire);
   --k-ici-repere: var(--k-accent);
-  --k-ici-trait: var(--k-trait);
   --k-ici-lien: var(--k-accent-texte);
   --k-ici-focus: var(--k-focus);
 }
@@ -94,12 +98,12 @@
 .k-pied:not(.k-pied--diapo),
 .k-section__titre,
 :where(:root:not([data-k-format="presentation"]))
-  :is(.k-code__entete, .k-encadre--attention, .k-phrase) {
+  :is(.k-chiffres, .k-code__entete, .k-encadre--attention, .k-phrase),
+:where(:root[data-k-format="presentation"]) .k-chiffres:has(> .k-disque--accent) {
   --k-ici-fond: var(--k-aplat);
   --k-ici-texte: var(--k-sur-aplat);
   --k-ici-secondaire: var(--k-sur-aplat-secondaire);
   --k-ici-repere: var(--k-accent);
-  --k-ici-trait: var(--k-texte-secondaire);
   --k-ici-lien: var(--k-sur-aplat);
   --k-ici-focus: var(--k-focus);
 }
@@ -111,11 +115,11 @@
   --k-ici-texte: var(--k-texte);
   --k-ici-secondaire: var(--k-sur-pierre-secondaire);
   --k-ici-repere: var(--k-texte);
-  --k-ici-trait: var(--k-sur-pierre-secondaire);
   --k-ici-lien: var(--k-texte);
   --k-ici-focus: var(--k-texte);
 }
 
+.k-chiffres__chiffre--decisif,
 .k-disque--accent,
 .k-disque--numero,
 .k-disque--phrase {
@@ -123,9 +127,14 @@
   --k-ici-texte: var(--k-sur-accent);
   --k-ici-secondaire: var(--k-sur-accent);
   --k-ici-repere: var(--k-sur-accent);
-  --k-ici-trait: var(--k-sur-accent);
   --k-ici-lien: var(--k-sur-accent);
   --k-ici-focus: var(--k-sur-accent);
+}
+
+/* Sur le Pierre d'une diapositive ou d'un Encadré, un filet au gris du papier disparaîtrait. */
+:root[data-k-format="presentation"] .k-page--pierre,
+:where(:root:not([data-k-format="presentation"])) .k-encadre:not(.k-encadre--attention) {
+  --k-trait: var(--k-sur-pierre-secondaire);
 }
 
 /*

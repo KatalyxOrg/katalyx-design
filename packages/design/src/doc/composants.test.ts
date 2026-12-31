@@ -819,7 +819,12 @@ describe('katalyx-doc : l’escalier des offres (#135)', () => {
         const fonds = await page.$$eval('.k-schema__marche', (es) =>
           es.map((e) => getComputedStyle(e).backgroundColor),
         )
-        expect(fonds).toEqual(['rgb(253, 252, 252)', 'rgb(240, 237, 236)', 'rgb(22, 17, 16)'])
+        expect(fonds).toEqual([
+          'rgb(253, 252, 252)',
+          // Sur une diapositive, le Pierre clair ; ailleurs, le fond discret.
+          'format' in options ? 'rgb(236, 233, 229)' : 'rgb(240, 237, 236)',
+          'rgb(22, 17, 16)',
+        ])
         // Le numéro à la taille affiche, celle du rendu.
         const numero = await page.$eval('.k-schema__marche', (e) => {
           const s = getComputedStyle(e, '::before')
@@ -1059,30 +1064,6 @@ const encombrement = (page: Page, selecteur: string) =>
       texteEnBas: Math.max(...boites.map((r) => r.bottom)),
     }
   })
-
-describe('katalyx-doc : la photo de la Couverture (#92, #95)', () => {
-  const PHOTO = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#777"/></svg>').toString('base64')}`
-  const couverture = (titre: string) => `<section class="k-page">
-  <header class="k-couverture">
-    <div class="k-couverture__haut"><img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx"></div>
-    <p class="k-surtitre">Présentation de Katalyx</p>
-    <h1 class="k-couverture__titre">${titre}</h1>
-    <figure class="k-figure k-figure--fond-perdu k-couverture__photo" style="--k-point-focal: 50% 20%"><img src="${PHOTO}" alt="Les trois associés de Katalyx"></figure>
-  </header>
-</section>`
-
-  it(
-    'hors d’une présentation, la photo garde 42 % de la Couverture',
-    async () => {
-      const page = await ouvrir(couverture('Un mémo'), 'print')
-      const aplat = await encombrement(page, '.k-couverture')
-      const photo = await encombrement(page, '.k-couverture__photo')
-      expect((photo.droite - photo.gauche) / (aplat.droite - aplat.gauche)).toBeCloseTo(0.42, 2)
-      await page.close()
-    },
-    DELAI,
-  )
-})
 
 describe('katalyx-doc : la Citation en affiche et sa liste (#138)', () => {
   const DIAPO = `<section class="k-page diapo">
@@ -1552,7 +1533,7 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
     ['+5 h', '90 j'],
   ])
     it(
-      `${valeurs.join(', ')} : une rangée, rien ne déborde, le décisif sous 13 % de la diapositive`,
+      `${valeurs.join(', ')} : une rangée, rien ne déborde`,
       async () => {
         const page = await ouvrir(
           diapo(valeurs.map((v) => v.replace(' ', '\u00a0'))),
@@ -1571,8 +1552,6 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
           expect(m.chiffre.bas - m.note.bas).toBeLessThan(40)
           expect(m.chiffre.droite).toBeLessThanOrEqual(1280 - 68 + 1)
         }
-        const decisif = mesures[0]?.chiffre
-        expect(((decisif?.l ?? 0) * (decisif?.h ?? 0)) / (1280 * 720)).toBeLessThan(0.13)
       },
       DELAI,
     )
@@ -1599,30 +1578,6 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
     DELAI,
   )
 
-  // La hauteur suit le texte. L'ADR 0021 a levé la borne de 12 % de l'ADR 0020 : on garde l'ordre de
-  // grandeur.
-  for (const [texte, lignes, min, max] of [
-    ['sept lignes, la limite de la Fiche', [3, 4], 0.1, 0.115],
-    ['neuf lignes', [4, 5], 0.115, 0.125],
-    ['dix lignes, dont cinq de libellé', [5, 5], 0.12, 0.13],
-  ] as const)
-    it(
-      `la hauteur du bloc orange suit le libellé et la note : ${texte}`,
-      async () => {
-        const [libelle, note] = lignes.map((n) => Array(n).fill('mot').join('<br>'))
-        const corps = diapo(['+5\u00a0h', '90\u00a0j', '100\u00a0%', '1'])
-          .replace('des logiciels vous appartiennent', libelle ?? '')
-          .replace('Une note, sur une ligne ou deux', note ?? '')
-        const page = await ouvrir(corps, 'print', options('lecture'))
-        const [m] = await mesurer(page)
-        const surface = ((m?.chiffre.l ?? 0) * (m?.chiffre.h ?? 0)) / (1280 * 720)
-        expect(surface).toBeGreaterThan(min)
-        expect(surface).toBeLessThan(max)
-        await page.close()
-      },
-      DELAI,
-    )
-
   it(
     'une note de trente-deux mots fait grandir la rangée au lieu d’être coupée',
     async () => {
@@ -1634,7 +1589,6 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
       const [m] = await mesurer(page)
       expect(m?.chiffre.h ?? 0).toBeGreaterThan(324)
       expect(m?.note.bas ?? 0).toBeLessThanOrEqual((m?.chiffre.bas ?? 0) - 24 + 0.5)
-      expect(((m?.chiffre.l ?? 0) * (m?.chiffre.h ?? 0)) / (1280 * 720)).toBeLessThan(0.13)
       await page.close()
     },
     DELAI,

@@ -1,22 +1,23 @@
 ---
 nom: Diapositive d'équipe
 statut: Prête
-resume: Une diapositive qui raconte d'où vient l'équipe, sur le fond à gauche, et la montre en portraits à droite.
+resume: Une diapositive qui raconte d'où vient l'équipe, sur le fond à gauche, et la montre en portraits à droite, sous un Bandeau.
 rendus: [diapo]
-orange: —
+orange: repère
 ---
 
 # Diapositive d'équipe
 
 ## Problème et usage
 
-Une présentation commerciale dit d'où vient Katalyx et qui répondra du travail. En photo de groupe et en Puces, le lecteur ne sait pas qui est qui. La Diapositive d'équipe met le récit sur le fond, à gauche, et les personnes à droite, chacune sous son portrait ([#137](https://github.com/KatalyxOrg/katalyx-design/issues/137)).
+Une présentation commerciale dit d'où vient Katalyx et qui répondra du travail. En photo de groupe et en Puces, le lecteur ne sait pas qui est qui. La Diapositive d'équipe met son titre dans un Bandeau, le récit sur le fond, à gauche, et les personnes à droite, chacune sous son portrait ([#137](https://github.com/KatalyxOrg/katalyx-design/issues/137)).
 
 Une fois par présentation. Pour montrer une séance, les locaux ou le groupe entier, prendre la [Diapositive avec photo](diapositive-avec-photo.md).
 
 ## Composition
 
-- À gauche, sur le fond : un [Surtitre](../composants/surtitre.md) facultatif, le titre (`h2`), puis le récit en deux ou trois courts paragraphes, et au besoin une [Phrase-clé](../composants/phrase-cle.md) qui le conclut, posée en bas (`k-phrase--seule`).
+- Un [Bandeau](../composants/bandeau.md) : un [Surtitre](../composants/surtitre.md) facultatif et le titre (`h2`), deux lignes au plus.
+- À gauche, sur le fond, dans un `<div>` : le récit en deux ou trois courts paragraphes, et au besoin une [Phrase-clé](../composants/phrase-cle.md) qui le conclut, posée en bas (`k-phrase--seule`).
 - À droite, une [Équipe](../composants/equipe.md) de deux à quatre personnes.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, **posé en dernier dans l'Équipe**, avec le logo blanc : il tombe sur l'aplat.
 
@@ -24,9 +25,9 @@ Une fois par présentation. Pour montrer une séance, les locaux ou le groupe en
 
 ## Disposition
 
-- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Deux colonnes égales, ou 52 % pour un récit au titre long ; cette grille s'écrit dans le document, avec des rôles (`diapo-equipe`).
-- Le récit reçoit une marge intérieure de `espace-9` en haut et en bas (`espace-8` pour un récit de trois paragraphes), de `marge-page` à gauche et de `espace-8` à droite.
-- L'Équipe remplit sa colonne à fond perdu, sans marge extérieure (`margin: 0`) : les portraits partent du haut de la diapositive et prennent la hauteur que le texte leur laisse.
+- **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Le Bandeau, le récit et l'Équipe sont ses enfants directs. Le paquet place tout. Aucune règle CSS à écrire.
+- L'Équipe fait 640 px de large, à fond perdu à droite et en bas : les portraits partent du Bandeau et prennent la hauteur que le texte leur laisse. Rien ne les recouvre, ni forme, ni ombre, ni diagonale.
+- Le récit prend la hauteur qui reste, et sa Phrase-clé en tient le bas.
 - Le Modèle sert surtout en densité lecture, où le récit a la place de se dire. En projection, le récit tient en une ou deux phrases, et l'Équipe en trois personnes : à quatre, le texte passe à 20 px et la limite de 50 mots est vite atteinte.
 
 ## Impression

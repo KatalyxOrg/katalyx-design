@@ -26,7 +26,7 @@ Présenter trois idées de même rang, chacune avec ce qu'il faut en conclure : 
 
 ## Variantes
 
-Aucune.
+- `k-feuilles--large` : une seule feuille, large, sans numéro ni liste (`<div>`), au bas d'une diapositive et devant l'Aplat qui la présente. Elle porte une [Grille](grille.md) de trois colonnes, puis des [Métadonnées](metadonnees.md) : le détail d'une offre, dans la [Diapositive de format](../modeles/diapositive-de-format.md).
 
 <!-- exemple feuilles:simple -->
 
@@ -53,12 +53,13 @@ Aucune interactivité.
 
 - **À faire** · Reflex · relecture : dire trois idées d'un même tout, et leur conclusion.
 - **À éviter** · Reflex · katalyx-doc `rangee-de-pictogrammes` : poser une illustration dans chaque feuille.
-- **À faire** · Floor · test, relecture `ombre-editorial` : garder l'ombre à la feuille qui en recouvre une autre.
+- **À faire** · Floor · test, relecture `ombre-editorial` : garder l'ombre à la feuille qui en recouvre une autre, ou qui recouvre un Aplat.
+- **À éviter** · Reflex · relecture `kit-de-cartes` : poser deux feuilles larges sur la même diapositive.
 - **À éviter** · Reflex · katalyx-doc `diapo-dense` : remplir chaque feuille de texte courant.
 
 ## Jetons consommés
 
-`fond`, `texte`, `aplat`, `sur-aplat`, `accent`, `sur-accent`, `ombre-recouvrement`, `police-titre`, `graisse-extra-grasse`, `espace-4`.
+`fond`, `espace-5`, `texte`, `aplat`, `sur-aplat`, `accent`, `sur-accent`, `ombre-recouvrement`, `police-titre`, `graisse-extra-grasse`, `espace-4`.
 
 ## Balisage
 

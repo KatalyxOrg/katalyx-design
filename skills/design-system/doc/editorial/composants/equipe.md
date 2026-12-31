@@ -35,6 +35,7 @@ Les quatre parties s'alignent d'une personne à l'autre : les portraits ont la m
 Aucune classe à choisir : le bloc s'adapte au nombre de personnes et au rendu.
 
 - **Hauteur** : à l'écran et en A4, le portrait fait 20 fois le corps du texte. Sur une diapositive, il fait 240 px au moins, et prend toute la hauteur laissée par le texte quand le bloc remplit sa colonne ([Diapositive d'équipe](../modeles/diapositive-d-equipe.md)).
+- **Sous un [Bandeau](bandeau.md)**, sur une diapositive : l'Équipe se pose d'elle-même à droite, à fond perdu du bas du Bandeau au bas de la page. Les portraits restent des rectangles : le [Disque](disque.md) cadre une seule photo, et trois ronds côte à côte feraient une rangée de vignettes.
 - **Quatre personnes sur une diapositive** : le nom et la phrase passent au corps de la légende, et les marges se resserrent, pour que les noms longs tiennent. Un rôle long s'y coupe à la syllabe ; un nom ne se coupe que si un seul de ses mots est plus large que la colonne (environ treize lettres).
 - **Pied de page** : un `k-pied--diapo` posé en dernier dans le bloc passe en `sur-aplat-secondaire`, avec le logo blanc, et sa place est réservée sous le texte.
 

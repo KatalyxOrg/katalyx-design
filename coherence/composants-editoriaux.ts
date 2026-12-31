@@ -80,9 +80,18 @@ const OMBRE_DU_RECOUVREMENT = [
   'k-figure',
   'k-phrase',
   'k-comparaison',
+  'k-schema',
 ]
 /** Le Disque, celui d'un numéro ou d'un chiffre décisif : des ronds entiers (`50%`), jamais un coin arrondi. */
-const RONDS = ['k-disque', 'k-feuilles', 'k-etapes', 'k-grille', 'k-section', 'k-chiffres']
+const RONDS = [
+  'k-disque',
+  'k-feuilles',
+  'k-etapes',
+  'k-grille',
+  'k-section',
+  'k-chiffres',
+  'k-schema',
+]
 
 /**
  * Les règles d'`editorial/regles.md` que la feuille du paquet peut tenir par construction : la

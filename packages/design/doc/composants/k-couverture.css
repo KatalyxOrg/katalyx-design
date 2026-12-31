@@ -5,8 +5,6 @@
  * diapositive, un bloc de papier devant le X (ADR 0021).
  */
 .k-couverture {
-  /* La part de la largeur que prend la photo, à droite. */
-  --k-couverture-photo: 42%;
   display: flex;
   flex-direction: column;
 }
@@ -45,25 +43,6 @@
   font-size: var(--k-rendu-chapo);
   line-height: var(--k-interligne-corps);
   color: var(--k-ici-secondaire);
-}
-
-/*
- * La photo réelle d'une Couverture (l'équipe, une séance), à fond perdu sur la droite : une Figure,
- * jamais une image générée. Le texte garde la gauche. Un mot plus large que la colonne se coupe : le
- * titre ne passe jamais sur la photo.
- */
-.k-couverture > .k-couverture__photo {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--k-couverture-photo);
-  margin: 0;
-}
-
-.k-couverture:has(> .k-couverture__photo) {
-  padding-right: calc(var(--k-couverture-photo) + var(--k-espace-8));
-  overflow-wrap: break-word;
 }
 
 /* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */

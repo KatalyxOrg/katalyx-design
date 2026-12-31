@@ -622,3 +622,146 @@
     }
   }
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Sur les trois fonds : la légende suit le sien, et le numéro d'une étape prend son disque orange. */
+:root[data-k-format="presentation"] {
+  :is(.k-schema--flux, .k-schema--axe, .k-schema__axe) {
+    --k-texte: var(--k-ici-texte);
+  }
+
+  .k-schema__legende {
+    color: var(--k-ici-secondaire);
+  }
+
+  .k-schema--flux {
+    --k-schema-gouttiere: 60px;
+  }
+
+  .k-schema__etape::before {
+    top: 50%;
+    bottom: auto;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--k-accent);
+    color: var(--k-sur-accent);
+    font-size: 25px;
+    transform: translateY(-50%);
+  }
+
+  .k-schema__repere:not(.k-schema__repere--accent) {
+    --k-schema-carre: var(--k-ici-texte);
+  }
+
+  .k-schema__marche:nth-child(1),
+  .k-schema__marche:nth-child(2) {
+    color: var(--k-texte);
+  }
+
+  .k-schema__marche:nth-child(2) {
+    background: var(--k-fond-pierre-clair);
+  }
+}
+
+/* Sur l'encre, la pyramide passe au papier et la dernière marche se cerne d'un filet. */
+:root[data-k-format="presentation"] :is(.k-aplat, .k-page--encre) {
+  .k-schema__niveau {
+    background: var(--k-fond);
+    color: var(--k-sur-accent);
+  }
+
+  .k-schema__precision {
+    color: var(--k-texte-secondaire);
+  }
+
+  .k-schema__marche:nth-child(3) {
+    border: var(--k-epaisseur-trait) solid var(--k-sur-aplat-secondaire);
+  }
+}
+
+/* Sous un Bandeau, les deux flux prennent la hauteur qui reste, au-dessus de la conclusion. */
+:root[data-k-format="presentation"] .k-page:has(> .k-bandeau):has(> .k-schema--flux) {
+  align-content: stretch;
+  padding-top: calc(var(--k-bandeau-hauteur) + var(--k-espace-3));
+
+  & > .k-schema--flux {
+    --k-schema-ecart: 6px;
+    min-height: 0;
+  }
+}
+
+/*
+ * Sous un Bandeau, l'escalier est fait de trois feuilles superposées, comme les Feuilles : chaque
+ * marche passe devant la précédente, avec son ombre et son numéro dans un disque orange, à cheval sur
+ * le bord. L'axe et ses pôles restent dessous.
+ */
+:root[data-k-format="presentation"] .k-page:has(> .k-bandeau):has(> .k-schema--escalier) {
+  --k-bandeau-hauteur: 290px;
+
+  & > .k-bandeau {
+    --k-bandeau-reserve: 110px;
+    justify-content: flex-start;
+    padding-top: 28px;
+    padding-bottom: 114px;
+  }
+
+  & > .k-schema--escalier {
+    position: absolute;
+    top: 200px;
+    bottom: 72px;
+    left: 52px;
+    grid-template-columns: 384px 384px 408px;
+    margin: 0;
+  }
+
+  & .k-schema__marche {
+    --k-borne: contenu;
+    --k-schema-pas: 26px;
+    position: relative;
+    width: 408px;
+    padding: 50px 28px 20px;
+    border: 0;
+    box-shadow: var(--k-ombre-recouvrement);
+  }
+
+  & .k-schema__marche:not(:last-child) {
+    padding-right: 46px;
+  }
+
+  & .k-schema__marche:nth-child(2) {
+    z-index: 1;
+  }
+
+  & .k-schema__marche:nth-child(3) {
+    z-index: 2;
+  }
+
+  & .k-schema__marche::before {
+    position: absolute;
+    top: -36px;
+    left: 28px;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--k-accent);
+    color: var(--k-sur-accent);
+    font-size: 42px;
+    line-height: 1;
+  }
+
+  & .k-schema__marche > .k-schema__qui {
+    margin-top: auto;
+  }
+
+  & .k-schema__axe {
+    margin: var(--k-espace-4) 0 0;
+    padding: 0 var(--k-espace-4);
+  }
+}
