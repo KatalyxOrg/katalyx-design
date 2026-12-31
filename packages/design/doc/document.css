@@ -69,8 +69,13 @@
 .k-cartouche,
 .k-disque,
 .k-feuilles__feuille,
+.k-feuilles--large,
 .k-grille--fiches > .k-grille__cellule,
-:root[data-k-format="presentation"] .k-page > .k-couverture {
+:root[data-k-format="presentation"] .k-page > .k-couverture,
+:where(
+    :root[data-k-format="presentation"] .k-comparaison:has(> .k-comparaison__option--recommandee)
+  )
+  > .k-comparaison__option {
   --k-ici-fond: var(--k-fond);
   --k-ici-texte: var(--k-texte);
   --k-ici-secondaire: var(--k-texte-secondaire);
@@ -89,7 +94,8 @@
 .k-equipe,
 .k-feuilles__pied,
 .k-panneau__cadre,
-.k-pied:not(.k-pied--diapo) {
+.k-pied:not(.k-pied--diapo),
+:where(:root[data-k-format="presentation"]) .k-chiffres:has(> .k-disque--accent) {
   --k-ici-fond: var(--k-aplat);
   --k-ici-texte: var(--k-sur-aplat);
   --k-ici-secondaire: var(--k-sur-aplat-secondaire);
@@ -117,6 +123,11 @@
   --k-ici-repere: var(--k-sur-accent);
   --k-ici-lien: var(--k-sur-accent);
   --k-ici-focus: var(--k-sur-accent);
+}
+
+/* Sur le Pierre d'une diapositive, un filet au gris du papier disparaîtrait. */
+:root[data-k-format="presentation"] .k-page--pierre {
+  --k-trait: var(--k-sur-pierre-secondaire);
 }
 
 /*

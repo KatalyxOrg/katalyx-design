@@ -188,7 +188,10 @@ export async function verifierLaPage({
         debords.push(
           `un élément data-k-fond-perdu porte du texte (« ${(abri.textContent ?? '').trim().slice(0, 40)} ») : le marqueur n'abrite que des formes`,
         )
-    if (page.querySelector(FOND_PERDU) === null && ![...page.children].some(estUneForme)) {
+    if (
+      page.querySelector(FOND_PERDU) === null &&
+      ![...page.querySelectorAll('*')].some(estUneForme)
+    ) {
       if (page.scrollHeight > page.clientHeight + 1)
         debords.push(`${page.scrollHeight - page.clientHeight} px en bas`)
       if (page.scrollWidth > page.clientWidth + 1)
