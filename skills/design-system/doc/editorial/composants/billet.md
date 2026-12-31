@@ -12,7 +12,7 @@ lies: [Chiffres clés, Comparaison]
 
 ## Usage
 
-Donner le prix que Katalyx propose, une fois par document (récit 53) : celui d'une proposition, d'un devis, ou de la mission que recommande un mémo d'avant-vente (#40). Un document qui affiche plusieurs prix les met dans un [Tableau](tableau.md). Le Billet est l'un des deux seuls endroits où l'orange est un fond, avec le chiffre décisif des [Chiffres clés](chiffres-cles.md) : il signale ce que le lecteur cherche en premier.
+Donner le prix que Katalyx propose, une fois par document (récit 53) : celui d'une proposition, d'un devis, ou de la mission que recommande un mémo d'avant-vente (#40). Un document qui affiche plusieurs prix les met dans un [Tableau](tableau.md). Avec le chiffre décisif des [Chiffres clés](chiffres-cles.md), c'est un des rares endroits où l'orange est un fond (`aplat-orange-diapo`) : il signale ce que le lecteur cherche en premier.
 
 - Le Billet ne porte qu'un prix : une durée, un nombre de participants ou une échéance vont dans les Chiffres clés. Seul le **Billet d'offre** fait exception : il présente une offre qu'on peut accepter tout de suite (la page d'une offre de katalyx.fr, une proposition commerciale), et y joint la durée et le groupe que le prix paie, puis l'action (#109).
 - Le détail du prix (lignes, quantités, total) va dans un [Tableau](tableau.md), dont le Billet reprend le total.
@@ -22,7 +22,7 @@ Donner le prix que Katalyx propose, une fois par document (récit 53) : celui d'
 - `k-billet` : l'aplat orange, texte `sur-accent` (l'encre), sans rayon ni encoche.
 - `k-billet__corps` : la partie principale.
 - `k-billet__libelle` : ce que le prix paie (« Forfait pour le groupe »), en grasse.
-- `k-billet__prix` : le prix, au corps du chiffre clé du rendu, en extra-grasse.
+- `k-billet__prix` : le prix, en extra-grasse, au corps du titre de niveau 1 à l'écran et en A4, du chiffre clé sur le `web`.
 - `k-billet__note` : la précision qui l'accompagne (« hors taxes », « par personne »).
 - `k-billet__talon` : une partie à droite, séparée par un filet pointillé à l'encre, pour une seconde donnée sur le même prix (validité, échéance de paiement).
 - `k-billet__valeur` : la donnée du talon, au corps du titre de niveau 3.

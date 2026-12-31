@@ -2,7 +2,7 @@
 nom: Phrase-clé
 identifiant: [k-phrase]
 statut: Prête
-resume: Le document dit en une phrase, sous un trait d'encre, à lire avant tout le reste.
+resume: Le document dit en une phrase ; dans un A4, sur un aplat qui déborde sur la marge.
 rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Aplat, Couverture, Disque]
@@ -12,23 +12,23 @@ lies: [Aplat, Couverture, Disque]
 
 ## Usage
 
-Donner la conclusion du document, ou de la proposition, en une phrase que le lecteur peut répéter : « la proposition en une phrase », « ce qu'il faut retenir ». Elle vient tôt, souvent sur la [Première page](../modeles/premiere-page.md), sous les Chiffres clés.
+Donner la conclusion du document, ou de la proposition, en une phrase que le lecteur peut répéter : « la proposition en une phrase », « ce qu'il faut retenir ». Elle vient tôt, souvent en tête du document, sous les Chiffres clés.
 
-- Une seule Phrase-clé par document, deux au plus pour un document long (une par partie majeure).
+- Une seule Phrase-clé par document, deux au plus pour un document long (une par partie majeure). Un guide peut en poser une par partie, « À retenir ».
 - Une diapositive qui tient en une phrase prend la variante `k-phrase--affiche` (Modèle [Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md)).
 - Une remarque, une nuance ou un avertissement est un [Encadré](encadre.md), pas une Phrase-clé.
 
 ## Anatomie
 
-- `k-phrase` : le bloc, une grille à deux colonnes (intitulé, texte) sous un trait d'encre de l'épaisseur `epaisseur-indicateur`.
-- `k-phrase__intitule` : ce que la phrase résume (« La proposition en une phrase »), en Bricolage Grotesque, au corps du titre de niveau 3.
-- `k-phrase__texte` : la phrase, au corps du chapo, interligne `ample`.
+- `k-phrase` : le bloc, une grille à deux colonnes (intitulé, texte). À l'écran et en A4, il est sur l'`aplat`, déborde de 70 px sur la marge Pierre et porte l'ombre `ombre-recouvrement` : on le repère sans tout lire ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Sur le `web`, il reste sous un trait d'encre de l'épaisseur `epaisseur-indicateur`.
+- `k-phrase__intitule` : ce que la phrase résume (« La proposition en une phrase »), au corps du texte, en `sur-aplat-secondaire` ; sur le `web`, en Bricolage Grotesque au corps du titre de niveau 3.
+- `k-phrase__texte` : la phrase, en Bricolage Grotesque extra-grasse, à 22 px (`taille-phrase-a4`) ; sur le `web`, au corps du chapo, interligne `ample`.
 
 ## Variantes
 
 - `k-phrase--affiche` : la phrase seule, sans trait ni intitulé, en extra-grasse, au corps du titre de niveau 1 du rendu (62 px sur une diapositive). Sur une diapositive, elle se pose dans un Disque orange (`k-disque--phrase`, [Disque](disque.md)), sur la [Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md) ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
-- `k-phrase--seule` : sans intitulé, la phrase au corps du titre de niveau 3, en Bricolage Grotesque, sous son trait ; pour conclure une colonne de diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
-- Dans un [Aplat](aplat.md), le trait passe en `sur-aplat`.
+- `k-phrase--seule` : sans intitulé, la phrase au corps du titre de niveau 3, en Bricolage Grotesque, sous son trait, ou sur son aplat en A4 ; pour conclure une colonne de diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
+- Dans un [Aplat](aplat.md), le trait passe en `sur-aplat`. En A4, dans un autre bloc, elle ne déborde pas et n'a pas d'ombre.
 
 <!-- exemple phrase-cle:simple -->
 
@@ -42,7 +42,7 @@ Aucune interactivité. À l'écran, sous 40 rem de large, les deux colonnes se s
 
 ## Impression
 
-- La Phrase-clé ne se coupe jamais : `break-inside: avoid`.
+- La Phrase-clé ne se coupe jamais : `break-inside: avoid`. La place de son ombre est dans le bloc : en bas de page, elle ne passe pas à la suivante.
 - Elle ne commence pas en bas de page loin de ce qu'elle résume : la placer juste après le bloc qu'elle conclut.
 
 ## Écran étroit
@@ -62,7 +62,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - L'intitulé est un paragraphe, pas un titre : la Phrase-clé ne s'ajoute pas au plan du document. Si elle doit y figurer, mettre l'intitulé dans un `h3` et garder la classe.
 - Les deux parties se lisent dans l'ordre du DOM, intitulé puis texte, à l'écran comme dans le PDF balisé.
-- Le trait d'encre est décoratif ; le sens est porté par l'intitulé.
+- L'aplat, l'ombre et le trait sont décoratifs ; le sens est porté par l'intitulé.
 
 ## À faire / À éviter
 
@@ -73,7 +73,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `interligne-ample`, `crenage-document`, `epaisseur-indicateur`, `taille-titre-3-a4`, `taille-chapo-a4`, `taille-titre-1-diapo` (par `--k-rendu-*`), `espace-4`, `espace-5`, `espace-6`.
+`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `ombre-recouvrement`, `police-titre`, `police-texte`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `interligne-ample`, `crenage-document`, `epaisseur-indicateur`, `taille-phrase-a4`, `taille-titre-3-a4`, `taille-titre-1-diapo` (par `--k-rendu-*`), `espace-4`, `espace-5`, `espace-6`.
 
 ## Balisage
 

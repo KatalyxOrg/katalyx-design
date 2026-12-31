@@ -60,7 +60,7 @@ Le Motif est un SVG vectoriel à la taille de sa page, qui le coupe : il reste n
 ## Accessibilité
 
 - Le Motif est décoratif : `aria-hidden="true"`, il n'est pas lu et ne figure pas dans l'arbre du PDF balisé.
-- Le numéro et le logo du [Pied de page](pied-de-page.md) passent à gauche, sur le fond uni : jamais sur une diagonale.
+- Sur une diapositive, le numéro et le logo du [Pied de page](pied-de-page.md) passent à gauche, sur le fond uni : jamais sur une diagonale.
 
 ## À faire / À éviter
 

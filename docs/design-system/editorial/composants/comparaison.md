@@ -4,7 +4,7 @@ identifiant: [k-comparaison]
 statut: Prête
 resume: Des options côte à côte, dont la recommandée se lit en aplat.
 rendus: [écran, A4, diapo, web]
-orange: —
+orange: repère
 lies: [Grille, Aplat, Billet, Schéma]
 ---
 
@@ -21,10 +21,10 @@ Montrer deux à quatre options et celle que Katalyx recommande : deux formats de
 
 ## Anatomie
 
-- `k-comparaison` : le conteneur, une colonne par option, entre deux filets.
+- `k-comparaison` : le conteneur, une colonne par option, entre deux filets ; à l'écran et en A4, sans filet, chaque option sur `fond-pierre-clair` ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 - `k-comparaison__option` : une option, séparée de la précédente par un filet.
-- `k-comparaison__option--recommandee` : l'option recommandée, en aplat, texte `sur-aplat`.
-- `k-comparaison__mention` : une ligne courte au-dessus du titre (« Recommandée », « Pour débuter »).
+- `k-comparaison__option--recommandee` : l'option recommandée, en aplat, texte `sur-aplat`. À l'écran et en A4, elle passe devant les autres, plus haute de 12 px en haut et en bas, avec son ombre.
+- `k-comparaison__mention` : une ligne courte au-dessus du titre (« Recommandée », « Pour débuter »). Celle de l'option recommandée est une étiquette orange à l'écran et en A4.
 - `k-comparaison__titre` : le titre de l'option, un `h3`.
 
 ## Variantes
@@ -70,7 +70,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `trait`, `texte-secondaire`, `epaisseur-trait`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-*`), `espace-2`, `espace-3`, `espace-5`.
+`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `accent`, `sur-accent`, `fond-pierre-clair`, `ombre-recouvrement`, `trait`, `texte-secondaire`, `epaisseur-trait`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-*`), `espace-2`, `espace-3`, `espace-5`.
 
 ## Balisage
 

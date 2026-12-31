@@ -16,6 +16,7 @@ Donner du poids au titre d'une page qui se lit sans remplir la page : l'encre s'
 
 - Une page qui montre (ouverture, intercalaire, phrase-clé) n'en a pas : elle a le X.
 - Un titre à côté d'une longue liste va dans un [Panneau](panneau.md).
+- Dans un document A4, le titre d'une [Section](section.md) et la [Couverture](couverture.md) d'un document court ont cette forme d'eux-mêmes : l'auteur garde leurs classes.
 
 ## Anatomie
 

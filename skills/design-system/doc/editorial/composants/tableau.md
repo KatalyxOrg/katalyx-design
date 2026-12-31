@@ -2,7 +2,7 @@
 nom: Tableau
 identifiant: [k-tableau]
 statut: Prête
-resume: Des données en lignes et en colonnes, sous un en-tête en aplat, avec des chiffres tabulaires dans ses colonnes de nombres.
+resume: Des données en lignes et en colonnes, sous un en-tête à filet épais, avec des chiffres tabulaires dans ses colonnes de nombres.
 rendus: [écran, A4, diapo, web]
 orange: —
 lies: [Statut, Barre des statuts]
@@ -12,7 +12,7 @@ lies: [Statut, Barre des statuts]
 
 ## Usage
 
-Montrer des faits comparables : ce que l'on sait et son statut, un budget, un planning détaillé, une comparaison de formats. L'en-tête en aplat est un trait d'Éditorial, tiré de la Signature « noir en aplats entiers » du Socle (ADR 0001, 0004).
+Montrer des faits comparables : ce que l'on sait et son statut, un budget, un planning détaillé, une comparaison de formats. Dans un document A4, l'en-tête est sur le papier, sous un filet épais : pas de bloc noir à chaque page ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Sur le `web` et sur une diapositive, il garde son aplat.
 
 - Deux ou trois options à comparer en prose, avec une recommandation, sont une [Comparaison](comparaison.md).
 - Des paires libellé et valeur (auteur, date, version) sont des [Métadonnées](metadonnees.md).
@@ -21,7 +21,7 @@ Montrer des faits comparables : ce que l'on sait et son statut, un budget, un pl
 ## Anatomie
 
 - `k-tableau` : un vrai `<table>`, pleine largeur, au corps de la cellule du rendu.
-- `thead th` : l'en-tête, fond `aplat`, texte `sur-aplat`, en grasse.
+- `thead th` : l'en-tête, en grasse, à l'encre au-dessus d'un filet de 4 px ; sur le `web` et sur une diapositive, fond `aplat`, texte `sur-aplat`. En A4, la première colonne s'aligne sur le texte.
 - `td`, `tbody th` : les cellules, séparées par un filet `trait` en bas ; un `th` de ligne est en grasse. Une cellule peut porter des [Puces](puces.md) (les critères d'une exigence) ou plusieurs paragraphes : son dernier bloc n'a pas de marge basse.
 - `k-tableau__nombre` : une cellule chiffrée, alignée à droite, en chiffres tabulaires et sans retour à la ligne (« 3 000 à 5 000 € »). Les autres cellules gardent des chiffres proportionnels : le réglage tabulaire élargit aussi la ponctuation (ADR 0005).
 - `k-tableau__detail` : une cellule de détail, dans la ligne qui suit celle qu'elle précise, sur toutes les colonnes sauf la première (`colspan`) : l'en-tête de ligne (`<th scope="row" rowspan="2">`) couvre la ligne et son détail. Elle porte des paragraphes et des [Puces](puces.md) (la description d'une exigence, ses critères, ce qui reste à préciser). La ligne précisée perd son filet bas : la ligne et son détail se lisent comme un bloc, que le filet du détail ferme.
@@ -45,7 +45,7 @@ Aucune interactivité, ni tri ni filtre : un document se lit tel qu'il est impri
 ## Impression
 
 - L'en-tête se répète en haut de chaque page (`thead` en `table-header-group`).
-- Une ligne ne se coupe jamais entre deux pages : `break-inside: avoid` sur `tr`.
+- Une ligne ne se coupe jamais entre deux pages : `break-inside: avoid` sur `tr`. La dernière, souvent un total, ne passe pas seule à la page suivante.
 - Le tableau, lui, peut se couper entre deux lignes.
 - Dans un Tableau à plusieurs `<tbody>`, ou dès qu'un groupe porte une ligne de détail, chaque groupe ne se coupe pas (`break-inside: avoid` sur `tbody`), même seul dans son Tableau : un groupe qui ne tient plus en bas d'une page commence la suivante, sous l'en-tête répété.
 - Un groupe plus haut qu'une page se coupe dans sa ligne de détail, jamais entre la ligne précisée et le début de son détail : `break-after: avoid` sur la ligne précisée, la ligne de détail se coupe (`break-inside: auto`), son premier bloc reste avec ce qui le suit, et un libellé (« Critères d'acceptation ») avec la liste qu'il annonce (`break-after: avoid`). Vérifié dans le Chromium de `katalyx-doc` : le groupe commence une page neuve, puis se coupe entre deux paragraphes ou deux Puces de son détail.
@@ -55,7 +55,7 @@ Aucune interactivité, ni tri ni filtre : un document se lit tel qu'il est impri
 
 Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
-- Le Tableau ne s'empile pas : il garde ses colonnes et défile à l'horizontale dans son propre conteneur (`overflow-x: auto`), jamais la page.
+- Le Tableau ne s'empile pas : il garde ses colonnes et défile à l'horizontale dans son propre conteneur (`overflow-x: auto`), jamais la page. Dans un document à l'écran, le JavaScript du paquet pose ce conteneur (`k-tableau__defilement`) quand le Tableau dépasse sa colonne.
 - Ce conteneur est atteignable au clavier (`tabindex="0"`) et porte un nom (`role="region"` et `aria-labelledby` vers la légende).
 - Un Tableau de plus de quatre colonnes se scinde, ou passe ses colonnes de détail dans une ligne `k-tableau__detail`.
 

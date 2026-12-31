@@ -15,29 +15,29 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 
 | Couche | Nom | Identifiant | Rendus | Priorité | Orange | Remplace |
 |---|---|---|---|---|---|---|
-| Composant | Couverture | `k-couverture` | écran, A4, diapo | P1 | — | `.hero`, `.a-top`, `.cover-title` ; aplat d'encre, X géant comme Temps fort ; en diapo, un bloc de papier devant le X (#142) |
+| Composant | Couverture | `k-couverture` | écran, A4, diapo | P1 | — | `.hero`, `.a-top`, `.cover-title` ; en A4, un aplat devant le X, avec le sommaire, ou un bandeau pour un document court (#144) ; en diapo, un bloc de papier devant le X (#142) |
 | Composant | Métadonnées | `k-meta` | écran, A4, diapo | P1 | — | `.hero__meta`, `.meta`, `.kv`, `.a-meta` (`<dl>`) |
-| Composant | Mention de diffusion | `k-diffusion` | écran, A4 | P1 | — | `.badge-internal` |
-| Composant | Pied de page | `k-pied` | A4, diapo | P1 | — | pieds `@page` et `::after` ; « titre · n / N » est écrit par la chaîne |
-| Composant | Section | `k-section` | écran, A4, web | P1 | — | `.bloc`, `BlockSection` de katalyx.fr ; numéro dans un carré noir ; sur le web, fond discret ou aplat (#109) |
+| Composant | Mention de diffusion | `k-diffusion` | écran, A4 | P1 | repère | `.badge-internal` ; une étiquette orange sur la couverture (#144) |
+| Composant | Pied de page | `k-pied` | A4, diapo | P1 | — | pieds `@page` et `::after` ; « n / N » et le titre sont écrits par la chaîne |
+| Composant | Section | `k-section` | écran, A4, web | P1 | repère | `.bloc`, `BlockSection` de katalyx.fr ; un bandeau, son numéro dans un disque orange (#144) ; sur le web, un carré noir, fond discret ou aplat (#109) |
 | Composant | Surtitre | `k-surtitre` | écran, A4, diapo, web | P1 | repère | `.eyebrow`, `.kicker` |
 | Composant | Puces | `k-puces` | écran, A4, diapo, web | P1 | repère | `ul.sq`, `.puces` ; les puces rondes disparaissent |
 | Composant | Sommaire | `k-sommaire` | écran, A4 | P1 | — | `.toc`, panneau `recap` ; cliquable, sans numéros de page |
 | Composant | Chiffres clés | `k-chiffres` | écran, A4, diapo, web | P1 | chiffre | `.kpis`, `.big`, `.a-fig`, `.bandeau__chiffres`, `Facts` ; seul le décisif est orange |
 | Composant | Aplat | `k-aplat` | écran, A4, diapo, web | P1 | — | `.encart`, `.box.dark`, `.banner`, `.bandeau`, `.card.dark` |
-| Composant | Phrase-clé | `k-phrase` | écran, A4, diapo, web | P1 | — | callout « en une phrase », `.a-phrase`, `.bandeau__promesse` ; en diapo, dans un Disque orange (#142) |
+| Composant | Phrase-clé | `k-phrase` | écran, A4, diapo, web | P1 | — | callout « en une phrase », `.a-phrase`, `.bandeau__promesse` ; en A4, sur un aplat qui déborde sur la marge (#144) ; en diapo, dans un Disque orange (#142) |
 | Composant | Encadré | `k-encadre` | écran, A4, web | P1 | — | `.callout.*`, `.alerte`, `.box`, `.note`, `.encadre` |
-| Composant | Tableau | `k-tableau` | écran, A4, diapo, web | P1 | — | `.tableau`, `.a-tab` ; en-tête en aplat, chiffres tabulaires |
+| Composant | Tableau | `k-tableau` | écran, A4, diapo, web | P1 | — | `.tableau`, `.a-tab` ; en-tête à filet épais en A4 (#144), en aplat ailleurs ; chiffres tabulaires |
 | Composant | Statut | `k-statut` | écran, A4, diapo | P1 | — | `.tag g/y`, `.badge--*`, `.pastille` ; carré et libellé, jamais orange |
 | Composant | Barre des statuts | `k-barre-statuts` | écran, A4, diapo | P1 | — | `.legend`, `.legende-certitude` ; calculée à partir du Tableau |
 | Composant | Frise | `k-frise` | écran, A4, diapo, web | P1 | — | `.agenda`, `.timeline`, `.creneaux`, `.phases`, `.weeks`, `.frise`, `.a-der` |
 | Composant | Étapes | `k-etapes` | écran, A4, diapo, web | P1 | repère | `ol.steps`, `.steps4`, `.a-ol` ; numéros dans un disque orange (#142), un carré noir sur le web ; en affiche, en colonnes sous leur grand disque (#138) |
 | Composant | Grille | `k-grille` | écran, A4, diapo, web | P1 | repère | `.cards`, `.grid2/3`, `.cols2/3`, `.cards3` ; sans cadre ni rayon ; en synthèse, trois offres aux lignes alignées (#135) ; en fiches numérotées sur Pierre (#142) |
-| Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | — | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat |
+| Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | repère | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat |
 | Composant | Billet | `k-billet` | écran, A4, web | P1 | chiffre | `OfferTicket`, `.prices`, `.scen .price` ; uniquement pour un prix |
 | Composant | Figure | `k-figure` | écran, A4, diapo, web | P1 | — | `figure.figure`, `.capture`, `.b-photo`, `Photo` et `Caption` de katalyx.fr (photo de reportage, #109) ; légende, `alt` exigé, emplacement visible si l'image manque ; une capture devant un Bandeau (#142) |
 | Composant | Équipe | `k-equipe` | écran, A4, diapo | P1 | repère | `.histoire__equipe` du deck commercial, la photo de groupe et ses Puces ; deux à quatre portraits à fond perdu, le rôle, le nom et une phrase sur l'aplat (#137) |
-| Composant | Bloc à copier | `k-code` | écran, A4 | P1 | — | `.code`, `.mail`, `pre.prompt`, `.prompt` |
+| Composant | Bloc à copier | `k-code` | écran, A4 | P1 | repère | `.code`, `.mail`, `pre.prompt`, `.prompt` |
 | Composant | Contact | `k-contact` | écran, A4, diapo, web | P1 | — | `.contact` ; en bandeau sur la dernière diapositive (#138) |
 | Composant | Citation | `k-citation` | écran, A4, diapo, web | P1 | — | `blockquote` des Formes ; promue pour le cahier des charges (#79) ; en affiche sur l'aplat d'une diapositive (#138) |
 | Composant | Références | `k-references` | écran, A4, diapo, web | P1 | — | le bandeau des logos clients de katalyx.fr et des présentations commerciales ; clients réels, accord noté (#94) |
@@ -51,9 +51,9 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Panneau | `k-panneau` | diapo | P1 | repère | le CSS recopié de la Diapositive en aplat et de la Diapositive illustrée ; un bord diagonal (#142, ADR 0021) |
 | Composant | Deux colonnes | `k-colonnes` | diapo | P1 | repère | le CSS recopié de la Diapositive en deux colonnes ; séparées par la diagonale (#142, ADR 0021) |
 | Composant | Cartouche | `k-cartouche` | diapo | P1 | — | rien : un titre passait à côté du Motif ; le bloc opaque du titre d'une partie, devant le X (#142, ADR 0021) |
-| Composant | Illustration | `k-illustration` | diapo | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, présentations seulement (#126, ADR 0019) |
+| Composant | Illustration | `k-illustration` | A4, diapo | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, sur une diapositive (#126, ADR 0019) ou sur la couverture d'un A4 (#144) |
 | Composant | Clavier | `k-clavier` | diapo | P1 | repère | les photos d'ambiance de l'ancien deck commercial ; qui fait le travail, en trois états, présentations commerciales seulement (#134, ADR 0020) |
-| Modèle | Première page | — | écran, A4 | P1 | — | Couverture, Métadonnées, Diffusion, Chiffres clés |
+| Modèle | Première page | — | écran, A4 | P1 | repère | Couverture, Motif, Disque, Sommaire, Diffusion |
 | Modèle | Diapositive en aplat | — | diapo | P1 | repère | `.slide.title`, `.a-slide` ; un Panneau à bord diagonal, son illustration dans un Disque, la liste à côté (#142) |
 | Modèle | Diapositive en une phrase | — | diapo | P1 | repère | `.slide.key` ; la phrase dans un grand Disque orange, sur le X (#142), ou en deux parties, une Citation et une liste (#138) |
 | Modèle | Diapositive pleine largeur | — | diapo | P1 | repère | le titre dans un Bandeau, le contenu sur toute la largeur (#91, #142) |

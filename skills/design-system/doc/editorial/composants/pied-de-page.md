@@ -14,14 +14,14 @@ lies: [Contact, Couverture]
 
 Clore un document par un bloc sobre : le logo et une mention (raison sociale, adresse, site). Sur une diapositive, une ligne en bas à droite. Le pied ne fait pas « plaquette » (récit 56) : le halo, le grain et le grand « Katalyx. » restent au footer du site.
 
-- Le pied courant de chaque page A4, « titre · n / N », est écrit par katalyx-doc dans le `@page` ; le numéro « n / N » de chaque diapositive, dans son `k-pied--diapo`. L'auteur n'écrit jamais l'un ni l'autre.
+- Le pied courant de chaque page intérieure d'un A4 est écrit par katalyx-doc dans le `@page` : « n / N » dans la marge Pierre, le titre du document à côté ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) ; le numéro « n / N » de chaque diapositive, dans son `k-pied--diapo`. L'auteur n'écrit jamais l'un ni l'autre.
 - Un appel à écrire (adresse, téléphone) se pose dans un [Contact](contact.md) au-dessus du pied, pas dans la mention.
 
 ## Anatomie
 
-- `k-pied` : le bloc, un `<footer>` en `aplat`, texte en `sur-aplat-secondaire` au corps de la légende, logo et mention de part et d'autre.
+- `k-pied` : le bloc, un `<footer>` en `aplat`, texte en `sur-aplat-secondaire` au corps de la légende, logo et mention de part et d'autre. En A4, il est à fond perdu, d'un bord à l'autre de la page.
 - `k-pied__logo` : le logotype blanc, 140 px de large (`logo-largeur`) ; sur une diapositive, celui de son fond.
-- `k-pied__mention` : un paragraphe court, 34 em au plus.
+- `k-pied__mention` : un paragraphe court, 42 em au plus.
 
 ## Variantes
 
@@ -37,8 +37,8 @@ Aucune interactivité.
 
 ## Impression
 
-- Le pied ne se coupe jamais : `break-inside: avoid`. Il suit le dernier bloc du document, après un écart `espace-8`.
-- Le pied courant « titre · n / N » de chaque page A4 est écrit par katalyx-doc (Schibsted 400, 8 pt, `texte-secondaire`) ; les pages fixes A4 (`.k-page`) n'en ont pas.
+- Le pied ne se coupe jamais : `break-inside: avoid`. Il suit le dernier bloc du document, dont il ne se sépare pas : il ne passe pas seul à la page suivante.
+- Le pied courant de chaque page A4 est écrit par katalyx-doc : « n / N » en Bricolage Grotesque extra-grasse, 11 pt, à l'encre sur Pierre, puis le titre en Schibsted 400, 8 pt, `texte-secondaire` ; les pages fixes A4 (`.k-page`) n'en ont pas.
 - Sur une diapositive, le numéro « n / N » est un compteur CSS posé par katalyx-doc : il se lit à l'écran comme dans le PDF, dans l'ordre du document. La première diapositive n'en porte pas.
 - `k-pied--diapo` vit dans la page fixe de la diapositive, que katalyx-doc refuse de voir déborder.
 
@@ -57,14 +57,14 @@ Aucune interactivité.
 
 - **À faire** · Floor · relecture `logo-trop-petit` : poser le logotype à 140 px de large au moins.
 - **À éviter** · Floor · lint `degrade-ou-halo` : reprendre le halo et le grain du footer du site dans un document.
-- **À faire** · Reflex · relecture : laisser katalyx-doc écrire le pied courant « titre · n / N » et le numéro des diapositives.
+- **À faire** · Reflex · relecture : laisser katalyx-doc écrire le pied courant (« n / N » et le titre) et le numéro des diapositives.
 - **À éviter** · Floor · relecture `temps-fort-unique` : faire du pied un second Temps fort (grand « Katalyx. », X géant).
 - **À faire** · Floor · relecture `logo-deforme` : sur Pierre et sur l'orange, prendre le logo tout encre du paquet (`logo-encre`).
 - **À éviter** · Floor · relecture `logo-sans-zone` : coller la mention au logo, dans sa zone de protection.
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `sur-pierre-secondaire`, `sur-accent`, `logo-largeur`, `marge-page`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture` (par `--k-rendu-legende`), `espace-5`, `espace-6`, `espace-8`.
+`aplat`, `fond-pierre`, `texte`, `sur-aplat-secondaire`, `texte-secondaire`, `sur-pierre-secondaire`, `sur-accent`, `logo-largeur`, `marge-page`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture` (par `--k-rendu-legende`), `espace-5`, `espace-6`, `espace-8`.
 
 ## Balisage
 

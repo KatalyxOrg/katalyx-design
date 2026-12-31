@@ -15,7 +15,7 @@ lies: [Motif, Bandeau, Panneau, Illustration, Phrase-clé]
 Donner un centre à une page qui montre : le X mène l'œil au Disque, et le Disque porte ce qu'il faut voir, une photo réelle de l'équipe ou d'une séance, un chiffre, le numéro d'une partie, une phrase ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Sur un [Panneau](panneau.md), plus petit, il cadre une illustration.
 
 - **Une photo réelle, sinon un chiffre ou une illustration.** Une présentation sans photo n'a pas à chercher d'image d'ambiance.
-- **Un Disque par page**, hors des numéros d'une liste, que les [Étapes](etapes.md) et les [Feuilles](feuilles.md) dessinent elles-mêmes.
+- **Un Disque par page**, hors des numéros d'une liste, que les [Étapes](etapes.md) et les [Feuilles](feuilles.md) dessinent elles-mêmes, comme la [Section](section.md) son numéro et les [Chiffres clés](chiffres-cles.md) le décisif.
 - **L'orange est réservé à trois Disques** : le numéro d'une partie, la phrase-clé, le chiffre décisif (`aplat-orange-diapo`). Les autres sont de papier, ou de Pierre sur l'encre.
 
 ## Anatomie
@@ -30,7 +30,7 @@ Donner un centre à une page qui montre : le X mène l'œil au Disque, et le Dis
 - `k-disque--numero` : le numéro d'une partie ou d'une section, à l'encre sur l'orange, très grand.
 - `k-disque--phrase` : la phrase-clé d'une présentation, dans un cercle de 1 060 px que la diapositive coupe ; il porte un [Surtitre](surtitre.md) et une [Phrase-clé](phrase-cle.md) en affiche.
 - `k-disque--accent` : un Disque orange sans contenu imposé, pour le chiffre décisif.
-- **Sa place** vient de ce qui l'entoure : 590 px au centre du X d'une ouverture, 580 px sur une intercalaire, 270 px au bas d'un Panneau, 440 px dans un Panneau illustré.
+- **Sa place** vient de ce qui l'entoure : 590 px au centre du X d'une ouverture, 580 px sur une intercalaire, 270 px au bas d'un Panneau, 440 px dans un Panneau illustré ; en A4, 440 px au centre du X de la [Première page](../modeles/premiere-page.md).
 
 <!-- exemple disque:photo -->
 

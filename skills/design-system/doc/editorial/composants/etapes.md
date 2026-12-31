@@ -20,8 +20,8 @@ Donner un ordre qui compte : la démarche d'une proposition, les objectifs péda
 ## Anatomie
 
 - `k-etapes` : la liste ordonnée (`<ol>`).
-- Chaque `<li>` : une étape, précédée de son numéro dans un disque `accent` (1,9 em, 2,2 em sur une diapositive), en Bricolage Grotesque extra-grasse, chiffres tabulaires. Le numéro vient d'un compteur CSS : l'ordre de la liste le donne.
-- `k-etapes__titre` : le nom de l'étape, en grasse, sur sa propre ligne, suivi au besoin d'une phrase. Sur une diapositive, il prend la police et le corps du titre de niveau 3.
+- Chaque `<li>` : une étape, précédée de son numéro dans un disque `accent` (32 px à l'écran et en A4, 2,2 em sur une diapositive), en Bricolage Grotesque extra-grasse, chiffres tabulaires. Le numéro vient d'un compteur CSS : l'ordre de la liste le donne.
+- `k-etapes__titre` : le nom de l'étape, en grasse, sur sa propre ligne, suivi au besoin d'une phrase. À l'écran et en A4, il prend la police de titre au corps du chapo ; sur une diapositive, celle du titre de niveau 3 et son corps.
 
 ## Variantes
 

@@ -3,7 +3,7 @@ nom: Illustration
 identifiant: [k-illustration]
 statut: Prête
 resume: Une illustration de la bibliothèque du paquet, posée par son nom et injectée en ligne, qui suit la couleur de son fond.
-rendus: [diapo]
+rendus: [A4, diapo]
 orange: repère
 lies: [Disque, Aplat, Figure]
 ---
@@ -14,7 +14,7 @@ lies: [Disque, Aplat, Figure]
 
 Donner à une idée d'une diapositive une image, quand le texte seul ferait un mur : le dessin des branches pour parler du merge, celui d'un contexte saturé pour parler de la mémoire de l'IA. Le dessin vient de la bibliothèque fermée du paquet, dont la Fondation [Illustrations](../fondations/illustrations.md) fixe la grammaire, la liste et les règles.
 
-- **Présentations seulement** : jamais dans un document A4, sur katalyx.fr, dans Produit ni dans un e-mail.
+- **Une présentation, ou la couverture d'un A4** : dans le [Disque](disque.md) de sa [Première page](../modeles/premiere-page.md), et nulle part ailleurs dans ce document ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Jamais sur katalyx.fr, dans Produit ni dans un e-mail.
 - Une capture du vrai outil, ou une photo réelle de Katalyx, est une [Figure](figure.md), pas une Illustration.
 - Une illustration par diapositive au plus, et pas à côté d'un [Clavier](clavier.md) (`rangee-de-pictogrammes`).
 
@@ -43,7 +43,7 @@ Aucune interactivité. `katalyx-doc` remplace l'emplacement par le SVG avant tou
 
 ## Impression
 
-L'illustration est un SVG vectoriel : elle reste nette dans le PDF, et son trait garde 4 px à la taille d'affichage (`vector-effect: non-scaling-stroke`). Elle ne se coupe pas : elle vit sur une diapositive, page de taille fixe.
+L'illustration est un SVG vectoriel : elle reste nette dans le PDF, et son trait garde 4 px à la taille d'affichage (`vector-effect: non-scaling-stroke`). Elle ne se coupe pas : elle vit sur une page de taille fixe, une diapositive ou la couverture d'un A4.
 
 ## Rédaction
 

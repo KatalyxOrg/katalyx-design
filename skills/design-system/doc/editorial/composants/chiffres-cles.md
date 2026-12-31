@@ -12,16 +12,16 @@ lies: [Billet, Couverture]
 
 ## Usage
 
-Montrer les trois ou quatre nombres qui résument un document : un prix, une durée, un volume, un écart. Sur la [Première page](../modeles/premiere-page.md), sous les Métadonnées ; dans le corps, pour ouvrir une Section.
+Montrer les trois ou quatre nombres qui résument un document : un prix, une durée, un volume, un écart. En tête d'un document, après la couverture, sous les Métadonnées ; dans le corps, pour ouvrir une Section.
 
-- **Seul le chiffre décisif est en orange** (récit 50) : celui qui décide, un par rangée au plus, en aplat orange avec du texte encre (`chiffre-decisif-unique`).
+- **Seul le chiffre décisif est en orange** (récit 50) : celui qui décide, un par rangée au plus, texte encre sur l'orange (`chiffre-decisif-unique`).
 - Le prix que Katalyx propose prend le [Billet](billet.md), pas un chiffre décisif.
 - **En affiche, une fois par présentation** : dans une présentation en densité lecture, une seule rangée de Chiffres clés, sur la diapositive des preuves.
 - Un chiffre sans source n'a pas sa place : rien n'est inventé.
 
 ## Anatomie
 
-- `k-chiffres` : la rangée, en grille de colonnes d'au moins 9 rem, séparées par un filet `trait`.
+- `k-chiffres` : la rangée. À l'écran et en A4, les chiffres sont sur l'`aplat` ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) ; ailleurs, une grille de colonnes d'au moins 9 rem, séparées par un filet `trait`.
 - `k-chiffres__chiffre` : un chiffre et ses textes.
 - `k-chiffres__valeur` : le nombre, en Bricolage extra-grasse, au corps du chiffre clé du rendu (32 px en A4, 44 px en diapositive, 88 px en densité lecture), chiffres tabulaires.
 - `k-chiffres__libelle` : ce qu'il compte, en grasse.
@@ -29,7 +29,7 @@ Montrer les trois ou quatre nombres qui résument un document : un prix, une dur
 
 ## Variantes
 
-- `k-chiffres__chiffre--decisif` : le chiffre décisif, en aplat `accent`, tous ses textes en `sur-accent`. Les filets qui le touchent disparaissent.
+- `k-chiffres__chiffre--decisif` : le chiffre décisif, sur `accent`, tous ses textes en `sur-accent`. À l'écran et en A4, c'est un disque de 184 px, plus haut que l'aplat ; sa note y tient en deux lignes. Ailleurs, un bloc, et les filets qui le touchent disparaissent.
 - Dans la [Couverture](couverture.md) ou un [Aplat](aplat.md), les notes des autres chiffres passent en `sur-aplat-secondaire`.
 
 <!-- exemple chiffres-cles:simple -->
@@ -54,7 +54,7 @@ Aucune interactivité. Les colonnes se replient selon la largeur.
 
 ## Impression
 
-La rangée ne se coupe jamais : `break-inside: avoid`. Le fond orange s'imprime (`print-color-adjust: exact`), et le chiffre décisif se lit encore en noir et blanc, par son aplat.
+La rangée ne se coupe jamais : `break-inside: avoid`. Le fond orange s'imprime (`print-color-adjust: exact`), et le chiffre décisif se lit encore en noir et blanc, par sa forme.
 
 ## Écran étroit
 
@@ -76,7 +76,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 ## Accessibilité
 
 - Chaque chiffre est du texte : valeur, libellé et note se lisent dans l'ordre du DOM.
-- Le chiffre décisif n'est pas signalé par la couleur seule : il est le premier de la rangée, et son libellé dit pourquoi il compte (`sens-par-la-couleur-seule`).
+- Le chiffre décisif n'est pas signalé par la couleur seule : il est dans un disque en A4, ailleurs le premier de la rangée, et son libellé dit pourquoi il compte (`sens-par-la-couleur-seule`).
 - `sur-accent` tient 4,5:1 sur `accent`, `texte-secondaire` sur `fond` (paires déclarées).
 
 ## À faire / À éviter
@@ -91,7 +91,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`accent`, `sur-accent`, `trait`, `texte-secondaire`, `sur-aplat-secondaire`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `crenage-affiche`, `epaisseur-trait`, `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-4`, `espace-5`.
+`accent`, `sur-accent`, `aplat`, `sur-aplat`, `trait`, `texte-secondaire`, `sur-aplat-secondaire`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `crenage-affiche`, `epaisseur-trait`, `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-4`, `espace-5`.
 
 ## Balisage
 

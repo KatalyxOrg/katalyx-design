@@ -8,9 +8,9 @@ resume: La bibliothèque fermée d'illustrations des présentations, sa grammair
 
 ## Rôle
 
-Les Illustrations fixent la **bibliothèque fermée** de dessins que les présentations peuvent porter ([ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md)). Ce sont des SVG versionnés dans le paquet, comme les logos (`@katalyx/design/illustrations/<nom>.svg`). Un document les pose par leur nom, `data-k-illustration="<nom>"`, et `katalyx-doc` les injecte en ligne : le Composant [Illustration](../composants/illustration.md) en donne le balisage et la couleur.
+Les Illustrations fixent la **bibliothèque fermée** de dessins que les présentations, et la couverture d'un document A4, peuvent porter ([ADR 0019](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0019-les-diapositives-portent-des-images.md)). Ce sont des SVG versionnés dans le paquet, comme les logos (`@katalyx/design/illustrations/<nom>.svg`). Un document les pose par leur nom, `data-k-illustration="<nom>"`, et `katalyx-doc` les injecte en ligne : le Composant [Illustration](../composants/illustration.md) en donne le balisage et la couleur.
 
-- **Présentations seulement.** Une illustration ne paraît que sur une diapositive. Elle est interdite sur katalyx.fr, dans Produit, dans les e-mails et dans les documents A4 ; un nouveau Support ne s'y ajoute que par une décision écrite. `katalyx-doc` refuse de rendre un document qui n'est pas une présentation et pose une illustration.
+- **Une diapositive, ou la couverture d'un A4.** Dans un A4, l'illustration se pose dans le Disque de la [Première page](../modeles/premiere-page.md), et là seulement ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) : `katalyx-doc` refuse le rendu ailleurs. Elle est interdite sur katalyx.fr, dans Produit et dans les e-mails ; un nouveau Support ne s'y ajoute que par une décision écrite.
 - **Une bibliothèque fermée.** Un document ne dessine jamais son propre SVG : une illustration s'ajoute au paquet par PR, quand un Support en a besoin, dans la grammaire ci-dessous. Celle qu'une seule présentation demande y entre aussi, puisqu'elle ne peut pas vivre ailleurs.
 - **Un seul dessin est en volume, et ce n'est pas une illustration** : le [Clavier](../composants/clavier.md), qui montre qui fait le travail dans une présentation commerciale. Il est généré, a ses propres règles, et n'ouvre pas de famille d'illustrations en volume ([ADR 0020](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0020-les-presentations-ont-deux-exceptions-bornees.md)).
 - **C'est la porte 80 de Hallmark (« l'illustration dessinée »), assumée** comme une décision d'identité, et bornée par les règles de cette Fiche. Une rangée de pictogrammes reste refusée (porte 3, le kit de cartes).
@@ -19,12 +19,12 @@ La Fondation ne fixe pas les photos : une photo réelle de Katalyx se pose dans 
 
 ## Règles
 
-- **Règle** · Floor · relecture : une illustration ne paraît que dans une présentation (`data-k-format="presentation"`) ; jamais sur katalyx.fr, dans Produit, dans un e-mail ou dans un document A4.
+- **Règle** · Floor · relecture : une illustration ne paraît que dans une présentation (`data-k-format="presentation"`) ou sur la couverture d'un A4 ; jamais sur une autre page d'un A4, sur katalyx.fr, dans Produit ou dans un e-mail.
 - **Règle** · Reflex · relecture `composant-hors-paquet` : une illustration vient de la bibliothèque du paquet, posée par son nom ; un document ne dessine pas son propre SVG.
 - **Règle** · Reflex · katalyx-doc `rangee-de-pictogrammes` : une diapositive porte une illustration au plus ; un Clavier compte comme une illustration.
 - **Règle** · Reflex · relecture : une illustration dit une idée du texte de sa diapositive ; elle n'est jamais un décor.
 - **Règle** · Reflex · relecture : une illustration ne remplace jamais une capture du vrai outil (« montrer, ne pas décrire ») ; elle ne dessine ni interface, ni fenêtre de navigateur, ni écran.
-- **Règle** · Reflex · relecture : une illustration se pose dans un [Disque](../composants/disque.md), dont elle prend les trois cinquièmes ; en grand (440 px) sur une Diapositive illustrée, en petit (270 px) au bas d'un Panneau, ou au centre du X sur une ouverture sans photo.
+- **Règle** · Reflex · relecture : une illustration se pose dans un [Disque](../composants/disque.md), dont elle prend les trois cinquièmes ; en grand (440 px) sur une Diapositive illustrée, en petit (270 px) au bas d'un Panneau, ou au centre du X sur une ouverture ou une couverture A4 sans photo.
 
 ## Échelle ou valeurs
 
@@ -90,8 +90,8 @@ Un nom inconnu refuse le rendu : `katalyx-doc` donne alors la liste des noms du 
 - **À éviter** · Reflex · relecture : dessiner une fenêtre de navigateur ou une interface à la place de la capture.
 - **À faire** · Reflex · relecture `composant-hors-paquet` : demander une illustration par PR sur katalyx-design quand la bibliothèque n'a pas celle qu'il faut.
 - **À éviter** · Reflex · relecture `composant-hors-paquet` : dessiner un SVG dans le document.
-- **À faire** · Floor · relecture : garder les illustrations aux présentations.
-- **À éviter** · Floor · relecture : poser une illustration sur katalyx.fr, dans Produit, dans un e-mail ou dans un document A4.
+- **À faire** · Floor · relecture : garder les illustrations aux présentations et à la couverture d'un A4.
+- **À éviter** · Floor · relecture : poser une illustration sur katalyx.fr, dans Produit, dans un e-mail ou sur une page intérieure d'un A4.
 
 ## Jetons
 

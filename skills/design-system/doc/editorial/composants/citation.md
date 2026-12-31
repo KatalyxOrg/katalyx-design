@@ -21,7 +21,7 @@ Rapporter les mots exacts d'un autre, quand leur formulation compte autant que l
 ## Anatomie
 
 - `k-citation` : le bloc, une `<figure>`, en retrait de `espace-5` derrière un filet `trait` de l'épaisseur `epaisseur-trait`.
-- `k-citation__texte` : le passage cité, un `<blockquote>`, au corps du chapo, interligne `ample`, en un ou plusieurs paragraphes.
+- `k-citation__texte` : le passage cité, un `<blockquote>`, au corps du chapo ; en Bricolage Grotesque grasse à l'écran et en A4, interligne `ample` ailleurs, en un ou plusieurs paragraphes.
 - `k-citation__source` : qui l'a dit ou écrit, et où, une `<figcaption>` au corps de la légende, `texte-secondaire`.
 
 ## Variantes
