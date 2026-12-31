@@ -281,10 +281,8 @@ const estUnNiveau = (element: Element) =>
 
 /** Les marqueurs qu'un dessin remplace : l'élément est un emplacement vide, pour un seul dessin. */
 const DESSINS = ['data-k-illustration', 'data-k-motif', 'data-k-clavier'] as const
-/** Réservés aux présentations (ADR 0019, 0020). Le Motif, lui, a ses places dans les deux formats. */
-export const MARQUEURS_DE_PRESENTATION: readonly string[] = DESSINS.filter(
-  (d) => d !== 'data-k-motif',
-)
+/** Le Modèle de la couverture d'un A4, la seule page d'un A4 qui porte une illustration (ADR 0021). */
+const COUVERTURE_A4 = 'premiere-page'
 
 export interface Pose {
   html: string
@@ -349,15 +347,24 @@ export function poserLesMarqueurs(
   const racine = elements.find((e) => e.tagName === 'html')
   const format = racine && (attribut(racine, 'data-k-format') ?? 'a4')
 
-  /** Le dessin d'un marqueur, ou le refus de sa valeur. */
+  const surLaCouverture = (element: Element) => {
+    const page = parentDeClasse(parentDeClasse(element, 'k-disque'), 'k-page')
+    return page !== undefined && attribut(page, 'data-k-modele') === COUVERTURE_A4
+  }
+
+  /** Le dessin d'un marqueur, ou le refus de sa valeur ou de sa place. */
   const dessiner = {
     'data-k-illustration': (nom: string, element: Element) => {
       const svg = illustrations.get(nom)
-      return svg === undefined
-        ? {
-            refus: `illustration inconnue : data-k-illustration="${nom}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
-          }
-        : { dessin: dessinerLIllustration(svg, nom, element) }
+      if (svg === undefined)
+        return {
+          refus: `illustration inconnue : data-k-illustration="${nom}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
+        }
+      if (format === 'a4' && !surLaCouverture(element))
+        return {
+          refus: `data-k-illustration hors de la couverture d'un document a4 : une illustration ne s'y pose que dans le Disque de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", ADR 0021)`,
+        }
+      return { dessin: dessinerLIllustration(svg, nom, element) }
     },
     'data-k-motif': (variante: string, element: Element) => {
       if (variante !== '' && !VARIANTES_DU_MOTIF.includes(variante))
@@ -377,12 +384,18 @@ export function poserLesMarqueurs(
         }
       return { dessin: dessinerLeMotif(place, element) }
     },
-    'data-k-clavier': (etat: string, element: Element) =>
-      ETATS.includes(etat)
-        ? { dessin: dessinerUnClavier(etat, element) }
-        : {
-            refus: `clavier inconnu : data-k-clavier="${etat}" (les états du Clavier sont ${ETATS.join(', ')})`,
-          },
+    'data-k-clavier': (etat: string, element: Element) => {
+      if (!ETATS.includes(etat))
+        return {
+          refus: `clavier inconnu : data-k-clavier="${etat}" (les états du Clavier sont ${ETATS.join(', ')})`,
+        }
+      if (format === 'a4')
+        return {
+          refus:
+            'data-k-clavier dans un document a4 : le Clavier est réservé aux présentations (data-k-format="presentation", ADR 0020)',
+        }
+      return { dessin: dessinerUnClavier(etat, element) }
+    },
   }
 
   const poserLeDessin = (element: Element, marqueur: (typeof DESSINS)[number], valeur: string) => {

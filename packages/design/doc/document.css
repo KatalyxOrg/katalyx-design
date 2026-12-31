@@ -61,20 +61,22 @@
 /*
  * Les quatre fonds d'un document (ADR 0021) : le papier, le Pierre, l'encre et l'orange d'un Disque.
  * Chaque bloc qui pose un fond est dans une de ces listes, et tout ce qu'il contient prend sa couleur
- * de texte, son texte secondaire, son repère (le carré des Puces et du Surtitre), son lien et son
- * anneau de focus par `--k-ici-*`, sans savoir où il est posé. L'orange n'est pas un repère sur
+ * de texte, son texte secondaire, son trait, son repère (le carré des Puces et du Surtitre), son lien
+ * et son anneau de focus par `--k-ici-*`, sans savoir où il est posé. L'orange n'est pas un repère sur
  * Pierre : il n'y tient pas 3:1.
  */
 :root,
 .k-cartouche,
 .k-disque,
 .k-feuilles__feuille,
+:where(:root:not([data-k-format="presentation"])) .k-code__contenu,
 .k-grille--fiches > .k-grille__cellule,
 :root[data-k-format="presentation"] .k-page > .k-couverture {
   --k-ici-fond: var(--k-fond);
   --k-ici-texte: var(--k-texte);
   --k-ici-secondaire: var(--k-texte-secondaire);
   --k-ici-repere: var(--k-accent);
+  --k-ici-trait: var(--k-trait);
   --k-ici-lien: var(--k-accent-texte);
   --k-ici-focus: var(--k-focus);
 }
@@ -89,21 +91,27 @@
 .k-equipe,
 .k-feuilles__pied,
 .k-panneau__cadre,
-.k-pied:not(.k-pied--diapo) {
+.k-pied:not(.k-pied--diapo),
+.k-section__titre,
+:where(:root:not([data-k-format="presentation"]))
+  :is(.k-code__entete, .k-encadre--attention, .k-phrase) {
   --k-ici-fond: var(--k-aplat);
   --k-ici-texte: var(--k-sur-aplat);
   --k-ici-secondaire: var(--k-sur-aplat-secondaire);
   --k-ici-repere: var(--k-accent);
+  --k-ici-trait: var(--k-texte-secondaire);
   --k-ici-lien: var(--k-sur-aplat);
   --k-ici-focus: var(--k-focus);
 }
 
 .k-page--pierre,
+:where(:root:not([data-k-format="presentation"])) .k-encadre:not(.k-encadre--attention),
 .k-panneau--pierre > .k-panneau__cadre {
   --k-ici-fond: var(--k-fond-pierre);
   --k-ici-texte: var(--k-texte);
   --k-ici-secondaire: var(--k-sur-pierre-secondaire);
   --k-ici-repere: var(--k-texte);
+  --k-ici-trait: var(--k-sur-pierre-secondaire);
   --k-ici-lien: var(--k-texte);
   --k-ici-focus: var(--k-texte);
 }
@@ -115,6 +123,7 @@
   --k-ici-texte: var(--k-sur-accent);
   --k-ici-secondaire: var(--k-sur-accent);
   --k-ici-repere: var(--k-sur-accent);
+  --k-ici-trait: var(--k-sur-accent);
   --k-ici-lien: var(--k-sur-accent);
   --k-ici-focus: var(--k-sur-accent);
 }
@@ -218,17 +227,67 @@ a {
   outline-offset: var(--k-focus-decalage);
 }
 
-/* L'écran continu : une colonne de lecture ; la page fixe A4 y devient un bloc de la colonne. */
+/*
+ * Le document A4 (ADR 0021) : la marge Pierre à gauche, continue du haut au bas de chaque page
+ * intérieure, et le texte à partir de `--k-page-gauche`. À l'impression, l'élément fixe se répète sur
+ * chaque page ; dans les marges haute et basse, `katalyx-doc` la prolonge par les boîtes de `@page`,
+ * qui reprennent ces valeurs. Une page fixe la recouvre : la couverture n'en a pas.
+ */
+:root {
+  --k-marge-pierre: 104px;
+  --k-page-gauche: 136px;
+  --k-page-droite: 48px;
+}
+
+:root:not([data-k-format="presentation"]) body {
+  position: relative;
+  isolation: isolate;
+  padding: 0 var(--k-page-droite) 0 var(--k-page-gauche);
+
+  &::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--k-marge-pierre);
+    background: var(--k-fond-pierre);
+  }
+
+  /* Sur le papier, le fond est celui de `@page` : celui du corps laisserait un filet clair à la jointure. */
+  @media print {
+    background: none;
+  }
+
+  & .k-page {
+    margin-left: calc(-1 * var(--k-page-gauche));
+  }
+}
+
+/* L'écran continu : la même feuille, en une colonne sur le Pierre clair ; la page fixe A4 y devient un
+   bloc à sa largeur. Dans une fenêtre étroite, la marge Pierre n'est plus qu'un liseré. */
 @media screen {
+  :root:not([data-k-format="presentation"]) {
+    background: var(--k-fond-pierre-clair);
+  }
   :root:not([data-k-format="presentation"]) body {
     max-width: 52rem;
+    min-height: 100vh;
     margin: 0 auto;
-    padding: 0 var(--k-espace-5) var(--k-espace-9);
-  }
-  :root:not([data-k-format="presentation"]) .k-page {
-    width: auto;
-    height: auto;
-    overflow: visible;
+    padding-bottom: var(--k-espace-9);
+
+    &::before {
+      position: absolute;
+    }
+
+    & .k-page {
+      width: auto;
+      height: auto;
+      margin-right: calc(-1 * var(--k-page-droite));
+      margin-bottom: var(--k-espace-6);
+      overflow: visible;
+    }
   }
   /* La présentation à l'écran : les diapositives empilées, chacune cernée d'un filet. */
   :root[data-k-format="presentation"] body {
@@ -241,6 +300,14 @@ a {
   }
   :root[data-k-format="presentation"] .k-page {
     outline: var(--k-epaisseur-trait) solid var(--k-trait);
+  }
+}
+
+@media screen and (max-width: 40rem) {
+  :root {
+    --k-marge-pierre: 12px;
+    --k-page-gauche: 32px;
+    --k-page-droite: 20px;
   }
 }
 

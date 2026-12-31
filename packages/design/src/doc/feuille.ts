@@ -1,7 +1,7 @@
 // La feuille que `katalyx-doc` injecte en tête du document, dans `<style data-katalyx>` : la feuille
 // Éditoriale du paquet (variables et `@font-face` des instances statiques), la pile de repli des
 // polices, le `@page` et le pied « titre · n / N » (ADR 0010), puis la feuille des Composants `k-`
-// (ADR 0016), ses logos en data URI. Le JavaScript d'interactivité suit, dans `<script
+// (ADR 0016). Le JavaScript d'interactivité suit, dans `<script
 // data-katalyx>`. Les deux sont réécrits à chaque rendu : rendre le HTML livré redonne le même HTML.
 import type { Format } from './pdf.ts'
 
@@ -19,15 +19,18 @@ export interface Options {
    * absent, aucun numéro (premier passage).
    */
   diapositives?: number
+  /** Vrai si un A4 s'ouvre par une Couverture en bandeau : elle part du bord haut de la page 1. */
+  bandeau?: boolean
   police: SourceDePolice
   /** La feuille des Composants : `doc/document.css`, puis `doc/composants/*.css`. */
   composants?: string
-  /** La data URI d'un logo du paquet (`symbole-blanc.svg`), pour les `url()` de la feuille des Composants. */
-  logo?: (fichier: string) => string | undefined
 }
 
-/** La police et la graisse du pied : elle est toujours embarquée, même si le texte ne l'emploie pas. */
-export const POLICE_DU_PIED = 'schibsted-grotesk-400.ttf'
+/**
+ * Les polices du pied : le titre, et en A4 le numéro, dans la marge. Elles sont toujours embarquées,
+ * même si le texte ne les emploie pas.
+ */
+export const POLICES_DU_PIED = ['schibsted-grotesk-400.ttf', 'bricolage-grotesque-800.ttf']
 
 const chaineCss = (texte: string) =>
   `"${texte.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\s+/g, ' ')}"`
@@ -44,9 +47,9 @@ function policesServies(editorial: string, police: SourceDePolice): string {
 interface Page {
   titre: string | undefined
   diapositives: number | undefined
-  couleur: string
-  /** La marge latérale de la page A4, le rôle `marge-page` (68 px, arbitré en #26). */
-  marge: string
+  bandeau: boolean
+  /** La valeur d'une variable de la feuille : `@page` ne lit pas les variables. */
+  valeur: (variable: string) => string
 }
 
 /**
@@ -56,25 +59,56 @@ interface Page {
 const D_UN_SEUL_BLOC = 'contain: size;'
 
 const PAGES: Record<Format, (page: Page) => string> = {
-  a4: ({ titre, couleur, marge }) => `@page {
+  // Les marges latérales sont nulles : la marge Pierre va jusqu'au bord. Entre les marges haute et
+  // basse, c'est un élément fixe, que Chrome répète (`body::before` de `document.css`) ; dans
+  // celles-ci, ce sont les boîtes de marge de gauche (ADR 0021).
+  a4: ({ titre, bandeau, valeur }) => {
+    const pierre = `width: ${valeur('marge-pierre')};
+    background: ${valeur('fond-pierre')};`
+    return `@page {
   size: A4;
-  margin: 16mm ${marge} 18mm;${
-    titre === undefined
-      ? ''
-      : `
+  margin: 16mm 0 18mm;
+  background: ${valeur('fond')};
+  @top-left {
+    content: "";
+    ${pierre}
+  }
+  @top-right { content: ""; }
   @bottom-left {
-    content: ${chaineCss(`${titre.trim()} · `)} counter(page) " / " counter(pages);
+    content: ${titre === undefined ? '""' : 'counter(page) " / " counter(pages)'};
+    ${pierre}
+    margin-top: -1px;
+    font-family: "Bricolage Grotesque";
+    font-size: 11pt;
+    font-weight: 800;
+    color: ${valeur('texte')};
+    text-align: center;
+    vertical-align: middle;
+  }
+  @bottom-right {
+    content: ${titre === undefined ? '""' : chaineCss(titre.trim())};
+    padding: 0 ${valeur('page-droite')} 0 calc(${valeur('page-gauche')} - ${valeur('marge-pierre')});
     font-family: "Schibsted Grotesk";
     font-size: 8pt;
     font-weight: 400;
-    color: ${couleur};
-    vertical-align: top;
-  }`
+    color: ${valeur('texte-secondaire')};
+    text-align: left;
+    vertical-align: middle;
   }
-}
+}${
+      bandeau
+        ? `
+@page :first {
+  margin-top: 0;
+}`
+        : ''
+    }
 @page k-page {
   margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
   @bottom-left { content: none; }
+  @bottom-right { content: none; }
 }
 .k-page {
   page: k-page;
@@ -83,7 +117,8 @@ const PAGES: Record<Format, (page: Page) => string> = {
 }
 @media print {
   .k-page { ${D_UN_SEUL_BLOC} }
-}`,
+}`
+  },
   presentation: ({ diapositives }) => `@page {
   size: 960pt 540pt;
   margin: 0;
@@ -110,26 +145,18 @@ body > .k-page ~ .k-page .k-pied--diapo::before {
   }`,
 }
 
-/** Les `url("…/logos/<fichier>")` de la feuille des Composants, réécrites en data URI. */
-function logosServis(css: string, logo: Options['logo']): string {
-  return css.replace(/url\("(?:\.\.\/)*logos\/([a-z0-9-]+\.svg)"\)/g, (url, fichier: string) => {
-    const source = logo?.(fichier)
-    return source === undefined ? url : `url("${source}")`
-  })
-}
-
 export function feuille({
   editorial,
   format,
   titre,
   diapositives,
+  bandeau = false,
   police,
   composants = '',
-  logo,
 }: Options): string {
-  const couleur = /--k-texte-secondaire:\s*([^;]+);/.exec(editorial)?.[1] ?? 'currentColor'
-  // `@page` ne lit pas les variables : la valeur du rôle est recopiée depuis la feuille Éditoriale.
-  const marge = /--k-marge-page:\s*([^;]+);/.exec(editorial)?.[1]?.trim() ?? '18mm'
+  const valeur = (variable: string) =>
+    new RegExp(`--k-${variable}:\\s*([^;]+);`).exec(`${editorial}\n${composants}`)?.[1]?.trim() ??
+    '0'
   return `/* Injectée par katalyx-doc (ADR 0010) : réécrite à chaque rendu, ne pas modifier. */
 ${policesServies(editorial, police).trim()}
 
@@ -146,7 +173,7 @@ code, pre, kbd, samp { font-family: var(--k-police-code); }
 button, input, select, textarea { font: inherit; }
 
 /* Les pages (ADR 0010) ; .k-page est une page de taille fixe : diapositive, couverture. */
-${PAGES[format]({ titre, diapositives, couleur: couleur.trim(), marge })}
+${PAGES[format]({ titre, diapositives, bandeau, valeur })}
 .k-page {
   box-sizing: border-box;
   overflow: hidden;
@@ -154,7 +181,7 @@ ${PAGES[format]({ titre, diapositives, couleur: couleur.trim(), marge })}
   break-after: page;
   break-inside: avoid;
 }
-${composants === '' ? '' : `\n/* Les Composants Éditoriaux (ADR 0016). */\n${logosServis(composants, logo).trim()}\n`}`
+${composants === '' ? '' : `\n/* Les Composants Éditoriaux (ADR 0016). */\n${composants.trim()}\n`}`
 }
 
 /**

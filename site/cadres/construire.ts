@@ -256,7 +256,6 @@ export async function construireLeCadreEditorial(): Promise<void> {
   const editorial = readFileSync(join(PAQUET, 'editorial.css'), 'utf8')
   const composants = lireLesComposants(PAQUET)
   const logos = lireLesLogos(PAQUET)
-  const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
   const illustrations = lireLesIllustrations(PAQUET)
   /** Les logos, les illustrations, les personnes, le Motif et le Clavier posés comme `katalyx-doc` le fait. */
   const poser = (html: string) => poserLesMarqueurs(html, { logos, illustrations }).html
@@ -270,7 +269,6 @@ export async function construireLeCadreEditorial(): Promise<void> {
       format: rendu === 'diapo' ? 'presentation' : 'a4',
       police: (f) => `polices/${f}`,
       composants: composants.css,
-      logo,
     })
     writeFileSync(join(EDITORIAL, `${fichier}.css`), `${feuilleDuRendu(css, rendu)}\n${supplement}`)
   }
@@ -328,7 +326,6 @@ export async function construireLeCadreEditorial(): Promise<void> {
       format: presentation ? 'presentation' : 'a4',
       police: (f) => `../polices/${f}`,
       composants: composants.css,
-      logo,
     })
     writeFileSync(
       join(EDITORIAL, 'formes', `${forme}.html`),

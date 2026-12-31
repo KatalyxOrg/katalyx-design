@@ -1,9 +1,13 @@
 /*
  * Bandeau (`k-bandeau`) : un titre sur l'encre, coupé en diagonale à la pente du X, et sa
  * bande orange (ADR 0021). Les deux formes sont des pseudo-éléments inclinés : elles suivent la
- * hauteur du Bandeau, quelle qu'elle soit. Ses mesures sont des variables, qu'un rendu ajuste.
+ * hauteur du Bandeau, quelle qu'elle soit. Ses mesures sont des variables, qu'un rendu ajuste. Le
+ * titre d'une Section et la Couverture d'un document court sont le même Bandeau (`k-section.css`,
+ * `k-couverture.css`).
  */
-.k-bandeau {
+.k-bandeau,
+.k-section__titre,
+.k-couverture:not(.k-page > *) {
   /* L'encre, mesurée au bord haut ; l'écart et la bande orange la suivent. */
   --k-bandeau-largeur: 1010px;
   --k-bandeau-ecart: 28px;
@@ -27,7 +31,11 @@
 }
 
 .k-bandeau::before,
-.k-bandeau::after {
+.k-bandeau::after,
+.k-section__titre::before,
+.k-section__titre::after,
+.k-couverture:not(.k-page > *)::before,
+.k-couverture:not(.k-page > *)::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -38,13 +46,17 @@
   transform-origin: top right;
 }
 
-.k-bandeau::before {
+.k-bandeau::before,
+.k-section__titre::before,
+.k-couverture:not(.k-page > *)::before {
   right: calc(var(--k-bandeau-ecart) + var(--k-bandeau-bande));
   left: 0;
   background: var(--k-ici-fond);
 }
 
-.k-bandeau::after {
+.k-bandeau::after,
+.k-section__titre::after,
+.k-couverture:not(.k-page > *)::after {
   right: 0;
   width: var(--k-bandeau-bande);
   background: var(--k-accent);

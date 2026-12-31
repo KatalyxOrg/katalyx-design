@@ -34,11 +34,10 @@ import {
   lireLesComposants,
   lireLesIllustrations,
   lireLesLogos,
-  MARQUEURS_DE_PRESENTATION,
   poserLesMarqueurs,
 } from './composants.ts'
 import { corrigerLesEspaces, DUREE, JALON, MILLIERS, UNITE } from './corriger.ts'
-import { feuille, injecter, POLICE_DU_PIED } from './feuille.ts'
+import { feuille, injecter, POLICES_DU_PIED } from './feuille.ts'
 import { MOTS_INTERDITS } from './mots-interdits.ts'
 import { lancerNavigateur, NavigateurIntrouvable } from './navigateur.ts'
 import { verifierLaPage } from './page.ts'
@@ -137,7 +136,6 @@ async function lireLeDocument(
   html: string,
   editorial: string,
   { css: composants, js }: Composants,
-  logo: (fichier: string) => string | undefined,
 ) {
   const page = await navigateur.newPage()
   page.setDefaultTimeout(DELAI_MS)
@@ -147,7 +145,6 @@ async function lireLeDocument(
     format: 'a4',
     police: (f) => `${ORIGINE}/polices/${f}`,
     composants,
-    logo,
   })
   const servi = injecter(html, css, js) ?? html
   await page.route('**/*', async (route) => {
@@ -175,6 +172,10 @@ async function lireLeDocument(
     diapositives: [...document.querySelectorAll('body > .k-page')].filter(
       (p) => getComputedStyle(p).display !== 'none',
     ).length,
+    /** Vrai si le document s'ouvre par une Couverture hors d'une page fixe : elle est en bandeau. */
+    bandeau:
+      document.querySelector('.k-page, .k-couverture')?.matches('.k-couverture:not(.k-page *)') ??
+      false,
   }))
   await page.close()
   return { ...lu, employees }
@@ -251,16 +252,15 @@ export async function rendreEnMemoire(
     return echec('le document n’a pas de <head> : katalyx-doc y injecte la feuille du paquet')
   const composants = lireLesComposants(PAQUET)
   const logos = lireLesLogos(PAQUET)
-  const logo = (fichier: string) => logos.get(fichier.replace(/\.svg$/, ''))
   const illustrations = lireLesIllustrations(PAQUET)
-  const { html, refus, marqueurs } = poserLesMarqueurs(texte, { logos, illustrations })
+  const { html, refus } = poserLesMarqueurs(texte, { logos, illustrations })
   if (refus[0] !== undefined) return echec(refus[0])
 
   const navigateur = await lancerChrome()
   if (typeof navigateur === 'string') return echec(navigateur)
   let temporaire: string | undefined
   try {
-    const lu = await lireLeDocument(navigateur, html, editorial, composants, logo)
+    const lu = await lireLeDocument(navigateur, html, editorial, composants)
     if (lu.titre === '')
       return echec(
         'le document n’a pas de <title> : il donne le pied « titre · n / N » et le titre du PDF',
@@ -286,15 +286,6 @@ export async function rendreEnMemoire(
       )
     const densite: Densite = lu.densite ?? 'projection'
 
-    // Les illustrations et le Clavier sont réservés aux présentations (ADR 0019, 0020).
-    if (format !== 'presentation') {
-      const marqueur = MARQUEURS_DE_PRESENTATION.find((m) => marqueurs.has(m))
-      if (marqueur)
-        return echec(
-          `${marqueur} dans un document ${format} : les illustrations et le Clavier sont réservés aux présentations (data-k-format="presentation", ADR 0019, 0020)`,
-        )
-    }
-
     // Le HTML livré : seules les polices employées, et celle du pied, sont embarquées.
     const dataUri = (f: string) =>
       `data:font/ttf;base64,${readFileSync(join(POLICES, f)).toString('base64')}`
@@ -303,9 +294,9 @@ export async function rendreEnMemoire(
       format,
       titre: lu.titre,
       diapositives: lu.diapositives,
-      police: (f) => (lu.employees.has(f) || f === POLICE_DU_PIED ? dataUri(f) : null),
+      bandeau: lu.bandeau,
+      police: (f) => (lu.employees.has(f) || POLICES_DU_PIED.includes(f) ? dataUri(f) : null),
       composants: composants.css,
-      logo,
     })
     const livre = injecter(html, css, composants.js) as string
 
@@ -327,8 +318,9 @@ export async function rendreEnMemoire(
       const images = [...document.images]
       for (const image of images) image.loading = 'eager'
       await Promise.all(images.map((i) => i.decode().catch(() => undefined)))
-      // La police du pied, que le texte n'emploie peut-être pas ; une source illisible relève de la 1.
-      await document.fonts.load('400 8pt "Schibsted Grotesk"').catch(() => undefined)
+      // Les polices du pied, que le texte n'emploie peut-être pas ; une source illisible relève de la 1.
+      for (const police of ['400 8pt "Schibsted Grotesk"', '800 11pt "Bricolage Grotesque"'])
+        await document.fonts.load(police).catch(() => undefined)
     })
     const cdp = await page.context().newCDPSession(page)
     const ecran = await jugerLeMedia(page, cdp, densite)

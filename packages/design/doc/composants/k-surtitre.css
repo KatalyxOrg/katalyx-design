@@ -10,6 +10,7 @@
   font-size: var(--k-rendu-legende);
   font-weight: var(--k-graisse-grasse);
   line-height: var(--k-interligne-corps);
+  break-after: avoid;
   color: var(--k-ici-secondaire);
 }
 

@@ -51,8 +51,8 @@ function rubriqueBrute(md: string, titre: string): string {
 
 /**
  * Les Composants dont l'orange est un fond (« Où va quoi » d'`editorial/regles.md`, ADR 0021). En
- * grand, le Disque (intercalaire, phrase-clé, chiffre décisif) ; en petit, le chiffre décisif d'un
- * A4, le Billet, la barre décisive, les repères, la bande diagonale, un numéro ou une étiquette.
+ * grand, le Disque (intercalaire, phrase-clé, chiffre décisif) ; en petit, le Billet, la barre
+ * décisive, les repères, la bande diagonale, un numéro ou une étiquette.
  */
 const ORANGE_EN_FOND = [
   'k-disque',
@@ -70,6 +70,7 @@ const ORANGE_EN_FOND = [
   'k-grille',
   'k-section',
   'k-comparaison',
+  'k-diffusion',
 ]
 /** Les Composants dont un bloc en recouvre un autre : eux seuls prennent l'ombre des documents. */
 const OMBRE_DU_RECOUVREMENT = [
@@ -80,8 +81,8 @@ const OMBRE_DU_RECOUVREMENT = [
   'k-phrase',
   'k-comparaison',
 ]
-/** Le Disque, et le disque d'un numéro : des ronds entiers (`50%`), jamais un coin arrondi. */
-const RONDS = ['k-disque', 'k-feuilles', 'k-etapes', 'k-grille', 'k-section']
+/** Le Disque, celui d'un numéro ou d'un chiffre décisif : des ronds entiers (`50%`), jamais un coin arrondi. */
+const RONDS = ['k-disque', 'k-feuilles', 'k-etapes', 'k-grille', 'k-section', 'k-chiffres']
 
 /**
  * Les règles d'`editorial/regles.md` que la feuille du paquet peut tenir par construction : la
