@@ -19,18 +19,21 @@ Elle revient dans les présentations : séances de formation et présentation co
 - Un [Bandeau](../composants/bandeau.md) : un [Surtitre](../composants/surtitre.md) facultatif, puis le titre (`h2`), deux lignes au plus.
 - En dessous, un seul Composant principal : [Frise](../composants/frise.md), [Grille](../composants/grille.md) (en fiches pour quatre rubriques), [Comparaison](../composants/comparaison.md), [Schéma](../composants/schema.md), [Tableau](../composants/tableau.md), [Chiffres clés](../composants/chiffres-cles.md), [Références](../composants/references.md) ou [Figure](../composants/figure.md).
 - Au besoin, une conclusion en bas (`k-bandeau k-bandeau--conclusion`).
-- Un escalier du [Schéma](../composants/schema.md) peut porter lui-même le surtitre et le titre (`k-schema__tete`) : il remplit alors la diapositive, sans Bandeau.
+- Sous le Bandeau, un escalier du [Schéma](../composants/schema.md) passe devant lui, en trois feuilles ; une [Comparaison](../composants/comparaison.md) met son option recommandée devant les autres.
+- **Les preuves** : des [Chiffres clés](../composants/chiffres-cles.md) dont le décisif est dans un grand Disque orange. Le surtitre et le titre se posent alors directement sur la page, sans Bandeau, à gauche du Disque, et les [Références](../composants/references.md) dessous.
 - [Pied de page](../composants/pied-de-page.md) en variante `k-pied--diapo`, avec son numéro : logo noir sur le papier, logo tout encre sur Pierre.
 
 <!-- exemple diapositive-pleine-largeur:simple -->
 
 <!-- exemple diapositive-pleine-largeur:fiches -->
 
+<!-- exemple diapositive-pleine-largeur:preuves -->
+
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Le paquet place le Bandeau, puis centre le contenu dans la hauteur qui reste, aux marges `marge-page`. Aucune règle CSS à écrire.
 - Le fond est le papier ou Pierre (`k-page--pierre`) : alterner d'une diapositive à l'autre. Un Statut ne se pose pas sur Pierre.
-- Une pyramide du Schéma ou une synthèse de la Grille remplit la hauteur : le contenu s'étire alors (`align-self: stretch`), par une règle du document.
+- Une pyramide du Schéma ou une synthèse de la Grille prend d'elle-même la hauteur qui reste.
 
 ## Impression
 

@@ -35,7 +35,7 @@ Poser côte à côte des blocs de même rang : trois raisons, quatre livrables, 
 - `k-grille--4` : quatre colonnes, pour des cellules courtes (un titre, une phrase).
 - `k-grille--fiches` : quatre rubriques sur du papier, deux par deux, chacune avec son numéro dans un disque orange de 66 px, sur une diapositive de Pierre ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Écrite en `<ol>`. Sans ombre : elles sont posées seules sur le fond.
 - `k-grille--liste` : une seule colonne, un filet `trait` au-dessus de chaque cellule ; une liste courte (trois engagements) dans une colonne de diapositive ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). Écrite en `<ul>`.
-- `k-grille--synthese` : trois colonnes sur le fond, sous un filet épais, séparées par des filets `trait`, sans aucun aplat. Chaque partie s'aligne d'une colonne à l'autre, quelle que soit la longueur des textes. Écrite en `<ol>`, la Grille numérote ses offres, comme les marches de l'escalier ; en `<div>`, elle n'a pas de numéro.
+- `k-grille--synthese` : trois colonnes sur le fond, sous un filet épais, séparées par des filets `trait`, sans aucun aplat. Chaque partie s'aligne d'une colonne à l'autre, quelle que soit la longueur des textes. Écrite en `<ol>`, la Grille numérote ses offres, comme les marches de l'escalier ; en `<div>`, elle n'a pas de numéro. Sur une diapositive, ce numéro est dans un disque orange de 42 px ; sous un [Bandeau](bandeau.md), elle prend toute la hauteur, sans filet épais.
 - Sans modificateur : trois colonnes.
 
 <!-- exemple grille:simple -->

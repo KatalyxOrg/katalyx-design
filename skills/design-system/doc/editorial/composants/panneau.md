@@ -28,6 +28,8 @@ Garder un point d'entrée à une longue liste : le titre et une illustration dan
 - `k-panneau--pierre` : le panneau sur Pierre, le Disque de papier.
 - `k-panneau--illustre` : le panneau, 600 px, ne porte qu'un Disque de 440 px ; le titre passe dans le contenu ; sans bande orange. `k-panneau--droite` le met à droite.
 
+- **Ce que porte le cadre règle sa largeur** : 640 px avec un [Clavier](clavier.md) au bas, 740 px avec une [Citation](citation.md) en affiche ; la bande et le contenu suivent. Une [Grille](grille.md) en liste y commence sans filet.
+
 <!-- exemple panneau:etapes -->
 
 <!-- exemple panneau:pierre -->

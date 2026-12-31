@@ -16,9 +16,9 @@ Montrer qui fait le travail dans une offre : « vous choisissez qui tient le cla
 
 C'est le seul dessin en volume du design system, une exception bornée ([ADR 0020](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0020-les-presentations-ont-deux-exceptions-bornees.md)). Il montre une donnée, et n'ouvre pas de famille d'illustrations en volume : toute autre idée se dessine par une [Illustration](illustration.md) de la bibliothèque.
 
-- **Présentations commerciales seulement**, dans une [Diapositive de format](../modeles/diapositive-de-format.md). `katalyx-doc` refuse un Clavier hors d'une présentation ; qu'elle soit commerciale se juge à la relecture.
+- **Présentations commerciales seulement**, dans une [Diapositive de format](../modeles/diapositive-de-format.md), ou dans le cadre d'encre d'un [Panneau](panneau.md) ([Diapositive en aplat](../modeles/diapositive-en-aplat.md)) pour alterner. `katalyx-doc` refuse un Clavier hors d'une présentation ; qu'elle soit commerciale se juge à la relecture.
 - **Une fois par diapositive**, et sans illustration à côté (`rangee-de-pictogrammes`).
-- **Toujours sur l'[Aplat](aplat.md)** : ses teintes sont faites pour lui, et ses touches claires se perdraient sur le fond.
+- **Toujours sur l'encre**, un [Aplat](aplat.md) ou un Panneau, jamais sur le papier ni sur Pierre : ses teintes sont faites pour lui, et ses touches claires se perdraient sur le fond.
 - Pour ranger les offres entre deux pôles, sur une seule diapositive, prendre un [Schéma](schema.md).
 
 ## Anatomie
@@ -47,6 +47,10 @@ Dans les trois, la touche Entrée reste orange et haute. Tout autre état, ou au
 <!-- exemple clavier:partage -->
 
 <!-- exemple clavier:katalyx -->
+
+Dans un Panneau, le Clavier se pose au bas du cadre, large de 510 px, et le coin que sa projection laisse vide suit la diagonale ; le panneau passe alors à 640 px.
+
+<!-- exemple clavier:panneau -->
 
 À côté d'un Clavier, dans le même Aplat, le titre `h2` de la diapositive prend le corps d'un titre de niveau 1 (62 px) : la feuille le fait, sans classe à ajouter. Le texte de l'Aplat garde sa colonne : un nom de produit insécable plus large qu'elle se coupe, et ne passe pas sur le clavier. Mieux vaut alors raccourcir le titre.
 

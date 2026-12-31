@@ -30,7 +30,7 @@ Elle ouvre toute présentation, une séance de formation comme une présentation
 ## Disposition
 
 - **Diapositive** : une page fixe (`.k-page`) de 960 × 540 pt, dans un document `data-k-format="presentation"`. Le paquet place tout : le X de 1500 px, le Disque de 590 px que le bord droit coupe, la Couverture de 730 px centrée au-dessus du logo. Aucune règle CSS à écrire.
-- La photo est recadrée par son point focal (`--k-point-focal` sur le Disque) : le visage reste au centre, hors du bord droit et de la Couverture.
+- La photo est recadrée par son point focal (`--k-point-focal` sur le Disque) : le visage reste au centre, hors du bord droit et de la Couverture. Une photo de groupe prend `k-disque--groupe` : le cercle ordinaire couperait un visage.
 
 ## Impression
 
@@ -46,7 +46,7 @@ Elle ouvre toute présentation, une séance de formation comme une présentation
 ## Formes qui l'emploient
 
 - Présentation : `skills/katalyx-doc/formes/presentation/exemple.html`, où la page fixe porte `data-k-modele="diapositive-d-ouverture"`, avec un chiffre dans le Disque.
-- Présentation commerciale : `skills/katalyx-doc/formes/presentation-commerciale/exemple.html`.
+- Présentation commerciale : `skills/katalyx-doc/formes/presentation-commerciale/exemple.html`, avec la photo des associés.
 
 ## À faire / À éviter
 
