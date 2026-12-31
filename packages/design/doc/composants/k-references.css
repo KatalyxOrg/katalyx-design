@@ -32,3 +32,34 @@
   filter: grayscale(1);
   mix-blend-mode: multiply;
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Sur l'encre, la fusion effacerait les logos : la rangée se pose sur du papier. */
+:root[data-k-format="presentation"] :is(.k-aplat, .k-page--encre) .k-references {
+  padding-inline: var(--k-espace-5);
+  border: 0;
+  background: var(--k-fond);
+}
+
+/* Sous les Chiffres clés et leur Disque : la rangée au-dessus du Pied de page, sans filets. */
+:root[data-k-format="presentation"] .k-page:has(> .k-chiffres > .k-disque--accent) > .k-references {
+  position: absolute;
+  right: var(--k-marge-page);
+  bottom: 86px;
+  left: var(--k-marge-page);
+  flex-wrap: nowrap;
+  gap: var(--k-espace-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  /* Une seule rangée : les logos se resserrent plutôt que de monter sous la bande d'encre. */
+  & > .k-references__client {
+    min-width: 0;
+  }
+
+  & .k-references__logo {
+    max-width: 100%;
+  }
+}

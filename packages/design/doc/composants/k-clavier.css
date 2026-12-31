@@ -111,3 +111,53 @@
   font-size: var(--k-rendu-titre-1);
   letter-spacing: calc(var(--k-crenage-affiche) * 1em);
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * La Diapositive de format : l'offre et son Clavier sur un Aplat à fond perdu en haut, le détail sur
+ * une feuille large qui passe devant lui.
+ */
+:root[data-k-format="presentation"] .k-page:has(> .k-feuilles--large) > .k-aplat:has(.k-clavier) {
+  --k-borne: contenu;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 534px;
+  column-gap: var(--k-espace-5);
+  align-items: start;
+  height: 440px;
+  margin: 0;
+  padding: 26px var(--k-marge-page) 20px;
+
+  & > :not(.k-clavier) {
+    padding-top: 18px;
+  }
+}
+
+/* Dans un Panneau, sous le titre et le texte : le coin que la projection laisse vide suit la diagonale. */
+.k-panneau:has(> .k-panneau__cadre > .k-clavier) {
+  --k-panneau-largeur: 640px;
+
+  & > .k-panneau__cadre {
+    padding-top: var(--k-espace-8);
+    padding-bottom: 28px;
+  }
+
+  & > .k-panneau__cadre > :is(p, ul):not(.k-surtitre) {
+    max-width: none;
+  }
+
+  & .k-clavier {
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    width: 510px;
+  }
+
+  & .k-clavier > figcaption {
+    margin-right: 64px;
+  }
+}

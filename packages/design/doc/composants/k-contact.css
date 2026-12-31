@@ -74,3 +74,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+:root[data-k-format="presentation"] .k-contact__role {
+  color: var(--k-ici-secondaire);
+}
+
+/* Le Contact dans la conclusion d'une Dernière page (`k-bandeau--conclusion`) : le Pied de page garde
+   le fond uni, à droite. */
+.k-bandeau--conclusion:has(> .k-contact--bandeau) {
+  --k-bandeau-largeur: 920px;
+  --k-bandeau-reserve: 80px;
+}

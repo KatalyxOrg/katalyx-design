@@ -59,3 +59,25 @@
 .k-citation--affiche > .k-citation__source {
   font-weight: var(--k-graisse-grasse);
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+:root[data-k-format="presentation"] .k-citation__source {
+  color: var(--k-ici-secondaire);
+}
+
+/* En affiche dans un Panneau, plus large : la phrase au milieu, sa source en bas (Diapositive en une
+   phrase, en deux parties). */
+.k-panneau:has(> .k-panneau__cadre > .k-citation--affiche) {
+  --k-panneau-largeur: 740px;
+
+  & > .k-panneau__cadre {
+    padding: var(--k-espace-8) 140px var(--k-espace-7) var(--k-marge-page);
+  }
+
+  & .k-citation__texte {
+    font-weight: var(--k-graisse-extra-grasse);
+    line-height: 1.06;
+    letter-spacing: calc(var(--k-crenage-document) * 1em);
+  }
+}

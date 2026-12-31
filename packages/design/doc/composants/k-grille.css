@@ -204,3 +204,50 @@ ol.k-grille--synthese .k-grille__tete::before {
     border-top: var(--k-epaisseur-trait) solid var(--k-trait);
   }
 }
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+:root[data-k-format="presentation"] {
+  .k-grille:not(.k-grille--synthese) .k-grille__mention {
+    color: var(--k-ici-secondaire);
+  }
+
+  .k-grille--synthese {
+    border-top-color: var(--k-ici-texte);
+  }
+
+  /* Le numéro de chaque offre dans son disque orange. */
+  ol.k-grille--synthese .k-grille__tete {
+    padding-left: 54px;
+  }
+
+  ol.k-grille--synthese .k-grille__tete::before {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--k-accent);
+    color: var(--k-sur-accent);
+    font-size: 25px;
+  }
+
+  /* Sous un Bandeau d'une ligne, plus bas : la synthèse prend toute la hauteur qui reste. */
+  .k-page:has(> .k-bandeau):has(> .k-grille--synthese) {
+    --k-bandeau-hauteur: 128px;
+    align-content: stretch;
+    padding-top: calc(var(--k-bandeau-hauteur) + 20px);
+
+    & > .k-bandeau {
+      --k-bandeau-largeur: 1160px;
+      --k-bandeau-reserve: 76px;
+    }
+
+    & > .k-grille--synthese {
+      --k-grille-marge: 20px;
+      row-gap: 10px;
+      border-top: 0;
+      line-height: 1.38;
+    }
+  }
+}

@@ -83,6 +83,32 @@
   padding-right: 46px;
 }
 
+/*
+ * Une seule feuille, large, sans numéro (`k-feuilles--large`) : le détail d'une offre devant l'Aplat
+ * qui la présente. Elle ne contient ni rangée ni colonnes à elle : une Grille, des Métadonnées.
+ */
+.k-feuilles--large {
+  --k-borne: contenu;
+  position: absolute;
+  right: 52px;
+  bottom: 80px;
+  left: 52px;
+  padding: 20px var(--k-espace-5) 18px;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  box-shadow: var(--k-ombre-recouvrement);
+}
+
+.k-feuilles--large > :is(.k-grille, .k-meta) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 20px;
+  margin-bottom: 14px;
+}
+
+.k-feuilles--large > :last-child {
+  margin-bottom: 0;
+}
+
 /* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
 
 :root[data-k-format="presentation"] .k-page > .k-feuilles {
