@@ -11,18 +11,17 @@ Un guide d'équipe fait installer ou régler un outil par un membre de l'équipe
 
 ## Ordre des sections
 
-0. **Couverture** (sans page fixe) : le titre dit le résultat, le chapo le nombre d'étapes et ce qui sera renvoyé.
-1. **Sommaire**, cliquable.
-2. **Ce que l'outil attend** : un Tableau « ce qui est attendu, pourquoi », puis un Encadré « attention » pour le réglage qui casse tout.
-3. **Une section par étape** : le titre dit l'action ; un Surtitre « Étape N, durée » ; les commandes en Blocs à copier, les valeurs exactes dans un Tableau (champ, valeur, pourquoi), les cas facultatifs dans un Encadré repliable.
-4. **Ce que vous nous renvoyez** : un Tableau quoi, où le trouver, comment (jamais un secret en clair : un canal sûr pour chacun), puis un message type en Bloc à copier, variante texte.
-5. **Pied de page**, logo et mention interne.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture (le titre dit le résultat, le chapo le nombre d'étapes et ce qui sera renvoyé), le **Sommaire** cliquable et la Mention de diffusion.
+1. **Ce que l'outil attend** : un Tableau « ce qui est attendu, pourquoi », puis un Encadré « attention » pour le réglage qui casse tout.
+2. **Une section par étape** : le titre dit l'action ; un Surtitre « Étape N, durée » ; les commandes en Blocs à copier, les valeurs exactes dans un Tableau (champ, valeur, pourquoi), les cas facultatifs dans un Encadré repliable.
+3. **Ce que vous nous renvoyez** : un Tableau quoi, où le trouver, comment (jamais un secret en clair : un canal sûr pour chacun), puis un message type en Bloc à copier, variante texte.
+4. **Pied de page**, logo et mention interne.
 
 Les valeurs (commandes, chemins, noms de champs) viennent du code ou de la doc de l'outil, jamais de la mémoire.
 
 ## Composants employés
 
-Couverture, Mention de diffusion, Sommaire, Section, Surtitre, Tableau, Encadré (attention, repliable), Bloc à copier (code et texte), Pied de page.
+Motif, Disque, Couverture, Mention de diffusion, Sommaire, Section, Surtitre, Tableau, Encadré (attention, repliable), Bloc à copier (code et texte), Pied de page.
 
 ## Interactivité
 

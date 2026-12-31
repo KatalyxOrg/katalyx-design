@@ -11,7 +11,7 @@ Une évaluation des acquis mesure ce que le stagiaire sait faire à l'issue d'un
 
 ## Ordre des sections
 
-0. **Couverture** (sans page fixe) : le chapo dit ce que la fiche mesure et ses trois parties ; puis un **Tableau d'identité** à deux colonnes (stagiaire, convention, séances, formateur), rempli quand la fiche est assemblée pour un stagiaire.
+0. **Couverture** en bandeau (sans page fixe) : le chapo dit ce que la fiche mesure et ses trois parties ; puis un **Tableau d'identité** à deux colonnes (stagiaire, convention, séances, formateur), rempli quand la fiche est assemblée pour un stagiaire.
 1. **Autopositionnement** : un Tableau des affirmations du formulaire de cadrage, reprises à l'identique, avec une colonne vide par niveau, à marquer d'une croix.
 2. **Mises en situation** : un Tableau des codes de résultat, un Encadré « attention » pour le critère bloquant ; puis une sous-partie par mise en situation, avec sa consigne entre guillemets et un Tableau critère, objectif, indispensable, observation en cours, résultat final.
 3. **Synthèse du formateur** : un Tableau objectif par objectif, avec une colonne vide par conclusion et un commentaire ; un Encadré pour la règle de décision ; l'appréciation générale et les signatures dans des Tableaux aux cellules vides.

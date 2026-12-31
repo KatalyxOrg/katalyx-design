@@ -11,14 +11,13 @@ Une préparation est le plan d'un bloc de travail mené seul, pas à pas : chaqu
 
 ## Ordre des sections
 
-0. **Couverture** (sans page fixe) : le titre dit le résultat visé, le chapo le nombre d'étapes.
-1. **Sommaire** « Les étapes », cliquable : une entrée par étape.
-2. **Une section par étape** : le titre dit l'action ; un Surtitre « Étape N, durée » juste dessous ; l'objectif en une phrase ; ce qu'il faut faire, en texte ou en Étapes ; les commandes et les demandes à coller en Blocs à copier ; un Encadré « attention » pour le piège de l'étape ; « C'est fini quand » suivi de Puces vérifiables.
-3. **Pied de page**, logo et mention interne.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture (le titre dit le résultat visé, le chapo le nombre d'étapes), le **Sommaire** cliquable « Les étapes », une entrée par étape, et la Mention de diffusion.
+1. **Une section par étape** : le titre dit l'action ; un Surtitre « Étape N, durée » juste dessous ; l'objectif en une phrase ; ce qu'il faut faire, en texte ou en Étapes ; les commandes et les demandes à coller en Blocs à copier ; un Encadré « attention » pour le piège de l'étape ; « C'est fini quand » suivi de Puces vérifiables.
+2. **Pied de page**, logo et mention interne.
 
 ## Composants employés
 
-Couverture, Mention de diffusion, Sommaire, Section, Surtitre, Étapes, Bloc à copier, Encadré (attention), Puces, Pied de page. La Liste de contrôle mémorisée est P2 : le critère de fin s'écrit en Puces.
+Motif, Disque, Couverture, Mention de diffusion, Sommaire, Section, Surtitre, Étapes, Bloc à copier, Encadré (attention), Puces, Pied de page. La Liste de contrôle mémorisée est P2 : le critère de fin s'écrit en Puces.
 
 ## Interactivité
 

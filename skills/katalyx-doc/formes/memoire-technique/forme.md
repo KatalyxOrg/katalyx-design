@@ -14,8 +14,8 @@ Un mémoire technique répond à un cahier des charges, le plus souvent celui d'
 
 L'ordre suit le plan du mémoire demandé, lui-même calé sur les critères de jugement : renommer, réordonner, ajouter une section par sous-critère ou par exigence forte. Par défaut :
 
-0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture, Métadonnées (référence de la consultation, acheteur, date limite), Chiffres clés (jamais un prix), Phrase-clé « Le mémoire en une phrase ».
-1. **Sommaire**, cliquable.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture, le **Sommaire** cliquable et la Mention de diffusion.
+1. **En tête, page 2** : Métadonnées (référence de la consultation, acheteur, date limite), Chiffres clés (jamais un prix), Phrase-clé « Le mémoire en une phrase ».
 2. **Synthèse** : le besoin en deux phrases, puis la réponse dans un Aplat.
 3. **Katalyx** : qui nous sommes, et le Contact.
 4. **Compréhension du besoin** : une Grille des exigences fortes, dans les mots du cahier des charges.
@@ -29,7 +29,7 @@ Chaque section rattachée à un critère porte son libellé et sa pondération d
 
 ## Composants employés
 
-Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Surtitre, Aplat, Puces, Contact, Grille, Figure, Tableau, Frise, Encadré, Pied de page.
+Motif, Disque, Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Surtitre, Aplat, Puces, Contact, Grille, Figure, Tableau, Frise, Encadré, Pied de page.
 
 ## Exemple
 

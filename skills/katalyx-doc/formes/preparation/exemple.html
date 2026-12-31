@@ -13,27 +13,31 @@
 </head>
 <body>
 
-<header class="k-couverture">
-  <div class="k-couverture__haut">
-    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+<div class="k-page k-page--pierre" data-k-modele="premiere-page">
+  <div data-k-motif></div>
+  <div class="k-disque"><p class="k-disque__chiffre">4</p><p class="k-disque__libelle">étapes, dépôt au vert</p></div>
+  <header class="k-couverture">
+    <p class="k-surtitre">Préparation</p>
+    <h1 class="k-couverture__titre">Passer une Forme de l'ancien skill au paquet</h1>
+    <p class="k-couverture__chapo">Quatre étapes pour refaire une Forme avec les seuls Composants du paquet, son exemple compris, jusqu'à ce que le dépôt soit vert.</p>
+  </header>
+  <nav class="k-sommaire" aria-labelledby="sommaire-titre">
+    <p class="k-sommaire__titre" id="sommaire-titre">Les étapes</p>
+    <ol class="k-sommaire__liste">
+      <li><a class="k-sommaire__lien" href="#etape-1"><span class="k-sommaire__numero">1</span><span class="k-sommaire__intitule">Relire l'ancien gabarit</span></a></li>
+      <li><a class="k-sommaire__lien" href="#etape-2"><span class="k-sommaire__numero">2</span><span class="k-sommaire__intitule">Écrire la description de la Forme</span></a></li>
+      <li><a class="k-sommaire__lien" href="#etape-3"><span class="k-sommaire__numero">3</span><span class="k-sommaire__intitule">Écrire l'exemple et le rendre</span></a></li>
+      <li><a class="k-sommaire__lien" href="#etape-4"><span class="k-sommaire__numero">4</span><span class="k-sommaire__intitule">Faire passer le dépôt au vert</span></a></li>
+    </ol>
+  </nav>
+  <div class="k-couverture__bas">
+    <img class="k-couverture__logo" data-k-logo="logo-encre" alt="Katalyx">
     <p class="k-diffusion">Document interne</p>
   </div>
-  <h1 class="k-couverture__titre">Passer une Forme de l'ancien skill au paquet</h1>
-  <p class="k-couverture__chapo">Quatre étapes pour refaire une Forme avec les seuls Composants du paquet, son exemple compris, jusqu'à ce que le dépôt soit vert.</p>
-</header>
-
-<nav class="k-sommaire" aria-labelledby="sommaire-titre">
-  <p class="k-sommaire__titre" id="sommaire-titre">Les étapes</p>
-  <ol class="k-sommaire__liste">
-    <li><a class="k-sommaire__lien" href="#etape-1"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Relire l'ancien gabarit</span></a></li>
-    <li><a class="k-sommaire__lien" href="#etape-2"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Écrire la description de la Forme</span></a></li>
-    <li><a class="k-sommaire__lien" href="#etape-3"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Écrire l'exemple et le rendre</span></a></li>
-    <li><a class="k-sommaire__lien" href="#etape-4"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Faire passer le dépôt au vert</span></a></li>
-  </ol>
-</nav>
+</div>
 
 <section class="k-section" id="etape-1">
-  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Relire l'ancien gabarit</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">1</span> Relire l'ancien gabarit</h2>
   <p class="k-surtitre">Étape 1, 20 min</p>
   <p><strong>Objectif :</strong> savoir à qui la Forme parle, dans quel registre, et dans quel ordre viennent ses sections.</p>
   <p>Le commentaire en tête de chaque gabarit de l'ancien skill donne le lecteur, le registre, le mode du panneau et l'ordre des sections. Ne le modifie pas : le skill installé reste intact jusqu'à la première version publiée du paquet.</p>
@@ -49,7 +53,7 @@
 </section>
 
 <section class="k-section" id="etape-2">
-  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Écrire la description de la Forme</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">2</span> Écrire la description de la Forme</h2>
   <p class="k-surtitre">Étape 2, 30 min</p>
   <p><strong>Objectif :</strong> une page que l'agent lit avant d'écrire un document de cette Forme.</p>
   <ol class="k-etapes">
@@ -65,13 +69,13 @@
 </section>
 
 <section class="k-section" id="etape-3">
-  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Écrire l'exemple et le rendre</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">3</span> Écrire l'exemple et le rendre</h2>
   <p class="k-surtitre">Étape 3, 1 h</p>
   <p><strong>Objectif :</strong> un document réel, sur Katalyx elle-même, que la commande accepte.</p>
   <p>Le contenu vient de nos propres sources : un programme publié, une issue, un ADR. Aucun nom de client, aucune personne nommée. Puis rends-le avec la commande du workspace :</p>
   <div class="k-code">
     <div class="k-code__entete"><p class="k-code__titre">Rendre l'exemple</p></div>
-    <pre class="k-code__contenu"><code>pnpm katalyx-doc skills/katalyx-doc/formes/rapport/exemple.html --sortie /tmp/rendu</code></pre>
+    <pre class="k-code__contenu"><code>pnpm katalyx-doc skills/katalyx-doc/formes/rapport/exemple.html --sortie /tmp</code></pre>
   </div>
   <aside class="k-encadre k-encadre--attention">
     <p class="k-encadre__titre">Les refus les plus fréquents</p>
@@ -85,7 +89,7 @@
 </section>
 
 <section class="k-section" id="etape-4">
-  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Faire passer le dépôt au vert</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">4</span> Faire passer le dépôt au vert</h2>
   <p class="k-surtitre">Étape 4, 15 min</p>
   <p><strong>Objectif :</strong> la vérification complète du dépôt, celle de la CI, est verte.</p>
   <div class="k-code">

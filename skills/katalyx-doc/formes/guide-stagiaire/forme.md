@@ -11,8 +11,8 @@ Un guide stagiaire est remis à l'issue d'une formation : il reprend tout ce qui
 
 ## Ordre des sections
 
-0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture, Métadonnées (formation, séances ; le stagiaire et les dates quand le guide est assemblé pour lui), puis le **mode d'emploi** en Grille de deux cellules (la première semaine, ensuite), chacune en Étapes.
-1. **Sommaire**, cliquable : les parties numérotées, puis les annexes A1, A2…
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture, le **Sommaire** cliquable, les parties numérotées puis les annexes A1, A2…, et la Mention de diffusion.
+1. **En tête, page 2** : Métadonnées (formation, séances ; le stagiaire et les dates quand le guide est assemblé pour lui), puis le **mode d'emploi** en Grille de deux cellules (la première semaine, ensuite), chacune en Étapes.
 2. **Une section par partie** du guide (outils, méthode, demandes, cas traités) : un paragraphe d'entrée qui dit ce que la partie donne ; une Figure pour un mécanisme ; un Tableau pour une grille de questions ; une Phrase-clé pour la règle à retenir ; des Blocs à copier, variante texte, pour les demandes (les passages à remplacer entre crochets) ; une Grille pour des limites ou des cas.
 3. **Les annexes** (`k-section--saut`), numérotées A1, A2… : la confidentialité (un Tableau dont chaque niveau porte un Statut, un Encadré « attention », la conduite en cas d'incident en Étapes), le plan d'usage et le suivi du temps (des Tableaux aux cellules vides, à remplir à la main), le glossaire.
 4. **Pied de page**, logo et mention.
@@ -21,7 +21,7 @@ Une case à remplir est une cellule de Tableau vide : elle reste vide à l'impre
 
 ## Composants employés
 
-Couverture, Mention de diffusion, Métadonnées, Grille, Étapes, Sommaire, Section, Figure, Tableau, Phrase-clé, Bloc à copier (texte), Statut, Encadré (attention), Pied de page.
+Motif, Disque, Couverture, Mention de diffusion, Métadonnées, Grille, Étapes, Sommaire, Section, Figure, Tableau, Phrase-clé, Bloc à copier (texte), Statut, Encadré (attention), Pied de page.
 
 ## Exemple
 

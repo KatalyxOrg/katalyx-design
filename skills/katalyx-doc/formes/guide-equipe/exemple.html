@@ -13,29 +13,33 @@
 </head>
 <body>
 
-<header class="k-couverture">
-  <div class="k-couverture__haut">
-    <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
+<div class="k-page k-page--pierre" data-k-modele="premiere-page">
+  <div data-k-motif></div>
+  <div class="k-disque"><div data-k-illustration="tests"></div></div>
+  <header class="k-couverture">
+    <p class="k-surtitre">Guide d'équipe</p>
+    <h1 class="k-couverture__titre">Installer les <span style="white-space: nowrap">garde-fous</span> du design system dans votre Support</h1>
+    <p class="k-couverture__chapo">Quatre étapes dans une seule PR : le paquet et les skills, la commande init, l'absorption de l'existant, puis l'étape du workflow de déploiement. À la fin, vous nous renvoyez trois éléments.</p>
+  </header>
+  <nav class="k-sommaire" aria-labelledby="sommaire-titre">
+    <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+    <ol class="k-sommaire__liste">
+      <li><a class="k-sommaire__lien" href="#attendu"><span class="k-sommaire__numero">0</span><span class="k-sommaire__intitule">Ce que le design system attend</span></a></li>
+      <li><a class="k-sommaire__lien" href="#etape-1"><span class="k-sommaire__numero">1</span><span class="k-sommaire__intitule">Installer le paquet et les skills</span></a></li>
+      <li><a class="k-sommaire__lien" href="#etape-2"><span class="k-sommaire__numero">2</span><span class="k-sommaire__intitule">Lancer init</span></a></li>
+      <li><a class="k-sommaire__lien" href="#etape-3"><span class="k-sommaire__numero">3</span><span class="k-sommaire__intitule">Absorber l'existant</span></a></li>
+      <li><a class="k-sommaire__lien" href="#etape-4"><span class="k-sommaire__numero">4</span><span class="k-sommaire__intitule">Bloquer le déploiement</span></a></li>
+      <li><a class="k-sommaire__lien" href="#envoi"><span class="k-sommaire__numero">5</span><span class="k-sommaire__intitule">Ce que vous nous renvoyez</span></a></li>
+    </ol>
+  </nav>
+  <div class="k-couverture__bas">
+    <img class="k-couverture__logo" data-k-logo="logo-encre" alt="Katalyx">
     <p class="k-diffusion">Interne, pour l'équipe d'un Support</p>
   </div>
-  <h1 class="k-couverture__titre">Installer les garde-fous du design system dans votre Support</h1>
-  <p class="k-couverture__chapo">Quatre étapes dans une seule PR : le paquet et les skills, la commande init, l'absorption de l'existant, puis l'étape du workflow de déploiement. À la fin, vous nous renvoyez trois éléments.</p>
-</header>
-
-<nav class="k-sommaire" aria-labelledby="sommaire-titre">
-  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
-  <ol class="k-sommaire__liste">
-    <li><a class="k-sommaire__lien" href="#attendu"><span class="k-sommaire__numero">00</span><span class="k-sommaire__intitule">Ce que le design system attend</span></a></li>
-    <li><a class="k-sommaire__lien" href="#etape-1"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Installer le paquet et les skills</span></a></li>
-    <li><a class="k-sommaire__lien" href="#etape-2"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Lancer init</span></a></li>
-    <li><a class="k-sommaire__lien" href="#etape-3"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Absorber l'existant</span></a></li>
-    <li><a class="k-sommaire__lien" href="#etape-4"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Bloquer le déploiement</span></a></li>
-    <li><a class="k-sommaire__lien" href="#envoi"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Ce que vous nous renvoyez</span></a></li>
-  </ol>
-</nav>
+</div>
 
 <section class="k-section" id="attendu">
-  <h2 class="k-section__titre"><span class="k-section__numero">00</span> Ce que le design system attend</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">0</span> Ce que le design system attend</h2>
   <table class="k-tableau">
     <thead><tr><th scope="col">Ce qui est attendu</th><th scope="col">Pourquoi</th></tr></thead>
     <tbody>
@@ -51,7 +55,7 @@
 </section>
 
 <section class="k-section" id="etape-1">
-  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Installer le paquet et les skills</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">1</span> Installer le paquet et les skills</h2>
   <p class="k-surtitre">Étape 1, 5 min</p>
   <p>À la racine du Support, remplacez la version par celle à installer :</p>
   <div class="k-code">
@@ -63,7 +67,7 @@ npx skills add KatalyxOrg/katalyx-design#v&lt;version&gt; --skill design-system<
 </section>
 
 <section class="k-section" id="etape-2">
-  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Lancer init</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">2</span> Lancer init</h2>
   <p class="k-surtitre">Étape 2, 5 min</p>
   <div class="k-code">
     <div class="k-code__entete"><p class="k-code__titre">Initialiser</p></div>
@@ -81,7 +85,7 @@ npx skills add KatalyxOrg/katalyx-design#v&lt;version&gt; --skill design-system<
 </section>
 
 <section class="k-section" id="etape-3">
-  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Absorber l'existant</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">3</span> Absorber l'existant</h2>
   <p class="k-surtitre">Étape 3, 10 min</p>
   <p>Lancez d'abord la vérification pour voir ce qu'elle relève, puis absorbez les règles qui échouent. Le Cliquet garde leur compte et ne fera ensuite que baisser.</p>
   <div class="k-code">
@@ -96,7 +100,7 @@ npx katalyx-design verifier --absorber=rayon-en-dur,couleur-en-dur</code></pre>
 </section>
 
 <section class="k-section" id="etape-4">
-  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Bloquer le déploiement</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">4</span> Bloquer le déploiement</h2>
   <p class="k-surtitre">Étape 4, 10 min</p>
   <p><code>design:check</code> entre dans le workflow du Support, après l'installation des dépendances et avant la construction de l'image. Le dépôt est cloné en entier.</p>
   <div class="k-code">
@@ -110,7 +114,7 @@ npx katalyx-design verifier --absorber=rayon-en-dur,couleur-en-dur</code></pre>
 </section>
 
 <section class="k-section" id="envoi">
-  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Ce que vous nous renvoyez</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">5</span> Ce que vous nous renvoyez</h2>
   <table class="k-tableau">
     <thead><tr><th scope="col">Quoi</th><th scope="col">Où le trouver</th><th scope="col">Comment</th></tr></thead>
     <tbody>

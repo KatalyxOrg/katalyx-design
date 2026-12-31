@@ -11,7 +11,7 @@ Une fiche est un pense-bête laissé après un atelier ou une mise en place : un
 
 ## Ordre des sections
 
-0. **Couverture** (sans page fixe) : le titre dit ce que la fiche permet de faire, le chapo liste ses rubriques.
+0. **Couverture** en bandeau (sans page fixe) : le titre dit ce que la fiche permet de faire, le chapo liste ses rubriques.
 1. **Trois à cinq Sections**, sans Sommaire : chacune se lit sans les autres, et commence par ce qui sert le plus (la commande, la demande, le réglage). Commandes et demandes en Blocs à copier, correspondances en Tableaux, consignes en Puces.
 2. **Les pièges fréquents** : un Tableau cause, correction, et un Encadré « attention » pour le piège principal.
 3. **Pied de page**, logo et mention.

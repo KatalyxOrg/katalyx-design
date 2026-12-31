@@ -11,11 +11,11 @@ Un mémo d'analyse fait l'état d'une situation et recommande une décision : av
 
 ## Ordre des sections
 
-0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture avec logo blanc, Mention de diffusion et Surtitre « Mémo d'analyse », Métadonnées, Chiffres clés (un seul décisif), Phrase-clé « Le mémo en une phrase ».
-1. **Sommaire**, cliquable.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture avec le Surtitre « Mémo d'analyse », le **Sommaire** cliquable et la Mention de diffusion.
+1. **En tête, page 2** : Métadonnées, Chiffres clés (un seul décisif), Phrase-clé « Le mémo en une phrase ».
 2. **Ce que l'on sait** : un Tableau des faits, chacun avec son Statut, et la Barre des statuts qui le résume. Une Figure si un schéma dit mieux.
 3. **Pourquoi agir maintenant** : une Grille de deux à quatre raisons.
-4. **Les options** : une Comparaison, l'option recommandée en aplat.
+4. **Les options** : une Comparaison, l'option recommandée en aplat, devant les autres.
 5. **Ce que nous recommandons** : un Aplat (Surtitre, titre, Puces), puis ce qu'il faut lancer, avec un Bloc à copier si c'est une commande ou un message.
    Dans un mémo d'avant-vente, le prix de la mission proposée va dans un Billet, une fois (règle `billet-hors-prix`).
 6. **Risques et suite** : un Encadré « attention » pour le risque principal, un Tableau à Statuts s'il y en a plusieurs (« Élevé », « Modéré », « Faible »), des Puces pour la suite.
@@ -25,7 +25,7 @@ Les titres de section donnent leur conclusion quand l'ordre le permet. Un fait m
 
 ## Composants employés
 
-Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Tableau, Statut, Barre des statuts, Figure, Grille, Comparaison, Puces, Aplat, Surtitre, Bloc à copier, Encadré (simple, attention, repliable), Pied de page.
+Motif, Disque, Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Tableau, Statut, Barre des statuts, Figure, Grille, Comparaison, Puces, Aplat, Surtitre, Bloc à copier, Encadré (simple, attention, repliable), Pied de page.
 
 ## Interactivité
 

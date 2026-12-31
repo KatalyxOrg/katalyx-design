@@ -11,19 +11,18 @@ Un atelier est le guide d'animation d'une séance minutée : l'heure de chaque b
 
 ## Ordre des sections
 
-0. **Couverture** (sans page fixe) : titre de la séance, chapo qui dit sa forme (durée, nombre de blocs).
-1. **Sommaire**, cliquable.
-2. **Avant** : ce qu'il faut préparer, en Puces.
-3. **Le déroulé** : une Frise en direct (`k-frise--direct`, `data-heure` de chaque étape, durées proportionnelles), chaque étape avec ce que fait l'animateur ; un Encadré « attention » pour ce qui se sacrifie en cas de retard.
-4. **Les phrases clés** : une Phrase-clé par moment, son intitulé dit quand la dire. Deux au plus par bloc.
-5. **Si ça coince** : un Encadré repliable par objection ou incident, le titre dit la situation.
-6. **Prêt à copier** : des Blocs à copier, en variante texte pour un message ou des instructions.
-7. **Prérequis** et **Après** : des Tableaux ou des Puces, selon la matière.
-8. **Pied de page**, logo et mention interne.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture avec le titre de la séance et un chapo qui dit sa forme (durée, nombre de blocs), le **Sommaire** cliquable et la Mention de diffusion.
+1. **Avant** : ce qu'il faut préparer, en Puces.
+2. **Le déroulé** : une Frise en direct (`k-frise--direct`, `data-heure` de chaque étape, durées proportionnelles), chaque étape avec ce que fait l'animateur ; un Encadré « attention » pour ce qui se sacrifie en cas de retard.
+3. **Les phrases clés** : une Phrase-clé par moment, son intitulé dit quand la dire. Deux au plus par bloc.
+4. **Si ça coince** : un Encadré repliable par objection ou incident, le titre dit la situation.
+5. **Prêt à copier** : des Blocs à copier, en variante texte pour un message ou des instructions.
+6. **Prérequis** et **Après** : des Tableaux ou des Puces, selon la matière.
+7. **Pied de page**, logo et mention interne.
 
 ## Composants employés
 
-Couverture, Mention de diffusion, Sommaire, Section, Puces, Frise (en direct), Encadré (attention, repliable), Phrase-clé, Bloc à copier (texte), Tableau, Pied de page. « À dire » et la Liste de contrôle sont P2 : les phrases passent par la Phrase-clé, les cases par des Puces.
+Motif, Disque, Couverture, Mention de diffusion, Sommaire, Section, Puces, Frise (en direct), Encadré (attention, repliable), Phrase-clé, Bloc à copier (texte), Tableau, Pied de page. « À dire » et la Liste de contrôle sont P2 : les phrases passent par la Phrase-clé, les cases par des Puces.
 
 ## Interactivité
 

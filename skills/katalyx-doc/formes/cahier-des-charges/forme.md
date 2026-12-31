@@ -16,8 +16,8 @@ Le mémoire technique est l'inverse : la réponse à un cahier des charges écri
 
 L'ordre suit le chemin d'un lecteur qui valide le besoin, puis celui d'un développeur qui le construit. Renommer, fusionner ou retirer une section sans objet ; garder les exigences dans leurs tableaux et les annexes à la fin. Par défaut :
 
-0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture avec son Surtitre « Cahier des charges technique et fonctionnel », Métadonnées (version, date de rédaction, porteur de projet, nature, statut), Phrase-clé « Le projet en une phrase », si le porteur a dit ce qui la fonde : sinon, pas de Phrase-clé, plutôt qu'une phrase inventée (règle `rien-d-invente`). La Mention de diffusion, elle, ne manque jamais. Des Chiffres clés seulement si le porteur les a donnés (nombre d'utilisateurs, de sites) ; jamais un prix.
-1. **Sommaire** sur deux niveaux : chaque Section, et les intertitres numérotés des Sections d'exigences (`k-sommaire__sous-liste`).
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture avec son Surtitre « Cahier des charges technique et fonctionnel », le **Sommaire** et la Mention de diffusion, qui ne manque jamais. Le Sommaire a deux niveaux : chaque Section, et les intertitres numérotés des Sections d'exigences (`k-sommaire__sous-liste`). S'il ne tient pas sur la page, n'y garder que les Sections.
+1. **En tête, page 2** : Métadonnées (version, date de rédaction, porteur de projet, nature, statut), Phrase-clé « Le projet en une phrase », si le porteur a dit ce qui la fonde : sinon, pas de Phrase-clé, plutôt qu'une phrase inventée (règle `rien-d-invente`). Des Chiffres clés seulement si le porteur les a donnés (nombre d'utilisateurs, de sites) ; jamais un prix.
 2. **Contexte et objectifs** : le porteur, ce qui ne va pas aujourd'hui, et ce que le projet doit changer ; une Citation d'entretien quand les mots du porteur disent le besoin mieux que les nôtres.
 3. **Périmètre** : ce qui est dans le projet et ce qui n'y est pas, en deux listes de Puces.
 4. **Utilisateurs** : un Tableau des rôles, ce que chacun fait et combien ils sont.
@@ -26,7 +26,7 @@ L'ordre suit le chemin d'un lecteur qui valide le besoin, puis celui d'un dével
 7. **Contraintes techniques et intégrations** : l'existant à reprendre, les outils à relier.
 8. **Planning et livrables** : une Frise par lots.
 9. **Recette** : comment les exigences seront vérifiées, dans un Encadré quand une condition bloque.
-10. **Annexes** (`k-section--saut`, sur une page neuve) : glossaire, formats d'échange en Bloc à copier, matrice de traçabilité, extraits d'entretiens en Citations. Chaque annexe est un intertitre numéroté (« A.1 »), cité au second niveau du Sommaire.
+10. **Annexes** (`k-section--saut` pour une page neuve, si la précédente est assez pleine) : glossaire, formats d'échange en Bloc à copier, matrice de traçabilité, extraits d'entretiens en Citations. Chaque annexe est un intertitre numéroté (« A.1 »), cité au second niveau du Sommaire.
 11. **Pied de page** : le logo et les mentions légales de Katalyx (raison sociale, capital, adresse, RCS, SIRET, TVA).
 
 ### Un cahier généré
@@ -73,7 +73,7 @@ Une exigence et ses critères ne sont jamais séparés : le groupe ne se coupe p
 
 ## Composants employés
 
-Couverture, Surtitre, Métadonnées, Mention de diffusion, Phrase-clé (si le porteur l'a fondée), Sommaire (deux niveaux), Section, Puces, Tableau (en colonnes et par groupes), Citation, Frise, Encadré, Bloc à copier, Pied de page.
+Motif, Disque, Couverture, Surtitre, Métadonnées, Mention de diffusion, Phrase-clé (si le porteur l'a fondée), Sommaire (deux niveaux), Section, Puces, Tableau (en colonnes et par groupes), Citation, Frise, Encadré, Bloc à copier, Pied de page.
 
 ## Exemple
 
