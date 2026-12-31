@@ -49,8 +49,8 @@ Cette disposition vaut pour une rangée sans chiffre décisif. Avec lui, prendre
 
 Sur une diapositive, le chiffre décisif prend un grand [Disque](disque.md) orange : `k-disque k-disque--accent`, sur le même bloc que `k-chiffres__chiffre--decisif`. C'est une des trois grandes surfaces orange d'un document (`aplat-orange-diapo`, [ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 
-- Le Disque fait 640 px. Le bord droit et le bord haut de la diapositive le coupent, jamais son texte. La valeur y fait 184 px, à l'encre.
-- Les autres chiffres, trois au plus, passent à 64 px sur une bande d'encre qui part du bord gauche et glisse sous le Disque. Leur texte s'arrête avant lui.
+- Le Disque fait 640 px. Le bord droit et le bord haut de la diapositive le coupent, jamais son texte. La valeur s'y mesure (184 px), à l'encre.
+- Les autres chiffres, trois au plus, passent à 62 px (`taille-titre-1-diapo`) sur une bande d'encre qui part du bord gauche et glisse sous le Disque. Leur texte s'arrête avant lui.
 - La rangée est l'enfant direct d'une diapositive sans Bandeau, sur Pierre ou sur le papier : le surtitre et le titre à gauche du Disque, la bande dessous, puis au besoin les [Références](references.md). Le paquet place tout.
 
 <!-- exemple chiffres-cles:disque -->
@@ -99,7 +99,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`accent`, `taille-texte-diapo`, `taille-titre-3-diapo`, `interligne-titre`, `crenage-document`, `marge-page`, `sur-aplat`, `aplat`, `sur-accent`, `trait`, `texte-secondaire`, `sur-aplat-secondaire`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `crenage-affiche`, `epaisseur-trait`, `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-4`, `espace-5`.
+`accent`, `taille-texte-diapo`, `taille-titre-1-diapo` (par `--k-rendu-titre-1`), `taille-titre-3-diapo`, `interligne-titre`, `crenage-document`, `marge-page`, `sur-aplat`, `aplat`, `sur-accent`, `trait`, `texte-secondaire`, `sur-aplat-secondaire`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `crenage-affiche`, `epaisseur-trait`, `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`, `espace-4`, `espace-5`.
 
 ## Balisage
 

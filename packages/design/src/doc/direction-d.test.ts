@@ -256,6 +256,22 @@ describe('un texte trop long pour son bloc est refusé, avec son passage (récit
     )
 
   it(
+    'un texte visible coupé est refusé, même masqué au lecteur d’écran ; une forme sans texte passe',
+    async () => {
+      const bloc = (contenu: string) =>
+        `<section class="k-page"><h2>Titre</h2><div aria-hidden="true" style="width: 300px; height: 40px; overflow: hidden; background: currentColor">${contenu}</div></section>`
+      const rendu = await rendreDEssai(bloc(`<p>${long(10)}</p>`))
+      expect(rendu.ok).toBe(false)
+      expect(fautes(rendu)[0]).toMatchObject({
+        regle: 'page-fixe-debordee',
+        passage: { extrait: expect.stringMatching(/Une phrase de plus/) },
+      })
+      await pdfDe(bloc('<div style="width: 400px; height: 200px"></div>'))
+    },
+    DELAI,
+  )
+
+  it(
     'une feuille bien remplie et un titre de deux lignes passent, en lecture comme en projection',
     async () => {
       for (const densite of ['', 'lecture'])

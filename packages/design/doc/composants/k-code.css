@@ -4,7 +4,6 @@
  */
 .k-code {
   margin: 0 0 var(--k-espace-5);
-  border: var(--k-epaisseur-trait) solid var(--k-trait);
   /* Un bloc long se coupe entre deux pages, avec au moins trois lignes de chaque côté, et garde ses
      marges des deux côtés de la coupure (#41). */
   box-decoration-break: clone;
@@ -19,14 +18,13 @@
   gap: var(--k-espace-3);
   break-after: avoid;
   padding: var(--k-espace-2) var(--k-espace-4);
-  border-bottom: var(--k-epaisseur-trait) solid var(--k-trait);
 }
 
 .k-code__titre {
   margin: 0;
   font-size: var(--k-rendu-legende);
   font-weight: var(--k-graisse-grasse);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-code__contenu {
@@ -75,11 +73,9 @@
 :where(:root:not([data-k-format="presentation"])) {
   .k-code {
     margin-bottom: 18px;
-    border: 0;
   }
 
   .k-code__entete {
-    border: 0;
     background: var(--k-ici-fond);
     color: var(--k-ici-texte);
   }

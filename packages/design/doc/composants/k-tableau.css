@@ -76,7 +76,7 @@
   caption-side: bottom;
   padding-top: var(--k-espace-2);
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
   text-align: left;
 }
 
@@ -142,10 +142,6 @@
 
   .k-tableau tr > :last-child {
     padding-right: 0;
-  }
-
-  .k-tableau__legende {
-    color: var(--k-ici-secondaire);
   }
 }
 

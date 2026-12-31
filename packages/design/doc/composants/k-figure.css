@@ -44,7 +44,7 @@
 .k-figure__legende {
   margin-top: var(--k-espace-2);
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-figure__note {
@@ -66,10 +66,6 @@
 /* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
 
 :where(:root:not([data-k-format="presentation"])) {
-  .k-figure__legende {
-    color: var(--k-ici-secondaire);
-  }
-
   .k-figure__emplacement {
     background: var(--k-fond-pierre-clair);
   }

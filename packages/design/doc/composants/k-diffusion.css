@@ -7,7 +7,7 @@
   font-size: var(--k-rendu-legende);
   font-weight: var(--k-graisse-grasse);
   line-height: var(--k-interligne-corps);
-  color: var(--k-texte);
+  color: var(--k-ici-texte);
 }
 
 :is(.k-couverture, .k-aplat) .k-diffusion {

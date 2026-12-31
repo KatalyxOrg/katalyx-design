@@ -71,7 +71,7 @@ Aucune interactivité. À l'écran, le X, le Disque et l'aplat suivent la largeu
 
 ## Jetons consommés
 
-`fond`, `fond-pierre`, `texte`, `accent`, `ombre-recouvrement`, `aplat`, `sur-aplat`, `sur-aplat-secondaire`, `police-titre`, `graisse-extra-grasse`, `interligne-serre`, `interligne-corps`, `crenage-document`, `taille-couverture-a4`, `taille-couverture-ecran` (par `--k-rendu-couverture`), `taille-chapo-a4`, `taille-chapo-ecran` (par `--k-rendu-chapo`), `logo-largeur`, `marge-page`, `taille-titre-1-diapo` (par `--k-rendu-couverture`), `espace-3`, `espace-4`, `espace-5`, `espace-6`, `espace-8`.
+`fond`, `fond-pierre`, `texte`, `accent`, `ombre-recouvrement`, `aplat`, `sur-aplat`, `sur-aplat-secondaire`, `police-titre`, `graisse-extra-grasse`, `interligne-serre`, `interligne-corps`, `crenage-document`, `taille-couverture-a4`, `taille-couverture-ecran` (par `--k-rendu-couverture`), `taille-chapo-a4`, `taille-chapo-ecran` (par `--k-rendu-chapo`), `logo-largeur`, `marge-page`, `taille-titre-1-diapo` (par `--k-rendu-couverture`), `taille-chiffre-ecran` et `taille-titre-2-ecran` (écran étroit), `espace-3`, `espace-4`, `espace-5`, `espace-6`, `espace-8`.
 
 ## Balisage
 

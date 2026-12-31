@@ -7,6 +7,7 @@
   margin: 0 0 var(--k-espace-5);
   padding: var(--k-espace-5);
   background: var(--k-fond-discret);
+  color: var(--k-ici-texte);
   /* Un bloc long se coupe entre deux pages, avec au moins trois lignes de chaque côté, et garde ses
      marges des deux côtés de la coupure (#41). */
   box-decoration-break: clone;
@@ -92,7 +93,6 @@
     margin-bottom: 18px;
     padding: 20px 22px;
     background: var(--k-ici-fond);
-    color: var(--k-ici-texte);
   }
 
   .k-encadre__titre {

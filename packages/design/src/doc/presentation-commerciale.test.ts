@@ -269,9 +269,44 @@ const COMPOSANTS: Record<string, string> = {
     '<div class="k-grille"><div class="k-grille__cellule"><p class="k-grille__mention">Offre</p><h3>Former</h3></div></div>',
   'k-chiffres':
     '<div class="k-chiffres"><div class="k-chiffres__chiffre"><p class="k-chiffres__valeur">3</p><p class="k-chiffres__libelle">polices</p><p class="k-chiffres__note">du Socle</p></div></div>',
+  'k-aplat':
+    '<div class="k-aplat"><p class="k-surtitre">Repère</p><p>Un texte, <a href="#a">un lien</a>.</p></div>',
+  'k-barres':
+    '<figure class="k-barres"><p class="k-barres__titre">Un titre</p><ol class="k-barres__liste"><li class="k-barres__ligne"><span class="k-barres__libelle">Avant</span><span class="k-barres__piste"><span class="k-barres__barre" style="width: 40%"></span></span><span class="k-barres__valeur">4</span></li></ol><figcaption class="k-barres__legende">Une légende.</figcaption></figure>',
+  'k-billet':
+    '<div class="k-billet"><div class="k-billet__corps"><p class="k-billet__libelle">Offre</p><p class="k-billet__prix">100\u00a0€</p><p class="k-billet__note">par personne</p></div></div>',
+  'k-cartouche':
+    '<div class="k-cartouche"><p class="k-surtitre">Partie 1</p><h2>Un titre</h2></div>',
+  'k-code':
+    '<div class="k-code"><div class="k-code__entete"><p class="k-code__titre">La demande</p></div><pre class="k-code__contenu"><code>pnpm rendre</code></pre></div>',
+  'k-diffusion': '<p class="k-diffusion">Diffusion libre</p>',
+  'k-disque': `<div class="k-disque"><p class="k-disque__chiffre">3</p><p class="k-disque__libelle">séances</p></div>`,
+  'k-encadre':
+    '<aside class="k-encadre"><p class="k-encadre__titre">Une remarque <span class="k-etiquette">Exemple</span></p><p>Son texte, <a href="#a">un lien</a>.</p></aside>',
+  'k-encadre--attention':
+    '<aside class="k-encadre k-encadre--attention"><p class="k-encadre__titre">Un risque</p><p>Son texte.</p></aside>',
+  'k-etapes':
+    '<ol class="k-etapes"><li><strong class="k-etapes__titre">Former</strong> Le cap.</li></ol>',
+  'k-etapes--affiche':
+    '<ol class="k-etapes k-etapes--affiche"><li><strong class="k-etapes__titre">Former</strong> Le cap.</li><li>Puis.</li></ol>',
+  'k-etiquette': '<p>Une tâche <span class="k-etiquette">Exemple</span></p>',
+  'k-figure':
+    '<figure class="k-figure"><div class="k-figure__emplacement">Capture à venir</div><figcaption class="k-figure__legende">Une légende.<span class="k-figure__note">Une note.</span></figcaption></figure>',
+  'k-frise':
+    '<ol class="k-frise" data-total="60"><li class="k-frise__etape" data-debut="0" data-duree="30"><span class="k-frise__quand">9\u00a0h\u00a000</span><span class="k-frise__contenu"><span class="k-frise__intitule">Les bases</span></span></li><li class="k-frise__etape k-frise__etape--pause" data-debut="30" data-duree="10"><span class="k-frise__quand">9\u00a0h\u00a030</span><span class="k-frise__contenu">Pause</span></li><li class="k-frise__etape k-frise__etape--en-cours" data-debut="40" data-duree="20"><span class="k-frise__quand">9\u00a0h\u00a040</span><span class="k-frise__contenu">La suite</span></li></ol>',
+  'k-grille--fiches':
+    '<ol class="k-grille k-grille--fiches"><li class="k-grille__cellule"><h3>Contexte</h3><p>La situation.</p></li></ol>',
+  'k-meta':
+    '<dl class="k-meta"><div class="k-meta__entree"><dt>Format</dt><dd>En visio</dd></div></dl>',
+  'k-phrase':
+    '<div class="k-phrase"><p class="k-phrase__intitule">À retenir</p><p class="k-phrase__texte">Une phrase.</p></div>',
+  'k-puces': '<ul class="k-puces"><li>Un point, <a href="#a">un lien</a>.</li></ul>',
+  'k-surtitre': '<p class="k-surtitre">Repère</p>',
+  'k-tableau':
+    '<table class="k-tableau"><caption class="k-tableau__legende">Une légende.</caption><thead><tr><th scope="col">Sujet</th><th scope="col">Fait</th></tr></thead><tbody><tr><th scope="row">Un</th><td>Deux</td></tr></tbody></table>',
 }
 
-describe('chaque Composant se lit sur le papier, sur Pierre et sur l’aplat', () => {
+describe('chaque Composant se lit sur le papier, sur Pierre, sur l’encre et sur l’aplat', () => {
   for (const [nom, balisage] of Object.entries(COMPOSANTS))
     it(
       nom,
@@ -280,6 +315,7 @@ describe('chaque Composant se lit sur le papier, sur Pierre et sur l’aplat', (
         const rendu = await accepter(
           `<section class="k-page essai">${balisage}</section>
 <section class="k-page k-page--pierre essai">${balisage}</section>
+<section class="k-page k-page--encre essai">${balisage}</section>
 <section class="k-page"><div class="k-aplat">${balisage}</div></section>`,
           'lecture',
           marge,
@@ -292,6 +328,37 @@ describe('chaque Composant se lit sur le papier, sur Pierre et sur l’aplat', (
       },
       DELAI,
     )
+
+  it(
+    'le repère d’un axe est orange sur le papier et sur l’encre, à l’encre sur Pierre',
+    async () => {
+      const axe = COMPOSANTS['k-schema--axe'] ?? ''
+      const rendu = await accepter(
+        ['', 'k-page--encre', 'k-page--pierre']
+          .map((fond) => `<section class="k-page ${fond} essai">${axe}</section>`)
+          .join('\n'),
+        'lecture',
+        '<style>.essai { padding: 40px 68px; }</style>',
+      )
+      const orange = (page: number) =>
+        lirePage(rendu, page).couleurs(68, 40, 1144, 120).includes(ORANGE)
+      expect([orange(1), orange(2), orange(3)]).toEqual([true, true, false])
+    },
+    DELAI,
+  )
+
+  it(
+    'la barre d’une pause est au Pierre, sur sa piste de Pierre clair',
+    async () => {
+      const rendu = await accepter(
+        `<section class="k-page"><ol class="k-frise" data-total="10" style="margin: 0 68px"><li class="k-frise__etape k-frise__etape--pause" data-debut="0" data-duree="5"><span class="k-frise__quand">9\u00a0h\u00a030</span><span class="k-frise__contenu">Pause</span></li></ol></section>`,
+      )
+      const piste = lirePage(rendu).couleurs(820, 0, 390, 60)
+      expect(piste).toContain(PIERRE)
+      expect(piste).toContain('#ece9e5')
+    },
+    DELAI,
+  )
 
   it(
     'les logos des Références se voient encore sur l’aplat, posés sur du papier',

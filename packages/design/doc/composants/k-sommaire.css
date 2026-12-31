@@ -103,6 +103,7 @@
   & .k-sommaire__lien {
     grid-template-columns: 1.6em minmax(0, 1fr);
     gap: var(--k-espace-1);
+    padding: var(--k-espace-1) 0;
     line-height: 1.25;
     color: var(--k-ici-texte);
   }

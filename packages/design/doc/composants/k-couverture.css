@@ -76,7 +76,7 @@
     justify-content: center;
     /* Elle cache la coupe du X, à 710 px du haut. */
     min-height: calc(240 * var(--k-unite));
-    padding: var(--k-espace-6) 56px;
+    padding: var(--k-espace-5) 56px;
     background: var(--k-ici-fond);
     color: var(--k-ici-texte);
     box-shadow: var(--k-ombre-recouvrement);
@@ -87,7 +87,14 @@
   }
 
   & > .k-sommaire {
-    margin: 36px 56px var(--k-espace-4);
+    /* Le blanc qui reste toujours entre le Sommaire et le logo. */
+    margin: var(--k-espace-6) 56px;
+  }
+
+  /* Sans Sommaire, le logo reste au bas de la page, sous le même blanc. */
+  & > .k-couverture + .k-couverture__bas {
+    grid-row: 4;
+    margin-top: var(--k-espace-6);
   }
 }
 
@@ -103,10 +110,6 @@
 @media screen {
   :where(:root:not([data-k-format="presentation"])) .k-page:has(> .k-couverture) {
     --k-unite: calc(min(100vw, 52rem) / 794);
-
-    & > .k-sommaire {
-      margin-bottom: var(--k-espace-6);
-    }
   }
 }
 
@@ -145,7 +148,7 @@
     }
 
     & > .k-couverture > .k-couverture__titre {
-      font-size: 34px;
+      font-size: var(--k-rendu-chiffre);
     }
 
     & > .k-sommaire {
@@ -189,7 +192,7 @@
     }
 
     & > .k-couverture__titre {
-      font-size: 28px;
+      font-size: var(--k-rendu-titre-2);
     }
   }
 }

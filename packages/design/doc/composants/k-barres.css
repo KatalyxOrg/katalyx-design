@@ -60,7 +60,7 @@
 .k-barres__legende {
   margin-top: var(--k-espace-3);
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 /* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */

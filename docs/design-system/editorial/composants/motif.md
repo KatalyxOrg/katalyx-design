@@ -14,7 +14,7 @@ lies: [Disque, Cartouche, Couverture, Phrase-clé]
 
 Faire reconnaître Katalyx dès la première page, et à chaque partie : le X du symbole, en très grand, ses diagonales à l'encre et à l'orange, coupé par les bords ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Le Motif porte une **Signature du Socle** ([ADR 0001](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0001-personnalite-et-signatures-du-socle.md)) : comme le logo, il appartient au Socle, et cette Fiche fixe où il paraît.
 
-- **Les pages qui montrent, et elles seules** : l'ouverture, l'intercalaire, la phrase-clé et la dernière page d'une présentation, la couverture d'un A4 (`motif-hors-place`). `katalyx-doc` refuse le rendu ailleurs.
+- **Les pages qui montrent, et elles seules** : l'ouverture, l'intercalaire, la phrase-clé et la dernière page d'une présentation, la couverture d'un A4, la première page du document et la seule de ce Modèle (`motif-hors-place`). `katalyx-doc` refuse le rendu ailleurs.
 - **Un texte ne passe dessus que par un bloc opaque** : un [Cartouche](cartouche.md), une [Couverture](couverture.md), un [Disque](disque.md).
 - Il se lit avec le Disque qu'il entoure, dont le centre est le sien.
 
@@ -44,6 +44,8 @@ Une autre valeur, ou une autre place, refuse le rendu.
 <!-- exemple motif:intercalaire -->
 
 <!-- exemple motif:pierre -->
+
+<!-- exemple motif:couverture -->
 
 ## Comportement
 

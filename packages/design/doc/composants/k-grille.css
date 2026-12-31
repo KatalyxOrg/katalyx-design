@@ -61,7 +61,7 @@
   background: var(--k-accent);
   color: var(--k-sur-accent);
   font-family: var(--k-police-titre);
-  font-size: 38px;
+  font-size: var(--k-rendu-chiffre);
   font-weight: var(--k-graisse-extra-grasse);
   line-height: 1;
 }
@@ -229,7 +229,7 @@ ol.k-grille--synthese .k-grille__tete::before {
     border-radius: 50%;
     background: var(--k-accent);
     color: var(--k-sur-accent);
-    font-size: 25px;
+    font-size: var(--k-rendu-titre-3);
   }
 
   /* Sous un Bandeau d'une ligne, plus bas : la synthèse prend toute la hauteur qui reste. */

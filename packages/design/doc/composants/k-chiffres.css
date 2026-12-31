@@ -175,7 +175,7 @@
 
   & .k-chiffres__valeur {
     margin: 0;
-    font-size: 64px;
+    font-size: var(--k-rendu-titre-1);
     letter-spacing: calc(var(--k-crenage-document) * 1em);
     white-space: nowrap;
   }
@@ -193,7 +193,8 @@
   }
 
   & > .k-disque--accent > .k-chiffres__valeur {
-    font-size: 184px;
+    /* Le chiffre se mesure au Disque, comme tout ce qu'il contient (`k-disque.css`). */
+    font-size: calc(var(--k-disque-taille) * 0.2875);
     line-height: 0.95;
   }
 

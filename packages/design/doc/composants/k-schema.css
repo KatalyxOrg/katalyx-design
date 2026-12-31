@@ -13,7 +13,7 @@
   grid-column: 1 / -1;
   margin: var(--k-espace-3) 0 0;
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 /*
@@ -388,9 +388,10 @@
   print-color-adjust: exact;
 }
 
-/* Le repère qui compte, le seul en orange et en grasse : le repère de l'axe, jamais un fond. */
+/* Le repère qui compte, le seul en grasse, dans la couleur du repère de son fond : orange, ou à l'encre
+   sur Pierre, où l'orange ne tient pas 3:1. Jamais un fond. */
 .k-schema__repere--accent {
-  --k-schema-carre: var(--k-accent);
+  --k-schema-carre: var(--k-ici-repere);
   font-weight: var(--k-graisse-grasse);
 }
 
@@ -631,10 +632,6 @@
     --k-texte: var(--k-ici-texte);
   }
 
-  .k-schema__legende {
-    color: var(--k-ici-secondaire);
-  }
-
   .k-schema--flux {
     --k-schema-gouttiere: 60px;
   }
@@ -648,7 +645,7 @@
     border-radius: 50%;
     background: var(--k-accent);
     color: var(--k-sur-accent);
-    font-size: 25px;
+    font-size: var(--k-rendu-titre-3);
     transform: translateY(-50%);
   }
 
@@ -752,7 +749,7 @@
     border-radius: 50%;
     background: var(--k-accent);
     color: var(--k-sur-accent);
-    font-size: 42px;
+    font-size: var(--k-rendu-chiffre);
     line-height: 1;
   }
 

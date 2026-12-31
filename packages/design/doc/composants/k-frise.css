@@ -26,7 +26,7 @@
 .k-frise__quand {
   grid-column: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-frise__contenu {
@@ -70,7 +70,7 @@
 }
 
 .k-frise__etape--pause {
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-frise__etape--pause::after {
@@ -208,9 +208,13 @@
     background: var(--k-aplat);
   }
 
+  .k-frise__etape--pause::after {
+    background: var(--k-fond-pierre);
+  }
+
   .k-frise__quand {
     font-family: var(--k-police-titre);
-    font-size: 22px;
+    font-size: var(--k-rendu-chapo);
     font-weight: var(--k-graisse-extra-grasse);
     color: inherit;
   }

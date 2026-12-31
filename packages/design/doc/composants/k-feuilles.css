@@ -39,7 +39,7 @@
   background: var(--k-accent);
   color: var(--k-sur-accent);
   font-family: var(--k-police-titre);
-  font-size: 46px;
+  font-size: var(--k-rendu-chiffre);
   font-weight: var(--k-graisse-extra-grasse);
   line-height: 1;
 }

@@ -64,6 +64,28 @@ export function parentDeClasse(element: Element | undefined, classe: string): El
   return parent && estElement(parent) && classes(parent).includes(classe) ? parent : undefined
 }
 
+/** Ce qui ne s'affiche pas : un bloc qui n'est précédé que de cela ouvre le document. */
+const SANS_RENDU = ['script', 'style', 'template', 'link', 'meta', 'noscript']
+
+/** Vrai si rien ne s'affiche avant l'élément dans son document. */
+export function ouvreLeDocument(element: Element): boolean {
+  let noeud = element
+  while (noeud.tagName !== 'body') {
+    const parent = noeud.parentNode
+    if (!parent) return true
+    const avant = enfants(parent).slice(0, enfants(parent).indexOf(noeud))
+    if (
+      avant.some((n) =>
+        estElement(n) ? !SANS_RENDU.includes(n.tagName) : n.nodeName === '#text' && !estBlanc(n),
+      )
+    )
+      return false
+    if (!estElement(parent)) return true
+    noeud = parent
+  }
+  return true
+}
+
 /** Une valeur écrite entre guillemets doubles. */
 export const echapper = (valeur: string) =>
   valeur

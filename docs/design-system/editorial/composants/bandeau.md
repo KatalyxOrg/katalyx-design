@@ -33,6 +33,8 @@ Donner du poids au titre d'une page qui se lit sans remplir la page : l'encre s'
 
 <!-- exemple bandeau:conclusion -->
 
+<!-- exemple bandeau:section -->
+
 ## Comportement
 
 Aucune interactivité. Sur une diapositive, le contenu qui suit le Bandeau se centre dans la hauteur qui reste, au-dessus du Pied de page ou de la conclusion : aucune grille à écrire.

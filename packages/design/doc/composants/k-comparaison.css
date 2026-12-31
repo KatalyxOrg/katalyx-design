@@ -55,7 +55,10 @@
 
 /* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
 
-/* Les options sur Pierre clair ; la recommandée, plus haute de 12 px en haut et en bas. */
+/*
+ * Les options sur Pierre clair ; la recommandée, plus haute de 12 px en haut et en bas, passe devant ses
+ * voisines, dont le texte s'arrête avant elle. Dans une fenêtre étroite, les options s'empilent.
+ */
 :where(:root:not([data-k-format="presentation"])) {
   .k-comparaison {
     margin: calc(var(--k-espace-3) + var(--k-espace-4)) 0 0;
@@ -88,6 +91,36 @@
     width: fit-content;
     margin-top: calc(-1 * var(--k-espace-2));
     padding: var(--k-espace-1) var(--k-espace-2);
+  }
+
+  .k-comparaison:has(> .k-comparaison__option--recommandee) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media print, (min-width: 48rem) {
+    .k-comparaison:has(> .k-comparaison__option--recommandee) {
+      /* Ce que l'option recommandée prend sur chacune de ses voisines. */
+      --k-comparaison-recouvrement: var(--k-espace-4);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .k-comparaison__option:has(+ .k-comparaison__option--recommandee) {
+      padding-right: calc(var(--k-comparaison-recouvrement) + var(--k-espace-4));
+    }
+
+    .k-comparaison__option--recommandee + .k-comparaison__option {
+      padding-left: calc(var(--k-comparaison-recouvrement) + var(--k-espace-4));
+    }
+
+    .k-comparaison__option--recommandee:not(:first-child) {
+      margin-left: calc(-1 * var(--k-comparaison-recouvrement));
+    }
+
+    .k-comparaison__option--recommandee:not(:last-child) {
+      margin-right: calc(-1 * var(--k-comparaison-recouvrement));
+    }
   }
 }
 
@@ -157,7 +190,7 @@
   }
 
   & .k-comparaison__titre {
-    font-size: 40px;
+    font-size: var(--k-rendu-chiffre);
     line-height: 1.05;
     letter-spacing: calc(var(--k-crenage-document) * 1em);
   }

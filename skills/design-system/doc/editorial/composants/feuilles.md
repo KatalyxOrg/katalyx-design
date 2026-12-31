@@ -59,7 +59,7 @@ Aucune interactivité.
 
 ## Jetons consommés
 
-`fond`, `espace-5`, `texte`, `aplat`, `sur-aplat`, `accent`, `sur-accent`, `ombre-recouvrement`, `police-titre`, `graisse-extra-grasse`, `espace-4`.
+`fond`, `espace-5`, `texte`, `aplat`, `sur-aplat`, `accent`, `sur-accent`, `ombre-recouvrement`, `police-titre`, `graisse-extra-grasse`, `taille-chiffre-diapo` (par `--k-rendu-chiffre`), `espace-4`.
 
 ## Balisage
 

@@ -39,6 +39,8 @@ Donner un centre à une page qui montre : le X mène l'œil au Disque, et le Dis
 
 <!-- exemple disque:illustration -->
 
+<!-- exemple disque:couverture -->
+
 ## Comportement
 
 Aucune interactivité. Le bord de la page peut couper un Disque et sa photo : `page-fixe-debordee` ne les mesure pas. Elle mesure toujours son texte, qu'un bord ne coupe jamais.

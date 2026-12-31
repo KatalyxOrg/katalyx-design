@@ -303,6 +303,130 @@ describe('la couverture d’un document A4 (récits 16 et 17)', () => {
   )
 })
 
+describe('la couverture est la première page du document, et la seule (récit 33)', () => {
+  const page = '<section class="k-page"><h2>Une page</h2></section>'
+  for (const [cas, corps] of [
+    ['après un texte', `<p>Un texte.</p>${COUVERTURE}`],
+    ['après une autre page', page + COUVERTURE],
+    ['en double', COUVERTURE + COUVERTURE],
+  ] as const)
+    it(
+      `${cas}, le X et l’illustration sont refusés`,
+      async () => {
+        const rendu = await rendreDEssai(corps)
+        expect(rendu.ok).toBe(false)
+        expect(rendu.erreur).toMatch(/data-k-motif hors de sa place/)
+        const sansMotif = await rendreDEssai(corps.replaceAll('<div data-k-motif></div>', ''))
+        expect(sansMotif.ok).toBe(false)
+        expect(sansMotif.erreur).toMatch(/data-k-illustration hors de la couverture/)
+      },
+      DELAI,
+    )
+})
+
+describe('le blanc sous le Sommaire de la couverture', () => {
+  it(
+    'le Sommaire garde au moins 32 px avant le logo, aussi long soit-il',
+    async () => {
+      const sous = (n: number) =>
+        `<ol class="k-sommaire__sous-liste">${'<li><a class="k-sommaire__lien" href="#s1"><span class="k-sommaire__numero">1.1</span><span class="k-sommaire__intitule">Un intertitre</span></a></li>'.repeat(n)}</ol>`
+      const ecarts: number[] = []
+      const navigateur = await chromium.launch()
+      try {
+        for (let n = 0; n < 12; n++) {
+          const rendu = await rendreDEssai(COUVERTURE.replace('</a></li>', `</a>${sous(n)}</li>`))
+          if (!rendu.ok) break
+          const page = await navigateur.newPage()
+          await page.emulateMedia({ media: 'print' })
+          await page.goto(pathToFileURL(rendu.html ?? '').href)
+          ecarts.push(
+            await page.evaluate(() => {
+              const boite = (s: string) => document.querySelector(s)?.getBoundingClientRect()
+              return (
+                (boite('.k-couverture__bas')?.top ?? 0) -
+                (boite('.k-page .k-sommaire')?.bottom ?? 0)
+              )
+            }),
+          )
+          await page.close()
+        }
+      } finally {
+        await navigateur.close()
+      }
+      expect(ecarts.length).toBeGreaterThan(1)
+      expect(Math.min(...ecarts)).toBeGreaterThanOrEqual(32)
+    },
+    DELAI,
+  )
+})
+
+describe('la Comparaison d’un document A4 (récit 9)', () => {
+  const option = (nom: string, recommandee = false) =>
+    `<div class="k-comparaison__option${recommandee ? ' k-comparaison__option--recommandee' : ''}"><p class="k-comparaison__mention">Voie</p><h3 class="k-comparaison__titre">${nom}</h3><p>Les bases, puis une heure sur vos propres cas d’usage.</p></div>`
+
+  it(
+    'l’option recommandée recouvre ses voisines sans couvrir leur texte ; à 390 px, elles s’empilent',
+    async () => {
+      const navigateur = await chromium.launch()
+      try {
+        for (const [options, rang] of [
+          [[option('Un'), option('Deux', true), option('Trois')], 1],
+          [[option('Un', true), option('Deux')], 0],
+          [[option('Un'), option('Deux'), option('Trois'), option('Quatre', true)], 3],
+        ] as const) {
+          const { html } = await livrer(`<div class="k-comparaison">${options.join('')}</div>`)
+          for (const [media, largeur] of [
+            ['print', 794],
+            ['screen', 1280],
+            ['screen', 390],
+          ] as const) {
+            const page = await navigateur.newPage({ viewport: { width: largeur, height: 900 } })
+            await page.emulateMedia({ media })
+            await page.goto(pathToFileURL(html).href)
+            const boites = await page.$$eval('.k-comparaison__option', (es) =>
+              es.map((e) => {
+                const texte = document.createRange()
+                texte.selectNodeContents(e)
+                const lignes = [...texte.getClientRects()]
+                const { left, right, top, bottom } = e.getBoundingClientRect()
+                return {
+                  left,
+                  right,
+                  top,
+                  bottom,
+                  texteGauche: Math.min(...lignes.map((l) => l.left)),
+                  texteDroite: Math.max(...lignes.map((l) => l.right)),
+                }
+              }),
+            )
+            const devant = boites[rang]
+            const avant = boites[rang - 1]
+            const apres = boites[rang + 1]
+            if (!devant) throw new Error('option recommandée attendue')
+            if (largeur === 390) {
+              expect(new Set(boites.map((b) => b.left)).size).toBe(1)
+              expect(new Set(boites.map((b) => b.right)).size).toBe(1)
+            } else {
+              if (avant) {
+                expect(avant.right).toBeGreaterThan(devant.left)
+                expect(avant.texteDroite).toBeLessThanOrEqual(devant.left)
+              }
+              if (apres) {
+                expect(apres.left).toBeLessThan(devant.right)
+                expect(apres.texteGauche).toBeGreaterThanOrEqual(devant.right)
+              }
+            }
+            await page.close()
+          }
+        }
+      } finally {
+        await navigateur.close()
+      }
+    },
+    DELAI,
+  )
+})
+
 describe('un document A4 à l’écran (récit 24)', () => {
   const TABLEAU = `<table class="k-tableau"><caption class="k-tableau__legende">Les exigences</caption><thead><tr>${['Identifiant', 'Intitulé', 'Priorité', 'Critères', 'Responsable'].map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody><tr>${'<td>Indispensable</td>'.repeat(5)}</tr></tbody></table>`
 

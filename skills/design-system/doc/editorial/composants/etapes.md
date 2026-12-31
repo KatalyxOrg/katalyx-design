@@ -20,7 +20,7 @@ Donner un ordre qui compte : la démarche d'une proposition, les objectifs péda
 ## Anatomie
 
 - `k-etapes` : la liste ordonnée (`<ol>`).
-- Chaque `<li>` : une étape, précédée de son numéro dans un disque `accent` (32 px à l'écran et en A4, 2,2 em sur une diapositive), en Bricolage Grotesque extra-grasse, chiffres tabulaires. Le numéro vient d'un compteur CSS : l'ordre de la liste le donne.
+- Chaque `<li>` : une étape, précédée de son numéro dans un disque `accent` (32 px à l'écran et en A4, 1,85 fois son corps, celui du chapo, sur une diapositive), en Bricolage Grotesque extra-grasse, chiffres tabulaires. Le numéro vient d'un compteur CSS : l'ordre de la liste le donne.
 - `k-etapes__titre` : le nom de l'étape, en grasse, sur sa propre ligne, suivi au besoin d'une phrase. À l'écran et en A4, il prend la police de titre au corps du chapo ; sur une diapositive, celle du titre de niveau 3 et son corps.
 
 ## Variantes
@@ -71,7 +71,7 @@ Sur le web, sous 48 rem de large (voir la Fondation [Espacement](../../socle/fon
 
 ## Jetons consommés
 
-`accent`, `sur-accent`, `aplat`, `sur-aplat` (web), `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `crenage-titre`, `crenage-document`, `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-5`, `espace-6`.
+`accent`, `sur-accent`, `aplat`, `sur-aplat` (web), `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `crenage-titre`, `crenage-document`, `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-chapo-diapo`, `taille-chapo-diapo-lecture` (par `--k-rendu-chapo`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-5`, `espace-6`.
 
 ## Balisage
 

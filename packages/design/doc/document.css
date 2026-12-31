@@ -73,6 +73,7 @@
 .k-feuilles--large,
 .k-grille--fiches > .k-grille__cellule,
 :root[data-k-format="presentation"] .k-page > .k-couverture,
+:where(:root[data-k-format="presentation"]) .k-encadre,
 :where(
     :root[data-k-format="presentation"] .k-comparaison:has(> .k-comparaison__option--recommandee)
   )

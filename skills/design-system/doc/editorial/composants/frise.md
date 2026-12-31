@@ -80,7 +80,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `trait`, `fond-discret`, `fond-pierre`, `fond-pierre-clair`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `epaisseur-trait`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
+`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `trait`, `fond-discret`, `fond-pierre`, `fond-pierre-clair`, `police-titre`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture` (par `--k-rendu-chapo`), `graisse-grasse`, `graisse-extra-grasse`, `epaisseur-trait`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
 
 ## Balisage
 

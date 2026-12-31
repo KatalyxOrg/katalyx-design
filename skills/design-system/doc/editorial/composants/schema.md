@@ -30,7 +30,7 @@ Montrer une idée dont la forme compte autant que les mots : une méthode où la
 - **Axe entre deux pôles** (`k-schema--axe`) :
   - `k-schema__pole` : les deux libellés, aux deux bouts de l'axe, en grasse ;
   - `k-schema__reperes` : l'axe, un filet en `texte` à l'épaisseur `epaisseur-indicateur`, un trait à chaque bout ;
-  - `k-schema__repere` : un repère posé sur l'axe à `--k-position` (de `0%` à `100%`), un carré noir et son libellé dessous ; `k-schema__repere--accent` met le seul repère qui compte en orange et en grasse.
+  - `k-schema__repere` : un repère posé sur l'axe à `--k-position` (de `0%` à `100%`), un carré noir et son libellé dessous ; `k-schema__repere--accent` met le seul repère qui compte en grasse, et en orange (à l'encre sur Pierre).
 - **Escalier** (`k-schema--escalier`) :
   - `k-schema__marches` : une `<ol>` de trois `k-schema__marche`, posées sur la même base, chacune plus haute que la précédente. La feuille donne le ton d'après le rang : `fond` cerné d'un filet `trait`, `fond-discret` (Pierre clair sur une diapositive), `aplat` ;
   - sur chaque marche : son numéro à la taille « affiche » du rendu (88 px en densité lecture), écrit par la feuille ; une mention facultative (`k-schema__mention`) ; le nom de l'offre (`k-schema__titre`, un `h3`) ; un paragraphe ; qui fait (`k-schema__qui`), sous un filet, la réponse en `<strong>` sur sa ligne ;
@@ -89,7 +89,7 @@ Une présentation ne se replie pas : la diapositive garde sa taille, donc sa dis
 ## Accessibilité
 
 - Des listes ordonnées : le lecteur d'écran annonce le rang de chaque étape et de chaque niveau, dans l'ordre du DOM, qui est l'ordre de lecture du PDF balisé (WCAG 1.3.2).
-- Le sens ne passe pas par la couleur seule (WCAG 1.4.1) : les flèches et les libellés le disent, le repère orange est aussi en grasse.
+- Le sens ne passe pas par la couleur seule (WCAG 1.4.1) : les flèches et les libellés le disent, le repère orange est aussi en grasse ; sur Pierre, où l'orange ne tient pas 3:1, il est à l'encre.
 - Les flèches, le filet et les carrés sont décoratifs : du contenu généré sans texte, que le lecteur d'écran ne lit pas. La rangée d'icônes d'un niveau est cachée (`aria-hidden`) : son nom et sa précision disent tout.
 - L'escalier se lit sans la couleur ni la hauteur : ses numéros donnent l'ordre, ses deux pôles le sens.
 - `sur-aplat` et `sur-aplat-secondaire` sur `aplat` tiennent 4,5:1, `texte` sur `fond-discret` et `texte-secondaire` sur `fond` aussi (paires déclarées).

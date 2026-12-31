@@ -283,7 +283,9 @@ export async function verifierLaPage({
     for (let n = marcheurDuTexte.nextNode(); n; n = marcheurDuTexte.nextNode()) {
       const parent = n.parentElement
       if (!parent || (n.textContent ?? '').trim() === '') continue
-      if (parent.closest(`${FOND_PERDU}, svg, [aria-hidden="true"]`)) continue
+      if (parent.closest(`${FOND_PERDU}, svg`)) continue
+      // Masqué au lecteur d'écran, un texte se voit encore : seul un texte invisible n'est pas coupé.
+      if (!parent.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue
       const plage = document.createRange()
       plage.selectNodeContents(n)
       // La boîte d'une ligne compte l'ascendante et la descendante de la police, plus hautes que

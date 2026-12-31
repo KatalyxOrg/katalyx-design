@@ -13,6 +13,7 @@ import {
   type Element,
   echapper,
   lireLesElements,
+  ouvreLeDocument,
   parentDeClasse,
   placeDeLEmplacement,
   type Retouche,
@@ -347,10 +348,13 @@ export function poserLesMarqueurs(
   const racine = elements.find((e) => e.tagName === 'html')
   const format = racine && (attribut(racine, 'data-k-format') ?? 'a4')
 
-  const surLaCouverture = (element: Element) => {
-    const page = parentDeClasse(parentDeClasse(element, 'k-disque'), 'k-page')
-    return page !== undefined && attribut(page, 'data-k-modele') === COUVERTURE_A4
-  }
+  const couvertures = elements.filter((e) => attribut(e, 'data-k-modele') === COUVERTURE_A4)
+  /** La couverture d'un A4 : la page qui l'annonce, si elle ouvre le document et qu'elle est seule. */
+  const estLaCouverture = (page: Element | undefined) =>
+    page !== undefined &&
+    couvertures.length === 1 &&
+    couvertures[0] === page &&
+    ouvreLeDocument(page)
 
   /** Le dessin d'un marqueur, ou le refus de sa valeur ou de sa place. */
   const dessiner = {
@@ -360,9 +364,12 @@ export function poserLesMarqueurs(
         return {
           refus: `illustration inconnue : data-k-illustration="${nom}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
         }
-      if (format === 'a4' && !surLaCouverture(element))
+      if (
+        format === 'a4' &&
+        !estLaCouverture(parentDeClasse(parentDeClasse(element, 'k-disque'), 'k-page'))
+      )
         return {
-          refus: `data-k-illustration hors de la couverture d'un document a4 : une illustration ne s'y pose que dans le Disque de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", ADR 0021)`,
+          refus: `data-k-illustration hors de la couverture d'un document a4 : une illustration ne s'y pose que dans le Disque de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", la première du document, une seule fois, ADR 0021)`,
         }
       return { dessin: dessinerLIllustration(svg, nom, element) }
     },
@@ -377,10 +384,11 @@ export function poserLesMarqueurs(
       if (
         !place ||
         (format && place.format !== format) ||
+        (format === 'a4' && !estLaCouverture(page)) ||
         (variante && place.variante !== variante)
       )
         return {
-          refus: `data-k-motif hors de sa place${modele === undefined ? '' : ` (data-k-modele="${modele}")`} : il se pose en enfant direct d'une page fixe, sur l'ouverture, l'intercalaire, la phrase-clé ou la dernière page d'une présentation (data-k-modele="${lesModeles('presentation')}"), ou sur la couverture d'un A4 (data-k-modele="${lesModeles('a4')}") (motif-hors-place, ADR 0021)`,
+          refus: `data-k-motif hors de sa place${modele === undefined ? '' : ` (data-k-modele="${modele}")`} : il se pose en enfant direct d'une page fixe, sur l'ouverture, l'intercalaire, la phrase-clé ou la dernière page d'une présentation (data-k-modele="${lesModeles('presentation')}"), ou sur la couverture d'un A4 (data-k-modele="${lesModeles('a4')}", la première page du document, une seule fois) (motif-hors-place, ADR 0021)`,
         }
       return { dessin: dessinerLeMotif(place, element) }
     },

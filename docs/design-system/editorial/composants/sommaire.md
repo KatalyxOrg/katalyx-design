@@ -23,7 +23,7 @@ Donner le plan d'un document long et y mener d'un clic (récit 54) : le mémo, l
 
 - `k-sommaire` : le bloc, un `<nav>` nommé « Sommaire ».
 - `k-sommaire__titre` : son titre, un `h2` au corps du titre de niveau 3.
-- `k-sommaire__liste` : un `<ol>` sans numéros natifs, une entrée sous un filet `trait`. Sur la Première page, trois colonnes (deux pour deux ou quatre Sections), chaque entrée sous un filet de 4 px à l'encre.
+- `k-sommaire__liste` : un `<ol>` sans numéros natifs, une entrée sous un filet `trait`. Sur la Première page, trois colonnes (deux pour deux ou quatre Sections), chaque entrée sous un filet de 4 px à l'encre ; il reste toujours 32 px au moins entre lui et le logo.
 - `k-sommaire__lien` : le lien vers l'`id` de la Section, sur deux colonnes, haut d'au moins `cible-minimale`.
 - `k-sommaire__numero` : le numéro de la Section, en grasse, `texte-secondaire`, chiffres tabulaires.
 - `k-sommaire__intitule` : le titre de la Section, souligné au survol.
