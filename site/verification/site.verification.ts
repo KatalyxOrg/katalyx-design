@@ -340,7 +340,7 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
     page,
   }) => {
     await page.goto('/socle/couleur/')
-    await expect(page.locator('[data-visuel="nuancier"]')).toHaveCount(4)
+    await expect(page.locator('[data-visuel="nuancier"]')).toHaveCount(5)
     await expect(page.locator('[data-famille^="couleur-"] table')).toHaveCount(0)
     const neutres = page.locator('[data-famille="couleur-neutres"]')
     await expect(neutres.getByText('couleur.neutre.950', { exact: true })).toBeVisible()
@@ -373,7 +373,7 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
   }) => {
     await page.goto('/socle/typographie/')
     const echelle = page.locator('[data-visuel="echelle"]')
-    await expect(echelle.getByText(/^Cran \d+$/)).toHaveCount(14)
+    await expect(echelle.getByText(/^Cran \d+$/)).toHaveCount(19)
     await expect(echelle.getByText('Diapositive :').first()).toBeVisible()
     const mono = echelle.getByRole('button', { name: 'JetBrains Mono' })
     await mono.click()
@@ -428,7 +428,7 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
   }) => {
     await page.goto('/socle/logo/')
     const visuel = page.locator('[data-visuel="logo"]')
-    await expect(visuel.getByRole('img', { name: 'Katalyx' })).toHaveCount(4)
+    await expect(visuel.getByRole('img', { name: 'Katalyx' })).toHaveCount(5)
     await expect(visuel.getByRole('img', { name: 'Katalyx' }).first()).toHaveAttribute(
       'width',
       '140',
@@ -442,7 +442,7 @@ test.describe('les visuels des Fondations, générés depuis les jetons', () => 
     // fichier) à 140 px de large, celle du symbole (236 sur 229) à 32 px.
     const zones = { logo: 1.618 * ((140 * 144) / 1091), symbole: 1.618 * ((32 * 236) / 229) }
     const echantillons = page.locator('[data-visuel="logo"] ul li')
-    await expect(echantillons).toHaveCount(4)
+    await expect(echantillons).toHaveCount(5)
     for (const li of await echantillons.all()) {
       const nom = (await li.locator('code').textContent()) ?? ''
       const zone = nom.includes('symbole') ? zones.symbole : zones.logo
