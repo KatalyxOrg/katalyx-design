@@ -347,6 +347,20 @@ describe('le gris Pierre : les rôles des documents (#141, ADR 0021)', () => {
   })
 })
 
+describe('l’ombre du recouvrement et l’échelle de la direction D (#142, ADR 0021)', () => {
+  it('sortent dans la feuille des documents, jamais dans une feuille du web ni de Produit', async () => {
+    const racine = essai()
+    expect((await designTokens(racine)).fautes).toEqual([])
+    expect(lire(racine, 'packages/design/editorial.css')).toContain(
+      '--k-ombre-recouvrement: 0 18px 40px 0 rgba(22, 17, 16, 0.22), 0 3px 8px 0 rgba(22, 17, 16, 0.15);',
+    )
+    for (const feuille of SORTIES.filter((f) => !f.endsWith('/editorial.css')))
+      expect(lire(racine, feuille), feuille).not.toMatch(
+        /recouvrement|crenage-document|taille-intercalaire|taille-phrase/,
+      )
+  })
+})
+
 describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)', () => {
   /**
    * Les rôles d'Éditorial qu'aucun utilitaire ne porte : ceux de l'impression et de la diapositive,

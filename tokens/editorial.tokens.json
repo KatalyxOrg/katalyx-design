@@ -423,8 +423,8 @@
   },
   "taille-texte-diapo-lecture": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-14}",
-    "$description": "La taille du texte courant sur une diapositive en densité lecture : 18 px (ADR 0019).",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du texte courant sur une diapositive en densité lecture : 20 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le texte courant, en diapositive de densité lecture",
@@ -577,8 +577,8 @@
   },
   "taille-titre-3-a4": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-5}",
-    "$description": "La taille du titre de niveau 3 en A4.",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du titre de niveau 3 en A4 : 20 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 3, en A4",
@@ -588,8 +588,8 @@
   },
   "taille-titre-3-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-8}",
-    "$description": "La taille du titre de niveau 3 sur la diapositive.",
+    "$value": "{dimension.taille-texte-16}",
+    "$description": "La taille du titre de niveau 3 sur la diapositive : 27 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 3, en diapositive",
@@ -599,8 +599,8 @@
   },
   "taille-titre-3-diapo-lecture": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-8}",
-    "$description": "La taille du titre de niveau 3 sur une diapositive en densité lecture : 24 px (ADR 0019).",
+    "$value": "{dimension.taille-texte-16}",
+    "$description": "La taille du titre de niveau 3 sur une diapositive en densité lecture : 27 px, comme en projection (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 3, en diapositive de densité lecture",
@@ -621,8 +621,8 @@
   },
   "taille-titre-2-a4": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-9}",
-    "$description": "La taille du titre de niveau 2 en A4.",
+    "$value": "{dimension.taille-texte-10}",
+    "$description": "La taille du titre de niveau 2 en A4 : 32 px, le titre de section (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 2, en A4",
@@ -632,8 +632,8 @@
   },
   "taille-titre-2-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-11}",
-    "$description": "La taille du titre de niveau 2 sur la diapositive : le titre de la diapositive, lisible de loin (#89).",
+    "$value": "{dimension.taille-texte-17}",
+    "$description": "La taille du titre de niveau 2 sur la diapositive : 52 px, le titre de la diapositive, lisible de loin (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 2, en diapositive",
@@ -665,8 +665,8 @@
   },
   "taille-titre-1-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-12}",
-    "$description": "La taille du titre de niveau 1 sur la diapositive.",
+    "$value": "{dimension.taille-texte-19}",
+    "$description": "La taille du titre de niveau 1 sur la diapositive : 62 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 1, en diapositive",
@@ -729,10 +729,34 @@
       }
     }
   },
+  "taille-intercalaire-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-20}",
+    "$description": "La taille du titre d’une Diapositive intercalaire : 74 px (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre d’une partie, dans le Cartouche d’une intercalaire",
+        "eviter": "le titre d’une diapositive de contenu : taille-titre-2-diapo",
+        "rendu": "document"
+      }
+    }
+  },
+  "taille-phrase-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-15}",
+    "$description": "La taille de la phrase « À retenir » en A4 : 22 px (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la Phrase-clé, en A4",
+        "eviter": "un titre de niveau 3 : taille-titre-3-a4",
+        "rendu": "document"
+      }
+    }
+  },
   "taille-couverture-a4": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-12}",
-    "$description": "La taille du titre de Couverture en A4.",
+    "$value": "{dimension.taille-texte-18}",
+    "$description": "La taille du titre de Couverture en A4 : 58 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "titre de la Couverture, imprimée",
@@ -956,6 +980,30 @@
       "fr.katalyx.design": {
         "usage": "titres de 40 px et plus : Couverture, titre de diapositive",
         "eviter": "un titre courant : crenage-titre"
+      }
+    }
+  },
+  "crenage-document": {
+    "$type": "number",
+    "$value": "{crenage.document}",
+    "$description": "Le crénage des titres 1 et 2 d’un document, en em : l’extra-grasse serrée de la direction D (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "les titres de niveau 1 et 2 d’un document et d’une diapositive, les numéros des Disques",
+        "eviter": "un titre de niveau 3 : crenage-titre ; le web, qui garde crenage-affiche",
+        "rendu": "document"
+      }
+    }
+  },
+  "ombre-recouvrement": {
+    "$type": "shadow",
+    "$value": "{ombre.recouvrement}",
+    "$description": "L’ombre douce sous un bloc qui en recouvre un autre, dans un document (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "une feuille, un Cartouche sur le X, une capture devant un Bandeau, l’option recommandée devant les autres",
+        "eviter": "un bloc posé seul sur le fond, un texte, une forme décorative ; le web",
+        "rendu": "document"
       }
     }
   },
