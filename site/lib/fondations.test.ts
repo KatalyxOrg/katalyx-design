@@ -65,6 +65,7 @@ describe('le visuel d’une famille de jetons', () => {
     expect(avecVisuel('couleur')).toEqual([
       'couleur-neutres',
       'couleur-orange',
+      'couleur-pierre',
       'couleur-etats',
       'couleur-selection',
       'contraste',
@@ -114,7 +115,7 @@ describe('les couleurs', () => {
     expect(couleurs['couleur.neutre.950']).toBe('#161110')
     expect(couleurs['couleur.orange.aplat']).toBe('#e85431')
     expect(couleurs['couleur.selection.sombre']).toBe('#3a221b')
-    expect(Object.keys(couleurs)).toHaveLength(12 + 3 + 8 + 2)
+    expect(Object.keys(couleurs)).toHaveLength(12 + 3 + 2 + 8 + 2)
   })
 
   it('lit une paire de contraste : le texte, le fond, le seuil, le ratio et s’il tient', () => {
@@ -235,7 +236,7 @@ describe('les tailles de texte par rendu', () => {
       depuis: 10,
       variable: '--k-taille-titre-1-web',
     })
-    expect(roles).toContainEqual({ role: 'titre-2', rendu: 'diapo', cran: 11 })
+    expect(roles).toContainEqual({ role: 'titre-2', rendu: 'diapo', cran: 17 })
     expect(roles).toContainEqual({ role: 'affiche', rendu: 'diapo-lecture', cran: 13 })
   })
 })

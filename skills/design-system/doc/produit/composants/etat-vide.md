@@ -62,7 +62,7 @@ Aucune touche propre : l'action est un Bouton.
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : une action qui fait sortir du vide.
-- **À éviter** · Floor · lint `icone-sur-pastille` : une icône sur une pastille orange clair.
+- **À éviter** · Reflex · lint `icone-sur-pastille` : une icône sur une pastille orange clair.
 - **À faire** · Reflex · relecture : un texte différent pour le premier usage et pour un filtre sans résultat.
 - **À éviter** · Floor · relecture `imagerie-ia` : une illustration de robot ou d'étincelle.
 

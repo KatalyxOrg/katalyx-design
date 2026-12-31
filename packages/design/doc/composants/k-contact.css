@@ -16,7 +16,7 @@
 }
 
 .k-contact__role {
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 /* En grand : les coordonnées lisibles de loin, sur la Dernière page (#93). */
@@ -29,10 +29,6 @@
   font-size: var(--k-rendu-titre-3);
   font-weight: var(--k-graisse-grasse);
   line-height: var(--k-interligne-titre);
-}
-
-:is(.k-couverture, .k-aplat, .k-pied) .k-contact__role {
-  color: var(--k-sur-aplat-secondaire);
 }
 
 /*
@@ -73,4 +69,13 @@
   :root:not([data-k-format="presentation"]) .k-contact--bandeau {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Le Contact dans la conclusion d'une Dernière page (`k-bandeau--conclusion`) : le Pied de page garde
+   le fond uni, à droite. */
+.k-bandeau--conclusion:has(> .k-contact--bandeau) {
+  --k-bandeau-largeur: 920px;
+  --k-bandeau-reserve: 80px;
 }

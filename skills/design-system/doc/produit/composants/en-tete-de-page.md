@@ -45,7 +45,7 @@ Aucun : l'appelant change le titre et le fil d'après la route.
 
 - **Règle** · Reflex · relecture : le titre est le nom de la page, celui de son lien dans la Barre latérale (« Leads »), ou le nom de la fiche (« Cabinet comptable »).
 - **Règle** · Reflex · relecture : la description dit l'état de la page en une phrase, sans répéter le titre.
-- **Règle** · Floor · relecture `titre-colore` : aucun mot du titre mis en valeur.
+- **Règle** · Reflex · relecture `titre-colore` : aucun mot du titre mis en valeur.
 
 ## Accessibilité
 
@@ -64,7 +64,7 @@ Le passage au lecteur d'écran est exigé pour que la Fiche passe Prête.
 - **À faire** · Finish · relecture `niveaux-de-titre` : un `h1` par page, puis des `h2` dans le contenu.
 - **À éviter** · Finish · relecture `deux-boutons-pleins` : deux actions principales côte à côte dans l'En-tête.
 - **À faire** · Reflex · relecture : le fil d'Ariane dès qu'une page est sous une autre.
-- **À éviter** · Floor · relecture `fleche-de-gabarit` : un fil d'Ariane écrit à la main avec des barres obliques.
+- **À éviter** · Reflex · relecture `fleche-de-gabarit` : un fil d'Ariane écrit à la main avec des barres obliques.
 
 ## Jetons consommés
 

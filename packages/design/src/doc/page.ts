@@ -159,12 +159,19 @@ export async function verifierLaPage({
   // construction (`data-k-fond-perdu` : le motif, l'image d'un demi-cadre) n'est pas mesuré, ni rien
   // de ce qu'il contient (#125) ; un texte qui déborde ailleurs dans la page bloque toujours.
   const FOND_PERDU = '[data-k-fond-perdu]'
+  const borneDe = (e: Element) => getComputedStyle(e).getPropertyValue('--k-borne').trim()
+  /** Un Disque, que le bord de la page peut couper, et l'image qu'il cadre ; son texte, jamais. */
+  const estUneForme = (e: Element) =>
+    borneDe(e) === 'forme' ||
+    (/^(img|svg)$/.test(e.localName) &&
+      e.parentElement !== null &&
+      borneDe(e.parentElement) === 'forme')
   const pages = [...document.querySelectorAll('.k-page')]
   pages.forEach((page, i) => {
     const cadre = page.getBoundingClientRect()
     const exempte = (e: Element) => e.closest(FOND_PERDU) !== null
     const sort = (enfant: Element) => {
-      if (exempte(enfant)) return false
+      if (exempte(enfant) || estUneForme(enfant)) return false
       const r = enfant.getBoundingClientRect()
       if (r.width === 0 && r.height === 0) return false
       return (
@@ -181,7 +188,10 @@ export async function verifierLaPage({
         debords.push(
           `un élément data-k-fond-perdu porte du texte (« ${(abri.textContent ?? '').trim().slice(0, 40)} ») : le marqueur n'abrite que des formes`,
         )
-    if (page.querySelector(FOND_PERDU) === null) {
+    if (
+      page.querySelector(FOND_PERDU) === null &&
+      ![...page.querySelectorAll('*')].some(estUneForme)
+    ) {
       if (page.scrollHeight > page.clientHeight + 1)
         debords.push(`${page.scrollHeight - page.clientHeight} px en bas`)
       if (page.scrollWidth > page.clientWidth + 1)
@@ -190,7 +200,7 @@ export async function verifierLaPage({
       // Le défilement de la page compte ce qui est à fond perdu : le débord se mesure sans lui, sur
       // les éléments et sur le texte de la page.
       const boites = [...page.querySelectorAll('*')]
-        .filter((e) => !exempte(e))
+        .filter((e) => !exempte(e) && !estUneForme(e))
         .map((e) => e.getBoundingClientRect())
       const marcheurDeLaPage = document.createTreeWalker(page, NodeFilter.SHOW_TEXT)
       for (let n = marcheurDeLaPage.nextNode(); n; n = marcheurDeLaPage.nextNode()) {
@@ -226,6 +236,93 @@ export async function verifierLaPage({
           : { chemin: chemin(page) },
       )
   })
+
+  // 3, suite. Un texte coupé ou recouvert dans la page, sans en sortir : hors de la boîte de contenu
+  // d'un bloc borné (`--k-borne: contenu`, une feuille, un bandeau), ou hors de la boîte d'un bloc qui
+  // coupe ce qui dépasse. Une faute par bloc.
+  const TOLERANCE = 3
+  interface Boite {
+    left: number
+    right: number
+    top: number
+    bottom: number
+  }
+  const estBorne = (e: Element) => borneDe(e) === 'contenu'
+  const horsFlux = (e: Element) => /absolute|fixed/.test(getComputedStyle(e).position)
+  /** La boîte de contenu d'un bloc, sans ses marges intérieures. */
+  const contenuDe = (e: Element): Boite => {
+    const b = e.getBoundingClientRect()
+    const style = getComputedStyle(e)
+    const marge = (cote: string) => Number.parseFloat(style.getPropertyValue(`padding-${cote}`))
+    return {
+      left: b.left + marge('left'),
+      right: b.right - marge('right'),
+      top: b.top + marge('top'),
+      bottom: b.bottom - marge('bottom'),
+    }
+  }
+  const enHauteur = (r: Boite, boite: Boite) =>
+    r.top >= boite.top - TOLERANCE && r.bottom <= boite.bottom + TOLERANCE
+  const enLargeur = (r: Boite, boite: Boite) =>
+    r.left >= boite.left - TOLERANCE && r.right <= boite.right + TOLERANCE
+  for (const [i, page] of pages.entries()) {
+    const signales = new Set<Element>()
+    const coupe = (texte: Element, bloc: Element) => {
+      if (signales.has(bloc)) return
+      signales.add(bloc)
+      const lu = (texte.textContent ?? '').replace(/\s+/g, ' ').trim()
+      const debut = `${lu.slice(0, 50)}${lu.length > 50 ? '…' : ''}`
+      faute(
+        3,
+        'page-fixe-debordee',
+        `la page fixe n° ${i + 1} (${chemin(page)}) a un texte coupé : ${chemin(texte)} ne tient pas dans ${chemin(bloc)}, « ${debut} » : raccourcir le texte, ou le porter sur une autre page`,
+        { chemin: chemin(texte), extrait: debut },
+      )
+    }
+    const marcheurDuTexte = document.createTreeWalker(page, NodeFilter.SHOW_TEXT)
+    for (let n = marcheurDuTexte.nextNode(); n; n = marcheurDuTexte.nextNode()) {
+      const parent = n.parentElement
+      if (!parent || (n.textContent ?? '').trim() === '') continue
+      if (parent.closest(`${FOND_PERDU}, svg`)) continue
+      // Masqué au lecteur d'écran, un texte se voit encore : seul un texte invisible n'est pas coupé.
+      if (!parent.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue
+      const plage = document.createRange()
+      plage.selectNodeContents(n)
+      // La boîte d'une ligne compte l'ascendante et la descendante de la police, plus hautes que
+      // l'interligne serré d'un titre : on garde le corps du texte, centré.
+      const corps = Number.parseFloat(getComputedStyle(parent).fontSize)
+      const lignes = [...plage.getClientRects()]
+        .filter((r) => r.width > 0 && r.height > 0)
+        .map((r) => {
+          const rogne = Math.max(0, r.height - corps) / 2
+          return { left: r.left, right: r.right, top: r.top + rogne, bottom: r.bottom - rogne }
+        })
+      // Un élément en position absolue se place aussi dans la marge intérieure de son bloc : c'est
+      // alors la boîte entière qui le borne.
+      let place = false
+      for (let bloc: Element = parent; bloc !== page; bloc = bloc.parentElement as Element) {
+        const borne = estBorne(bloc)
+        if (borne || /hidden|clip/.test(getComputedStyle(bloc).overflow)) {
+          const boite = borne && !place ? contenuDe(bloc) : bloc.getBoundingClientRect()
+          if (!lignes.every((l) => enHauteur(l, boite) && enLargeur(l, boite))) {
+            coupe(parent, bloc)
+            break
+          }
+        }
+        place ||= horsFlux(bloc)
+      }
+    }
+    // Un enfant qui sort d'un bloc borné en déforme le dessin, même si son texte y tient encore.
+    for (const bloc of [page, ...page.querySelectorAll('*')].filter(estBorne)) {
+      const boite = contenuDe(bloc)
+      const enfant = [...bloc.children].find((e) => {
+        const r = e.getBoundingClientRect()
+        const vide = (e.textContent ?? '').trim() === '' || r.height === 0
+        return !vide && !horsFlux(e) && !enHauteur(r, boite)
+      })
+      if (enfant) coupe(enfant, bloc)
+    }
+  }
 
   // 4 et 9. Images : cassées, ou sans `alt`. Une image servie par le réseau relève de la 5.
   for (const image of document.images) {

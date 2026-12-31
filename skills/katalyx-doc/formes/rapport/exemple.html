@@ -10,74 +10,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Audit des Supports avant les garde-fous du design system</title>
-<style>
-/* La disposition du Modèle « Première page » : le bas de la page, sous la Couverture. */
-.premiere-page__bas {
-  padding: var(--k-espace-6) var(--k-marge-page) 0;
-}
-</style>
 </head>
 <body>
 
-<div class="k-page" data-k-modele="premiere-page">
+<div class="k-page k-page--pierre" data-k-modele="premiere-page">
+  <div data-k-motif></div>
+  <div class="k-disque"><div data-k-illustration="industrie-et-code"></div></div>
   <header class="k-couverture">
-    <div class="k-couverture__haut">
-      <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
-      <p class="k-diffusion">Interne, diffusion libre</p>
-    </div>
     <h1 class="k-couverture__titre">Trois Supports, une dette surtout faite de valeurs en dur</h1>
     <p class="k-couverture__chapo">Avant d'installer les garde-fous du design system dans nos propres produits, nous avons lancé leurs règles sur parkour, kstart et katalyx.fr. Ce rapport dit ce qu'elles relèvent, ce que cela coûte et dans quel ordre l'absorber.</p>
   </header>
-  <div class="premiere-page__bas">
-    <dl class="k-meta">
-      <div class="k-meta__entree"><dt>Rédigé par</dt><dd>L'équipe Katalyx</dd></div>
-      <div class="k-meta__entree"><dt>Périmètre</dt><dd>parkour, kstart, katalyx.fr</dd></div>
-      <div class="k-meta__entree"><dt>Relevé le</dt><dd>13 décembre 2026</dd></div>
-      <div class="k-meta__entree"><dt>Outil</dt><dd>katalyx-design verifier</dd></div>
-    </dl>
-    <div class="k-chiffres">
-      <div class="k-chiffres__chiffre k-chiffres__chiffre--decisif">
-        <p class="k-chiffres__valeur">389</p>
-        <p class="k-chiffres__libelle">rayons en dur dans parkour</p>
-        <p class="k-chiffres__note">le premier poste de la dette</p>
-      </div>
-      <div class="k-chiffres__chiffre">
-        <p class="k-chiffres__valeur">155</p>
-        <p class="k-chiffres__libelle">couleurs en dur sur katalyx.fr</p>
-        <p class="k-chiffres__note">une règle Floor</p>
-      </div>
-      <div class="k-chiffres__chiffre">
-        <p class="k-chiffres__valeur">42</p>
-        <p class="k-chiffres__libelle">dégradés sur katalyx.fr</p>
-        <p class="k-chiffres__note">hors du footer, exempté</p>
-      </div>
-      <div class="k-chiffres__chiffre">
-        <p class="k-chiffres__valeur">3</p>
-        <p class="k-chiffres__libelle">Supports sondés</p>
-        <p class="k-chiffres__note">deux Produit, un Éditorial</p>
-      </div>
-    </div>
-    <div class="k-phrase">
-      <p class="k-phrase__intitule">Le rapport en une phrase</p>
-      <p class="k-phrase__texte">Les règles relèvent de vraies infractions, presque toutes des valeurs écrites à la main : elles s'absorbent par le Cliquet à l'installation, puis se corrigent Composant par Composant.</p>
-    </div>
+  <nav class="k-sommaire" aria-labelledby="sommaire-titre">
+    <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+    <ol class="k-sommaire__liste">
+      <li><a class="k-sommaire__lien" href="#synthese"><span class="k-sommaire__numero">1</span><span class="k-sommaire__intitule">Synthèse</span></a></li>
+      <li><a class="k-sommaire__lien" href="#contexte"><span class="k-sommaire__numero">2</span><span class="k-sommaire__intitule">Contexte et périmètre</span></a></li>
+      <li><a class="k-sommaire__lien" href="#constats"><span class="k-sommaire__numero">3</span><span class="k-sommaire__intitule">Constats, du plus grave au plus léger</span></a></li>
+      <li><a class="k-sommaire__lien" href="#recommandations"><span class="k-sommaire__numero">4</span><span class="k-sommaire__intitule">Recommandations</span></a></li>
+      <li><a class="k-sommaire__lien" href="#plan"><span class="k-sommaire__numero">5</span><span class="k-sommaire__intitule">Plan d'action</span></a></li>
+      <li><a class="k-sommaire__lien" href="#annexes"><span class="k-sommaire__numero">6</span><span class="k-sommaire__intitule">Annexe : le relevé complet</span></a></li>
+    </ol>
+  </nav>
+  <div class="k-couverture__bas">
+    <img class="k-couverture__logo" data-k-logo="logo-encre" alt="Katalyx">
+    <p class="k-diffusion">Interne, diffusion libre</p>
   </div>
 </div>
 
-<nav class="k-sommaire" aria-labelledby="sommaire-titre">
-  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
-  <ol class="k-sommaire__liste">
-    <li><a class="k-sommaire__lien" href="#synthese"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Synthèse</span></a></li>
-    <li><a class="k-sommaire__lien" href="#contexte"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Contexte et périmètre</span></a></li>
-    <li><a class="k-sommaire__lien" href="#constats"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Constats, du plus grave au plus léger</span></a></li>
-    <li><a class="k-sommaire__lien" href="#recommandations"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Recommandations</span></a></li>
-    <li><a class="k-sommaire__lien" href="#plan"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Plan d'action</span></a></li>
-    <li><a class="k-sommaire__lien" href="#annexes"><span class="k-sommaire__numero">06</span><span class="k-sommaire__intitule">Annexe : le relevé complet</span></a></li>
-  </ol>
-</nav>
+<dl class="k-meta">
+  <div class="k-meta__entree"><dt>Rédigé par</dt><dd>L'équipe Katalyx</dd></div>
+  <div class="k-meta__entree"><dt>Périmètre</dt><dd>parkour, kstart, katalyx.fr</dd></div>
+  <div class="k-meta__entree"><dt>Relevé le</dt><dd>13 décembre 2026</dd></div>
+  <div class="k-meta__entree"><dt>Outil</dt><dd>katalyx-design verifier</dd></div>
+</dl>
+<div class="k-chiffres">
+  <div class="k-chiffres__chiffre k-chiffres__chiffre--decisif">
+    <p class="k-chiffres__valeur">389</p>
+    <p class="k-chiffres__libelle">rayons en dur dans parkour</p>
+    <p class="k-chiffres__note">le premier poste de la dette</p>
+  </div>
+  <div class="k-chiffres__chiffre">
+    <p class="k-chiffres__valeur">155</p>
+    <p class="k-chiffres__libelle">couleurs en dur sur katalyx.fr</p>
+    <p class="k-chiffres__note">une règle Floor</p>
+  </div>
+  <div class="k-chiffres__chiffre">
+    <p class="k-chiffres__valeur">42</p>
+    <p class="k-chiffres__libelle">dégradés sur katalyx.fr</p>
+    <p class="k-chiffres__note">hors du footer, exempté</p>
+  </div>
+  <div class="k-chiffres__chiffre">
+    <p class="k-chiffres__valeur">3</p>
+    <p class="k-chiffres__libelle">Supports sondés</p>
+    <p class="k-chiffres__note">deux Produit, un Éditorial</p>
+  </div>
+</div>
+<div class="k-phrase">
+  <p class="k-phrase__intitule">Le rapport en une phrase</p>
+  <p class="k-phrase__texte">Les règles relèvent de vraies infractions, presque toutes des valeurs écrites à la main : elles s'absorbent par le Cliquet à l'installation, puis se corrigent Composant par Composant.</p>
+</div>
 
 <section class="k-section" id="synthese">
-  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Synthèse</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">1</span> Synthèse</h2>
   <div class="k-aplat">
     <p class="k-surtitre">Ce qu'il faut retenir</p>
     <h3>La dette est réelle, et elle s'absorbe sans bloquer les équipes</h3>
@@ -90,7 +84,7 @@
 </section>
 
 <section class="k-section" id="contexte">
-  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Contexte et périmètre</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">2</span> Contexte et périmètre</h2>
   <p>Le design system livre ses garde-fous avec la commande katalyx-design : un lint des règles Floor et Reflex de la Déclinaison du Support, passé par le Cliquet. Avant de les installer, nous les avons lancés sur trois de nos Supports, sur des copies jetables de leur branche principale, pour savoir ce qu'ils relèvent.</p>
   <table class="k-tableau">
     <thead><tr><th scope="col">Support</th><th scope="col">Déclinaison</th><th scope="col">Ce que c'est</th></tr></thead>
@@ -104,7 +98,7 @@
 </section>
 
 <section class="k-section" id="constats">
-  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Constats, du plus grave au plus léger</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">3</span> Constats, du plus grave au plus léger</h2>
   <figure class="k-barres">
     <p class="k-barres__titre">Rayons écrits à la main, par Support</p>
     <ul class="k-barres__liste">
@@ -131,7 +125,7 @@
 </section>
 
 <section class="k-section" id="recommandations">
-  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Recommandations</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">4</span> Recommandations</h2>
   <ol class="k-etapes">
     <li><strong class="k-etapes__titre">Installer et absorber</strong> Dans une seule PR par Support : le paquet, le skill, init, puis l'absorption de l'existant par le Cliquet.</li>
     <li><strong class="k-etapes__titre">Corriger le Floor d'abord</strong> Couleurs, dégradés, boutons sans nom et typographie : ce qui bloque le déploiement une fois absorbé.</li>
@@ -144,7 +138,7 @@
 </section>
 
 <section class="k-section" id="plan">
-  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Plan d'action</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">5</span> Plan d'action</h2>
   <table class="k-tableau">
     <thead><tr><th scope="col">Action</th><th scope="col">Qui</th><th scope="col">Quand</th><th scope="col">Effort</th></tr></thead>
     <tbody>
@@ -155,8 +149,8 @@
   </table>
 </section>
 
-<section class="k-section k-section--saut" id="annexes">
-  <h2 class="k-section__titre"><span class="k-section__numero">06</span> Annexe : le relevé complet</h2>
+<section class="k-section" id="annexes">
+  <h2 class="k-section__titre"><span class="k-section__numero">6</span> Annexe : le relevé complet</h2>
   <table class="k-tableau">
     <caption class="k-tableau__legende">Nombre d'infractions par règle, sur la branche principale de chaque Support.</caption>
     <thead><tr><th scope="col">Règle</th><th scope="col" class="k-tableau__nombre">parkour</th><th scope="col" class="k-tableau__nombre">kstart</th><th scope="col" class="k-tableau__nombre">katalyx.fr</th></tr></thead>

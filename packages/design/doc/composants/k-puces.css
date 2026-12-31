@@ -1,4 +1,4 @@
-/* Puces (`k-puces`) : la seule puce est le carré orange (repère) ; jamais de puce ronde. */
+/* Puces (`k-puces`) : la seule puce est le carré, orange, ou à l'encre sur Pierre ; jamais de puce ronde. */
 .k-puces {
   margin: 0 0 var(--k-espace-4);
   padding: 0;
@@ -18,9 +18,16 @@
   top: calc((1lh - 0.5em) / 2);
   width: 0.5em;
   height: 0.5em;
-  background: var(--k-accent);
+  background: var(--k-ici-repere);
 }
 
 .k-puces .k-puces {
   margin: var(--k-espace-2) 0 0;
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* Une puce ne passe pas seule à la page suivante. */
+:where(:root:not([data-k-format="presentation"])) .k-puces > li:last-child {
+  break-before: avoid;
 }

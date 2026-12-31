@@ -18,7 +18,6 @@
   /* L'affiche (valeur des Chiffres clés, grands numéros) n'a sa taille qu'en densité lecture ;
      ailleurs, elle suit le chiffre clé du rendu. */
   --k-rendu-affiche: var(--k-rendu-chiffre);
-  /* Le crénage des titres ne vaut qu'à 20 px et plus : le titre de niveau 3 en A4 (15 px) n'en a pas. */
   --k-rendu-crenage-3: var(--k-crenage-titre);
 }
 
@@ -33,7 +32,6 @@
     --k-rendu-titre-1: var(--k-taille-titre-1-a4);
     --k-rendu-chiffre: var(--k-taille-chiffre-a4);
     --k-rendu-couverture: var(--k-taille-couverture-a4);
-    --k-rendu-crenage-3: 0;
   }
 }
 
@@ -47,11 +45,10 @@
   --k-rendu-titre-1: var(--k-taille-titre-1-diapo);
   --k-rendu-chiffre: var(--k-taille-chiffre-diapo);
   --k-rendu-couverture: var(--k-taille-titre-1-diapo);
-  --k-rendu-crenage-3: var(--k-crenage-titre);
 }
 
-/* La densité « lecture » (ADR 0019) : une présentation lue seule en PDF. Les titres 1 et 2 et le
-   chiffre du Billet gardent la taille de la projection. */
+/* La densité « lecture » (ADR 0019) : une présentation lue seule en PDF. Les titres et le chiffre du
+   Billet gardent la taille de la projection. */
 :root[data-k-format="presentation"][data-k-densite="lecture"] {
   --k-rendu-texte: var(--k-taille-texte-diapo-lecture);
   --k-rendu-legende: var(--k-taille-legende-diapo-lecture);
@@ -59,6 +56,96 @@
   --k-rendu-chapo: var(--k-taille-chapo-diapo-lecture);
   --k-rendu-titre-3: var(--k-taille-titre-3-diapo-lecture);
   --k-rendu-affiche: var(--k-taille-affiche-diapo-lecture);
+}
+
+/*
+ * Les quatre fonds d'un document (ADR 0021) : le papier, le Pierre, l'encre et l'orange d'un Disque.
+ * Chaque bloc qui pose un fond est dans une de ces listes, et tout ce qu'il contient prend sa couleur
+ * de texte, son texte secondaire, son repère (le carré des Puces et du Surtitre), son lien
+ * et son anneau de focus par `--k-ici-*`, sans savoir où il est posé. L'orange n'est pas un repère sur
+ * Pierre : il n'y tient pas 3:1.
+ */
+:root,
+.k-cartouche,
+.k-disque,
+.k-feuilles__feuille,
+:where(:root:not([data-k-format="presentation"])) :is(.k-code__contenu, .k-comparaison__option),
+.k-feuilles--large,
+.k-grille--fiches > .k-grille__cellule,
+:root[data-k-format="presentation"] .k-page > .k-couverture,
+:where(:root[data-k-format="presentation"]) .k-encadre,
+:where(
+    :root[data-k-format="presentation"] .k-comparaison:has(> .k-comparaison__option--recommandee)
+  )
+  > .k-comparaison__option {
+  --k-ici-fond: var(--k-fond);
+  --k-ici-texte: var(--k-texte);
+  --k-ici-secondaire: var(--k-texte-secondaire);
+  --k-ici-repere: var(--k-accent);
+  --k-ici-lien: var(--k-accent-texte);
+  --k-ici-focus: var(--k-focus);
+}
+
+.k-page--encre,
+.k-aplat,
+.k-bandeau,
+.k-cartouche--encre,
+.k-colonnes__apres,
+.k-comparaison__option--recommandee,
+.k-couverture,
+.k-equipe,
+.k-feuilles__pied,
+.k-panneau__cadre,
+.k-pied:not(.k-pied--diapo),
+.k-section__titre,
+:where(:root:not([data-k-format="presentation"]))
+  :is(.k-chiffres, .k-code__entete, .k-encadre--attention, .k-phrase),
+:where(:root[data-k-format="presentation"]) .k-chiffres:has(> .k-disque--accent) {
+  --k-ici-fond: var(--k-aplat);
+  --k-ici-texte: var(--k-sur-aplat);
+  --k-ici-secondaire: var(--k-sur-aplat-secondaire);
+  --k-ici-repere: var(--k-accent);
+  --k-ici-lien: var(--k-sur-aplat);
+  --k-ici-focus: var(--k-focus);
+}
+
+.k-page--pierre,
+:where(:root:not([data-k-format="presentation"])) .k-encadre:not(.k-encadre--attention),
+.k-panneau--pierre > .k-panneau__cadre {
+  --k-ici-fond: var(--k-fond-pierre);
+  --k-ici-texte: var(--k-texte);
+  --k-ici-secondaire: var(--k-sur-pierre-secondaire);
+  --k-ici-repere: var(--k-texte);
+  --k-ici-lien: var(--k-texte);
+  --k-ici-focus: var(--k-texte);
+}
+
+.k-chiffres__chiffre--decisif,
+.k-disque--accent,
+.k-disque--numero,
+.k-disque--phrase {
+  --k-ici-fond: var(--k-accent);
+  --k-ici-texte: var(--k-sur-accent);
+  --k-ici-secondaire: var(--k-sur-accent);
+  --k-ici-repere: var(--k-sur-accent);
+  --k-ici-lien: var(--k-sur-accent);
+  --k-ici-focus: var(--k-sur-accent);
+}
+
+/* Sur le Pierre d'une diapositive ou d'un Encadré, un filet au gris du papier disparaîtrait. */
+:root[data-k-format="presentation"] .k-page--pierre,
+:where(:root:not([data-k-format="presentation"])) .k-encadre:not(.k-encadre--attention) {
+  --k-trait: var(--k-sur-pierre-secondaire);
+}
+
+/*
+ * La borne d'un bloc, que la vérification `page-fixe-debordee` lit. `contenu`, un bloc de hauteur
+ * fixe : un texte qui sort de sa boîte de contenu est coupé ou recouvert, et refuse le rendu (récit
+ * 29). `forme`, un Disque : le bord de la page peut le couper, lui et son image, jamais son texte.
+ */
+@property --k-borne {
+  syntax: "*";
+  inherits: false;
 }
 
 html {
@@ -87,28 +174,28 @@ h2,
 h3,
 h4 {
   margin: 0 0 var(--k-espace-4);
-  font-weight: var(--k-graisse-grasse);
+  font-weight: var(--k-graisse-extra-grasse);
   break-after: avoid;
 }
 
 h1 {
   font-size: var(--k-rendu-titre-1);
   line-height: var(--k-interligne-serre);
-  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
 }
 
 h2 {
   font-size: var(--k-rendu-titre-2);
   line-height: var(--k-interligne-serre);
-  letter-spacing: calc(var(--k-crenage-titre) * 1em);
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
 }
 
-/* En densité lecture, un texte ne finit pas sur un mot seul, et un titre se coupe en lignes voisines. */
-:root[data-k-format="presentation"][data-k-densite="lecture"] .k-page {
+/* Sur une diapositive, un texte ne finit pas sur un mot seul, et un titre se coupe en lignes voisines. */
+:root[data-k-format="presentation"] .k-page {
   text-wrap: pretty;
 }
 
-:root[data-k-format="presentation"][data-k-densite="lecture"] :is(h1, h2, h3) {
+:root[data-k-format="presentation"] :is(h1, h2, h3) {
   text-wrap: balance;
 }
 
@@ -141,31 +228,76 @@ strong {
 }
 
 a {
-  color: var(--k-accent-texte);
+  color: var(--k-ici-lien);
   text-underline-offset: 0.15em;
 }
 
 :focus-visible {
-  outline: var(--k-focus-epaisseur) solid var(--k-focus);
+  outline: var(--k-focus-epaisseur) solid var(--k-ici-focus);
   outline-offset: var(--k-focus-decalage);
 }
 
-/* Ce qui est posé sur l'aplat (Couverture, Aplat, Pied de page, option recommandée) prend sur-aplat. */
-:is(.k-couverture, .k-aplat, .k-pied, .k-comparaison__option--recommandee) :is(h1, h2, h3, h4, a) {
-  color: var(--k-sur-aplat);
+/*
+ * Le document A4 (ADR 0021) : la marge Pierre à gauche, continue du haut au bas de chaque page
+ * intérieure, et le texte à partir de `--k-page-gauche`. À l'impression, l'élément fixe se répète sur
+ * chaque page ; dans les marges haute et basse, `katalyx-doc` la prolonge par les boîtes de `@page`,
+ * qui reprennent ces valeurs. Une page fixe la recouvre : la couverture n'en a pas.
+ */
+:root {
+  --k-marge-pierre: 104px;
+  --k-page-gauche: 136px;
+  --k-page-droite: 48px;
 }
 
-/* L'écran continu : une colonne de lecture ; la page fixe A4 y devient un bloc de la colonne. */
+:root:not([data-k-format="presentation"]) body {
+  position: relative;
+  isolation: isolate;
+  padding: 0 var(--k-page-droite) 0 var(--k-page-gauche);
+
+  &::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--k-marge-pierre);
+    background: var(--k-fond-pierre);
+  }
+
+  /* Sur le papier, le fond est celui de `@page` : celui du corps laisserait un filet clair à la jointure. */
+  @media print {
+    background: none;
+  }
+
+  & .k-page {
+    margin-left: calc(-1 * var(--k-page-gauche));
+  }
+}
+
+/* L'écran continu : la même feuille, en une colonne sur le Pierre clair ; la page fixe A4 y devient un
+   bloc à sa largeur. Dans une fenêtre étroite, la marge Pierre n'est plus qu'un liseré. */
 @media screen {
+  :root:not([data-k-format="presentation"]) {
+    background: var(--k-fond-pierre-clair);
+  }
   :root:not([data-k-format="presentation"]) body {
     max-width: 52rem;
+    min-height: 100vh;
     margin: 0 auto;
-    padding: 0 var(--k-espace-5) var(--k-espace-9);
-  }
-  :root:not([data-k-format="presentation"]) .k-page {
-    width: auto;
-    height: auto;
-    overflow: visible;
+    padding-bottom: var(--k-espace-9);
+
+    &::before {
+      position: absolute;
+    }
+
+    & .k-page {
+      width: auto;
+      height: auto;
+      margin-right: calc(-1 * var(--k-page-droite));
+      margin-bottom: var(--k-espace-6);
+      overflow: visible;
+    }
   }
   /* La présentation à l'écran : les diapositives empilées, chacune cernée d'un filet. */
   :root[data-k-format="presentation"] body {
@@ -177,13 +309,26 @@ a {
     background: var(--k-fond-discret);
   }
   :root[data-k-format="presentation"] .k-page {
-    background: var(--k-fond);
     outline: var(--k-epaisseur-trait) solid var(--k-trait);
   }
 }
 
-/* Une page fixe se compose avec la position absolue de ses parties (Pied de page de diapositive). */
+@media screen and (max-width: 40rem) {
+  :root {
+    --k-marge-pierre: 12px;
+    --k-page-gauche: 32px;
+    --k-page-droite: 20px;
+  }
+}
+
+/*
+ * Une page fixe se compose avec la position absolue de ses parties (le Motif, le Pied de page d'une
+ * diapositive). Son fond est le papier, ou le Pierre et l'encre par `k-page--pierre` et
+ * `k-page--encre` ; une forme en `z-index: -1` se peint au-dessus de lui et sous le reste.
+ */
 .k-page {
   position: relative;
-  background: var(--k-fond);
+  isolation: isolate;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
 }

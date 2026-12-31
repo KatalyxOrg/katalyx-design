@@ -209,7 +209,7 @@ test.describe('la page d’un Composant ou d’un Modèle Éditorial', () => {
     page,
   }) => {
     await page.goto('/editorial/diapositive-en-aplat/')
-    const exemple = page.locator('figure[data-exemple="diapositive-en-aplat:simple"]')
+    const exemple = page.locator('figure[data-exemple="diapositive-en-aplat:etapes"]')
     await expect(exemple.getByRole('group', { name: 'Rendu de l’exemple' })).toHaveCount(0)
     await expect(exemple.getByText(/^Rendu\s: Diapositive$/)).toBeVisible()
     await expect(exemple.frameLocator('iframe').locator('section.k-page')).toBeVisible()

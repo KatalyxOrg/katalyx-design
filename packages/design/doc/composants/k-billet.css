@@ -91,3 +91,16 @@
   outline: var(--k-focus-epaisseur) solid var(--k-sur-accent);
   outline-offset: var(--k-focus-decalage);
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) {
+  .k-billet__prix {
+    font-size: var(--k-rendu-titre-1);
+    letter-spacing: calc(var(--k-crenage-document) * 1em);
+  }
+
+  .k-billet__valeur {
+    font-weight: var(--k-graisse-extra-grasse);
+  }
+}

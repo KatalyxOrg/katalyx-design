@@ -1,112 +1,60 @@
 <!-- fragment vos-equipes [diapo, densité lecture] : Un format où vos équipes font tout -->
-<style>
-.diapo-format {
-  display: grid;
-  grid-template-rows: 416px 1fr;
-}
-.diapo-format > .k-aplat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 600px;
-  column-gap: var(--k-espace-5);
-  align-items: center;
-  margin: 0;
-  padding: 0 var(--k-marge-page);
-}
-.diapo-format__propos {
-  align-self: start;
-  padding-top: var(--k-espace-8);
-}
-.diapo-format__detail {
-  padding: var(--k-espace-5) var(--k-marge-page) 0;
-}
-.diapo-format__detail > * {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--k-espace-6);
-}
-</style>
-<section class="k-page diapo-format" data-k-modele="diapositive-de-format">
+<section class="k-page k-page--pierre" data-k-modele="diapositive-de-format">
   <div class="k-aplat">
-    <div class="diapo-format__propos">
-      <p class="k-surtitre">Format 1 : former</p>
-      <h2>Vos équipes apprennent à faire elles-mêmes</h2>
-      <p>Le dirigeant ouvre la voie : il fixe le cap et montre l'exemple. Puis chacun apprend à se servir de l'IA sur ses vrais dossiers.</p>
+    <div>
+      <p class="k-surtitre">Format 1, <span lang="en">do it yourself</span> : former</p>
+      <h2>Vos équipes apprennent à&nbsp;faire elles-mêmes</h2>
+      <p>Le dirigeant ouvre la voie : il fixe le cap et montre l'exemple. Puis chacun, des managers aux développeurs, apprend à se servir de l'IA sur ses vrais dossiers.</p>
     </div>
     <div data-k-clavier="vos-equipes"></div>
   </div>
-  <div class="diapo-format__detail">
+  <div class="k-feuilles--large">
     <div class="k-grille">
       <div class="k-grille__cellule">
-        <h3>Dirigeants, 4 h 30</h3>
+        <div class="k-grille__tete"><p class="k-grille__mention">Parcours dirigeants</p><h3>4 h 30</h3></div>
         <p>Gouvernance, sécurité et règles d'usage, décidées ensemble.</p>
       </div>
       <div class="k-grille__cellule">
-        <h3>Métiers, 2 jours</h3>
+        <div class="k-grille__tete"><p class="k-grille__mention">Parcours métiers</p><h3>2 jours</h3></div>
         <p>Deux assistants personnalisés par participant, mesurés à J+30.</p>
       </div>
       <div class="k-grille__cellule">
-        <h3>Développeurs</h3>
-        <p>Claude Code sur votre code, avec les garde-fous qui évitent de le casser.</p>
+        <div class="k-grille__tete"><p class="k-grille__mention">Parcours développeurs</p><h3>Claude Code</h3></div>
+        <p>Sur votre code, avec les garde-fous qui évitent de le casser.</p>
       </div>
     </div>
     <dl class="k-meta">
-      <div class="k-meta__entree"><dt>Qui mène</dt><dd>Vous, le dirigeant</dd></div>
+      <div class="k-meta__entree"><dt>Qui mène la transition IA</dt><dd>Vous, le dirigeant, avec vos équipes</dd></div>
       <div class="k-meta__entree"><dt>Qui fait</dt><dd>Vous et vos équipes</dd></div>
       <div class="k-meta__entree"><dt>Vous repartez avec</dt><dd>Des usages adoptés et mesurés</dd></div>
     </dl>
   </div>
-  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-encre" alt="Katalyx"></footer>
 </section>
 
-<!-- fragment partage [diapo, densité lecture] : Un format où le travail se partage -->
-<style>
-.diapo-format {
-  display: grid;
-  grid-template-rows: 416px 1fr;
-}
-.diapo-format > .k-aplat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 600px;
-  column-gap: var(--k-espace-5);
-  align-items: center;
-  margin: 0;
-  padding: 0 var(--k-marge-page);
-}
-.diapo-format__propos {
-  align-self: start;
-  padding-top: var(--k-espace-8);
-}
-.diapo-format__detail {
-  padding: var(--k-espace-5) var(--k-marge-page) 0;
-}
-.diapo-format__detail > * {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--k-espace-6);
-}
-</style>
-<section class="k-page diapo-format" data-k-modele="diapositive-de-format">
-  <div class="k-aplat">
-    <div class="diapo-format__propos">
-      <p class="k-surtitre">Format 2 : faire avec vous</p>
-      <h2>Vos équipes construisent, nous rendons ça solide</h2>
-      <p>Pour les entreprises dont les équipes développent déjà des outils avec l'IA, et qui doivent les faire tenir en production.</p>
-    </div>
+<!-- fragment partage [diapo, densité lecture] : L'offre du milieu, en Diapositive en aplat pour alterner -->
+<section class="k-page k-panneau" data-k-modele="diapositive-en-aplat">
+  <div class="k-panneau__cadre">
+    <p class="k-surtitre">Format 2, <span lang="en">done with you</span> : <span lang="en">CTO as a service</span></p>
+    <h2>Vos équipes construisent, nous rendons ça solide</h2>
+    <p>Pour les entreprises dont les équipes développent déjà des outils avec l'IA, et qui doivent les faire tenir en production.</p>
     <div data-k-clavier="partage"></div>
   </div>
-  <div class="diapo-format__detail">
-    <div class="k-grille">
-      <div class="k-grille__cellule">
-        <h3>Un socle propre</h3>
-        <p>Hébergé chez vous ou en Europe. L'IA sert à développer, pas à faire tourner.</p>
-      </div>
-      <div class="k-grille__cellule">
-        <h3>Rien ne fuit</h3>
+  <div class="k-panneau__contenu">
+    <ul class="k-grille k-grille--liste">
+      <li class="k-grille__cellule">
+        <div class="k-grille__tete"><p class="k-grille__mention">Architecture</p><h3>Un socle propre</h3></div>
+        <p>Hébergé chez vous ou en Europe. Claude sert à développer, pas à faire tourner.</p>
+      </li>
+      <li class="k-grille__cellule">
+        <div class="k-grille__tete"><p class="k-grille__mention">Sécurité</p><h3>Rien ne fuit</h3></div>
         <p>Accès, secrets, sauvegardes, revue de code en local avant chaque mise en production.</p>
-      </div>
-      <div class="k-grille__cellule">
-        <h3>Vous restez autonomes</h3>
+      </li>
+      <li class="k-grille__cellule">
+        <div class="k-grille__tete"><p class="k-grille__mention">Transmission</p><h3>Vous restez autonomes</h3></div>
         <p>La méthode passe à vos développeurs, puis nous nous effaçons.</p>
-      </div>
-    </div>
+      </li>
+    </ul>
     <dl class="k-meta">
       <div class="k-meta__entree"><dt>Qui fait</dt><dd>Vos équipes, avec nous</dd></div>
       <div class="k-meta__entree"><dt>Vous gagnez</dt><dd>Le regard d'un CTO, sans le recruter</dd></div>
@@ -116,59 +64,34 @@
 </section>
 
 <!-- fragment katalyx [diapo, densité lecture] : Un format où Katalyx fait, et le client valide -->
-<style>
-.diapo-format {
-  display: grid;
-  grid-template-rows: 416px 1fr;
-}
-.diapo-format > .k-aplat {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 600px;
-  column-gap: var(--k-espace-5);
-  align-items: center;
-  margin: 0;
-  padding: 0 var(--k-marge-page);
-}
-.diapo-format__propos {
-  align-self: start;
-  padding-top: var(--k-espace-8);
-}
-.diapo-format__detail {
-  padding: var(--k-espace-5) var(--k-marge-page) 0;
-}
-.diapo-format__detail > * {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--k-espace-6);
-}
-</style>
-<section class="k-page diapo-format" data-k-modele="diapositive-de-format">
+<section class="k-page k-page--pierre" data-k-modele="diapositive-de-format">
   <div class="k-aplat">
-    <div class="diapo-format__propos">
-      <p class="k-surtitre">Format 3 : faire pour vous</p>
+    <div>
+      <p class="k-surtitre">Format 3, <span lang="en">done for you</span> : développement</p>
       <h2>Nous construisons, vous validez</h2>
-      <p>Pour les entreprises qui veulent un résultat livré, développé avec l'IA par des développeurs qui en répondent.</p>
+      <p>Pour les entreprises qui veulent un résultat livré. 100 % développé avec l'IA, par des développeurs qui en répondent.</p>
     </div>
     <div data-k-clavier="katalyx"></div>
   </div>
-  <div class="diapo-format__detail">
+  <div class="k-feuilles--large">
     <div class="k-grille">
       <div class="k-grille__cellule">
-        <h3>Un agent en 90 jours</h3>
+        <div class="k-grille__tete"><p class="k-grille__mention">Agents IA sur mesure</p><h3>90 jours</h3></div>
         <p>De l'analyse de vos processus à un premier agent en production.</p>
       </div>
       <div class="k-grille__cellule">
-        <h3>Fin de la double saisie</h3>
-        <p>Logiciels reliés à votre ERP, votre CRM ou votre GMAO.</p>
+        <div class="k-grille__tete"><p class="k-grille__mention">Logiciels métier</p><h3>Fin de la double saisie</h3></div>
+        <p>Connectés à votre ERP, CRM ou GMAO, l'IA prévue dès la conception.</p>
       </div>
       <div class="k-grille__cellule">
-        <h3>Un projet remis sur les rails</h3>
+        <div class="k-grille__tete"><p class="k-grille__mention">Reprise et refonte</p><h3>Projet remis sur les rails</h3></div>
         <p>Audit, reprise ou réécriture complète, puis mise en production.</p>
       </div>
     </div>
     <dl class="k-meta">
       <div class="k-meta__entree"><dt>Qui fait</dt><dd>Nous</dd></div>
-      <div class="k-meta__entree"><dt>Vous gardez</dt><dd>Le code, qui vous appartient</dd></div>
+      <div class="k-meta__entree"><dt>Vous gardez</dt><dd>Le code, qui vous appartient à 100 %</dd></div>
     </dl>
   </div>
-  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-encre" alt="Katalyx"></footer>
 </section>

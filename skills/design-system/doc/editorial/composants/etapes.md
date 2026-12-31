@@ -2,9 +2,9 @@
 nom: Étapes
 identifiant: [k-etapes]
 statut: Prête
-resume: Une suite ordonnée d'actions ou d'objectifs, chaque numéro dans un carré noir.
+resume: Une suite ordonnée d'actions ou d'objectifs, chaque numéro dans un disque orange, ou un carré noir sur le web.
 rendus: [écran, A4, diapo, web]
-orange: —
+orange: repère
 lies: [Puces, Frise, Section, Aplat]
 ---
 
@@ -12,7 +12,7 @@ lies: [Puces, Frise, Section, Aplat]
 
 ## Usage
 
-Donner un ordre qui compte : la démarche d'une proposition, les objectifs pédagogiques, les quatre éléments d'une bonne demande. Le numéro dans un carré noir reprend celui de la [Section](section.md).
+Donner un ordre qui compte : la démarche d'une proposition, les objectifs pédagogiques, les quatre éléments d'une bonne demande. Dans un document, le numéro est à l'encre dans un disque orange, comme celui des [Feuilles](feuilles.md) ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) ; sur le `web`, il garde son carré noir.
 
 - Une liste sans ordre est une liste de [Puces](puces.md).
 - Un déroulé avec des durées est une [Frise](frise.md).
@@ -20,14 +20,14 @@ Donner un ordre qui compte : la démarche d'une proposition, les objectifs péda
 ## Anatomie
 
 - `k-etapes` : la liste ordonnée (`<ol>`).
-- Chaque `<li>` : une étape, précédée de son numéro dans un carré d'aplat de 1,9 em, en Bricolage Grotesque extra-grasse, chiffres tabulaires. Le numéro vient d'un compteur CSS : l'ordre de la liste le donne.
-- `k-etapes__titre` : le nom de l'étape, en grasse, sur sa propre ligne, suivi au besoin d'une phrase.
+- Chaque `<li>` : une étape, précédée de son numéro dans un disque `accent` (32 px à l'écran et en A4, 1,85 fois son corps, celui du chapo, sur une diapositive), en Bricolage Grotesque extra-grasse, chiffres tabulaires. Le numéro vient d'un compteur CSS : l'ordre de la liste le donne.
+- `k-etapes__titre` : le nom de l'étape, en grasse, sur sa propre ligne, suivi au besoin d'une phrase. À l'écran et en A4, il prend la police de titre au corps du chapo ; sur une diapositive, celle du titre de niveau 3 et son corps.
 
 ## Variantes
 
 - `k-etapes--colonnes` : les étapes sur deux colonnes (des objectifs courts, une diapositive).
-- `k-etapes--affiche` : deux à quatre étapes côte à côte, chacune sous un trait d'encre, le numéro à la taille « affiche » du rendu (88 px en densité lecture, 44 px en projection), sans carré, et le titre au corps du titre de niveau 3. Pour la [Dernière page](../modeles/derniere-page.md) d'une présentation ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
-- Sur un [Aplat](aplat.md), le carré s'inverse : `sur-aplat`, chiffre `aplat`.
+- `k-etapes--affiche` : deux à quatre étapes côte à côte, chacune sous son numéro dans un grand disque (120 px en densité lecture, 88 px en projection), et le titre au corps du titre de niveau 3. Pour la [Dernière page](../modeles/derniere-page.md) d'une présentation ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)).
+- Sur un [Aplat](aplat.md), le disque reste orange. Sur le `web`, le carré noir s'y inverse : `sur-aplat`, chiffre `aplat`.
 
 <!-- exemple etapes:simple -->
 
@@ -49,7 +49,7 @@ Aucune interactivité. Un document continu rendu par `katalyx-doc` passe à une 
 Sur le web, sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
 - Une seule colonne, `k-etapes--colonnes` et `k-etapes--affiche` compris.
-- Le carré du numéro garde 1,9 em ; le titre et sa phrase suivent la taille du texte courant web.
+- Le numéro garde 1,9 em ; le titre et sa phrase suivent la taille du texte courant web.
 
 ## Rédaction
 
@@ -58,20 +58,20 @@ Sur le web, sous 48 rem de large (voir la Fondation [Espacement](../../socle/fon
 
 ## Accessibilité
 
-- Une vraie liste ordonnée : le lecteur d'écran annonce le rang de chaque étape. Le numéro du carré est du contenu généré, que le rang de la liste double.
-- `sur-aplat` sur `aplat` tient 4,5:1 (paire déclarée), dans les deux sens.
+- Une vraie liste ordonnée : le lecteur d'écran annonce le rang de chaque étape. Le numéro est du contenu généré, que le rang de la liste double.
+- `sur-accent` sur `accent` tient 4,5:1 (paire déclarée) ; sur le `web`, `sur-aplat` sur `aplat`, dans les deux sens.
 
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : laisser la liste numéroter, et écrire les étapes dans l'ordre où on les fait.
 - **À éviter** · Reflex · relecture : écrire les numéros à la main dans le texte des étapes.
 - **À faire** · Reflex · relecture : prendre `k-etapes--colonnes` pour des étapes courtes qui tiennent sur deux ou trois lignes.
-- **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir le carré du numéro en pastille.
+- **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir les coins d'un carré ; le numéro d'un document est un rond entier, celui du web un carré.
 - **À éviter** · Floor · relecture `mono-decorative` : écrire les numéros en JetBrains Mono.
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `crenage-affiche`, `epaisseur-indicateur`, `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-5`, `espace-6`.
+`accent`, `sur-accent`, `aplat`, `sur-aplat` (web), `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `crenage-titre`, `crenage-document`, `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `taille-chapo-diapo`, `taille-chapo-diapo-lecture` (par `--k-rendu-chapo`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `espace-2`, `espace-3`, `espace-5`, `espace-6`.
 
 ## Balisage
 

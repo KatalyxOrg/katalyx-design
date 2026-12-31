@@ -57,3 +57,11 @@ Décidé au grilling du 22/12/2026, ticket [Composant Clavier et Modèle de diap
 - Une présentation sans densité garde ses Chiffres clés à 44 px. L'exception la couvre aussi.
 - La Fondation Illustrations renvoie au Clavier, et le Modèle Diapositive de format le porte.
 - Une troisième exception demanderait son propre arbitrage : cet ADR n'ouvre pas de liste.
+
+## Amendement : le plafond de 12 % disparaît
+
+Les deux exceptions de cet ADR n'ont plus de raison d'être pour l'orange. Dans un document, `orange-plafond` ne compte plus une surface : il renvoie à la liste fermée de l'ADR 0021, où le chiffre décisif a son grand disque et la touche Entrée du Clavier sa place parmi les repères. Le plafond de 5 % vaut toujours pour Produit et pour le web, sans exception.
+
+**Le Clavier garde ses autres bornes** : trois états fixes, les présentations commerciales seulement, une fois par diapositive, une seule touche orange, et aucune famille d'illustrations en volume.
+
+Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).

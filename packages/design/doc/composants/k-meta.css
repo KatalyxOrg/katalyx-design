@@ -16,16 +16,12 @@
 .k-meta__entree > dt {
   margin: 0;
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-meta__entree > dd {
   margin: var(--k-espace-1) 0 0;
   font-weight: var(--k-graisse-grasse);
-}
-
-:is(.k-couverture, .k-aplat) .k-meta__entree > dt {
-  color: var(--k-sur-aplat-secondaire);
 }
 
 /*

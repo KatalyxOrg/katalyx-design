@@ -19,8 +19,8 @@
 }
 
 .k-chiffres__chiffre--decisif {
-  background: var(--k-accent);
-  color: var(--k-sur-accent);
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
 }
 
 .k-chiffres__valeur {
@@ -41,26 +41,13 @@
 .k-chiffres__note {
   margin: var(--k-espace-1) 0 0;
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
-}
-
-.k-chiffres__chiffre--decisif .k-chiffres__note {
-  color: var(--k-sur-accent);
-}
-
-:is(.k-couverture, .k-aplat)
-  .k-chiffres__chiffre:not(.k-chiffres__chiffre--decisif)
-  .k-chiffres__note {
-  color: var(--k-sur-aplat-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 /*
- * En affiche : la densité « lecture » d'une présentation (ADR 0019, 0020). La valeur en haut, le
- * libellé et la note en bas. Les colonnes sont égales, et s'élargissent pour une valeur plus large que
- * « 100 % ». Le décisif garde un quart de la rangée, quel que soit le nombre de chiffres, et la
- * rangée fait 324 px de haut : son aplat couvre 10 % de la diapositive. La hauteur suit pourtant le
- * texte le plus long de la rangée, au-delà de sept lignes de libellé et de note : la Fiche borne leur
- * longueur, et la relecture juge le reste.
+ * En affiche : la densité « lecture » d'une présentation (ADR 0019). La valeur en haut, le libellé et
+ * la note en bas. Les colonnes sont égales, s'élargissent pour une valeur plus large que « 100 % », et
+ * la rangée suit son texte le plus long. Le décisif d'une présentation va dans un Disque, plus bas.
  */
 :root[data-k-format="presentation"][data-k-densite="lecture"] {
   .k-chiffres {
@@ -87,5 +74,152 @@
     font-size: var(--k-rendu-affiche);
     letter-spacing: calc(var(--k-crenage-affiche) * 1em);
     white-space: nowrap;
+  }
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/*
+ * Le chiffre décisif dans un disque orange, plus haut que l'aplat qui porte les autres (ADR 0021).
+ */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-chiffres {
+    --k-disque-taille: 184px;
+    --k-chiffres-debord: 22px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--k-espace-5);
+    margin-bottom: var(--k-espace-5);
+    padding: calc(var(--k-chiffres-debord) + var(--k-espace-4)) var(--k-espace-5);
+    color: var(--k-ici-texte);
+  }
+
+  .k-chiffres::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: var(--k-chiffres-debord) 0;
+    background: var(--k-ici-fond);
+  }
+
+  .k-chiffres__chiffre {
+    flex: 1 1 0;
+    align-self: stretch;
+    padding: var(--k-espace-2) 0 0;
+    border: 0;
+  }
+
+  .k-chiffres__chiffre--decisif {
+    flex: none;
+    align-self: center;
+    display: grid;
+    place-content: center;
+    width: var(--k-disque-taille);
+    height: var(--k-disque-taille);
+    margin-block: calc(-1 * (var(--k-chiffres-debord) + var(--k-espace-4)));
+    padding: var(--k-espace-4);
+    border-radius: 50%;
+    text-align: center;
+  }
+}
+
+/* L'écran étroit : le disque, puis les autres chiffres l'un sous l'autre, sur l'aplat. */
+@media screen and (max-width: 40rem) {
+  :root:not([data-k-format="presentation"]) .k-chiffres {
+    --k-chiffres-debord: 0px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: var(--k-espace-5);
+  }
+
+  :root:not([data-k-format="presentation"]) .k-chiffres__chiffre--decisif {
+    margin-block: 0;
+  }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * Le chiffre décisif dans un grand Disque orange (`k-disque k-disque--accent` sur son bloc, ADR 0021),
+ * que le bord droit coupe, et les autres sur une bande d'encre qui part du bord gauche. La bande passe
+ * sous le Disque ; ses textes s'arrêtent avant lui.
+ */
+:root[data-k-format="presentation"] .k-chiffres:has(> .k-disque--accent) {
+  position: absolute;
+  top: 236px;
+  left: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--k-espace-5);
+  width: 1000px;
+  height: 304px;
+  margin: 0;
+  padding: 28px 288px 24px var(--k-marge-page);
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+
+  & > .k-chiffres__chiffre:not(.k-disque--accent) {
+    --k-borne: contenu;
+  }
+
+  & > .k-chiffres__chiffre {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  & .k-chiffres__valeur {
+    margin: 0;
+    font-size: var(--k-rendu-titre-1);
+    letter-spacing: calc(var(--k-crenage-document) * 1em);
+    white-space: nowrap;
+  }
+
+  /* Le Disque : 640 px, dont le centre est à droite de la page et au-dessus de son milieu. */
+  & > .k-disque--accent {
+    --k-disque-taille: 640px;
+    position: absolute;
+    top: -326px;
+    left: 740px;
+    display: grid;
+    width: var(--k-disque-taille);
+    max-width: none;
+    padding: 60px 130px 0 40px;
+  }
+
+  & > .k-disque--accent > .k-chiffres__valeur {
+    /* Le chiffre se mesure au Disque, comme tout ce qu'il contient (`k-disque.css`). */
+    font-size: calc(var(--k-disque-taille) * 0.2875);
+    line-height: 0.95;
+  }
+
+  & > .k-disque--accent > .k-chiffres__libelle {
+    max-width: 380px;
+    margin-top: var(--k-espace-4);
+    font-family: var(--k-police-titre);
+    font-size: var(--k-rendu-titre-3);
+    font-weight: var(--k-graisse-extra-grasse);
+    line-height: var(--k-interligne-titre);
+    letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+    text-wrap: balance;
+  }
+
+  & > .k-disque--accent > .k-chiffres__note {
+    margin-top: var(--k-espace-2);
+    font-size: var(--k-rendu-texte);
+  }
+}
+
+/* La diapositive des preuves : le titre à gauche du Disque, sans Bandeau. */
+:root[data-k-format="presentation"] .k-page:has(> .k-chiffres > .k-disque--accent) {
+  padding: var(--k-espace-8) var(--k-marge-page) 0;
+
+  & > h2 {
+    max-width: 640px;
   }
 }

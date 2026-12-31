@@ -26,7 +26,7 @@
 .k-frise__quand {
   grid-column: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-frise__contenu {
@@ -70,7 +70,7 @@
 }
 
 .k-frise__etape--pause {
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-frise__etape--pause::after {
@@ -119,5 +119,103 @@
     grid-column: 1 / -1;
     grid-row: 2;
     margin-top: var(--k-espace-2);
+  }
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* Des barres épaisses, à l'encre, sur une piste de Pierre clair, et l'heure en titre. */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-frise__etape {
+    grid-template-columns: 7.5em minmax(0, 1fr) 22%;
+    padding-inline: 0;
+  }
+
+  /* Un aplat, lui, garde sa marge intérieure. */
+  .k-frise__etape:is(.k-frise__etape--en-cours, [data-k-maintenant]) {
+    margin-inline: calc(-1 * var(--k-espace-2));
+    padding-inline: var(--k-espace-2);
+  }
+
+  .k-frise__etape::before,
+  .k-frise__etape::after {
+    align-self: start;
+    height: 14px;
+    margin-top: calc((1lh - 14px) / 2);
+  }
+
+  .k-frise__etape:not(.k-frise__etape--en-cours, [data-k-maintenant])::before {
+    background: var(--k-fond-pierre-clair);
+  }
+
+  .k-frise__etape:not(
+      .k-frise__etape--en-cours,
+      .k-frise__etape--pause,
+      [data-k-maintenant]
+    )::after {
+    background: var(--k-aplat);
+  }
+
+  .k-frise__etape--pause::after {
+    background: var(--k-fond-pierre);
+  }
+
+  .k-frise__quand {
+    font-family: var(--k-police-titre);
+    font-weight: var(--k-graisse-extra-grasse);
+    color: inherit;
+  }
+}
+
+/* L'écran étroit : la barre passe sous l'étape. */
+@media screen and (max-width: 40rem) {
+  :root:not([data-k-format="presentation"]) .k-frise__etape {
+    grid-template-columns: 6.5em minmax(0, 1fr);
+  }
+
+  :root:not([data-k-format="presentation"]) .k-frise__etape::before,
+  :root:not([data-k-format="presentation"]) .k-frise__etape::after {
+    margin-top: var(--k-espace-2);
+  }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Des barres épaisses, à l'encre, et l'heure en titre : le déroulé se lit de loin. */
+:root[data-k-format="presentation"] {
+  .k-frise__etape {
+    grid-template-columns: 110px minmax(0, 1fr) 380px;
+    align-items: center;
+    margin-inline: calc(-1 * var(--k-espace-2));
+    padding: 10px var(--k-espace-2);
+    border-bottom-color: var(--k-ici-secondaire);
+  }
+
+  .k-frise__etape::before,
+  .k-frise__etape::after {
+    height: 22px;
+  }
+
+  .k-frise__etape:not(.k-frise__etape--en-cours, [data-k-maintenant])::before {
+    background: var(--k-fond-pierre-clair);
+  }
+
+  .k-frise__etape:not(
+      .k-frise__etape--en-cours,
+      .k-frise__etape--pause,
+      [data-k-maintenant]
+    )::after {
+    background: var(--k-aplat);
+  }
+
+  .k-frise__etape--pause::after {
+    background: var(--k-fond-pierre);
+  }
+
+  .k-frise__quand {
+    font-family: var(--k-police-titre);
+    font-size: var(--k-rendu-chapo);
+    font-weight: var(--k-graisse-extra-grasse);
+    color: inherit;
   }
 }

@@ -711,6 +711,21 @@ describe('katalyx-design verifier : les Levées', () => {
     expect(r.code, r.sortie).toBe(0)
   })
 
+  it('lève icone-sur-pastille avec sa raison, et refuse une raison trop courte (#141)', () => {
+    const avec = (raison: string) =>
+      supportInitialise('produit', {
+        'src/a.tsx': `import { Zap } from 'lucide-react'\n\nexport const A = () => (\n  // biome-ignore lint/plugin/icone-sur-pastille: ${raison}\n  <div className="bg-accent/10">\n    <Zap aria-hidden="true" />\n  </div>\n)\n`,
+      })
+    const justifiee = lancer(avec('repère du seul écran d’accueil, jugé sur capture'), ['verifier'])
+    expect(justifiee.code, justifiee.sortie).toBe(0)
+
+    const courte = lancer(avec('plus joli'), ['verifier'])
+    expect(courte.code).toBe(1)
+    expect(courte.sortie).toContain(
+      'src/a.tsx:4 : Levée de icone-sur-pastille refusée : raison de 9 caractères',
+    )
+  })
+
   it('refuse une Levée Floor, inconnue, trop courte, recopiée ou dans la mauvaise syntaxe', () => {
     const racine = supportInitialise('produit', {
       'src/a.tsx': [

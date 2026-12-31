@@ -20,9 +20,13 @@
   border-left: 0;
 }
 
+/* Dans un document, elle passe devant les autres, avec son ombre et une étiquette orange (ADR 0021). */
 .k-comparaison__option--recommandee {
-  background: var(--k-aplat);
-  color: var(--k-sur-aplat);
+  position: relative;
+  z-index: 1;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  box-shadow: var(--k-ombre-recouvrement);
 }
 
 .k-comparaison__option > :last-child {
@@ -33,17 +37,170 @@
   margin: 0 0 var(--k-espace-2);
   font-size: var(--k-rendu-legende);
   font-weight: var(--k-graisse-grasse);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
-.k-comparaison__option--recommandee .k-comparaison__mention {
-  color: var(--k-sur-aplat-secondaire);
+.k-comparaison__option--recommandee > .k-comparaison__mention {
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
 }
 
 .k-comparaison__titre {
   margin: 0 0 var(--k-espace-3);
   font-family: var(--k-police-titre);
   font-size: var(--k-rendu-titre-3);
-  font-weight: var(--k-graisse-grasse);
+  font-weight: var(--k-graisse-extra-grasse);
   line-height: var(--k-interligne-titre);
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/*
+ * Les options sur Pierre clair ; la recommandée, plus haute de 12 px en haut et en bas, passe devant ses
+ * voisines, dont le texte s'arrête avant elle. Dans une fenêtre étroite, les options s'empilent.
+ */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-comparaison {
+    margin: calc(var(--k-espace-3) + var(--k-espace-4)) 0 0;
+    /* L’écart qui suit est dans le bloc : en bas de page, l’ombre ne passe pas à la suivante. */
+    padding-bottom: calc(var(--k-espace-3) + var(--k-espace-6));
+    border: 0;
+  }
+
+  .k-comparaison:last-child {
+    margin-bottom: calc(-1 * var(--k-espace-5));
+  }
+
+  .k-comparaison__option {
+    border: 0;
+    background: var(--k-fond-pierre-clair);
+    color: var(--k-ici-texte);
+  }
+
+  .k-comparaison__option + .k-comparaison__option:not(.k-comparaison__option--recommandee) {
+    border-left: var(--k-epaisseur-trait) solid var(--k-trait);
+  }
+
+  .k-comparaison__option--recommandee {
+    margin-block: calc(-1 * var(--k-espace-3));
+    padding-block: calc(var(--k-espace-3) + var(--k-espace-5));
+    background: var(--k-ici-fond);
+  }
+
+  .k-comparaison__option--recommandee .k-comparaison__mention {
+    width: fit-content;
+    margin-top: calc(-1 * var(--k-espace-2));
+    padding: var(--k-espace-1) var(--k-espace-2);
+  }
+
+  .k-comparaison:has(> .k-comparaison__option--recommandee) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media print, (min-width: 48rem) {
+    .k-comparaison:has(> .k-comparaison__option--recommandee) {
+      /* Ce que l'option recommandée prend sur chacune de ses voisines. */
+      --k-comparaison-recouvrement: var(--k-espace-4);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .k-comparaison__option:has(+ .k-comparaison__option--recommandee) {
+      padding-right: calc(var(--k-comparaison-recouvrement) + var(--k-espace-4));
+    }
+
+    .k-comparaison__option--recommandee + .k-comparaison__option {
+      padding-left: calc(var(--k-comparaison-recouvrement) + var(--k-espace-4));
+    }
+
+    .k-comparaison__option--recommandee:not(:first-child) {
+      margin-left: calc(-1 * var(--k-comparaison-recouvrement));
+    }
+
+    .k-comparaison__option--recommandee:not(:last-child) {
+      margin-right: calc(-1 * var(--k-comparaison-recouvrement));
+    }
+  }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * L'option recommandée passe devant les autres (récit 9) : plus haute, sur l'encre, avec son ombre, et
+ * sa mention sur une étiquette orange à cheval sur son bord. Les autres sont des feuilles de papier,
+ * de Pierre clair sur le papier, dont le texte s'arrête avant elle. Sans option recommandée, la
+ * Comparaison garde ses filets.
+ */
+:root[data-k-format="presentation"] .k-comparaison:has(> .k-comparaison__option--recommandee) {
+  /* Ce que l'option recommandée prend sur chacune de ses voisines. */
+  --k-comparaison-recouvrement: var(--k-espace-6);
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-block: 0;
+  padding-top: 20px;
+  border: 0;
+
+  & > .k-comparaison__option {
+    margin-block: 26px;
+    overflow-wrap: break-word;
+    padding: var(--k-espace-6);
+    border: 0;
+    background: var(--k-ici-fond);
+    color: var(--k-ici-texte);
+  }
+
+  /* Deux feuilles voisines, sans l'option recommandée entre elles : un filet les sépare. */
+  &
+    > .k-comparaison__option:not(.k-comparaison__option--recommandee)
+    + .k-comparaison__option:not(.k-comparaison__option--recommandee) {
+    border-left: var(--k-epaisseur-trait) solid var(--k-trait);
+  }
+
+  & > .k-comparaison__option:has(+ .k-comparaison__option--recommandee) {
+    padding-right: calc(var(--k-comparaison-recouvrement) + var(--k-espace-5));
+  }
+
+  & > .k-comparaison__option--recommandee + .k-comparaison__option {
+    padding-left: calc(var(--k-comparaison-recouvrement) + var(--k-espace-5));
+  }
+
+  & > .k-comparaison__option--recommandee {
+    min-height: 400px;
+    margin: 0 calc(var(--k-comparaison-recouvrement) * -1);
+    padding: 56px var(--k-espace-7) var(--k-espace-7);
+  }
+
+  & > .k-comparaison__option--recommandee:first-child {
+    margin-left: 0;
+  }
+
+  & > .k-comparaison__option--recommandee:last-child {
+    margin-right: 0;
+  }
+
+  & > .k-comparaison__option--recommandee > .k-comparaison__mention {
+    position: absolute;
+    top: -20px;
+    right: 28px;
+    margin: 0;
+    padding: 8px 18px;
+    font-size: var(--k-rendu-texte);
+  }
+
+  & .k-comparaison__titre {
+    font-size: var(--k-rendu-chiffre);
+    line-height: 1.05;
+    letter-spacing: calc(var(--k-crenage-document) * 1em);
+  }
+}
+
+/* Sur le papier, une feuille de papier ne se verrait pas. */
+:root[data-k-format="presentation"]
+  .k-page:not(.k-page--pierre, .k-page--encre)
+  > .k-comparaison:has(> .k-comparaison__option--recommandee)
+  > .k-comparaison__option:not(.k-comparaison__option--recommandee) {
+  --k-ici-fond: var(--k-fond-pierre-clair);
+  --k-ici-lien: var(--k-texte);
 }

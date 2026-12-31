@@ -35,9 +35,9 @@
   max-width: 18em;
   font-family: var(--k-police-titre);
   font-size: var(--k-rendu-titre-1);
-  font-weight: var(--k-graisse-grasse);
-  line-height: var(--k-interligne-titre);
-  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 1.02;
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
 }
 
 /* Sur un Aplat, le trait passe au clair : l'encre y disparaîtrait. */
@@ -62,5 +62,74 @@
 @media screen and (max-width: 40rem) {
   .k-phrase {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* « À retenir » : la phrase déborde sur la marge Pierre, sur l'aplat, avec son ombre (ADR 0021). */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-phrase {
+    grid-template-columns: fit-content(8em) minmax(0, 1fr);
+    align-items: baseline;
+    /* La place de l'ombre, dans le bloc : en bas de page, elle ne passe pas à la suivante. */
+    --k-phrase-ombre: 48px;
+    position: relative;
+    isolation: isolate;
+    margin: var(--k-espace-5) 0 calc(var(--k-espace-5) - var(--k-phrase-ombre))
+      calc(var(--k-marge-pierre) * 0.62 - var(--k-page-gauche));
+    padding: 20px 28px calc(20px + var(--k-phrase-ombre));
+    border: 0;
+    color: var(--k-ici-texte);
+  }
+
+  /* Le bloc suivant a sa propre marge : elle suffit. */
+  .k-phrase:is(:last-child, :has(+ .k-phrase)) {
+    margin-bottom: calc(-1 * var(--k-phrase-ombre));
+  }
+
+  .k-phrase::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 var(--k-phrase-ombre);
+    background: var(--k-ici-fond);
+    box-shadow: var(--k-ombre-recouvrement);
+  }
+
+  .k-phrase--seule {
+    display: block;
+  }
+
+  .k-phrase__intitule {
+    font-family: var(--k-police-texte);
+    font-size: inherit;
+    color: var(--k-ici-secondaire);
+  }
+
+  .k-phrase__texte {
+    font-family: var(--k-police-titre);
+    font-size: var(--k-taille-phrase-a4);
+    font-weight: var(--k-graisse-extra-grasse);
+    line-height: var(--k-interligne-titre);
+    letter-spacing: calc(var(--k-crenage-titre) * 1em);
+    text-wrap: balance;
+  }
+
+  /* Dans un autre bloc, elle n'a plus de marge sur laquelle déborder. */
+  :is(.k-aplat, .k-encadre, .k-grille, .k-tableau) .k-phrase {
+    --k-phrase-ombre: 0px;
+    margin-left: 0;
+  }
+
+  :is(.k-aplat, .k-encadre, .k-grille, .k-tableau) .k-phrase::before {
+    box-shadow: none;
+  }
+}
+
+@media screen and (max-width: 40rem) {
+  :root:not([data-k-format="presentation"]) .k-phrase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-espace-2);
   }
 }

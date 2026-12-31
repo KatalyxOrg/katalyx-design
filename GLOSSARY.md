@@ -25,20 +25,36 @@ La Déclinaison des Supports qu'on utilise pour travailler : les SaaS internes (
 _Avoid_: SaaS, app, interne ; le mot courant « produit » dans une phrase qui nomme la Déclinaison (reformuler)
 
 **Signature**:
-Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout Support. Il y en a six : le logo et ses règles, l'orange comme signal, le noir en aplats entiers, un seul couple typographique, la liste des tics interdits et le Motif. En changer une se décide par un ADR. Une Déclinaison n'a pas de Signature propre : un trait qui ne vaut que pour elle est un trait de Déclinaison.
-_Avoid_: marque de fabrique, ADN, élément signature
+Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout Support. Il y en a cinq : le logo et ses règles, l'orange, le noir en aplats entiers, un seul couple typographique et le X du symbole. En changer une se décide par un ADR. Une Déclinaison n'a pas de Signature propre : un trait qui ne vaut que pour elle est un trait de Déclinaison.
+_Avoid_: marque de fabrique, ADN, élément signature ; « Signature » pour la liste des tics interdits, qui est un ensemble de règles
 
 **Temps fort**:
-Le seul passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le footer du site, la couverture d'un mémo, l'ouverture d'une présentation (sa Diapositive d'ouverture). Un par Support au plus, jamais dans Produit.
+Un passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le X en pleines formes sur une page qui montre, ou le halo du footer de katalyx.fr. Un document A4 et une page web en ont un au plus ; dans une présentation, le X peut revenir à chaque partie. Jamais dans Produit.
 _Avoid_: moment signature, effet waouh
 
 **Aplat**:
-Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un bandeau, une barre latérale. C'est le « noir en aplats » des Signatures. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
-_Avoid_: bloc noir, fond noir, encadré
+Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un titre, une barre latérale. C'est le « noir en aplats » des Signatures. Dans un document, il n'est plus la seule masse : Pierre et le Disque orange en sont d'autres, qui ne s'appellent pas des aplats. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
+_Avoid_: bloc noir, fond noir, encadré ; « aplat orange », « aplat Pierre »
 
 **Motif**:
-La sixième Signature du Socle : les diagonales du X du symbole, à sa pente, avec au plus un disque orange, en formes pleines et légères. Comme le logo, il appartient au Socle ; sa Fiche, le Composant `k-motif`, n'en permet l'usage qu'en présentation, sur l'ouverture, l'intercalaire, la phrase-clé et la dernière page. Il est à fond perdu et ne passe jamais derrière un texte. Son disque est un repère, pas un fond.
+Le X du symbole en pleines formes, à sa pente, qui porte la cinquième Signature sur un document : ses diagonales à l'encre et à l'orange, à fond perdu, avec au plus un Disque. Décoratif, il ne paraît que sur une page qui montre (l'ouverture, l'intercalaire, la phrase-clé, la dernière page, la couverture d'un A4), jamais sur une page qui se lit, et un texte ne passe dessus que par un bloc opaque.
 _Avoid_: pattern, trame, décor, fond de diapositive ; « motif » pour une illustration
+
+**Pierre**:
+Le gris du Socle, entre le papier et l'encre, qui sert de fond dans les documents d'Éditorial. Il a une teinte claire, « Pierre clair ». Sur Pierre, tout ce qui se lit est à l'encre ou au gris foncé, jamais à l'orange ni dans une couleur d'état.
+_Avoid_: beige, gris moyen, sable ; « fond discret », qui est un autre rôle, celui du web
+
+**Bandeau**:
+Le bloc de titre d'une page de contenu ou d'une section dans un document, coupé en diagonale à la pente du X et longé d'une bande orange. Le Bandeau lui-même n'est jamais orange.
+_Avoid_: bannière, ruban, barre de titre
+
+**Feuille**:
+Un bloc posé devant un autre, qu'il recouvre en partie, avec une ombre douce qui dit lequel est devant. Trois idées se présentent en trois Feuilles superposées.
+_Avoid_: carte, panneau, vignette ; « feuille » seule quand on parle d'une feuille de style (dire « feuille de style »)
+
+**Disque**:
+La seule forme ronde d'un document. Il cadre une vraie photo, un chiffre, un numéro ou une illustration ; orange et en grand, il marque l'intercalaire, la phrase-clé ou le chiffre décisif.
+_Avoid_: rond, cercle, pastille, bulle
 
 **Registre**:
 Le choix entre vouvoyer et tutoyer le lecteur. Le vouvoiement vaut partout ; le tutoiement est réservé aux documents internes. Katalyx parle en « nous », jamais en « je ».
@@ -59,7 +75,7 @@ Un élément d'interface ou de document, avec sa Fiche, qui sert dans au moins d
 _Avoid_: widget, bloc, élément partagé
 
 **Modèle**:
-Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS). Un Modèle est une Fiche et un exemple, jamais du code livré par le paquet : il s'assemble dans le Support. Comme celle d'un Composant, sa Fiche naît au deuxième Support de sa Déclinaison.
+Une composition récurrente de Composants dans une Déclinaison (une première page de mémo, une liste avec sa fiche dans un SaaS). Un Modèle est une Fiche et un exemple, sans code à lui dans le paquet : il s'assemble dans le Support, mais la géométrie et la place des formes d'un document viennent des Composants, que le paquet livre (ADR 0021). Comme celle d'un Composant, sa Fiche naît au deuxième Support de sa Déclinaison.
 _Avoid_: template, gabarit (réservé au patron d'une Fiche), pattern
 
 **Forme**:
@@ -91,7 +107,7 @@ Le commentaire `<!-- exemple <composant>:<scène> -->` qu'une Fiche pose dans la
 _Avoid_: shortcode, story, démo
 
 **Floor**:
-Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, tics du Socle, emploi d'un élément Déprécié.
+Le niveau des règles qui bloquent toujours, sans Levée possible : accessibilité, honnêteté, Signatures, emploi d'un élément Déprécié, et les règles de style qui n'ont aucune exception légitime.
 _Avoid_: règle critique, obligatoire
 
 **Reflex**:

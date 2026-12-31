@@ -7,6 +7,7 @@
   margin: 0 0 var(--k-espace-5);
   padding: var(--k-espace-5);
   background: var(--k-fond-discret);
+  color: var(--k-ici-texte);
   /* Un bloc long se coupe entre deux pages, avec au moins trois lignes de chaque côté, et garde ses
      marges des deux côtés de la coupure (#41). */
   box-decoration-break: clone;
@@ -81,5 +82,25 @@
   .k-encadre--repliable > .k-encadre__titre::after,
   .k-encadre--repliable[open] > .k-encadre__titre::after {
     content: none;
+  }
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* Sur Pierre ; « attention » sur l'aplat, dans la couleur d'attention du fond sombre (ADR 0021). */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-encadre {
+    margin-bottom: 18px;
+    padding: 20px 22px;
+    background: var(--k-ici-fond);
+  }
+
+  .k-encadre__titre {
+    font-weight: var(--k-graisse-extra-grasse);
+    letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+  }
+
+  .k-encadre--attention .k-encadre__titre {
+    color: var(--k-sur-aplat-attention);
   }
 }

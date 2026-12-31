@@ -220,18 +220,68 @@ describe('Composants Éditoriaux : la feuille du paquet tient les règles d’É
     ).toEqual([])
   })
 
-  it('refuse une ombre, un rayon, une puce ronde, un filet gauche coloré et un aplat orange', () => {
+  it('accepte l’ombre, le rond et l’orange de la direction D sur les seuls Composants nommés (ADR 0021)', () => {
+    const inventaire = `${INVENTAIRE}\n| Composant | Feuilles | \`k-feuilles\` | diapo | P1 | repère | — |`
+    const avec = (composant: string, css: string) =>
+      verifierComposantsEditoriaux(
+        doc(
+          juste({
+            [`${COMPOSANTS_DU_PAQUET}/k-feuilles.css`]: '.k-feuilles { margin: 0; }',
+            [`${FORMES}/memo-d-analyse/exemple.html`]: `${EXEMPLE}<ol class="k-feuilles"></ol>`,
+            [`${COMPOSANTS_DU_PAQUET}/${composant}.css`]: css,
+          }),
+          {
+            'editorial/inventaire.md': inventaire,
+            'editorial/composants/feuilles.md': fiche(
+              'Feuilles',
+              'k-feuilles',
+              '<ol class="k-feuilles"></ol>',
+            ),
+          },
+        ),
+      )
+    const formes = (c: string) =>
+      `.${c} { box-shadow: var(--k-ombre-recouvrement); border-radius: 50%; background: var(--k-accent); }`
+    expect(avec('k-feuilles', formes('k-feuilles'))).toEqual([])
+    // Le même CSS sur un Composant hors de la liste, et une autre ombre ou un coin arrondi sur elle.
+    expect(avec('k-billet', formes('k-billet'))).toEqual([
+      expect.stringMatching(/k-billet.css : ombre-editorial : /),
+      expect.stringMatching(/k-billet.css : rayon-editorial : /),
+      'editorial/composants/billet.md : le Balisage emploie « k-billet__prix », que la feuille du paquet ne définit pas',
+    ])
+    expect(
+      avec('k-feuilles', '.k-feuilles { box-shadow: 0 2px 8px black; border-radius: 8px; }'),
+    ).toEqual([
+      expect.stringMatching(/k-feuilles.css : ombre-editorial : /),
+      expect.stringMatching(/k-feuilles.css : rayon-editorial : /),
+    ])
+  })
+
+  it('refuse une ombre, un rayon, une puce ronde et un filet gauche coloré', () => {
     const css = [
       '.k-section { box-shadow: 0 2px 8px var(--k-aplat); }',
       '.k-section__numero { border-radius: 4px; list-style: disc; }',
-      '.k-section { border-left: var(--k-epaisseur-indicateur) solid var(--k-accent); background: var(--k-accent); }',
+      '.k-section { border-left: var(--k-epaisseur-indicateur) solid var(--k-accent); }',
     ].join('\n')
     expect(verifierComposantsEditoriaux(feuille(css))).toEqual([
       'packages/design/doc/composants/k-section.css : ombre-editorial : « box-shadow: 0 2px 8px var(--k-aplat) »',
       'packages/design/doc/composants/k-section.css : rayon-editorial : « border-radius: 4px »',
       'packages/design/doc/composants/k-section.css : puces-rondes : « list-style: disc »',
       'packages/design/doc/composants/k-section.css : filet-gauche-pastel : « border-left: var(--k-epaisseur-indicateur) solid var(--k-accent) »',
-      'packages/design/doc/composants/k-section.css : aplat-orange-diapo : « background: var(--k-accent) » hors du chiffre décisif, du Billet et des repères',
+    ])
+  })
+
+  it('refuse un fond orange hors des emplois nommés, dont l’Encadré', () => {
+    const encadre = doc(
+      juste({
+        [`${COMPOSANTS_DU_PAQUET}/k-encadre.css`]: '.k-encadre { background: var(--k-accent); }',
+      }),
+      {
+        'editorial/inventaire.md': `${INVENTAIRE}\n| Composant | Encadré | \`k-encadre\` | A4 | P1 | — | — |`,
+      },
+    )
+    expect(verifierComposantsEditoriaux(encadre, ['k-encadre'])).toEqual([
+      'packages/design/doc/composants/k-encadre.css : aplat-orange-diapo : « background: var(--k-accent) » hors des emplois que nomme editorial/regles.md',
     ])
   })
 })

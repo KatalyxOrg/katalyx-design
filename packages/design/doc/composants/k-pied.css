@@ -28,8 +28,8 @@
 }
 
 /*
- * Sur une diapositive : une ligne posée en bas à droite, sur le fond, logo noir. Le numéro « n / N »
- * qui précède le logo est un `::before` écrit par katalyx-doc, qui seul connaît N (#88).
+ * Sur une diapositive : une ligne posée en bas à droite, sur un fond uni. Le numéro « n / N » qui
+ * précède le logo est un `::before` écrit par katalyx-doc, qui seul connaît N (#88).
  */
 .k-pied--diapo {
   position: absolute;
@@ -38,10 +38,34 @@
   margin: 0;
   padding: 0;
   background: none;
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
-/* Posé dans un Aplat plein cadre (Diapositive en une phrase sur aplat, #96) : texte clair, logo blanc. */
-.k-aplat .k-pied--diapo {
-  color: var(--k-sur-aplat-secondaire);
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) {
+  /* À fond perdu : il ferme la page, sur la marge Pierre comme sur le papier. */
+  .k-pied {
+    margin: 28px calc(-1 * var(--k-page-droite)) 0 calc(-1 * var(--k-page-gauche));
+    padding: 18px var(--k-page-droite) 18px var(--k-page-gauche);
+    break-before: avoid;
+  }
+
+  .k-pied__mention {
+    max-width: 42em;
+    text-wrap: balance;
+  }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Devant le X, le pied passe à gauche, où le fond est uni : jamais sur une diagonale (récit 15). */
+.k-page:has(> .k-motif) > .k-pied--diapo {
+  right: auto;
+  left: var(--k-marge-page);
+}
+
+/* Sur le Disque orange de la phrase-clé : à l'encre, avec le logo tout encre. */
+.k-page:has(> .k-disque--phrase) > .k-pied--diapo {
+  color: var(--k-sur-accent);
 }

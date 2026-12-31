@@ -1,0 +1,118 @@
+/*
+ * Feuilles (`k-feuilles`) : trois idées en feuilles de papier superposées, chacune un peu plus haut et
+ * devant la précédente, avec son numéro à cheval sur le bord et sa conclusion sur l'encre (ADR 0021).
+ * Présentations seulement. L'ombre dit laquelle est devant.
+ */
+.k-feuilles {
+  display: grid;
+  grid-template-columns: repeat(3, 384px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: k-feuilles;
+}
+
+.k-feuilles__feuille {
+  --k-borne: contenu;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 408px;
+  height: 440px;
+  padding: 58px 28px 0;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  box-shadow: var(--k-ombre-recouvrement);
+  counter-increment: k-feuilles;
+}
+
+.k-feuilles__feuille::before {
+  content: counter(k-feuilles);
+  position: absolute;
+  top: -40px;
+  left: 28px;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
+  font-family: var(--k-police-titre);
+  font-size: var(--k-rendu-chiffre);
+  font-weight: var(--k-graisse-extra-grasse);
+  line-height: 1;
+}
+
+.k-feuilles__feuille:nth-child(1) {
+  margin-top: 40px;
+}
+
+.k-feuilles__feuille:nth-child(2) {
+  z-index: 1;
+  margin-top: 20px;
+}
+
+.k-feuilles__feuille:nth-child(3) {
+  z-index: 2;
+}
+
+/* Le texte reste hors de ce que la feuille suivante recouvre. */
+.k-feuilles__feuille:not(:last-child) {
+  padding-right: 46px;
+}
+
+.k-feuilles__feuille > :is(h3, p, ul) {
+  margin-bottom: 10px;
+}
+
+.k-feuilles__feuille > .k-feuilles__pied {
+  display: grid;
+  flex: none;
+  align-content: center;
+  min-height: 98px;
+  margin: auto -28px 0;
+  padding: var(--k-espace-4) 28px;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  line-height: 1.32;
+}
+
+.k-feuilles__feuille:not(:last-child) > .k-feuilles__pied {
+  margin-right: -46px;
+  padding-right: 46px;
+}
+
+/*
+ * Une seule feuille, large, sans numéro (`k-feuilles--large`) : le détail d'une offre devant l'Aplat
+ * qui la présente. Elle ne contient ni rangée ni colonnes à elle : une Grille, des Métadonnées.
+ */
+.k-feuilles--large {
+  --k-borne: contenu;
+  position: absolute;
+  right: 52px;
+  bottom: 80px;
+  left: 52px;
+  padding: 20px var(--k-espace-5) 18px;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  box-shadow: var(--k-ombre-recouvrement);
+}
+
+.k-feuilles--large > :is(.k-grille, .k-meta) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 20px;
+  margin-bottom: 14px;
+}
+
+.k-feuilles--large > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+:root[data-k-format="presentation"] .k-page > .k-feuilles {
+  position: absolute;
+  top: 200px;
+  left: 52px;
+}

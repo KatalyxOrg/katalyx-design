@@ -104,6 +104,34 @@
     }
   }
 
+  /**
+   * Un document A4 dans une fenêtre étroite : un Tableau plus large que sa colonne défile dans un
+   * cadre à lui, que le clavier atteint et qui porte un nom ; la page, elle, ne défile pas de côté.
+   */
+  function tableauxDansUneFenetreEtroite() {
+    if (document.documentElement.getAttribute('data-k-format') === 'presentation') return
+    const etroite = matchMedia('(max-width: 40rem)')
+    const encadrer = () => {
+      for (const cadre of document.querySelectorAll('.k-tableau__defilement'))
+        cadre.replaceWith(...cadre.childNodes)
+      if (!etroite.matches) return
+      for (const tableau of document.querySelectorAll('.k-tableau')) {
+        if (tableau.offsetWidth <= (tableau.parentElement?.clientWidth ?? 0)) continue
+        const cadre = document.createElement('div')
+        cadre.className = 'k-tableau__defilement'
+        cadre.tabIndex = 0
+        cadre.setAttribute('role', 'region')
+        cadre.setAttribute('aria-label', tableau.caption?.textContent?.trim() || 'Tableau')
+        tableau.replaceWith(cadre)
+        cadre.append(tableau)
+      }
+    }
+    encadrer()
+    // Les polices du document changent la largeur des Tableaux, la rotation du téléphone aussi.
+    document.fonts.ready.then(encadrer)
+    addEventListener('resize', encadrer)
+  }
+
   /** Les détails repliés s'ouvrent à l'impression, puis se referment (le CSS fait de même). */
   function detailsALImpression() {
     let ouverts = []
@@ -121,6 +149,7 @@
     blocsACopier()
     barresDesStatuts()
     frisesEnDirect()
+    tableauxDansUneFenetreEtroite()
     detailsALImpression()
     // La Frise en direct se recalcule au retour sur la page, jamais pendant la lecture.
     document.addEventListener('visibilitychange', () => {

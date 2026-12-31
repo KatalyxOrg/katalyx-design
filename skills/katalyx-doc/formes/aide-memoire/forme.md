@@ -11,7 +11,7 @@ Un aide-mémoire tient l'essentiel d'une formation sur une ou deux pages, à gar
 
 ## Ordre des sections
 
-0. **Couverture** (sans page fixe, sans chapo) : le nom de la formation en Surtitre, le titre de l'aide-mémoire.
+0. **Couverture** en bandeau (sans page fixe, sans chapo) : le nom de la formation en Surtitre, le titre de l'aide-mémoire.
 1. **Trois à cinq Sections courtes**, sans Sommaire, dans l'ordre de la pratique : le déroulé en Étapes (en colonnes s'il tient sur une ligne), les choix en Tableau à deux colonnes, le message ou la commande de départ en Bloc à copier, les parcours côte à côte dans une Grille de deux cellules, chacune en Étapes.
 2. **Quand ça coince** : un Tableau situation, que faire ; un Encadré « attention » pour la règle qui ne se discute pas.
 3. **Pied de page**, logo et contact.

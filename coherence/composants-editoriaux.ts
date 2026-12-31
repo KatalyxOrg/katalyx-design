@@ -50,10 +50,48 @@ function rubriqueBrute(md: string, titre: string): string {
 }
 
 /**
- * Les Composants dont l'orange est un fond : le chiffre décisif, le Billet, la barre décisive des
- * Barres, et le carré des repères (Puces, Surtitre, repère du Schéma).
+ * Les Composants dont l'orange est un fond (« Où va quoi » d'`editorial/regles.md`, ADR 0021). En
+ * grand, le Disque (intercalaire, phrase-clé, chiffre décisif) ; en petit, le Billet, la barre
+ * décisive, les repères, la bande diagonale, un numéro ou une étiquette.
  */
-const ORANGE_EN_FOND = ['k-chiffres', 'k-billet', 'k-barres', 'k-puces', 'k-surtitre', 'k-schema']
+const ORANGE_EN_FOND = [
+  'k-disque',
+  'k-chiffres',
+  'k-billet',
+  'k-barres',
+  'k-puces',
+  'k-surtitre',
+  'k-schema',
+  'k-bandeau',
+  'k-panneau',
+  'k-colonnes',
+  'k-feuilles',
+  'k-etapes',
+  'k-grille',
+  'k-section',
+  'k-comparaison',
+  'k-diffusion',
+]
+/** Les Composants dont un bloc en recouvre un autre : eux seuls prennent l'ombre des documents. */
+const OMBRE_DU_RECOUVREMENT = [
+  'k-feuilles',
+  'k-cartouche',
+  'k-couverture',
+  'k-figure',
+  'k-phrase',
+  'k-comparaison',
+  'k-schema',
+]
+/** Le Disque, celui d'un numéro ou d'un chiffre décisif : des ronds entiers (`50%`), jamais un coin arrondi. */
+const RONDS = [
+  'k-disque',
+  'k-feuilles',
+  'k-etapes',
+  'k-grille',
+  'k-section',
+  'k-chiffres',
+  'k-schema',
+]
 
 /**
  * Les règles d'`editorial/regles.md` que la feuille du paquet peut tenir par construction : la
@@ -65,10 +103,15 @@ function reglesDeLaFeuille(chemin: string, id: string, css: string): string[] {
     const declaration = `« ${propriete}: ${valeur.trim()} »`
     const faute = (regle: string, suite = '') =>
       fautes.push(`${chemin} : ${regle} : ${declaration}${suite}`)
-    if (/^(box-shadow|text-shadow)$/.test(propriete) && valeur.trim() !== 'none')
+    const recouvre =
+      propriete === 'box-shadow' &&
+      valeur.trim() === 'var(--k-ombre-recouvrement)' &&
+      OMBRE_DU_RECOUVREMENT.includes(id)
+    if (/^(box-shadow|text-shadow)$/.test(propriete) && valeur.trim() !== 'none' && !recouvre)
       faute('ombre-editorial')
     else if (/drop-shadow\(/.test(valeur)) faute('ombre-editorial')
-    if (/radius$/.test(propriete) && !/^(0|var\(--k-rayon\))$/.test(valeur.trim()))
+    const rond = valeur.trim() === '50%' && RONDS.includes(id)
+    if (/radius$/.test(propriete) && !/^(0|var\(--k-rayon\))$/.test(valeur.trim()) && !rond)
       faute('rayon-editorial')
     if (/^list-style(-type)?$/.test(propriete) && /\b(disc|circle)\b/.test(valeur))
       faute('puces-rondes')
@@ -79,7 +122,7 @@ function reglesDeLaFeuille(chemin: string, id: string, css: string): string[] {
       faute('filet-gauche-pastel')
     if (/^background(-color)?$/.test(propriete) && /var\(--k-accent\)/.test(valeur))
       if (!ORANGE_EN_FOND.includes(id))
-        faute('aplat-orange-diapo', ' hors du chiffre décisif, du Billet et des repères')
+        faute('aplat-orange-diapo', ' hors des emplois que nomme editorial/regles.md')
   }
   return fautes
 }

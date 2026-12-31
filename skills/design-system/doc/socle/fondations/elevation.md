@@ -1,7 +1,7 @@
 ---
 nom: Élévation
 statut: Prête
-resume: Comment une surface se détache d'une autre, par l'aplat, le trait et la surface relevée, et la seule ombre de Produit.
+resume: Comment une surface se détache d'une autre, par l'aplat, le trait et la surface relevée, et les deux ombres permises : ce qui flotte dans Produit, ce qui recouvre dans un document.
 ---
 
 # Élévation
@@ -10,7 +10,8 @@ resume: Comment une surface se détache d'une autre, par l'aplat, le trait et la
 
 L'Élévation fixe comment une surface se détache d'une autre. Chez Katalyx, ce n'est presque jamais par une ombre : la hiérarchie passe par l'**Aplat**, le **trait** et, dans Produit, la **surface relevée**. L'ombre ne doit pas devenir un décor (récit 25 de la spec).
 
-- **Éditorial n'a aucune ombre**, ni portée ni intérieure : un document se lit imprimé, et l'aplat porte la hiérarchie (ADR 0004).
+- **Un document d'Éditorial a une ombre douce**, sous un bloc qui en recouvre un autre, et là seulement : elle dit lequel est devant (ADR 0021). Un bloc posé seul sur le fond, un texte et une forme décorative n'en ont pas.
+- **Éditorial sur le web n'a aucune ombre**, ni portée ni intérieure : l'aplat porte la hiérarchie (ADR 0004).
 - **Produit a une seule ombre**, `ombre.flottant`, réservée à ce qui flotte au-dessus de l'écran : le Menu, l'Infobulle, la Fenêtre, le Panneau modal, l'Annonce et le panneau du Menu de l'utilisateur. La Fenêtre et le Panneau modal posent aussi le voile. Le Panneau non modal et la Carte n'ont qu'un bord (ADR 0013).
 - **Ce qui flotte garde son trait** de `dimension.trait` dans les deux thèmes, pris dans le rôle `trait-flottant` de Produit (`couleur.neutre.200` en clair, `couleur.neutre.600` en sombre). En clair, l'ombre s'y ajoute.
 - **En sombre, l'ombre disparaît** : sur un fond sombre elle ne se voit pas. Le Menu, l'Infobulle, l'Annonce et le panneau du Menu de l'utilisateur prennent la surface relevée (`couleur.neutre.700`, rôle `surface-flottante` de Produit) et le trait du flottant ; le `trait` général, `neutre.700` en sombre, y serait invisible (1:1). La Fenêtre, la Confirmation et le Panneau restent sur `surface` : ils portent des formulaires et des Statuts, dont les couleurs d'état sombres ne tiennent pas 4,5:1 sur la surface relevée ; le voile et le trait du flottant les détachent ([#31](https://github.com/KatalyxOrg/katalyx-design/issues/31)).
@@ -20,7 +21,7 @@ Le voile, le trait et l'indicateur sont relevés dans le prototype Produit. L'om
 
 ## Règles
 
-- **Règle** · Floor · test, relecture `ombre-editorial` : aucune ombre dans Éditorial.
+- **Règle** · Floor · test, relecture `ombre-editorial` : dans un document, une ombre seulement sous un bloc qui en recouvre un autre ; aucune sur le web.
 - **Règle** · Floor · relecture `ombre-hors-flottant` : dans Produit, `ombre.flottant` seulement, et seulement sur ce qui flotte (Menu, Infobulle, Fenêtre, Panneau modal, Annonce, panneau du Menu de l'utilisateur) ; aucune en sombre.
 - **Règle** · Floor · lint `degrade-ou-halo` : ni halo, ni lueur, ni ombre colorée à offset nul.
 - **Règle** · Reflex · relecture : ce qui flotte porte un bord de `dimension.trait` au rôle `trait-flottant`, en clair sous l'ombre comme en sombre.
@@ -33,6 +34,7 @@ Le voile, le trait et l'indicateur sont relevés dans le prototype Produit. L'om
 | Jeton | Valeur | Écartée | Emploi | Provenance |
 |---|---|---|---|---|
 | `ombre.flottant` | `0 2px 8px 0 rgba(22, 17, 16, 0.16)` | `0 4px 16px 0 rgba(22, 17, 16, 0.14)`, plus diffuse | Menu, Infobulle, Fenêtre, Panneau modal, Annonce, panneau du Menu de l'utilisateur, en clair, avec leur trait | aucun relevé : à l'encre de la rampe (ELE-1) |
+| `ombre.recouvrement` | `0 18px 40px 0 rgba(22, 17, 16, 0.22), 0 3px 8px 0 rgba(22, 17, 16, 0.15)` | `0 10px 24px` et `0 2px 5px`, plus courte | un bloc qui en recouvre un autre, dans un document : une Feuille, un Cartouche sur le X, une capture devant un Bandeau | aucun relevé : le prototype de la direction D ([#140](https://github.com/KatalyxOrg/katalyx-design/issues/140)) |
 | `couleur.voile` | `rgba(22, 17, 16, 0.35)` | — | derrière une Fenêtre ou un Panneau modal, dans les deux thèmes | PR:l.149 |
 | `dimension.trait` | 1 px | — | bordure, séparation de table, bord d'un conteneur | PR:l.111, 124, 126 ; ED 0,3 mm = 1,1 px (ED:l.82, 101, 114, 122) |
 | `dimension.trait-indicateur` | 3 px | 2 px | lien actif de la barre latérale, compteur actif, ligne ouverte | PR:l.101, 115, 132 ; 2 px dans la direction « Dossier » (PR:l.238) |
@@ -59,8 +61,8 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 - **À faire** · Reflex · relecture : détacher un panneau non modal par son bord seul.
 - **À éviter** · Floor · relecture `ombre-hors-flottant` : poser une ombre sur une Carte, un Panneau non modal ou un bouton.
 - **À faire** · Reflex · relecture : en sombre, faire flotter un Menu sur la surface relevée, avec son trait.
-- **À éviter** · Floor · test, relecture `ombre-editorial` : ombrer un encadré, un chiffre clé ou une diapositive dans un document.
+- **À éviter** · Floor · test, relecture `ombre-editorial` : ombrer un bloc posé seul sur le fond : un encadré, un chiffre clé, un tableau.
 
 ## Jetons
 
-Les primitives vivent dans `tokens/socle.tokens.json` (`ombre.flottant`, `couleur.voile`, `dimension.trait`, `dimension.trait-indicateur`). Elles ne sortent jamais en variable : Produit les choisit par ses rôles `ombre-flottant` (`--k-ombre-flottant`, qui vaut `none` en sombre), `trait-flottant` (`--k-trait-flottant`), `surface-flottante` et `voile` (`--k-voile`, le même dans les deux thèmes, classe `backdrop:bg-voile`). Le pont Tailwind vide les namespaces `shadow`, `inset-shadow` et `drop-shadow` et n'expose que `shadow-flottant` ; `border-trait-flottant` vient avec les couleurs. Éditorial n'a aucun rôle d'ombre.
+Les primitives vivent dans `tokens/socle.tokens.json` (`ombre.flottant`, `ombre.recouvrement`, `couleur.voile`, `dimension.trait`, `dimension.trait-indicateur`). Elles ne sortent jamais en variable : Produit les choisit par ses rôles `ombre-flottant` (`--k-ombre-flottant`, qui vaut `none` en sombre), `trait-flottant` (`--k-trait-flottant`), `surface-flottante` et `voile` (`--k-voile`, le même dans les deux thèmes, classe `backdrop:bg-voile`). Le pont Tailwind vide les namespaces `shadow`, `inset-shadow` et `drop-shadow` et n'expose que `shadow-flottant` ; `border-trait-flottant` vient avec les couleurs. Éditorial choisit la sienne par le rôle `ombre-recouvrement` (`--k-ombre-recouvrement`), qui ne sort que dans la feuille des documents (`editorial.css`) : le web n'en a pas.

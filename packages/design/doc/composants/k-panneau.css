@@ -1,0 +1,139 @@
+/*
+ * Panneau (`k-panneau`) : la page d'une diapositive dont le tiers gauche porte le titre et un Disque,
+ * coupé par une diagonale raide et sa bande orange, à côté de quatre à six étapes (ADR 0021). La
+ * classe se pose sur la page fixe. Présentations seulement.
+ */
+/* La largeur du panneau, à son bord haut ; la bande et le contenu la suivent. */
+.k-panneau {
+  --k-panneau-largeur: 560px;
+}
+
+.k-panneau__cadre {
+  --k-borne: contenu;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--k-panneau-largeur);
+  padding: 64px 80px 56px var(--k-marge-page);
+  color: var(--k-ici-texte);
+  isolation: isolate;
+}
+
+.k-panneau__cadre::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--k-ici-fond);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 150px) 100%, 0 100%);
+}
+
+/* La bande orange, entre le panneau et le contenu. */
+.k-panneau::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--k-panneau-largeur) - 122px);
+  width: 216px;
+  background: var(--k-accent);
+  clip-path: polygon(150px 0, 100% 0, 66px 100%, 0 100%);
+}
+
+/* Plus bas, la diagonale rentre : un paragraphe est plus étroit que le titre. */
+.k-panneau__cadre > :is(p, ul):not(.k-surtitre) {
+  max-width: 342px;
+}
+
+.k-panneau__cadre > .k-disque {
+  position: absolute;
+  bottom: 56px;
+  left: var(--k-marge-page);
+  background: var(--k-fond-pierre);
+}
+
+.k-panneau--pierre > .k-panneau__cadre > .k-disque {
+  background: var(--k-fond);
+}
+
+.k-panneau__contenu {
+  --k-borne: contenu;
+  position: absolute;
+  top: 0;
+  right: 60px;
+  bottom: 0;
+  left: calc(var(--k-panneau-largeur) + 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--k-espace-8) 0 80px;
+}
+
+/* Une liste en filets y commence sans filet : la diagonale la sépare déjà. */
+.k-panneau__contenu > .k-grille--liste > .k-grille__cellule {
+  padding: var(--k-espace-4) 0;
+}
+
+.k-panneau__contenu > .k-grille--liste:first-child > .k-grille__cellule:first-child {
+  border-top: 0;
+}
+
+.k-panneau__contenu > :last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * Illustré : le panneau ne porte qu'un grand Disque, et le titre passe à côté, avec le contenu. Sans
+ * bande orange. `k-panneau--droite` le met à droite.
+ */
+.k-panneau--illustre::before {
+  content: none;
+}
+
+.k-panneau--illustre {
+  --k-panneau-largeur: 600px;
+}
+
+.k-panneau--illustre > .k-panneau__contenu {
+  left: 650px;
+}
+
+.k-panneau--illustre > .k-panneau__cadre {
+  padding: 0;
+}
+
+.k-panneau--illustre > .k-panneau__cadre > .k-disque {
+  --k-disque-taille: 440px;
+  bottom: 140px;
+  left: 20px;
+}
+
+.k-panneau--droite > .k-panneau__cadre {
+  right: 0;
+  left: auto;
+}
+
+.k-panneau--droite > .k-panneau__cadre::before {
+  clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.k-panneau--droite > .k-panneau__cadre > .k-disque {
+  right: 30px;
+  left: auto;
+}
+
+.k-panneau--droite > .k-panneau__contenu {
+  right: 640px;
+  left: var(--k-marge-page);
+}
+
+/* Le Pied de page tombe alors sur le panneau d'encre. */
+.k-panneau--droite:not(.k-panneau--pierre) > .k-pied--diapo {
+  color: var(--k-sur-aplat-secondaire);
+}
+
+.k-panneau--droite.k-panneau--pierre > .k-pied--diapo {
+  color: var(--k-sur-pierre-secondaire);
+}

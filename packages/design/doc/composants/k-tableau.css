@@ -76,7 +76,7 @@
   caption-side: bottom;
   padding-top: var(--k-espace-2);
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
   text-align: left;
 }
 
@@ -86,6 +86,11 @@
   }
   .k-tableau tr {
     break-inside: avoid;
+  }
+  /* La dernière ligne, souvent un total, ne passe pas seule à la page suivante. */
+  .k-tableau tbody > tr:last-child:not(:has(> .k-tableau__detail)),
+  .k-tableau__total {
+    break-before: avoid;
   }
   /* Un Tableau à plusieurs <tbody>, ou un groupe qui porte un détail : chaque groupe de lignes (une exigence et son détail)
      qui ne se coupe pas. Plus haut qu'une page, il se coupe dans sa ligne de détail, jamais entre
@@ -109,4 +114,38 @@
   .k-tableau__legende {
     break-before: avoid;
   }
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* Des filets fins sous un en-tête à filet épais : pas de bloc noir à chaque page (ADR 0021). */
+:where(:root:not([data-k-format="presentation"])) {
+  /* Bordures séparées : fusionné, le filet de l'en-tête se dédouble quand Chrome le répète. */
+  .k-tableau {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .k-tableau thead th {
+    border-bottom: 4px solid var(--k-ici-texte);
+    background: none;
+    color: inherit;
+  }
+
+  .k-tableau :is(td, tbody th, tfoot th) {
+    padding-block: 7px;
+  }
+
+  .k-tableau tr > :first-child:not(.k-tableau__detail) {
+    padding-left: 0;
+  }
+
+  .k-tableau tr > :last-child {
+    padding-right: 0;
+  }
+}
+
+/* Posé par le JavaScript du paquet dans une fenêtre étroite : le Tableau y défile, pas la page. */
+.k-tableau__defilement {
+  overflow-x: auto;
 }

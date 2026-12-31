@@ -268,8 +268,16 @@ const BASE_WEB = [
   '}',
 ].join('\n')
 
+/** Les rôles d'Éditorial qu'un Support web reçoit : sans ceux des seuls documents (#141, ADR 0021). */
+const rolesDuWeb = (source: Source) =>
+  new Map(
+    [...source.appliquer({ declinaison: 'editorial', theme: 'clair' })].filter(
+      ([, j]) => j.katalyx.rendu !== 'document',
+    ),
+  )
+
 export function editorialWebCss(source: Source, polices: PoliceLivree[]): string {
-  const clair = source.appliquer({ declinaison: 'editorial', theme: 'clair' })
+  const clair = rolesDuWeb(source)
   const valeur = (j: Jeton) =>
     j.type === 'fontFamily'
       ? `var(--k-${j.nom}-chargee, ${valeurCss(j)}), ${valeurCss(j)}`
@@ -461,7 +469,7 @@ function nomTailwindEditorial(j: Jeton): string | undefined {
  * `@source` : aucun Composant React Éditorial (ADR 0016).
  */
 export function tailwindEditorialCss(source: Source): string {
-  const clair = source.appliquer({ declinaison: 'editorial', theme: 'clair' })
+  const clair = rolesDuWeb(source)
   return assembler([
     `/* ${ENTETE} La seule feuille qu'un Support Éditorial web importe : elle porte Tailwind et editorial-web.css. */`,
     '@import "tailwindcss";',

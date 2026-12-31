@@ -32,6 +32,7 @@ Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une captur
 - Schéma : `<svg>` en ligne.
 - Emplacement : `k-figure__emplacement`, pour un brouillon seulement.
 - `k-figure--fond-perdu` : la photo remplit tout son cadre (`object-fit: cover`), sans légende ; c'est le cadre qui en donne la taille, dans la [Diapositive avec photo](../modeles/diapositive-avec-photo.md) ou la [Couverture](couverture.md) (#95).
+- `k-figure--devant` : une capture posée devant un [Bandeau](bandeau.md), avec l'ombre du recouvrement, sur la [Diapositive de capture](../modeles/diapositive-de-capture.md) ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 - **Photo de reportage** (#109) : une photo réelle de Katalyx (une séance, l'équipe, les locaux) dont la légende dit la scène (qui, où, quand) au lieu de ce qu'il faut retenir. Une précision (le crédit, la date, l'accord) va dans `k-figure__note`, sous la légende, en `texte-secondaire`. C'est la photo légendée de katalyx.fr : la légende n'y prend ni carré orange ni autre repère.
 - Le **point focal** d'une photo recadrée se règle par `style="--k-point-focal: 50% 25%"` sur la Figure (un `object-position`, centré par défaut) : les visages restent dans le cadre.
 
@@ -83,7 +84,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`texte-secondaire`, `fond-discret`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`, `espace-5`. Un schéma prend en plus `texte`, `trait`, `aplat` et `sur-aplat` pour ses traits et ses boîtes.
+`texte-secondaire`, `fond-discret`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`, `espace-5`, `espace-8`, `ombre-recouvrement` (devant un Bandeau). Un schéma prend en plus `texte`, `trait`, `aplat` et `sur-aplat` pour ses traits et ses boîtes.
 
 ## Balisage
 

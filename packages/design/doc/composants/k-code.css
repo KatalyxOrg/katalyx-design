@@ -4,7 +4,6 @@
  */
 .k-code {
   margin: 0 0 var(--k-espace-5);
-  border: var(--k-epaisseur-trait) solid var(--k-trait);
   /* Un bloc long se coupe entre deux pages, avec au moins trois lignes de chaque côté, et garde ses
      marges des deux côtés de la coupure (#41). */
   box-decoration-break: clone;
@@ -19,14 +18,13 @@
   gap: var(--k-espace-3);
   break-after: avoid;
   padding: var(--k-espace-2) var(--k-espace-4);
-  border-bottom: var(--k-epaisseur-trait) solid var(--k-trait);
 }
 
 .k-code__titre {
   margin: 0;
   font-size: var(--k-rendu-legende);
   font-weight: var(--k-graisse-grasse);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
 }
 
 .k-code__contenu {
@@ -66,5 +64,45 @@
 @media print {
   .k-code__copier {
     display: none;
+  }
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* L'en-tête à l'encre, le contenu sur Pierre clair : un texte à copier ne se confond pas avec le reste. */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-code {
+    margin-bottom: 18px;
+  }
+
+  .k-code__entete {
+    background: var(--k-ici-fond);
+    color: var(--k-ici-texte);
+  }
+
+  .k-code__titre {
+    display: flex;
+    align-items: center;
+    gap: var(--k-espace-3);
+    font-size: var(--k-rendu-texte);
+    color: inherit;
+  }
+
+  .k-code__titre::before {
+    content: "";
+    flex: none;
+    width: 0.7em;
+    height: 0.7em;
+    background: var(--k-ici-repere);
+  }
+
+  .k-code__contenu {
+    background: var(--k-fond-pierre-clair);
+    color: var(--k-ici-texte);
+  }
+
+  .k-code__copier {
+    background: var(--k-ici-texte);
+    color: var(--k-ici-fond);
   }
 }

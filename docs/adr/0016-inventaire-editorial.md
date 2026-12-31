@@ -32,3 +32,14 @@ Décidé au ticket [Inventaire des Composants et Modèles Éditorial](https://gi
 - Les Formes, le site et les formations perdent leurs anciennes classes (`.hero`, `.kpis`, `.bloc`, `.callout`, `.agenda`…) à la migration.
 - **Un Composant Éditorial se vérifie par les documents d'exemple** des Formes qui l'emploient, rendus et vérifiés par la CI (ADR 0010 et 0015) : il n'a pas de Planche. Chaque Composant et chaque Modèle P1 figure donc dans le document d'exemple d'au moins une Forme P1, et l'exemple d'une Forme à l'interactivité montre aussi son rendu A4 dégradé.
 - Les puces rondes, le filet gauche pastel et l'aplat orange de diapositive deviennent des règles d'`editorial/regles.md`, écrites avec les Fiches ; le halo est déjà Floor (ADR 0015).
+
+## Amendement : les emplois de l'orange
+
+Dans un document (`écran`, `A4`, `diapo`), une liste fermée remplace « le chiffre décisif et le repère » :
+
+- **en grande surface**, à trois endroits : le disque de l'intercalaire, celui de la phrase-clé et celui du chiffre décisif ;
+- **en petit** : les numéros, la bande diagonale, l'étiquette, les repères, le Billet et la barre décisive.
+
+L'orange n'est toujours ni un fond de page, ni un bandeau, ni un aplat, ni un Encadré, et ne marque toujours ni statut, ni étape en cours. La diapositive en aplat orange reste donc écartée. L'Encadré passe du fond discret à Pierre, et sa variante « attention » à l'Aplat. Une dernière page peut porter le X.
+
+Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).

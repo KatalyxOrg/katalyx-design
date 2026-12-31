@@ -13,9 +13,16 @@ import type { Tableau } from '../../../lib/fiche.ts'
 import { lignesDe, mesure } from '../../../lib/fondations.ts'
 import { enFrancais } from './couleur.tsx'
 
-const FONDS: { nom: NomDeLogo; fond: 'clair' | 'aplat' }[] = [
+const SURFACES = {
+  clair: { classe: 'border border-trait bg-fond', nom: 'un fond clair' },
+  aplat: { classe: 'bg-aplat', nom: 'l’aplat' },
+  orange: { classe: 'bg-accent', nom: 'l’orange' },
+}
+
+const FONDS: { nom: NomDeLogo; fond: keyof typeof SURFACES }[] = [
   { nom: 'logo-noir', fond: 'clair' },
   { nom: 'logo-blanc', fond: 'aplat' },
+  { nom: 'logo-encre', fond: 'orange' },
   { nom: 'symbole-noir', fond: 'clair' },
   { nom: 'symbole-blanc', fond: 'aplat' },
 ]
@@ -42,7 +49,7 @@ export function Logo({ tableau }: { tableau: Tableau }) {
         {FONDS.map(({ nom, fond }) => (
           <li key={nom}>
             <div
-              className={`flex items-center justify-center ${fond === 'aplat' ? 'bg-aplat' : 'border border-trait bg-fond'}`}
+              className={`flex items-center justify-center ${SURFACES[fond].classe}`}
               style={{ padding: zoneDe(nom) }}
             >
               <img src={logo(nom)} alt="Katalyx" width={largeurDe(nom)} className="block" />
@@ -50,8 +57,7 @@ export function Logo({ tableau }: { tableau: Tableau }) {
             <p className="m-0 mt-2 text-legende">
               <code className="font-code">logos/{nom}.svg</code>{' '}
               <span className="text-texte-secondaire">
-                sur {fond === 'aplat' ? 'l’aplat' : 'un fond clair'}, à sa largeur minimale de{' '}
-                {largeurDe(nom)} px
+                sur {SURFACES[fond].nom}, à sa largeur minimale de {largeurDe(nom)} px
               </span>
             </p>
           </li>

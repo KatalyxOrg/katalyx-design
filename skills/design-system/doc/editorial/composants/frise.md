@@ -23,13 +23,13 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 
 - `k-frise` : la liste ordonnée (`<ol>`), qui porte `data-total`, la durée totale dans l'unité choisie.
 - `k-frise__etape` : une étape (`<li>`), avec `data-debut` (son début depuis le départ) et `data-duree` (sa durée), dans la même unité.
-- `k-frise__quand` : l'heure ou la période, en chiffres tabulaires, `texte-secondaire`.
+- `k-frise__quand` : l'heure ou la période, en Bricolage Grotesque extra-grasse et en chiffres tabulaires ; sur le `web`, en `texte-secondaire`.
 - `k-frise__contenu` : ce qui s'y fait ; `k-frise__intitule` en grasse pour son nom. Il peut porter des [Puces](puces.md), sous l'intitulé, pour le détail d'une phase : il s'écrit alors en `<div>`, et la barre reste en face de l'intitulé.
-- La barre : dans la troisième colonne, une piste `fond-discret` et, par-dessus, une barre `texte-secondaire` qui commence à `data-debut / data-total` et dure `data-duree / data-total` de la piste. Elle est dessinée par la feuille (`attr()` typé), sans JavaScript.
+- La barre : dans la troisième colonne, une piste `fond-pierre-clair` et, par-dessus, une barre épaisse à l'encre qui commence à `data-debut / data-total` et dure `data-duree / data-total` de la piste. Elle est dessinée par la feuille (`attr()` typé), sans JavaScript. Sur le `web`, la piste est `fond-discret` et la barre `texte-secondaire` ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 
 ## Variantes
 
-- `k-frise__etape--pause` : une pause, en `texte-secondaire`, barre en `trait`.
+- `k-frise__etape--pause` : une pause, en `texte-secondaire`, barre en `fond-pierre` (`trait` sur le `web`).
 - `k-frise__etape--en-cours` : l'étape en cours, écrite dans la source ; la ligne passe en aplat, barre `sur-aplat`. Jamais en orange.
 - `k-frise--direct` : la Frise en direct d'une séance. Chaque étape porte son heure de début (`data-heure="09:20"`) ; à l'écran, l'étape dont l'heure encadre l'heure du poste passe en aplat.
 
@@ -61,7 +61,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - **Règle** · Reflex · relecture : l'heure ou la période est écrite en clair dans `k-frise__quand` (« 9 h 00 », « Semaines 1 à 3 ») ; les attributs ne servent qu'à la barre.
 - **Règle** · Reflex · relecture : l'intitulé d'une étape dit ce qui s'y fait, d'un verbe ou d'un nom (« Panorama des outils »), suivi au besoin d'une phrase.
-- **Règle** · Floor · relecture `fleche-de-gabarit` : un passage d'une étape à l'autre peut s'écrire avec la flèche de suite, précédée d'une espace insécable (« Jour 1 → Jour 2 ») ; jamais une flèche collée à un lien.
+- **Règle** · Reflex · relecture `fleche-de-gabarit` : un passage d'une étape à l'autre peut s'écrire avec la flèche de suite, précédée d'une espace insécable (« Jour 1 → Jour 2 ») ; jamais une flèche collée à un lien.
 - **Règle** · Reflex · relecture `frise-disproportionnee` : les durées des attributs sont les vraies durées, et leur somme tient dans `data-total`.
 
 ## Accessibilité
@@ -80,7 +80,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `trait`, `fond-discret`, `graisse-grasse`, `epaisseur-trait`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
+`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `trait`, `fond-discret`, `fond-pierre`, `fond-pierre-clair`, `police-titre`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture` (par `--k-rendu-chapo`), `graisse-grasse`, `graisse-extra-grasse`, `epaisseur-trait`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
 
 ## Balisage
 

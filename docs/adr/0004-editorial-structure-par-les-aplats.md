@@ -21,3 +21,16 @@ Décidé au ticket [Direction visuelle Éditorial](https://github.com/KatalyxOrg
 - katalyx.fr passe de 10 px à 0 lors de sa migration : c'est le changement visible le plus fort pour le site.
 - Un document Éditorial a deux rendus faits des mêmes Composants : un rendu continu à l'écran et un rendu paginé pour l'impression. Comment les produire relève de [Chaîne de production des documents Éditoriaux](https://github.com/KatalyxOrg/katalyx-design/issues/16).
 - Les photos légendées comme un reportage restent un trait candidat : le prototype n'a montré qu'un emplacement, faute de vraie photo.
+
+## Amendement : l'aplat n'est plus la seule masse
+
+Dans un document (`écran`, `A4`, `diapo`), la hiérarchie ne vient plus des seuls aplats noirs :
+
+- **le gris Pierre** porte aussi des surfaces, ainsi que l'orange, à trois endroits nommés ;
+- **une ombre douce est permise sous un bloc qui en recouvre un autre**, et là seulement : elle dit quel plan est devant ;
+- **les en-têtes de tableau** passent de l'aplat à un filet épais, et le numéro de section, du carré noir à un disque orange ;
+- **le rayon reste 0**. Le Disque est la seule forme ronde.
+
+Se reconnaître en noir et blanc n'est plus exigé, y rester lisible l'est toujours. Le rendu `web` garde la décision d'origine.
+
+Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).

@@ -1,0 +1,71 @@
+/*
+ * Deux colonnes (`k-colonnes`) : la page d'une diapositive qui oppose un avant et un après, de part et
+ * d'autre d'une diagonale raide et de sa bande orange (ADR 0021). La classe se pose sur la page
+ * fixe, l'avant sur son fond, l'après sur l'encre. Présentations seulement.
+ */
+.k-colonnes__avant,
+.k-colonnes__apres {
+  --k-borne: contenu;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--k-espace-8) 80px;
+}
+
+.k-colonnes__avant {
+  left: 0;
+  width: 640px;
+  padding-right: 160px;
+  padding-left: var(--k-marge-page);
+}
+
+.k-colonnes__apres {
+  right: 0;
+  width: 740px;
+  padding-right: 60px;
+  padding-left: 170px;
+  color: var(--k-ici-texte);
+  isolation: isolate;
+}
+
+.k-colonnes__apres::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--k-ici-fond);
+  clip-path: polygon(150px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.k-colonnes::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 476px;
+  width: 216px;
+  background: var(--k-accent);
+  clip-path: polygon(150px 0, 100% 0, 66px 100%, 0 100%);
+}
+
+:is(.k-colonnes__avant, .k-colonnes__apres) > h2 {
+  margin-bottom: 26px;
+}
+
+:is(.k-colonnes__avant, .k-colonnes__apres) > :last-child {
+  margin-bottom: 0;
+}
+
+/* La colonne de gauche est étroite : une liste en lignes s'y resserre. */
+.k-colonnes .k-meta--lignes > .k-meta__entree {
+  padding-block: var(--k-espace-3);
+}
+
+/* Le Pied de page tombe sur l'encre. */
+.k-colonnes > .k-pied--diapo {
+  color: var(--k-sur-aplat-secondaire);
+}

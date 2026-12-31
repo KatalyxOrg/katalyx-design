@@ -2,9 +2,9 @@
 nom: Mention de diffusion
 identifiant: [k-diffusion]
 statut: Prête
-resume: À qui le document peut être remis, dans un cadre de filet.
+resume: À qui le document peut être remis, dans une étiquette orange sur la couverture, ailleurs dans un cadre de filet.
 rendus: [écran, A4]
-orange: —
+orange: repère
 lies: [Couverture, Métadonnées]
 ---
 
@@ -12,7 +12,7 @@ lies: [Couverture, Métadonnées]
 
 ## Usage
 
-Dire, avant toute lecture, à qui le document peut circuler : « Interne, ne pas diffuser », « Diffusion restreinte au comité de direction ». Elle se pose dans la ligne du haut de la [Couverture](couverture.md), à droite du logo.
+Dire, avant toute lecture, à qui le document peut circuler : « Interne, ne pas diffuser », « Diffusion restreinte au comité de direction ». Elle se pose sur la [Couverture](couverture.md), à droite du logo : au bas de la Première page, ou dans la ligne du haut d'une couverture en bandeau.
 
 - Un document public n'en porte pas.
 - Une seule mention par document.
@@ -23,7 +23,7 @@ Dire, avant toute lecture, à qui le document peut circuler : « Interne, ne pas
 
 ## Variantes
 
-Aucune. Dans la [Couverture](couverture.md) ou un [Aplat](aplat.md), le texte et le cadre passent en `sur-aplat-secondaire`.
+Aucune. Sur la [Couverture](couverture.md), le cadre devient une étiquette `accent`, texte `sur-accent` ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Dans un [Aplat](aplat.md), le texte et le cadre passent en `sur-aplat-secondaire`.
 
 <!-- exemple mention-de-diffusion:simple -->
 
@@ -42,9 +42,9 @@ La mention vit dans la Couverture, qui ne se coupe pas ; posée seule, elle tien
 
 ## Accessibilité
 
-- C'est du texte, lu à sa place : en tête du document, avant le titre.
+- C'est du texte, lu à sa place : sur la Première page, après le sommaire ; dans une couverture en bandeau, avant le titre.
 - Le cadre est décoratif : le sens est porté par le texte seul (`sens-par-la-couleur-seule`).
-- `sur-aplat-secondaire` tient 4,5:1 sur `aplat`, `texte` sur `fond` (paires déclarées).
+- `sur-accent` tient 4,5:1 sur `accent`, `sur-aplat-secondaire` sur `aplat`, `texte` sur `fond` (paires déclarées).
 
 ## À faire / À éviter
 
@@ -55,7 +55,7 @@ La mention vit dans la Couverture, qui ne se coupe pas ; posée seule, elle tien
 
 ## Jetons consommés
 
-`texte`, `sur-aplat-secondaire`, `graisse-grasse`, `interligne-corps`, `epaisseur-trait`, `taille-legende-a4`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`.
+`texte`, `accent`, `sur-accent`, `sur-aplat-secondaire`, `graisse-grasse`, `interligne-corps`, `epaisseur-trait`, `taille-legende-a4`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-1`, `espace-2`.
 
 ## Balisage
 

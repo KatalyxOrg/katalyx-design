@@ -222,6 +222,25 @@
         }
       }
     },
+    "pierre": {
+      "$description": "Le gris Pierre, le ton intermédiaire des documents d’Éditorial, et sa teinte claire (ADR 0021).",
+      "moyen": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8275, 0.8078, 0.7804],
+          "alpha": 1,
+          "hex": "#d3cec7"
+        }
+      },
+      "clair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9255, 0.9137, 0.898],
+          "alpha": 1,
+          "hex": "#ece9e5"
+        }
+      }
+    },
     "voile": {
       "$value": {
         "colorSpace": "srgb",
@@ -500,12 +519,47 @@
       },
       "$description": "Une taille de l’échelle typographique."
     },
-    "taille-texte-14": {
+    "taille-texte-15": {
       "$value": {
-        "value": 18,
+        "value": 22,
         "unit": "px"
       },
-      "$description": "Une taille de l’échelle typographique, rangée entre les crans 6 et 7."
+      "$description": "Une taille de l’échelle typographique, rangée entre les crans 7 et 8 (ADR 0021)."
+    },
+    "taille-texte-16": {
+      "$value": {
+        "value": 27,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique, rangée entre les crans 8 et 9 (ADR 0021)."
+    },
+    "taille-texte-17": {
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique, rangée entre les crans 11 et 12 (ADR 0021)."
+    },
+    "taille-texte-18": {
+      "$value": {
+        "value": 58,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique, rangée entre les crans 12 et 13 (ADR 0021)."
+    },
+    "taille-texte-19": {
+      "$value": {
+        "value": 62,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique, rangée entre les crans 12 et 13 (ADR 0021)."
+    },
+    "taille-texte-20": {
+      "$value": {
+        "value": 74,
+        "unit": "px"
+      },
+      "$description": "Une taille de l’échelle typographique, rangée entre les crans 12 et 13 (ADR 0021)."
     },
     "icone-petite": {
       "$value": {
@@ -596,11 +650,14 @@
     },
     "affiche": {
       "$value": -0.025
+    },
+    "document": {
+      "$value": -0.035
     }
   },
   "ombre": {
     "$type": "shadow",
-    "$description": "La seule ombre du design system : ce qui flotte dans Produit, en clair, accompagné de son trait (#26).",
+    "$description": "Les deux ombres du design system : ce qui flotte dans Produit, en clair, accompagné de son trait (#26), et ce qui recouvre dans un document (ADR 0021).",
     "flottant": {
       "$value": {
         "color": {
@@ -626,6 +683,58 @@
           "unit": "px"
         }
       }
+    },
+    "recouvrement": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0.0863, 0.0667, 0.0627],
+            "hex": "#161110",
+            "alpha": 0.22
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 18,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 40,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [0.0863, 0.0667, 0.0627],
+            "hex": "#161110",
+            "alpha": 0.15
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 3,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
     }
   },
   "duree": {

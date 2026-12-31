@@ -24,11 +24,11 @@ Dans chaque dossier : `regles.md` (Floor en tête), `_gabarits/` (les patrons de
 
 | Fiche | Ce qu'elle fixe |
 |---|---|
-| [Couleur](socle/fondations/couleur.md) | la rampe des neutres, l'orange, les états, les paires de contraste |
+| [Couleur](socle/fondations/couleur.md) | la rampe des neutres, l'orange, le gris Pierre, les états, les paires de contraste |
 | [Typographie](socle/fondations/typographie.md) | le couple typographique, l'échelle des tailles, interlignes, graisses, crénage |
 | [Espacement](socle/fondations/espacement.md) | l'échelle d'espacement, la marge de page, les hauteurs de contrôle |
 | [Rayon](socle/fondations/rayon.md) | l'échelle des rayons, 0 pour Éditorial et 4 px pour Produit |
-| [Élévation](socle/fondations/elevation.md) | l'aplat, le trait, la surface relevée, la seule ombre de Produit |
+| [Élévation](socle/fondations/elevation.md) | l'aplat, le trait, la surface relevée, l'ombre de ce qui flotte et de ce qui recouvre |
 | [Mouvement](socle/fondations/mouvement.md) | trois durées, deux courbes, le mouvement réduit |
 | [Logo](socle/fondations/logo.md) | les fichiers, leurs fonds, la taille minimale, la zone de protection |
 | [Icônes](socle/fondations/icones.md) | Lucide, son trait, ses trois tailles |

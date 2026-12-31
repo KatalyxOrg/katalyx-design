@@ -30,9 +30,9 @@ Montrer une idée dont la forme compte autant que les mots : une méthode où la
 - **Axe entre deux pôles** (`k-schema--axe`) :
   - `k-schema__pole` : les deux libellés, aux deux bouts de l'axe, en grasse ;
   - `k-schema__reperes` : l'axe, un filet en `texte` à l'épaisseur `epaisseur-indicateur`, un trait à chaque bout ;
-  - `k-schema__repere` : un repère posé sur l'axe à `--k-position` (de `0%` à `100%`), un carré noir et son libellé dessous ; `k-schema__repere--accent` met le seul repère qui compte en orange et en grasse.
+  - `k-schema__repere` : un repère posé sur l'axe à `--k-position` (de `0%` à `100%`), un carré noir et son libellé dessous ; `k-schema__repere--accent` met le seul repère qui compte en grasse, et en orange (à l'encre sur Pierre).
 - **Escalier** (`k-schema--escalier`) :
-  - `k-schema__marches` : une `<ol>` de trois `k-schema__marche`, posées sur la même base, chacune plus haute que la précédente. La feuille donne le ton d'après le rang : `fond` cerné d'un filet `trait`, `fond-discret`, `aplat` ;
+  - `k-schema__marches` : une `<ol>` de trois `k-schema__marche`, posées sur la même base, chacune plus haute que la précédente. La feuille donne le ton d'après le rang : `fond` cerné d'un filet `trait`, `fond-discret` (Pierre clair sur une diapositive), `aplat` ;
   - sur chaque marche : son numéro à la taille « affiche » du rendu (88 px en densité lecture), écrit par la feuille ; une mention facultative (`k-schema__mention`) ; le nom de l'offre (`k-schema__titre`, un `h3`) ; un paragraphe ; qui fait (`k-schema__qui`), sous un filet, la réponse en `<strong>` sur sa ligne ;
   - `k-schema__axe` : sous les marches, les deux pôles (`k-schema__pole`) et le filet qui les relie ;
   - `k-schema__tete`, facultatif : le surtitre et le titre de la diapositive, écrits dans le Schéma. La dernière marche monte alors à côté d'eux.
@@ -51,6 +51,14 @@ Montrer une idée dont la forme compte autant que les mots : une méthode où la
 <!-- exemple schema:escalier -->
 
 <!-- exemple schema:escalier-titre -->
+
+### Sur une diapositive
+
+- **Deux flux** : le numéro de chaque étape est dans un disque orange de 44 px. Sous un Bandeau, le Schéma prend la hauteur jusqu'à la conclusion.
+- **Escalier sous un [Bandeau](bandeau.md)** : les trois marches deviennent des feuilles superposées ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)), chacune devant la précédente, avec son ombre et son numéro dans un disque orange de 72 px à cheval sur le bord. L'axe et ses pôles restent dessous. C'est la disposition à prendre dans une présentation en densité lecture ; le titre va dans le Bandeau, pas dans `k-schema__tete`.
+- **Sur l'encre**, la pyramide passe au papier et la troisième marche se cerne d'un filet.
+
+<!-- exemple schema:escalier-devant -->
 
 ### L'aplat de l'escalier
 
@@ -81,7 +89,7 @@ Une présentation ne se replie pas : la diapositive garde sa taille, donc sa dis
 ## Accessibilité
 
 - Des listes ordonnées : le lecteur d'écran annonce le rang de chaque étape et de chaque niveau, dans l'ordre du DOM, qui est l'ordre de lecture du PDF balisé (WCAG 1.3.2).
-- Le sens ne passe pas par la couleur seule (WCAG 1.4.1) : les flèches et les libellés le disent, le repère orange est aussi en grasse.
+- Le sens ne passe pas par la couleur seule (WCAG 1.4.1) : les flèches et les libellés le disent, le repère orange est aussi en grasse ; sur Pierre, où l'orange ne tient pas 3:1, il est à l'encre.
 - Les flèches, le filet et les carrés sont décoratifs : du contenu généré sans texte, que le lecteur d'écran ne lit pas. La rangée d'icônes d'un niveau est cachée (`aria-hidden`) : son nom et sa précision disent tout.
 - L'escalier se lit sans la couleur ni la hauteur : ses numéros donnent l'ordre, ses deux pôles le sens.
 - `sur-aplat` et `sur-aplat-secondaire` sur `aplat` tiennent 4,5:1, `texte` sur `fond-discret` et `texte-secondaire` sur `fond` aussi (paires déclarées).
@@ -92,14 +100,15 @@ Une présentation ne se replie pas : la diapositive garde sa taille, donc sa dis
 - **À éviter** · Reflex · relecture : remplacer le Schéma par des Étapes en deux colonnes lues colonne par colonne, ambiguës dans l'ordre de lecture.
 - **À faire** · Reflex · relecture : ranger des offres sur un axe entre deux pôles plutôt que de les décrire en une phrase.
 - **À éviter** · Floor · lint `degrade-ou-halo` : peindre l'axe en dégradé d'un pôle à l'autre.
-- **À éviter** · Floor · lint `icone-sur-pastille` : poser une icône sur une pastille à chaque étape ou à chaque niveau.
-- **À éviter** · Floor · test, relecture `aplat-orange-diapo` : mettre un niveau, une étape ou une flèche en orange ; l'orange n'est qu'un repère de l'axe.
+- **À éviter** · Reflex · lint `icone-sur-pastille` : poser une icône sur une pastille à chaque étape ou à chaque niveau.
+- **À éviter** · Floor · test, relecture `aplat-orange-diapo` : mettre un niveau, une marche ou une flèche en orange ; l'orange n'est qu'un repère de l'axe et le disque d'un numéro.
+- **À faire** · Floor · test, relecture `ombre-editorial` : laisser l'ombre aux marches superposées d'une diapositive ; ailleurs, les marches sont côte à côte, sans ombre.
 - **À faire** · Reflex · relecture : garder les trois tons de l'escalier, que la feuille pose.
 - **À éviter** · Reflex · relecture : poser une marche sur un fond en `trait` : des puces orange y tomberaient à 2,16:1, sous le seuil de 3:1.
 
 ## Jetons consommés
 
-`fond`, `fond-discret`, `aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte`, `texte-secondaire`, `trait`, `accent`, `police-titre`, `police-texte`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `crenage-affiche`, `epaisseur-trait`, `epaisseur-indicateur`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `taille-cellule-a4`, `taille-cellule-diapo`, `taille-cellule-diapo-lecture`, `taille-cellule-ecran` (par `--k-rendu-cellule`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `espace-1`, `espace-2`, `espace-3`, `espace-4`, `espace-5`, `espace-6`.
+`fond`, `ombre-recouvrement`, `sur-pierre-secondaire`, `sur-accent`, `fond-pierre-clair`, `fond-discret`, `aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte`, `texte-secondaire`, `trait`, `accent`, `police-titre`, `police-texte`, `graisse-normale`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `crenage-affiche`, `epaisseur-trait`, `epaisseur-indicateur`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `taille-cellule-a4`, `taille-cellule-diapo`, `taille-cellule-diapo-lecture`, `taille-cellule-ecran` (par `--k-rendu-cellule`), `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `taille-chiffre-a4`, `taille-chiffre-diapo`, `taille-chiffre-ecran` (par `--k-rendu-chiffre`), `taille-affiche-diapo-lecture` (par `--k-rendu-affiche`), `espace-1`, `espace-2`, `espace-3`, `espace-4`, `espace-5`, `espace-6`.
 
 ## Balisage
 

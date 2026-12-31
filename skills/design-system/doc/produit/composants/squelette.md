@@ -55,7 +55,7 @@ Aucune touche : le Squelette n'est pas interactif.
 - **À faire** · Reflex · relecture : un Squelette de la taille du contenu attendu.
 - **À éviter** · Floor · relecture `defilement-automatique` : un Squelette qui scintille en boucle.
 - **À faire** · Reflex · relecture : `aria-busy` sur la zone qui charge.
-- **À éviter** · Floor · relecture `fondu-d-apparition` : le contenu qui arrive en fondu à la place du Squelette.
+- **À éviter** · Reflex · relecture `fondu-d-apparition` : le contenu qui arrive en fondu à la place du Squelette.
 
 ## Jetons consommés
 

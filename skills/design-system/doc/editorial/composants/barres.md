@@ -25,7 +25,7 @@ Comparer quelques valeurs de même nature d'un coup d'œil : le temps passé sur
 - `k-barres__liste` : un `<ul>` sans puce, une ligne par valeur, dans l'ordre que le titre annonce.
 - `k-barres__ligne` : une valeur (`<li>`), en grille de trois colonnes : libellé, piste, valeur.
 - `k-barres__libelle` : ce que mesure la barre (« Avant », « parkour »).
-- `k-barres__piste` : la piste, sur `fond-discret`, `aria-hidden="true"`. Elle porte la barre `k-barres__barre`, en `aplat`, dont la longueur est la part de la valeur sur le maximum de l'axe : `style="--k-part: 0.62"`.
+- `k-barres__piste` : la piste, sur `fond-pierre-clair` à l'écran et en A4, `fond-discret` ailleurs, `aria-hidden="true"`. Elle porte la barre `k-barres__barre`, en `aplat`, dont la longueur est la part de la valeur sur le maximum de l'axe : `style="--k-part: 0.62"`.
 - `k-barres__valeur` : la valeur écrite, en grasse et en chiffres tabulaires, avec son unité.
 - `k-barres__legende` : la source ou la condition de la mesure, un `<figcaption>` au corps de la légende, en `texte-secondaire`.
 
@@ -62,7 +62,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - La valeur est du texte, dans la même ligne que son libellé : la piste est décorative (`aria-hidden="true"`), rien ne se lit par la longueur seule.
 - La barre décisive n'est pas dite par la couleur seule : la phrase qui précède ou la légende la nomme.
-- `aplat` sur `fond-discret` et `accent` sur `fond-discret` tiennent 3:1, le seuil d'un élément graphique (WCAG 1.4.11).
+- `aplat` et `accent` tiennent 3:1 sur `fond-discret` et sur `fond-pierre-clair`, le seuil d'un élément graphique (WCAG 1.4.11).
 
 ## À faire / À éviter
 
@@ -75,7 +75,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`aplat`, `accent`, `fond-discret`, `texte`, `texte-secondaire`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-*`), `taille-titre-3-web`, `taille-legende-web`, `duree-lente`, `courbe-entree` (sur le web), `espace-2`, `espace-3`, `espace-4`, `espace-5`.
+`aplat`, `accent`, `fond-discret`, `fond-pierre-clair`, `texte`, `texte-secondaire`, `police-titre`, `graisse-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-diapo`, `taille-titre-3-diapo-lecture`, `taille-titre-3-ecran`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-*`), `taille-titre-3-web`, `taille-legende-web`, `duree-lente`, `courbe-entree` (sur le web), `espace-2`, `espace-3`, `espace-4`, `espace-5`.
 
 ## Balisage
 

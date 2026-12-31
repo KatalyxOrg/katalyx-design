@@ -53,8 +53,11 @@ export interface Jeton {
      * multiplie par `1em`.
      */
     unite?: 'rem'
-    /** Un rôle qui ne vaut que sur le web (#109) : hors de `editorial.css`, la feuille de `katalyx-doc`. */
-    rendu?: 'web'
+    /**
+     * Un rôle d'une seule famille de rendus : `web` (#109), hors de `editorial.css`, la feuille de
+     * `katalyx-doc` ; `document` (#141), hors des feuilles du web.
+     */
+    rendu?: 'web' | 'document'
     /**
      * Le primitif d'où part une taille fluide (#109) : sa valeur au plus étroit, la `$value` étant
      * celle au plus large. Le rôle sort en `clamp()`.

@@ -11,19 +11,19 @@ Un plan formateur est le déroulé d'une formation pour celui qui l'anime, séan
 
 ## Ordre des sections
 
-0. **Couverture** (sans page fixe), puis les **Métadonnées** de la formation (programme accompagné, format, modalité ; le stagiaire et les dates quand le plan est assemblé pour lui).
-1. **Sommaire**, cliquable.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture, le **Sommaire** cliquable et la Mention de diffusion.
+1. **En tête, page 2** : Métadonnées de la formation (programme accompagné, format, modalité ; le stagiaire et les dates quand le plan est assemblé pour lui).
 2. **Comment lire ce plan** : un Tableau des repères (codes d'objectifs, qui fait quoi, heures relatives, phrases, plans B).
 3. **La fiche de la formation** : un Tableau à deux colonnes (durée et rythme, modalité, public et prérequis, équipement, préparation, supports remis, évaluation, accessibilité).
 4. **Les objectifs** : un Tableau code, objectif, travaillé en, preuve.
-5. **Une section par séance** (`k-section--saut`) : ce que le stagiaire a en fin de séance ; une Frise proportionnelle en heures relatives (« 0:25 »), chaque étape avec ses objectifs ; un Encadré « attention » pour les séquences sacrifiables ; puis chaque séquence sous un titre « heure, durée, intitulé », avec « Formateur : » et « Stagiaire : » en gras, une Phrase-clé « À dire », un Encadré « Si ça coince ».
+5. **Une section par séance** (`k-section--saut` si la page précédente est assez pleine) : ce que le stagiaire a en fin de séance ; une Frise proportionnelle en heures relatives (« 0:25 »), chaque étape avec ses objectifs ; un Encadré « attention » pour les séquences sacrifiables ; puis chaque séquence sous un titre « heure, durée, intitulé », avec « Formateur : » et « Stagiaire : » en gras, une Phrase-clé « À dire », un Encadré « Si ça coince ».
 6. **Bilan et consigne d'intersession** : des Étapes.
 7. **Risques et plans B**, **Adapter à un autre public** : des Tableaux, quand le plan les demande.
 8. **Pied de page**, logo et mention interne.
 
 ## Composants employés
 
-Couverture, Mention de diffusion, Métadonnées, Sommaire, Section, Tableau, Frise, Encadré (simple, attention), Phrase-clé, Puces, Étapes, Pied de page. « À dire » est P2 : la phrase passe par la Phrase-clé.
+Motif, Disque, Couverture, Mention de diffusion, Métadonnées, Sommaire, Section, Tableau, Frise, Encadré (simple, attention), Phrase-clé, Puces, Étapes, Pied de page. « À dire » est P2 : la phrase passe par la Phrase-clé.
 
 ## Exemple
 

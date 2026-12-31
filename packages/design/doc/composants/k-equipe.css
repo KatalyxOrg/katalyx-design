@@ -51,6 +51,23 @@
   color: var(--k-sur-aplat);
 }
 
+/* Sous un portrait étroit, un nom de famille long tient sur sa ligne : le nom prend la taille du chapo
+   en A4, celle du texte de la projection sur une diapositive. */
+:root[data-k-format="presentation"] .k-equipe .k-equipe__nom {
+  font-size: var(--k-taille-texte-diapo);
+}
+
+@media print {
+  :root:not([data-k-format="presentation"]) .k-equipe .k-equipe__nom {
+    font-size: var(--k-rendu-chapo);
+  }
+
+  /* À quatre dans la colonne d'une page A4 : des marges courtes. */
+  :root:not([data-k-format="presentation"]) .k-equipe:has(> .k-equipe__personne:nth-child(4)) {
+    --k-equipe-marge: var(--k-espace-2);
+  }
+}
+
 .k-equipe__phrase {
   margin-bottom: 0;
 }
@@ -77,6 +94,13 @@
   font-size: var(--k-rendu-legende);
 }
 
+/* La graisse d'un titre y couperait un nom de famille long. */
+:root[data-k-format="presentation"]
+  .k-equipe:has(> .k-equipe__personne:nth-child(4))
+  .k-equipe__nom {
+  font-weight: var(--k-graisse-grasse);
+}
+
 /* La place du Pied de page de diapositive, posé sur l'aplat. */
 .k-equipe:has(> .k-pied--diapo) {
   padding-bottom: calc(var(--k-espace-9) + var(--k-espace-5));
@@ -98,5 +122,52 @@
     grid-template-rows: var(--k-equipe-portrait) repeat(3, auto);
     grid-row: auto;
     padding-bottom: var(--k-espace-5);
+  }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * La Diapositive d'équipe : sous le Bandeau, le récit à gauche ; à droite, l'Équipe à fond perdu
+ * jusqu'au bas de la page. Rien ne passe devant un portrait.
+ */
+:root[data-k-format="presentation"] .k-page:has(> .k-bandeau):has(> .k-equipe) {
+  align-content: stretch;
+  padding-right: 668px;
+  padding-bottom: 28px;
+
+  & > .k-bandeau {
+    --k-bandeau-reserve: 90px;
+  }
+
+  & > .k-equipe {
+    --k-borne: contenu;
+    --k-equipe-marge: var(--k-espace-3);
+    position: absolute;
+    top: var(--k-bandeau-hauteur);
+    right: 0;
+    bottom: 0;
+    width: 640px;
+    margin: 0;
+    padding-bottom: 88px;
+  }
+
+  & > .k-equipe .k-surtitre {
+    margin-top: var(--k-espace-4);
+  }
+
+  /* Le récit prend la hauteur, et sa Phrase-clé en tient le bas. */
+  & > :not(.k-bandeau, .k-equipe) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & > :not(.k-bandeau, .k-equipe) > .k-phrase {
+    margin: auto 0 0;
+    padding-top: var(--k-espace-3);
+  }
+
+  & > :not(.k-bandeau, .k-equipe) > p {
+    margin-bottom: var(--k-espace-3);
   }
 }

@@ -1,74 +1,38 @@
-<!-- fragment simple : La Diapositive en aplat ; sa grille s'écrit dans le document -->
-<style>
-.diapo-aplat {
-  display: grid;
-  grid-template-columns: 38% 1fr;
-}
-.diapo-aplat > .k-aplat {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  margin: 0;
-  padding: var(--k-espace-9) var(--k-espace-8);
-}
-.diapo-aplat__contenu {
-  align-self: center;
-  padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
-}
-</style>
-<section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
-  <div class="k-aplat">
-    <p class="k-surtitre">Formation IA Dirigeants</p>
-    <h2>Bien parler à l'IA</h2>
-  </div>
-  <div class="diapo-aplat__contenu">
-    <p>Quatre éléments dans chaque demande.</p>
-    <ol class="k-etapes">
-      <li><strong class="k-etapes__titre">Contexte</strong> Qui vous êtes, à qui est destiné le résultat.</li>
-      <li><strong class="k-etapes__titre">Consigne</strong> Ce que l'IA doit faire, avec un verbe clair.</li>
-      <li><strong class="k-etapes__titre">Format attendu</strong> Longueur, ton, structure.</li>
-      <li><strong class="k-etapes__titre">Itération</strong> Corriger le premier jet plutôt que tout reprendre.</li>
-    </ol>
-  </div>
-  <footer class="k-pied k-pied--diapo">
-    <img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx">
-  </footer>
-</section>
-
-<!-- fragment illustree : L'aplat qui porte une illustration en trait blanc, sous le titre -->
-<style>
-.diapo-aplat {
-  display: grid;
-  grid-template-columns: 38% 1fr;
-}
-.diapo-aplat > .k-aplat {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  margin: 0;
-  padding: var(--k-espace-9) var(--k-espace-8);
-}
-.diapo-aplat__dessin {
-  width: 190px;
-  margin-top: auto;
-}
-.diapo-aplat__contenu {
-  align-self: center;
-  padding: var(--k-espace-9) var(--k-marge-page) var(--k-espace-9) var(--k-espace-8);
-}
-</style>
-<section class="k-page diapo-aplat" data-k-modele="diapositive-en-aplat">
-  <div class="k-aplat">
+<!-- fragment etapes : Le Panneau d'encre, son illustration et le contenu à côté -->
+<section class="k-page k-panneau" data-k-modele="diapositive-en-aplat">
+  <div class="k-panneau__cadre">
     <p class="k-surtitre">Après la séance</p>
     <h2>Vous repartez avec le guide complet</h2>
-    <div class="diapo-aplat__dessin" data-k-illustration="autonomie"></div>
+    <div class="k-disque"><div data-k-illustration="autonomie"></div></div>
   </div>
-  <div class="diapo-aplat__contenu">
+  <div class="k-panneau__contenu">
     <ul class="k-puces">
-      <li><strong>Les outils</strong> : leurs réglages de confidentialité et leurs coûts.</li>
-      <li><strong>La méthode</strong> : bien parler à l'IA, vérifier ses résultats.</li>
-      <li><strong>Les demandes</strong> : prêtes à copier, pour vos tâches.</li>
+      <li><strong>Les outils</strong> : leurs réglages de confidentialité et leurs coûts.</li>
+      <li><strong>La méthode</strong> : bien parler à l'IA, vérifier ses résultats.</li>
+      <li><strong>Les demandes</strong> : prêtes à copier, pour vos tâches.</li>
     </ul>
+    <dl class="k-meta">
+      <div class="k-meta__entree"><dt>Écrire à</dt><dd>contact@katalyx.fr</dd></div>
+      <div class="k-meta__entree"><dt>Appeler</dt><dd>04 84 49 69 80</dd></div>
+    </dl>
+  </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
+</section>
+
+<!-- fragment pierre : Le Panneau sur Pierre, à côté de quatre étapes -->
+<section class="k-page k-panneau k-panneau--pierre" data-k-modele="diapositive-en-aplat">
+  <div class="k-panneau__cadre">
+    <p class="k-surtitre">Les usages du dirigeant</p>
+    <h2>L'IA sur vos tâches</h2>
+    <div class="k-disque"><div data-k-illustration="taches-automatisees"></div></div>
+  </div>
+  <div class="k-panneau__contenu">
+    <ol class="k-etapes">
+      <li><strong class="k-etapes__titre">Préparer un comité de direction</strong> Donnez l'ordre du jour.</li>
+      <li><strong class="k-etapes__titre">Synthétiser un document long</strong> Dites pour qui, et en combien de pages.</li>
+      <li><strong class="k-etapes__titre">Rédiger une offre</strong> Décrivez le besoin et le ton.</li>
+      <li><strong class="k-etapes__titre">Écrire un mail délicat</strong> Corrigez le premier jet.</li>
+    </ol>
   </div>
   <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
 </section>

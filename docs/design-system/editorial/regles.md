@@ -2,6 +2,8 @@
 
 Les règles propres à la Déclinaison Éditorial : katalyx.fr et les documents rendus par `katalyx-doc` (mémos d'analyse, propositions, programmes de formation, présentations…). Elles s'ajoutent à celles du [Socle](../socle/regles.md), qui en donne la forme, les niveaux et les vérificateurs ; un identifiant est unique dans les trois `regles.md`.
 
+Une règle qui nomme un rendu ne vaut que pour lui (ADR 0021). « Un document » désigne les rendus `écran`, `A4` et `diapo`, ceux de `katalyx-doc` ; le `web` est katalyx.fr, qui garde ses règles jusqu'à sa migration. La section [Où va quoi](#où-va-quoi) résume, pour un document, la place de l'orange, du X, du Pierre, de l'ombre et du Disque.
+
 Les treize vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont des règles Floor, sans option pour les contourner. Celles qui valent aussi pour le web sont dans le Socle : `police-hors-design-system` (vérification 1), `alt-manquant` (9), `lang-manquante` (10), `typographie-francaise` et `point-median` (11), `mots-creux` (12). Les autres sont ici.
 
 ## Floor
@@ -10,18 +12,18 @@ Les treize vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont de
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `ombre-editorial` | Floor | test, relecture | Aucune ombre dans Éditorial, ni portée ni intérieure : la hiérarchie passe par l'Aplat, le filet et le blanc. Voir [Élévation](../socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0004 |
-| `rayon-editorial` | Floor | test, relecture | Aucun coin arrondi dans Éditorial : le rôle `rayon` vaut 0, pour un Aplat, une image, un Billet comme pour un bouton. Un aplat arrondi se lit comme une carte. | ADR 0004 |
+| `ombre-editorial` | Floor | test, relecture | Dans un document, une ombre douce est permise sous un bloc qui en recouvre un autre (une feuille, une capture devant un bandeau, une phrase qui déborde sur la marge), et là seulement : jamais sous un bloc posé seul sur le fond, sous un texte ni sous une forme décorative. Sur le `web`, aucune ombre, ni portée ni intérieure. Voir [Élévation](../socle/fondations/elevation.md#règles). | spec #23, récit 25 ; ADR 0004, 0021 |
+| `rayon-editorial` | Floor | test, relecture | Aucun coin arrondi dans Éditorial : le rôle `rayon` vaut 0, pour un Aplat, une image, un Billet comme pour un bouton. Un aplat arrondi se lit comme une carte. Le Disque d'un document est une forme ronde entière, pas un coin arrondi : c'est la seule. | ADR 0004, 0021 |
 
 ### Traits d'Éditorial
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
-| `puces-rondes` | Floor | test, relecture | La seule puce est le carré orange des [Puces](composants/puces.md) : ni puce ronde, ni tiret, ni icône en guise de puce. | ADR 0004, 0012, 0016 |
-| `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](composants/encadre.md), sur le fond discret ; sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016 ; hallmark 3 |
-| `aplat-orange-diapo` | Floor | test, relecture | Aucune diapositive, aucun bandeau ni aucun bloc en aplat orange : l'orange n'est un fond que pour le chiffre décisif, le [Billet](composants/billet.md) et la barre décisive des [Barres](composants/barres.md), et un carré pour les repères. Le disque orange du [Motif](composants/motif.md) est un repère, pas un fond : un seul, d'environ 70 pt, posé sur les diagonales du motif. La touche Entrée du [Clavier](composants/clavier.md) est orange : une seule touche par clavier, dans ce Composant seulement, sous les 5 % d'`orange-plafond`. | ADR 0016, ADR 0019, ADR 0020 |
+| `puces-rondes` | Floor | test, relecture | La seule puce est le carré des [Puces](composants/puces.md), orange, ou à l'encre sur Pierre, où l'orange ne tient pas 3:1 : ni puce ronde, ni tiret, ni icône en guise de puce. | ADR 0004, 0012, 0016, 0021 |
+| `filet-gauche-pastel` | Floor | test, relecture | Ni filet gauche coloré ni fond pastel pour signaler une remarque : une remarque est un [Encadré](composants/encadre.md). Dans un document, il se pose sur Pierre, et sa variante « attention » sur l'Aplat, avec son carré et son titre dans la couleur d'attention du fond sombre. Sur le `web`, il se pose sur le fond discret, et sa variante « attention » porte un carré et un libellé dans la couleur d'état. | ADR 0016, 0021 ; hallmark 3 |
+| `aplat-orange-diapo` | Floor | test, relecture | Dans un document, l'orange couvre une grande surface à trois endroits, et nulle part ailleurs : le disque de l'intercalaire, celui de la phrase-clé et celui du chiffre décisif. En petit, il marque un numéro, une bande diagonale, une étiquette, un repère, le [Billet](composants/billet.md), la barre décisive des [Barres](composants/barres.md) et la touche Entrée du [Clavier](composants/clavier.md), une seule par clavier. Jamais un fond de page, un bandeau, un aplat ni un Encadré. Sur le `web`, l'orange n'est un fond que pour le chiffre décisif, le Billet et la barre décisive, et un carré pour les repères. | ADR 0016, 0019, 0020, 0021 |
 | `photo-hors-katalyx` | Floor | relecture | Une photo de personnes, de locaux ou de séances est une photo de Katalyx ou de ses clients, prise avec leur accord : jamais une photo de banque d'images, qui laisserait croire à de vraies séances, ni une image générée. Voir la [Diapositive avec photo](modeles/diapositive-avec-photo.md) et l'[Équipe](composants/equipe.md). | #95 ; règle `rien-d-invente` |
-| `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. | ADR 0004 ; spec #23, récit 50 |
+| `chiffre-decisif-unique` | Floor | relecture | Une rangée de [Chiffres clés](composants/chiffres-cles.md) a un chiffre décisif au plus, seul en orange ; aucun autre chiffre de la page n'est orange. Le numéro d'une partie, d'une section ou d'une étape n'est pas un chiffre clé. | ADR 0004, 0021 ; spec #23, récit 50 |
 | `billet-hors-prix` | Floor | relecture | Le [Billet](composants/billet.md) ne porte qu'un prix que Katalyx propose, une fois par document ou par page web, quelle que soit sa Forme ; une durée ou un groupe seulement dans les données d'un Billet d'offre ; jamais un gain ni un budget estimé. | ADR 0004, 0016 |
 
 ### Vérifications de `katalyx-doc`
@@ -30,24 +32,41 @@ Les treize vérifications de `katalyx-doc` (ADR 0010 et ses amendements) sont de
 |---|---|---|---|---|
 | `police-non-chargee` | Floor | katalyx-doc | Toute police déclarée est chargée depuis le document lui-même ; aucune n'est remplacée en silence par Chrome. | ADR 0010 (vérification 1) |
 | `glyphe-absent` | Floor | katalyx-doc | Tout caractère du texte existe dans la pile Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono : aucun ne tombe dans une police système. | ADR 0010 (vérification 2) |
-| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. Ce qui est à fond perdu par construction, marqué `data-k-fond-perdu` (le [Motif](composants/motif.md), l'image d'un demi-cadre), n'est pas mesuré, ni rien de ce qu'il contient ; le marqueur n'abrite que des formes, et un texte posé dessous bloque. Un texte qui déborde ailleurs dans la page bloque toujours. | ADR 0010 (vérification 3), ADR 0019 |
+| `page-fixe-debordee` | Floor | katalyx-doc | Une page de taille fixe (diapositive, couverture) ne déborde pas : rien n'est coupé. Un texte coupé ou recouvert dans la page bloque aussi : hors d'un bloc de hauteur fixe (une [feuille](composants/feuilles.md), un [bandeau](composants/bandeau.md), un [panneau](composants/panneau.md)), le message cite son passage. Ce qui est à fond perdu par construction, marqué `data-k-fond-perdu` (le [Motif](composants/motif.md), l'image d'un demi-cadre), n'est pas mesuré, ni un [Disque](composants/disque.md) et sa photo, que le bord peut couper ; le marqueur n'abrite que des formes, et le texte d'un Disque se mesure toujours. | ADR 0010 (vérification 3), ADR 0019, 0021 |
 | `image-cassee` | Floor | katalyx-doc | Toute image du document se charge. | ADR 0010 (vérification 4) |
 | `document-non-autonome` | Floor | katalyx-doc | Le document ne fait aucune requête réseau : polices, images et scripts sont dans le fichier. | ADR 0006, 0010 (vérification 5) |
 | `a-completer-restant` | Floor | katalyx-doc | Aucun marqueur `[À compléter]` ne reste dans un document livré. | ADR 0001, 0010 (vérification 6) |
 | `pdf-police-etrangere` | Floor | katalyx-doc | Le PDF n'embarque que les polices du Socle (lu par `pdffonts`). | ADR 0010 (vérification 7) |
 | `pdf-format` | Floor | katalyx-doc | Chaque page du PDF est en A4 ou en 960 × 540 pt. | ADR 0010 (vérification 8) |
 | `logo-client-sans-accord` | Floor | katalyx-doc | Un logo des [Références](composants/references.md) porte le mois où le client a accepté de figurer (`data-accord="AAAA-MM"`), et son nom en `alt`. | ADR 0010 (vérification 9), #94 |
-| `titre-diapo-long` | Floor | katalyx-doc | Dans une présentation, le titre d'une diapositive (`h1` ou `h2` d'une page fixe, hors [Phrase-clé](composants/phrase-cle.md)) a douze mots au plus : sa taille de 44 px ne doit pas pousser au débordement. Couper la diapositive, ou porter le détail dans son contenu. | ADR 0010 (vérification 13), #89 |
+| `titre-diapo-long` | Floor | katalyx-doc | Dans une présentation, le titre d'une diapositive (`h1` ou `h2` d'une page fixe, hors [Phrase-clé](composants/phrase-cle.md)) a douze mots au plus : sa taille de 52 px ne doit pas pousser au débordement. Couper la diapositive, ou porter le détail dans son contenu. | ADR 0010 (vérification 13), #89 |
 
 ## Reflex
 
 | Identifiant | Niveau | Vérificateur | Énoncé | Source |
 |---|---|---|---|---|
 | `composant-hors-paquet` | Reflex | relecture | Un document s'assemble avec les Composants `k-` du paquet ; le CSS écrit dans un document se limite à la disposition d'un Modèle (grille, position), avec des rôles ; il ne dessine pas son propre SVG. Un besoin que nul Composant ne couvre se signale par une PR sur katalyx-design. | ADR 0016 |
-| `crenage-petit-titre` | Reflex | relecture | Pas de crénage de titre sous 20 px : le titre de niveau 3 d'une page A4 (15 px) garde l'espacement de la police. | #26 ; [Typographie](../socle/fondations/typographie.md#le-crénage) |
+| `crenage-petit-titre` | Reflex | relecture | Pas de crénage de titre sous 20 px : un libellé en police de titre (15 px) garde l'espacement de la police. | #26 ; [Typographie](../socle/fondations/typographie.md#le-crénage) |
 | `diapo-dense` | Reflex | katalyx-doc | Une diapositive compte 50 mots au plus, sans son pied, ou 150 dans une présentation en densité lecture (`data-k-densite="lecture"`) : au-delà, la couper en deux ou porter le détail dans un document remis. `katalyx-doc` en avertit sans bloquer le rendu. | #97, #132, ADR 0019 |
-| `diapo-monotone` | Reflex | katalyx-doc | Trois diapositives au plus du même Modèle à la suite (`data-k-modele`) : alterner le clair et le sombre, le texte et la phrase seule. `katalyx-doc` en avertit sans bloquer le rendu. | #97 |
+| `diapo-monotone` | Reflex | katalyx-doc | Deux diapositives au plus du même Modèle à la suite (`data-k-modele`) : alterner les Modèles, le papier, le Pierre et l'encre. `katalyx-doc` avertit à la troisième, sans bloquer le rendu. | #97, #140 |
 | `tableau-diapo` | Reflex | katalyx-doc | Un [Tableau](composants/tableau.md) au plus dans une fenêtre de trois diapositives à la suite, et jamais deux sur la même : un lexique se met en [Grille](composants/grille.md) ou en liste de définitions, une comparaison en [Comparaison](composants/comparaison.md). `katalyx-doc` en avertit sans bloquer le rendu. | ADR 0019 |
-| `rangee-de-pictogrammes` | Reflex | katalyx-doc | Une diapositive porte un dessin du paquet au plus, [illustrations](fondations/illustrations.md) (`data-k-illustration`) et [claviers](composants/clavier.md) (`data-k-clavier`) comptés ensemble : trois idées se disent par une seule illustration et des [Étapes](composants/etapes.md) numérotées, jamais par une rangée de pictogrammes (porte 3 de Hallmark). `katalyx-doc` en avertit sans bloquer le rendu. | ADR 0019, ADR 0020 |
-| `motif-hors-place` | Reflex | relecture | Le [Motif](composants/motif.md) ne paraît que dans une présentation, sur l'ouverture, l'intercalaire, la phrase-clé et la dernière page ; il occupe la moitié droite ou un coin, à l'opposé de la colonne de texte, et ne passe jamais derrière un texte. | ADR 0001 (amendé), ADR 0019 |
+| `rangee-de-pictogrammes` | Reflex | katalyx-doc | Une diapositive porte un dessin du paquet au plus, [illustrations](fondations/illustrations.md) (`data-k-illustration`) et [claviers](composants/clavier.md) (`data-k-clavier`) comptés ensemble : trois idées se disent par des feuilles superposées ou des [Étapes](composants/etapes.md) numérotées, avec une seule illustration, jamais par une rangée de pictogrammes (porte 3 de Hallmark). `katalyx-doc` en avertit sans bloquer le rendu. | ADR 0019, 0020, 0021 |
+| `motif-hors-place` | Reflex | katalyx-doc, relecture | Le [Motif](composants/motif.md), le X du symbole en pleines formes, ne paraît que sur une page qui montre : l'ouverture, l'intercalaire, la phrase-clé et la dernière page d'une présentation, et la couverture d'un A4. Jamais sur une page de contenu, ni sur une page intérieure d'un A4. `katalyx-doc` refuse le rendu ailleurs. Un texte ne passe dessus que par un bloc opaque. Sur le `web`, il ne paraît pas. | ADR 0001 (amendé), 0019, 0021 |
 | `frise-disproportionnee` | Reflex | relecture | Une [Frise](composants/frise.md) dit ses durées par ses attributs, et la barre de chaque étape leur est proportionnelle : jamais des étapes de même largeur pour des durées différentes. | ADR 0004, 0016 |
+
+## Où va quoi
+
+La place de chaque moyen de la direction D dans un document (`écran`, `A4`, `diapo`), décidée par l'[ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md). Une page **qui montre** (ouverture, intercalaire, phrase-clé, dernière page, couverture) arrête le regard ; une page **qui se lit** porte le contenu. Chacune n'a qu'une seule idée.
+
+| Élément | Permis | Interdit | Règle |
+|---|---|---|---|
+| X en pleines formes | ouverture, intercalaire, phrase-clé, dernière page, couverture A4 | page de contenu, page intérieure A4, sous un texte sans bloc opaque | `motif-hors-place` |
+| Orange en grande surface | disque de l'intercalaire, de la phrase-clé, du chiffre décisif | fond de page, bandeau, aplat, Encadré | `aplat-orange-diapo` |
+| Orange en petit | numéros, bande diagonale, étiquette, repères, Billet, barre décisive | statut, étape en cours, état | `orange-en-statut` |
+| Pierre en fond entier | pages qui montrent, et diapositives de contenu en alternance avec le papier | pages intérieures A4, où il reste en marge et en Encadré | [Couleur](../socle/fondations/couleur.md#le-gris-pierre) |
+| Ombre | un bloc qui en recouvre un autre | bloc posé seul sur le fond, texte, forme décorative | `ombre-editorial` |
+| Rond | le Disque | tout coin arrondi | `rayon-editorial` |
+
+- **Le Disque** cadre une vraie photo, sinon un chiffre, un numéro ou une illustration de la bibliothèque. Une photo n'est ni teintée ni passée en duotone, et aucun bloc ne recouvre un visage.
+- **Sur Pierre**, le texte, les puces et les repères sont à l'encre, et un Statut ne se pose pas.
+- **Sur Pierre et sur l'orange**, le logo est `logo-encre` ([Logo](../socle/fondations/logo.md#les-fichiers)).

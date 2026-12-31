@@ -1,4 +1,4 @@
-// icone-sur-pastille (Floor) : aucune icône posée sur une pastille orange clair, ronde ou carrée :
+// icone-sur-pastille (Reflex) : aucune icône posée sur une pastille orange clair, ronde ou carrée :
 // un conteneur au fond d'orange translucide ou pâle (`bg-accent/10`, `bg-orange-100`) qui ne
 // contient qu'une icône.
 language js

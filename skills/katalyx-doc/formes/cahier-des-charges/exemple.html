@@ -11,80 +11,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cahier des charges : la réservation des salles d'un réseau de tiers-lieux</title>
-<style>
-/* La disposition du Modèle « Première page » : le bas de la page, sous la Couverture. */
-.premiere-page__bas {
-  padding: var(--k-espace-6) var(--k-marge-page) 0;
-}
-</style>
 </head>
 <body>
 
-<div class="k-page" data-k-modele="premiere-page">
+<div class="k-page k-page--pierre" data-k-modele="premiere-page">
+  <div data-k-motif></div>
+  <div class="k-disque"><div data-k-illustration="chef-de-produit"></div></div>
   <header class="k-couverture">
-    <div class="k-couverture__haut">
-      <img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx">
-      <p class="k-diffusion">Confidentiel, remis au porteur de projet</p>
-    </div>
     <p class="k-surtitre">Cahier des charges technique et fonctionnel</p>
     <h1 class="k-couverture__titre">Une plateforme pour réserver et facturer les salles de six tiers-lieux</h1>
     <p class="k-couverture__chapo">Ce que la plateforme doit faire, pour qui, et à quoi chaque exigence sera reconnue comme tenue à la recette.</p>
   </header>
-  <div class="premiere-page__bas">
-    <dl class="k-meta">
-      <div class="k-meta__entree"><dt>Version</dt><dd>1.0</dd></div>
-      <div class="k-meta__entree"><dt>Rédigé le</dt><dd>16 décembre 2026</dd></div>
-      <div class="k-meta__entree"><dt>Porteur de projet</dt><dd>Un réseau de six tiers-lieux (projet fictif)</dd></div>
-      <div class="k-meta__entree"><dt>Nature</dt><dd>Cahier des charges technique et fonctionnel</dd></div>
-      <div class="k-meta__entree"><dt>Statut</dt><dd>À valider par le porteur de projet</dd></div>
-      <div class="k-meta__entree"><dt>Rédigé par</dt><dd>Katalyx</dd></div>
-    </dl>
-    <div class="k-phrase">
-      <p class="k-phrase__intitule">Le projet en une phrase</p>
-      <p class="k-phrase__texte">Une seule plateforme où les membres des six lieux réservent une salle en trois clics, et où chaque lieu facture ses réservations sans ressaisie.</p>
-    </div>
+  <nav class="k-sommaire" aria-labelledby="sommaire-titre">
+    <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
+    <ol class="k-sommaire__liste">
+      <li><a class="k-sommaire__lien" href="#contexte"><span class="k-sommaire__numero">1</span><span class="k-sommaire__intitule">Contexte et objectifs</span></a></li>
+      <li><a class="k-sommaire__lien" href="#perimetre"><span class="k-sommaire__numero">2</span><span class="k-sommaire__intitule">Périmètre</span></a></li>
+      <li><a class="k-sommaire__lien" href="#utilisateurs"><span class="k-sommaire__numero">3</span><span class="k-sommaire__intitule">Utilisateurs</span></a></li>
+      <li>
+        <a class="k-sommaire__lien" href="#fonctionnelles"><span class="k-sommaire__numero">4</span><span class="k-sommaire__intitule">Exigences fonctionnelles</span></a>
+        <ol class="k-sommaire__sous-liste">
+          <li><a class="k-sommaire__lien" href="#reservation"><span class="k-sommaire__numero">4.1</span><span class="k-sommaire__intitule">Réservation</span></a></li>
+          <li><a class="k-sommaire__lien" href="#facturation"><span class="k-sommaire__numero">4.2</span><span class="k-sommaire__intitule">Facturation</span></a></li>
+          <li><a class="k-sommaire__lien" href="#administration"><span class="k-sommaire__numero">4.3</span><span class="k-sommaire__intitule">Administration des lieux</span></a></li>
+        </ol>
+      </li>
+      <li>
+        <a class="k-sommaire__lien" href="#non-fonctionnelles"><span class="k-sommaire__numero">5</span><span class="k-sommaire__intitule">Exigences non fonctionnelles</span></a>
+        <ol class="k-sommaire__sous-liste">
+          <li><a class="k-sommaire__lien" href="#donnees"><span class="k-sommaire__numero">5.1</span><span class="k-sommaire__intitule">Sécurité et données personnelles</span></a></li>
+          <li><a class="k-sommaire__lien" href="#performance"><span class="k-sommaire__numero">5.2</span><span class="k-sommaire__intitule">Performance et disponibilité</span></a></li>
+          <li><a class="k-sommaire__lien" href="#accessibilite"><span class="k-sommaire__numero">5.3</span><span class="k-sommaire__intitule">Accessibilité</span></a></li>
+        </ol>
+      </li>
+      <li><a class="k-sommaire__lien" href="#contraintes"><span class="k-sommaire__numero">6</span><span class="k-sommaire__intitule">Contraintes techniques et intégrations</span></a></li>
+      <li><a class="k-sommaire__lien" href="#planning"><span class="k-sommaire__numero">7</span><span class="k-sommaire__intitule">Planning et livrables</span></a></li>
+      <li><a class="k-sommaire__lien" href="#recette"><span class="k-sommaire__numero">8</span><span class="k-sommaire__intitule">Recette</span></a></li>
+      <li>
+        <a class="k-sommaire__lien" href="#annexes"><span class="k-sommaire__numero">9</span><span class="k-sommaire__intitule">Annexes</span></a>
+        <ol class="k-sommaire__sous-liste">
+          <li><a class="k-sommaire__lien" href="#glossaire"><span class="k-sommaire__numero">A.1</span><span class="k-sommaire__intitule">Glossaire</span></a></li>
+          <li><a class="k-sommaire__lien" href="#format"><span class="k-sommaire__numero">A.2</span><span class="k-sommaire__intitule">Format d'échange avec le contrôle d'accès</span></a></li>
+          <li><a class="k-sommaire__lien" href="#tracabilite"><span class="k-sommaire__numero">A.3</span><span class="k-sommaire__intitule">Matrice de traçabilité</span></a></li>
+          <li><a class="k-sommaire__lien" href="#entretiens"><span class="k-sommaire__numero">A.4</span><span class="k-sommaire__intitule">Extraits d'entretiens</span></a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+  <div class="k-couverture__bas">
+    <img class="k-couverture__logo" data-k-logo="logo-encre" alt="Katalyx">
+    <p class="k-diffusion">Confidentiel, remis au porteur de projet</p>
   </div>
 </div>
 
-<nav class="k-sommaire" aria-labelledby="sommaire-titre">
-  <p class="k-sommaire__titre" id="sommaire-titre">Sommaire</p>
-  <ol class="k-sommaire__liste">
-    <li><a class="k-sommaire__lien" href="#contexte"><span class="k-sommaire__numero">01</span><span class="k-sommaire__intitule">Contexte et objectifs</span></a></li>
-    <li><a class="k-sommaire__lien" href="#perimetre"><span class="k-sommaire__numero">02</span><span class="k-sommaire__intitule">Périmètre</span></a></li>
-    <li><a class="k-sommaire__lien" href="#utilisateurs"><span class="k-sommaire__numero">03</span><span class="k-sommaire__intitule">Utilisateurs</span></a></li>
-    <li>
-      <a class="k-sommaire__lien" href="#fonctionnelles"><span class="k-sommaire__numero">04</span><span class="k-sommaire__intitule">Exigences fonctionnelles</span></a>
-      <ol class="k-sommaire__sous-liste">
-        <li><a class="k-sommaire__lien" href="#reservation"><span class="k-sommaire__numero">4.1</span><span class="k-sommaire__intitule">Réservation</span></a></li>
-        <li><a class="k-sommaire__lien" href="#facturation"><span class="k-sommaire__numero">4.2</span><span class="k-sommaire__intitule">Facturation</span></a></li>
-        <li><a class="k-sommaire__lien" href="#administration"><span class="k-sommaire__numero">4.3</span><span class="k-sommaire__intitule">Administration des lieux</span></a></li>
-      </ol>
-    </li>
-    <li>
-      <a class="k-sommaire__lien" href="#non-fonctionnelles"><span class="k-sommaire__numero">05</span><span class="k-sommaire__intitule">Exigences non fonctionnelles</span></a>
-      <ol class="k-sommaire__sous-liste">
-        <li><a class="k-sommaire__lien" href="#donnees"><span class="k-sommaire__numero">5.1</span><span class="k-sommaire__intitule">Sécurité et données personnelles</span></a></li>
-        <li><a class="k-sommaire__lien" href="#performance"><span class="k-sommaire__numero">5.2</span><span class="k-sommaire__intitule">Performance et disponibilité</span></a></li>
-        <li><a class="k-sommaire__lien" href="#accessibilite"><span class="k-sommaire__numero">5.3</span><span class="k-sommaire__intitule">Accessibilité</span></a></li>
-      </ol>
-    </li>
-    <li><a class="k-sommaire__lien" href="#contraintes"><span class="k-sommaire__numero">06</span><span class="k-sommaire__intitule">Contraintes techniques et intégrations</span></a></li>
-    <li><a class="k-sommaire__lien" href="#planning"><span class="k-sommaire__numero">07</span><span class="k-sommaire__intitule">Planning et livrables</span></a></li>
-    <li><a class="k-sommaire__lien" href="#recette"><span class="k-sommaire__numero">08</span><span class="k-sommaire__intitule">Recette</span></a></li>
-    <li>
-      <a class="k-sommaire__lien" href="#annexes"><span class="k-sommaire__numero">09</span><span class="k-sommaire__intitule">Annexes</span></a>
-      <ol class="k-sommaire__sous-liste">
-        <li><a class="k-sommaire__lien" href="#glossaire"><span class="k-sommaire__numero">A.1</span><span class="k-sommaire__intitule">Glossaire</span></a></li>
-        <li><a class="k-sommaire__lien" href="#format"><span class="k-sommaire__numero">A.2</span><span class="k-sommaire__intitule">Format d'échange avec le contrôle d'accès</span></a></li>
-        <li><a class="k-sommaire__lien" href="#tracabilite"><span class="k-sommaire__numero">A.3</span><span class="k-sommaire__intitule">Matrice de traçabilité</span></a></li>
-        <li><a class="k-sommaire__lien" href="#entretiens"><span class="k-sommaire__numero">A.4</span><span class="k-sommaire__intitule">Extraits d'entretiens</span></a></li>
-      </ol>
-    </li>
-  </ol>
-</nav>
+<dl class="k-meta">
+  <div class="k-meta__entree"><dt>Version</dt><dd>1.0</dd></div>
+  <div class="k-meta__entree"><dt>Rédigé le</dt><dd>16 décembre 2026</dd></div>
+  <div class="k-meta__entree"><dt>Porteur de projet</dt><dd>Un réseau de six tiers-lieux (projet fictif)</dd></div>
+  <div class="k-meta__entree"><dt>Nature</dt><dd>Cahier des charges technique et fonctionnel</dd></div>
+  <div class="k-meta__entree"><dt>Statut</dt><dd>À valider par le porteur de projet</dd></div>
+  <div class="k-meta__entree"><dt>Rédigé par</dt><dd>Katalyx</dd></div>
+</dl>
+<div class="k-phrase">
+  <p class="k-phrase__intitule">Le projet en une phrase</p>
+  <p class="k-phrase__texte">Une seule plateforme où les membres des six lieux réservent une salle en trois clics, et où chaque lieu facture ses réservations sans ressaisie.</p>
+</div>
 
 <section class="k-section" id="contexte">
-  <h2 class="k-section__titre"><span class="k-section__numero">01</span> Contexte et objectifs</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">1</span> Contexte et objectifs</h2>
   <p>Votre réseau compte six tiers-lieux, chacun avec ses salles de réunion, ses bureaux fermés et ses postes en espace partagé. Chaque lieu tient aujourd'hui ses réservations dans son propre tableur, et facture ses membres à la main en fin de mois. Un membre qui travaille dans deux lieux a deux comptes, deux factures et aucune vue d'ensemble.</p>
   <figure class="k-citation">
     <blockquote class="k-citation__texte">
@@ -102,7 +96,7 @@
 </section>
 
 <section class="k-section" id="perimetre">
-  <h2 class="k-section__titre"><span class="k-section__numero">02</span> Périmètre</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">2</span> Périmètre</h2>
   <h3>Dans le projet</h3>
   <ul class="k-puces">
     <li>Une application web pour les membres, utilisable sur un téléphone comme sur un ordinateur.</li>
@@ -119,7 +113,7 @@
 </section>
 
 <section class="k-section" id="utilisateurs">
-  <h2 class="k-section__titre"><span class="k-section__numero">03</span> Utilisateurs</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">3</span> Utilisateurs</h2>
   <p>Quatre rôles se partagent la plateforme. Un même compte peut cumuler deux rôles, par exemple membre dans un lieu et gestionnaire dans un autre.</p>
   <table class="k-tableau">
     <caption class="k-tableau__legende">Les rôles, ce que chacun fait et leur nombre estimé par le porteur de projet.</caption>
@@ -134,7 +128,7 @@
 </section>
 
 <section class="k-section" id="fonctionnelles">
-  <h2 class="k-section__titre"><span class="k-section__numero">04</span> Exigences fonctionnelles</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">4</span> Exigences fonctionnelles</h2>
   <p>Chaque exigence porte un identifiant qui ne changera plus, une priorité et ses critères d'acceptation. Une exigence « Indispensable » non tenue bloque la recette ; une exigence « Souhaitable » peut être reportée à un lot suivant, d'un commun accord.</p>
 
   <h3 id="reservation">4.1 Réservation</h3>
@@ -167,7 +161,7 @@
       <tr><th scope="row">FAC-05</th><td>Le gestionnaire exporte les factures du mois pour la comptabilité.</td><td>Indispensable</td><td><ul class="k-puces"><li>Un export au format CSV, une ligne par ligne de facture, avec le numéro de facture, le membre, le montant hors taxes, la TVA et le montant toutes taxes comprises.</li></ul></td></tr>
       <tr><th scope="row">FAC-06</th><td>Le gestionnaire marque une facture comme payée.</td><td>Souhaitable</td><td><ul class="k-puces"><li>Le tableau de bord du lieu liste les factures impayées à plus de 30 jours.</li></ul></td></tr>
       <tr><th scope="row">FAC-07</th><td>Un membre rattaché à une entreprise reçoit une seule facture pour l'entreprise.</td><td>Facultative</td><td><ul class="k-puces"><li>La facture de l'entreprise regroupe les réservations de tous ses membres, par membre.</li></ul></td></tr>
-      <tr><th scope="row">FAC-08</th><td>Le membre règle sa facture en ligne, par carte.</td><td>Exclue de cette version</td><td><ul class="k-puces"><li>Hors du projet (section 02) : les membres continuent de régler par virement ou prélèvement.</li></ul></td></tr>
+      <tr><th scope="row">FAC-08</th><td>Le membre règle sa facture en ligne, par carte.</td><td>Exclue de cette version</td><td><ul class="k-puces"><li>Hors du projet (section 2) : les membres continuent de régler par virement ou prélèvement.</li></ul></td></tr>
     </tbody>
   </table>
 
@@ -186,7 +180,7 @@
 </section>
 
 <section class="k-section" id="non-fonctionnelles">
-  <h2 class="k-section__titre"><span class="k-section__numero">05</span> Exigences non fonctionnelles</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">5</span> Exigences non fonctionnelles</h2>
   <p>Ces exigences valent pour toute la plateforme. Elles se vérifient à la recette comme les exigences fonctionnelles. Parce que plusieurs demandent une explication, chacune y est suivie de sa raison, de ses critères d'acceptation et de ce qui reste à préciser avec vous.</p>
 
   <h3 id="donnees">5.1 Sécurité et données personnelles</h3>
@@ -256,7 +250,7 @@
 </section>
 
 <section class="k-section" id="contraintes">
-  <h2 class="k-section__titre"><span class="k-section__numero">06</span> Contraintes techniques et intégrations</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">6</span> Contraintes techniques et intégrations</h2>
   <ul class="k-puces">
     <li><strong>Contrôle d'accès.</strong> Quatre des six lieux ouvrent leurs salles par badge. La plateforme envoie au système de contrôle d'accès chaque réservation confirmée ou annulée, au format décrit en annexe A.2.</li>
     <li><strong>Logiciel de comptabilité.</strong> Il n'est pas relié : l'export CSV (FAC-05) suffit, et le cabinet comptable l'importe déjà sous cette forme.</li>
@@ -264,7 +258,7 @@
 </section>
 
 <section class="k-section" id="planning">
-  <h2 class="k-section__titre"><span class="k-section__numero">07</span> Planning et livrables</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">7</span> Planning et livrables</h2>
   <p>Le projet se livre en trois lots, chacun recetté avant le suivant.</p>
   <ol class="k-frise" data-total="12">
     <li class="k-frise__etape" data-debut="0" data-duree="5"><span class="k-frise__quand">Lot 1</span><span class="k-frise__contenu"><span class="k-frise__intitule">La réservation, semaines 1 à 5.</span> RES, SEC, ACC, PER-01, PER-02, ADM-01, ADM-02, la reprise des tableurs.</span></li>
@@ -274,7 +268,7 @@
 </section>
 
 <section class="k-section" id="recette">
-  <h2 class="k-section__titre"><span class="k-section__numero">08</span> Recette</h2>
+  <h2 class="k-section__titre"><span class="k-section__numero">8</span> Recette</h2>
   <p>Le porteur de projet recette chaque lot sur un environnement de test, à partir des critères d'acceptation : une exigence est tenue quand chacun de ses critères l'est.</p>
   <aside class="k-encadre k-encadre--attention">
     <p class="k-encadre__titre">Une condition à lever avant le lot 3</p>
@@ -282,8 +276,8 @@
   </aside>
 </section>
 
-<section class="k-section k-section--saut" id="annexes">
-  <h2 class="k-section__titre"><span class="k-section__numero">09</span> Annexes</h2>
+<section class="k-section" id="annexes">
+  <h2 class="k-section__titre"><span class="k-section__numero">9</span> Annexes</h2>
 
   <h3 id="glossaire">A.1 Glossaire</h3>
   <table class="k-tableau">
@@ -322,7 +316,7 @@
   <p>Une annulation envoie le même message, avec l'événement <code>reservation.annulee</code>. Le contrôle d'accès répond par un code 200 ; sans réponse, la plateforme renvoie le message toutes les 5 minutes pendant une heure, puis prévient l'accueil du lieu.</p>
 
   <h3 id="tracabilite">A.3 Matrice de traçabilité</h3>
-  <p>Chaque exigence, son lot, et l'objectif de la section 01 qu'elle sert.</p>
+  <p>Chaque exigence, son lot, et l'objectif de la section 1 qu'elle sert.</p>
   <table class="k-tableau">
     <caption class="k-tableau__legende">Les exigences par lot et par objectif.</caption>
     <thead><tr><th scope="col">Identifiant</th><th scope="col">Priorité</th><th scope="col">Lot</th><th scope="col">Objectif servi</th></tr></thead>

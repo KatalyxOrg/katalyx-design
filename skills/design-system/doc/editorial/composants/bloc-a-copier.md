@@ -4,7 +4,7 @@ identifiant: [k-code]
 statut: Prête
 resume: Un code, une commande ou un message prêt à copier, avec un bouton « Copier » à l'écran que l'impression retire.
 rendus: [écran, A4]
-orange: —
+orange: repère
 lies: [Encadré]
 ---
 
@@ -20,10 +20,10 @@ Donner au lecteur un texte à reprendre tel quel : une commande, un extrait de c
 
 ## Anatomie
 
-- `k-code` : le bloc, cerné d'un filet.
-- `k-code__entete` : la ligne du haut, séparée par un filet, qui porte le titre et, à l'écran, le bouton.
-- `k-code__titre` : ce que le bloc contient (« La commande », « Message proposé »), en légende et en grasse.
-- `k-code__contenu` : le texte à copier, un `<pre><code>` pour du code, un `<div>` pour un message en français ; les retours à la ligne sont gardés.
+- `k-code` : le bloc. Un en-tête à l'encre et un contenu sur Pierre clair le distinguent d'une explication ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
+- `k-code__entete` : la ligne du haut, en `aplat`, qui porte le titre et, à l'écran, le bouton.
+- `k-code__titre` : ce que le bloc contient (« La commande », « Message proposé »), au corps du texte et en grasse, en `sur-aplat`, après un carré orange.
+- `k-code__contenu` : le texte à copier, sur `fond-pierre-clair`, un `<pre><code>` pour du code, un `<div>` pour un message en français ; les retours à la ligne sont gardés.
 - `k-code__copier` : le bouton « Copier », ajouté par le JavaScript du paquet, jamais écrit dans le document.
 
 ## Variantes
@@ -65,7 +65,7 @@ Donner au lecteur un texte à reprendre tel quel : une commande, un extrait de c
 
 ## Jetons consommés
 
-`trait`, `texte-secondaire`, `aplat`, `sur-aplat`, `focus`, `focus-epaisseur`, `focus-decalage`, `epaisseur-trait`, `cible-minimale`, `rayon`, `police-code`, `police-texte`, `graisse-grasse`, `interligne-corps`, `taille-cellule-a4`, `taille-cellule-ecran`, `taille-legende-a4`, `taille-legende-ecran` (par `--k-rendu-*`), `espace-2`, `espace-3`, `espace-4`, `espace-5`.
+`aplat`, `sur-aplat`, `accent`, `fond-pierre-clair`, `texte`, `focus`, `focus-epaisseur`, `focus-decalage`, `cible-minimale`, `rayon`, `police-code`, `police-texte`, `graisse-grasse`, `interligne-corps`, `taille-cellule-a4`, `taille-cellule-ecran`, `taille-texte-a4`, `taille-texte-ecran`, `taille-legende-ecran` (par `--k-rendu-*`), `espace-2`, `espace-3`, `espace-4`, `espace-5`.
 
 ## Balisage
 

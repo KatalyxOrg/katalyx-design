@@ -11,8 +11,8 @@ Une proposition dit ce que Katalyx propose de faire, comment, pour quel prix, et
 
 ## Ordre des sections
 
-0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture, Métadonnées, Chiffres clés (le décisif est le prix total), Phrase-clé « La proposition en une phrase ».
-1. **Sommaire**, cliquable.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture, le **Sommaire** cliquable et la Mention de diffusion.
+1. **En tête, page 2** : Métadonnées, Chiffres clés (le décisif est le prix total), Phrase-clé « La proposition en une phrase ».
 2. **Ce que nous avons compris** : le besoin, en quelques phrases, puis les objectifs en Puces.
 3. **Notre démarche** : des Étapes.
 4. **Le déroulé** : une Frise, minutée pour une séance, par phases pour un projet.
@@ -23,7 +23,7 @@ Une proposition dit ce que Katalyx propose de faire, comment, pour quel prix, et
 
 ## Composants employés
 
-Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Puces, Étapes, Frise, Tableau, Billet, Bloc à copier (texte), Contact, Pied de page.
+Motif, Disque, Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Puces, Étapes, Frise, Tableau, Billet, Bloc à copier (texte), Contact, Pied de page.
 
 ## Exemple
 

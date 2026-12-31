@@ -57,6 +57,13 @@
     ],
     "partie": "socle"
   },
+  "carte-dans-une-carte": {
+    "niveau": "Floor",
+    "verificateurs": [
+      "relecture"
+    ],
+    "partie": "socle"
+  },
   "chiffre-decisif-unique": {
     "niveau": "Floor",
     "verificateurs": [
@@ -227,14 +234,14 @@
     "partie": "editorial"
   },
   "fleche-de-gabarit": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
     "partie": "socle"
   },
   "fondu-d-apparition": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
@@ -262,7 +269,7 @@
     "partie": "socle"
   },
   "icone-sur-pastille": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "lint"
     ],
@@ -290,7 +297,7 @@
     "partie": "socle"
   },
   "kit-de-cartes": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],
@@ -349,6 +356,7 @@
   "motif-hors-place": {
     "niveau": "Reflex",
     "verificateurs": [
+      "katalyx-doc",
       "relecture"
     ],
     "partie": "editorial"
@@ -556,7 +564,7 @@
     "partie": "socle"
   },
   "titre-colore": {
-    "niveau": "Floor",
+    "niveau": "Reflex",
     "verificateurs": [
       "relecture"
     ],

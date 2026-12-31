@@ -60,5 +60,24 @@
 .k-barres__legende {
   margin-top: var(--k-espace-3);
   font-size: var(--k-rendu-legende);
-  color: var(--k-texte-secondaire);
+  color: var(--k-ici-secondaire);
+}
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) {
+  .k-barres__titre {
+    font-weight: var(--k-graisse-extra-grasse);
+  }
+
+  .k-barres__piste {
+    height: 1.25em;
+    background: var(--k-fond-pierre-clair);
+  }
+
+  .k-barres__valeur {
+    font-family: var(--k-police-titre);
+    font-size: var(--k-rendu-chapo);
+    font-weight: var(--k-graisse-extra-grasse);
+  }
 }

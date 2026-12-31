@@ -11,8 +11,8 @@ Un compte-rendu restitue une séance ou un lot de travail : ce qui a été fait,
 
 ## Ordre des sections
 
-0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : Couverture (le titre dit le résultat), Métadonnées (séance, date, présents ou arbitres), Chiffres clés, Phrase-clé « Le compte-rendu en une phrase ».
-1. **Sommaire**, cliquable.
+0. **Première page** (Modèle, `data-k-modele="premiere-page"`) : le X, un Disque (une photo réelle, un chiffre ou une illustration), la Couverture (le titre dit le résultat), le **Sommaire** cliquable et la Mention de diffusion.
+1. **En tête, page 2** : Métadonnées (séance, date, présents ou arbitres), Chiffres clés, Phrase-clé « Le compte-rendu en une phrase ».
 2. **En bref** : quatre Puces au plus, ce qu'il faut retenir.
 3. **Ce qui a été fait** : des Étapes.
 4. **Décisions** : un Tableau, chaque ligne avec son Statut : « Décidé » (succès), « À trancher » (attention), « Écarté » (neutre). Une décision et une question ouverte ne se mélangent jamais.
@@ -23,7 +23,7 @@ Un compte-rendu restitue une séance ou un lot de travail : ce qui a été fait,
 
 ## Composants employés
 
-Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Puces, Étapes, Tableau, Statut, Pied de page.
+Motif, Disque, Couverture, Métadonnées, Mention de diffusion, Chiffres clés, Phrase-clé, Sommaire, Section, Puces, Étapes, Tableau, Statut, Pied de page.
 
 ## Exemple
 

@@ -60,7 +60,7 @@ export function entreeNommee(partie: Partie, nom: string): Entree | undefined {
   return ENTREES.find((e) => e.partie === partie && (e.nom === nom || e.identifiants.includes(nom)))
 }
 
-export type NomDeLogo = 'logo-noir' | 'logo-blanc' | 'symbole-noir' | 'symbole-blanc'
+export type NomDeLogo = 'logo-noir' | 'logo-blanc' | 'logo-encre' | 'symbole-noir' | 'symbole-blanc'
 
 const svgDuLogo = (nom: NomDeLogo) =>
   readFileSync(join(DEPOT, 'packages/design/logos', `${nom}.svg`))

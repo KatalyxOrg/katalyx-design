@@ -56,6 +56,14 @@
           {
             "sur": "fond-discret",
             "min": 4.5
+          },
+          {
+            "sur": "fond-pierre",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-pierre-clair",
+            "min": 4.5
           }
         ]
       }
@@ -68,7 +76,7 @@
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "légendes, aides, métadonnées",
-        "eviter": "le texte courant ; #888280 ne tient pas l’AA",
+        "eviter": "le texte courant ; #888280 ne tient pas l’AA ; sur fond-pierre (3,69:1) : sur-pierre-secondaire",
         "contraste": [
           {
             "sur": "fond",
@@ -76,6 +84,10 @@
           },
           {
             "sur": "fond-discret",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-pierre-clair",
             "min": 4.5
           }
         ]
@@ -102,7 +114,12 @@
       "fr.katalyx.design": {
         "usage": "chiffre décisif en aplat, puces carrées, billet du prix",
         "eviter": "un texte orange sur le papier, un aplat de diapositive",
-        "contraste": []
+        "contraste": [
+          {
+            "sur": "fond-pierre-clair",
+            "min": 3
+          }
+        ]
       }
     }
   },
@@ -280,6 +297,72 @@
       }
     }
   },
+  "fond-pierre": {
+    "$type": "color",
+    "$value": "{couleur.pierre.moyen}",
+    "$description": "Le gris Pierre, le ton intermédiaire d’un document (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond entier d’une page qui montre, d’une diapositive de contenu en alternance avec le papier ; marge et Encadré d’une page A4",
+        "eviter": "le fond entier d’une page intérieure A4 ; y poser un Statut, texte-secondaire ou un repère orange",
+        "rendu": "document",
+        "contraste": []
+      }
+    }
+  },
+  "fond-pierre-clair": {
+    "$type": "color",
+    "$value": "{couleur.pierre.clair}",
+    "$description": "Le gris Pierre clair, sous un contenu qui se lit (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "fond d’un Bloc à copier, bloc discret d’un document",
+        "eviter": "y poser un Statut : l’attention n’y tient pas 4,5:1",
+        "rendu": "document",
+        "contraste": []
+      }
+    }
+  },
+  "sur-pierre-secondaire": {
+    "$type": "color",
+    "$value": "{couleur.neutre.700}",
+    "$description": "Le texte secondaire posé sur Pierre.",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "légendes, notes et métadonnées sur fond-pierre",
+        "eviter": "texte-secondaire sur fond-pierre (3,69:1) ; le texte principal sur Pierre : texte",
+        "rendu": "document",
+        "contraste": [
+          {
+            "sur": "fond-pierre",
+            "min": 4.5
+          },
+          {
+            "sur": "fond-pierre-clair",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
+  "sur-aplat-attention": {
+    "$type": "color",
+    "$value": "{couleur.attention.sombre}",
+    "$description": "Le carré et le titre d’un Encadré « attention » posé sur l’aplat (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "carré et titre de l’Encadré « attention » d’un document",
+        "eviter": "attention sur aplat ; un orange à cette place (orange-en-statut)",
+        "rendu": "document",
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
   "sur-aplat-secondaire": {
     "$type": "color",
     "$value": "{couleur.neutre.300}",
@@ -316,7 +399,7 @@
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "focus d’un lien, d’un bouton de copie, d’un détail",
-        "eviter": "un texte, un fond, une bordure de repos",
+        "eviter": "un texte, un fond, une bordure de repos ; sur fond-pierre (2,33:1), l’anneau est à l’encre",
         "contraste": [
           {
             "sur": "fond",
@@ -324,6 +407,10 @@
           },
           {
             "sur": "fond-discret",
+            "min": 3
+          },
+          {
+            "sur": "fond-pierre-clair",
             "min": 3
           }
         ]
@@ -354,8 +441,8 @@
   },
   "taille-texte-diapo-lecture": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-14}",
-    "$description": "La taille du texte courant sur une diapositive en densité lecture : 18 px (ADR 0019).",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du texte courant sur une diapositive en densité lecture : 20 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le texte courant, en diapositive de densité lecture",
@@ -508,8 +595,8 @@
   },
   "taille-titre-3-a4": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-5}",
-    "$description": "La taille du titre de niveau 3 en A4.",
+    "$value": "{dimension.taille-texte-7}",
+    "$description": "La taille du titre de niveau 3 en A4 : 20 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 3, en A4",
@@ -519,8 +606,8 @@
   },
   "taille-titre-3-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-8}",
-    "$description": "La taille du titre de niveau 3 sur la diapositive.",
+    "$value": "{dimension.taille-texte-16}",
+    "$description": "La taille du titre de niveau 3 sur la diapositive : 27 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 3, en diapositive",
@@ -530,8 +617,8 @@
   },
   "taille-titre-3-diapo-lecture": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-8}",
-    "$description": "La taille du titre de niveau 3 sur une diapositive en densité lecture : 24 px (ADR 0019).",
+    "$value": "{dimension.taille-texte-16}",
+    "$description": "La taille du titre de niveau 3 sur une diapositive en densité lecture : 27 px, comme en projection (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 3, en diapositive de densité lecture",
@@ -552,8 +639,8 @@
   },
   "taille-titre-2-a4": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-9}",
-    "$description": "La taille du titre de niveau 2 en A4.",
+    "$value": "{dimension.taille-texte-10}",
+    "$description": "La taille du titre de niveau 2 en A4 : 32 px, le titre de section (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 2, en A4",
@@ -563,8 +650,8 @@
   },
   "taille-titre-2-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-11}",
-    "$description": "La taille du titre de niveau 2 sur la diapositive : le titre de la diapositive, lisible de loin (#89).",
+    "$value": "{dimension.taille-texte-17}",
+    "$description": "La taille du titre de niveau 2 sur la diapositive : 52 px, le titre de la diapositive, lisible de loin (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 2, en diapositive",
@@ -596,8 +683,8 @@
   },
   "taille-titre-1-diapo": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-12}",
-    "$description": "La taille du titre de niveau 1 sur la diapositive.",
+    "$value": "{dimension.taille-texte-19}",
+    "$description": "La taille du titre de niveau 1 sur la diapositive : 62 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "le titre de niveau 1, en diapositive",
@@ -660,10 +747,34 @@
       }
     }
   },
+  "taille-intercalaire-diapo": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-20}",
+    "$description": "La taille du titre d’une Diapositive intercalaire : 74 px (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "le titre d’une partie, dans le Cartouche d’une intercalaire",
+        "eviter": "le titre d’une diapositive de contenu : taille-titre-2-diapo",
+        "rendu": "document"
+      }
+    }
+  },
+  "taille-phrase-a4": {
+    "$type": "dimension",
+    "$value": "{dimension.taille-texte-15}",
+    "$description": "La taille de la phrase « À retenir » en A4 : 22 px (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "la Phrase-clé, en A4",
+        "eviter": "un titre de niveau 3 : taille-titre-3-a4",
+        "rendu": "document"
+      }
+    }
+  },
   "taille-couverture-a4": {
     "$type": "dimension",
-    "$value": "{dimension.taille-texte-12}",
-    "$description": "La taille du titre de Couverture en A4.",
+    "$value": "{dimension.taille-texte-18}",
+    "$description": "La taille du titre de Couverture en A4 : 58 px (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "titre de la Couverture, imprimée",
@@ -887,6 +998,30 @@
       "fr.katalyx.design": {
         "usage": "titres de 40 px et plus : Couverture, titre de diapositive",
         "eviter": "un titre courant : crenage-titre"
+      }
+    }
+  },
+  "crenage-document": {
+    "$type": "number",
+    "$value": "{crenage.document}",
+    "$description": "Le crénage des titres 1 et 2 d’un document, en em : l’extra-grasse serrée de la direction D (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "les titres de niveau 1 et 2 d’un document et d’une diapositive, les numéros des Disques",
+        "eviter": "un titre de niveau 3 : crenage-titre ; le web, qui garde crenage-affiche",
+        "rendu": "document"
+      }
+    }
+  },
+  "ombre-recouvrement": {
+    "$type": "shadow",
+    "$value": "{ombre.recouvrement}",
+    "$description": "L’ombre douce sous un bloc qui en recouvre un autre, dans un document (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "une feuille, un Cartouche sur le X, une capture devant un Bandeau, l’option recommandée devant les autres",
+        "eviter": "un bloc posé seul sur le fond, un texte, une forme décorative ; le web",
+        "rendu": "document"
       }
     }
   },

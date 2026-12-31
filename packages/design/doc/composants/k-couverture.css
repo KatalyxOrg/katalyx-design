@@ -1,29 +1,12 @@
-/* Couverture (`k-couverture`) : l'aplat d'encre de la première page, le X géant pour Temps fort. */
+/*
+ * Couverture (`k-couverture`) : le titre d'un document. En A4 et à l'écran, dans une page fixe, un
+ * aplat à fond perdu devant le X et son Disque, avec le sommaire dessous (Première page) ; hors d'une
+ * page fixe, un Bandeau à fond perdu en tête de la première page, pour un document court. En
+ * diapositive, un bloc de papier devant le X (ADR 0021).
+ */
 .k-couverture {
-  /* La part de la largeur que prend la photo, à droite. */
-  --k-couverture-photo: 42%;
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: 26rem;
-  margin: 0 0 var(--k-espace-6);
-  padding: var(--k-espace-8) var(--k-marge-page);
-  background: var(--k-aplat);
-  color: var(--k-sur-aplat);
-}
-
-/* Le X géant, ton sur ton : le symbole du logo, très grand et presque effacé dans l'aplat. */
-.k-couverture::before {
-  content: "";
-  position: absolute;
-  right: -22%;
-  bottom: -40%;
-  height: 150%;
-  aspect-ratio: 229 / 236;
-  background: url("../../logos/symbole-blanc.svg") center / contain no-repeat;
-  opacity: 0.075;
-  pointer-events: none;
 }
 
 .k-couverture > * {
@@ -35,8 +18,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--k-espace-4);
-  margin: 0 0 var(--k-espace-8);
+  gap: var(--k-espace-3) var(--k-espace-4);
 }
 
 .k-couverture__logo {
@@ -46,80 +28,215 @@
 }
 
 .k-couverture__titre {
-  max-width: 16em;
-  /* Le titre et le chapo se posent en bas de l'aplat. */
-  margin: auto 0 0;
+  margin: 0;
   font-family: var(--k-police-titre);
   font-size: var(--k-rendu-couverture);
   font-weight: var(--k-graisse-extra-grasse);
   line-height: var(--k-interligne-serre);
-  letter-spacing: calc(var(--k-crenage-affiche) * 1em);
-  color: var(--k-sur-aplat);
-}
-
-.k-couverture > .k-surtitre {
-  margin-top: auto;
-}
-
-/* Précédé d'un Surtitre, le titre le suit : c'est le Surtitre que la marge pousse en bas. */
-.k-couverture > .k-surtitre + .k-couverture__titre {
-  margin-top: 0;
+  letter-spacing: calc(var(--k-crenage-document) * 1em);
+  color: var(--k-ici-texte);
+  text-wrap: balance;
 }
 
 .k-couverture__chapo {
-  max-width: 36em;
-  margin: var(--k-espace-5) 0 0;
+  margin: var(--k-espace-4) 0 0;
   font-size: var(--k-rendu-chapo);
   line-height: var(--k-interligne-corps);
-  color: var(--k-sur-aplat-secondaire);
+  color: var(--k-ici-secondaire);
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
 
 /*
- * La photo réelle d'une Couverture (l'équipe, une séance), à fond perdu sur la droite : une Figure,
- * jamais une image générée. Le texte garde la gauche, et le X géant passe derrière le titre. Un mot
- * plus large que la colonne se coupe : le titre ne passe jamais sur la photo.
+ * La Première page. Ses mesures sont en `--k-unite`, un pixel de la feuille A4 : à l'écran, elle suit
+ * la largeur de la colonne, et le X et le Disque se réduisent ensemble.
  */
-.k-couverture > .k-couverture__photo {
+:where(:root:not([data-k-format="presentation"])) .k-page:has(> .k-couverture) {
+  --k-unite: 1px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: max-content max-content 1fr max-content;
+  padding-top: calc(486 * var(--k-unite));
+
+  & > .k-motif {
+    bottom: auto;
+    height: auto;
+    aspect-ratio: 794 / 1123;
+  }
+
+  & > .k-disque {
+    --k-disque-taille: calc(440 * var(--k-unite));
+    position: absolute;
+    top: calc(104 * var(--k-unite));
+    left: calc(296 * var(--k-unite));
+  }
+
+  & > .k-couverture {
+    position: relative;
+    justify-content: center;
+    /* Elle cache la coupe du X, à 710 px du haut. */
+    min-height: calc(240 * var(--k-unite));
+    padding: var(--k-espace-5) 56px;
+    background: var(--k-ici-fond);
+    color: var(--k-ici-texte);
+    box-shadow: var(--k-ombre-recouvrement);
+  }
+
+  & > .k-couverture > .k-couverture__chapo {
+    color: var(--k-ici-texte);
+  }
+
+  & > .k-sommaire {
+    /* Le blanc qui reste toujours entre le Sommaire et le logo. */
+    margin: var(--k-espace-6) 56px;
+  }
+
+  /* Sans Sommaire, le logo reste au bas de la page, sous le même blanc. */
+  & > .k-couverture + .k-couverture__bas {
+    grid-row: 4;
+    margin-top: var(--k-espace-6);
+  }
+}
+
+.k-couverture__bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-espace-3) var(--k-espace-5);
+  margin: 0 56px 36px;
+}
+
+@media screen {
+  :where(:root:not([data-k-format="presentation"])) .k-page:has(> .k-couverture) {
+    --k-unite: calc(min(100vw, 52rem) / 794);
+  }
+}
+
+/* Le Bandeau d'un document court : la forme est celle de `k-bandeau.css`. */
+.k-couverture:not(.k-page > *) {
+  --k-bandeau-ecart: 20px;
+  --k-bandeau-bande: 52px;
+  --k-bandeau-reserve: 150px;
+  width: auto;
+  min-height: 190px;
+  margin: 0 calc(36px - var(--k-page-droite)) var(--k-espace-6) calc(-1 * var(--k-page-gauche));
+  padding-top: var(--k-espace-6);
+  padding-bottom: var(--k-espace-5);
+  padding-left: var(--k-page-gauche);
+
+  & > .k-couverture__haut {
+    margin-right: -90px;
+    margin-bottom: auto;
+    padding-bottom: var(--k-espace-5);
+  }
+
+  & > .k-couverture__titre {
+    font-size: var(--k-rendu-titre-1);
+  }
+
+  /* Le bas du Bandeau est plus étroit que son haut. */
+  & > .k-couverture__chapo {
+    max-width: 90%;
+  }
+}
+
+@media screen and (max-width: 40rem) {
+  :where(:root:not([data-k-format="presentation"])) .k-page:has(> .k-couverture) {
+    & > .k-couverture {
+      padding: var(--k-espace-5) var(--k-page-droite) var(--k-espace-5) var(--k-page-gauche);
+    }
+
+    & > .k-couverture > .k-couverture__titre {
+      font-size: var(--k-rendu-chiffre);
+    }
+
+    & > .k-sommaire {
+      margin-inline: var(--k-page-gauche) var(--k-page-droite);
+    }
+  }
+
+  .k-couverture__bas {
+    margin-inline: var(--k-page-gauche) var(--k-page-droite);
+  }
+
+  .k-couverture:not(.k-page > *) {
+    margin-right: calc(-1 * var(--k-page-droite));
+    padding-right: var(--k-page-droite);
+    padding-bottom: var(--k-espace-7);
+
+    /* La diagonale passerait sous le texte : elle ne coupe que le coin bas, à la même pente. */
+    &::before,
+    &::after {
+      right: 0;
+      left: 0;
+      width: auto;
+      transform: none;
+    }
+
+    &::before {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 60px), calc(100% - 38px) 100%, 0 100%);
+    }
+
+    &::after {
+      clip-path: polygon(
+        100% calc(100% - 48px),
+        100% calc(100% - 20px),
+        calc(100% - 13px) 100%,
+        calc(100% - 30px) 100%
+      );
+    }
+
+    & > .k-couverture__haut {
+      margin-right: 0;
+    }
+
+    & > .k-couverture__titre {
+      font-size: var(--k-rendu-titre-2);
+    }
+  }
+}
+
+/* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
+
+/*
+ * La Diapositive d'ouverture (ADR 0021) : la Couverture est un bloc de papier à fond perdu à gauche,
+ * posé devant le X et son Disque, avec son ombre. Le X géant ton sur ton n'y est plus : le Motif le
+ * remplace.
+ */
+:root[data-k-format="presentation"] .k-page > .k-couverture {
+  --k-borne: contenu;
   position: absolute;
   top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--k-couverture-photo);
-  margin: 0;
-}
-
-.k-couverture:has(> .k-couverture__photo) {
-  padding-right: calc(var(--k-couverture-photo) + var(--k-espace-8));
-  overflow-wrap: break-word;
-}
-
-.k-couverture:has(> .k-couverture__photo)::before {
-  right: auto;
-  left: 18%;
-}
-
-/* En diapositive, la Couverture est toute la page fixe : la Diapositive d'ouverture (#92). Sa photo
-   en prend un peu plus de la moitié (#138). */
-:root[data-k-format="presentation"] .k-page > .k-couverture {
-  --k-couverture-photo: 52%;
-  height: 100%;
+  bottom: 94px;
+  left: 0;
+  display: block;
+  width: 730px;
+  height: fit-content;
   min-height: 0;
-  margin: 0;
-  padding: var(--k-espace-9) var(--k-marge-page);
-}
+  max-height: 570px;
+  margin: auto 0;
+  padding: 44px 48px 38px var(--k-marge-page);
+  overflow: visible;
+  background: var(--k-ici-fond);
+  color: var(--k-ici-texte);
+  box-shadow: var(--k-ombre-recouvrement);
 
-:root[data-k-format="presentation"] .k-page > .k-couverture:has(> .k-couverture__photo) {
-  padding-right: calc(var(--k-couverture-photo) + var(--k-espace-5));
-}
-
-@media print {
-  .k-couverture {
-    min-height: 0;
-    break-inside: avoid;
+  &::before {
+    content: none;
   }
-  /* Sur la Première page, l'aplat prend un peu plus de la moitié de la feuille. */
-  .k-page > .k-couverture {
-    height: 56%;
+
+  & > .k-couverture__titre {
+    max-width: none;
     margin: 0;
+    line-height: var(--k-interligne-serre);
+  }
+
+  & > * + :is(p, ul, ol, dl):not(.k-surtitre) {
+    margin-top: var(--k-espace-5);
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
   }
 }

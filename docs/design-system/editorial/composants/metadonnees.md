@@ -57,7 +57,7 @@ Aucune interactivité. Les colonnes se replient selon la largeur : quatre en A4,
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture : nommer le destinataire par sa fonction quand le document peut circuler.
-- **À éviter** · Floor · relecture `fleche-de-gabarit` : remplacer la liste par une chaîne de valeurs séparées par des barres obliques.
+- **À éviter** · Reflex · relecture `fleche-de-gabarit` : remplacer la liste par une chaîne de valeurs séparées par des barres obliques.
 - **À faire** · Reflex · relecture : garder les mêmes intitulés, dans le même ordre, d'un document à l'autre d'une même Forme.
 - **À éviter** · Floor · relecture `capitales-espacees` : écrire les intitulés en capitales espacées.
 

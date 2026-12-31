@@ -1,76 +1,26 @@
-<!-- fragment simple : La Diapositive en une phrase, sur le fond -->
-<style>
-.diapo-phrase {
-  display: grid;
-  align-content: center;
-  padding: var(--k-espace-9) var(--k-marge-page);
-}
-</style>
-<section class="k-page diapo-phrase" data-k-modele="diapositive-en-une-phrase">
-  <div class="k-phrase k-phrase--affiche">
-    <h2 class="k-phrase__texte">Des développeurs qui forment, pas des formateurs qui découvrent l'IA.</h2>
-  </div>
-  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-noir" alt="Katalyx"></footer>
-</section>
-
-<!-- fragment aplat : Sa variante sur un aplat d'encre plein cadre -->
-<style>
-.diapo-phrase {
-  display: grid;
-  align-content: center;
-  padding: var(--k-espace-9) var(--k-marge-page);
-}
-.diapo-phrase--aplat {
-  align-content: stretch;
-  padding: 0;
-}
-.diapo-phrase--aplat > .k-aplat {
-  display: grid;
-  align-content: center;
-  margin: 0;
-  padding: var(--k-espace-9) var(--k-marge-page);
-}
-</style>
-<section class="k-page diapo-phrase diapo-phrase--aplat" data-k-modele="diapositive-en-une-phrase">
-  <div class="k-aplat">
+<!-- fragment simple : La phrase dans son Disque orange, le X derrière -->
+<section class="k-page k-page--encre" data-k-modele="diapositive-en-une-phrase">
+  <div data-k-motif></div>
+  <div class="k-disque k-disque--phrase">
+    <p class="k-surtitre">À retenir</p>
     <div class="k-phrase k-phrase--affiche">
       <h2 class="k-phrase__texte">Une bonne demande donne un contexte, une consigne et un format. Puis on itère.</h2>
     </div>
-    <footer class="k-pied k-pied--diapo">
-      <img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx">
-    </footer>
   </div>
+  <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-encre" alt="Katalyx"></footer>
 </section>
 
 <!-- fragment parties [diapo, densité lecture] : En deux parties, une Citation et une liste courte -->
-<style>
-.diapo-phrase--parties {
-  display: grid;
-  grid-template-columns: 58% 1fr;
-}
-.diapo-phrase--parties > .k-aplat {
-  margin: 0;
-  padding: var(--k-espace-8) var(--k-espace-8) var(--k-espace-8) var(--k-marge-page);
-}
-.diapo-phrase__liste {
-  display: flex;
-  flex-direction: column;
-  padding: var(--k-espace-8) var(--k-marge-page) calc(var(--k-espace-9) + var(--k-espace-3)) var(--k-espace-8);
-}
-.diapo-phrase__liste > .k-grille {
-  margin: auto 0;
-}
-</style>
-<section class="k-page diapo-phrase--parties" data-k-modele="diapositive-en-une-phrase">
-  <div class="k-aplat">
+<section class="k-page k-panneau" data-k-modele="diapositive-en-une-phrase">
+  <div class="k-panneau__cadre">
     <figure class="k-citation k-citation--affiche">
       <blockquote class="k-citation__texte">
-        <p>« Le rôle d'un cabinet, ce n'est pas de rendre votre entreprise plus complexe. C'est de la rendre plus libre. »</p>
+        <p>« Le rôle d'un cabinet, ce n'est pas de rendre votre entreprise plus complexe. C'est de la rendre plus libre. »</p>
       </blockquote>
       <figcaption class="k-citation__source">Enguerrand Boulnois, fondateur</figcaption>
     </figure>
   </div>
-  <div class="diapo-phrase__liste">
+  <div class="k-panneau__contenu">
     <p class="k-surtitre">Nos engagements</p>
     <h2>Trois engagements, à chaque projet</h2>
     <ul class="k-grille k-grille--liste">
