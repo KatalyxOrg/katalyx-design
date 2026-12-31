@@ -342,8 +342,12 @@ describe('le gris Pierre : les rôles des documents (#141, ADR 0021)', () => {
     expect(documents).toContain('--k-fond-pierre: #d3cec7;')
     expect(documents).toContain('--k-fond-pierre-clair: #ece9e5;')
     expect(documents).toContain('--k-sur-pierre-secondaire: #524b49;')
+    // L'Encadré « attention » d'un document passe sur l'aplat (#144).
+    expect(documents).toContain('--k-sur-aplat-attention: #f0b464;')
     for (const feuille of SORTIES.filter((f) => !f.endsWith('/editorial.css')))
-      expect(lire(racine, feuille), feuille).not.toMatch(/pierre|#d3cec7|#ece9e5/)
+      expect(lire(racine, feuille), feuille).not.toMatch(
+        /pierre|#d3cec7|#ece9e5|sur-aplat-attention/,
+      )
   })
 })
 

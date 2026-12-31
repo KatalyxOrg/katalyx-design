@@ -345,6 +345,24 @@
       }
     }
   },
+  "sur-aplat-attention": {
+    "$type": "color",
+    "$value": "{couleur.attention.sombre}",
+    "$description": "Le carré et le titre d’un Encadré « attention » posé sur l’aplat (ADR 0021).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "carré et titre de l’Encadré « attention » d’un document",
+        "eviter": "attention sur aplat ; un orange à cette place (orange-en-statut)",
+        "rendu": "document",
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 4.5
+          }
+        ]
+      }
+    }
+  },
   "sur-aplat-secondaire": {
     "$type": "color",
     "$value": "{couleur.neutre.300}",
