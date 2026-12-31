@@ -41,6 +41,22 @@
   color: var(--k-ici-secondaire);
 }
 
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) {
+  /* À fond perdu : il ferme la page, sur la marge Pierre comme sur le papier. */
+  .k-pied {
+    margin: 28px calc(-1 * var(--k-page-droite)) 0 calc(-1 * var(--k-page-gauche));
+    padding: 18px var(--k-page-droite) 18px var(--k-page-gauche);
+    break-before: avoid;
+  }
+
+  .k-pied__mention {
+    max-width: 42em;
+    text-wrap: balance;
+  }
+}
+
 /* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
 
 /* Devant le X, le pied passe à gauche, où le fond est uni : jamais sur une diagonale (récit 15). */

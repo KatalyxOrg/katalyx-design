@@ -79,6 +79,32 @@
   letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
 }
 
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) {
+  .k-etapes {
+    gap: var(--k-espace-3) var(--k-espace-6);
+  }
+
+  .k-etapes:not(.k-etapes--affiche) > li {
+    min-height: 32px;
+    padding-left: 48px;
+  }
+
+  .k-etapes:not(.k-etapes--affiche) > li::before {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .k-etapes:not(.k-etapes--affiche) .k-etapes__titre {
+    font-family: var(--k-police-titre);
+    font-size: var(--k-rendu-chapo);
+    font-weight: var(--k-graisse-extra-grasse);
+    line-height: var(--k-interligne-titre);
+  }
+}
+
 /* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
 
 :root[data-k-format="presentation"] {

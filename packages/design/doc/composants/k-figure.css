@@ -63,6 +63,18 @@
   text-align: center;
 }
 
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) {
+  .k-figure__legende {
+    color: var(--k-ici-secondaire);
+  }
+
+  .k-figure__emplacement {
+    background: var(--k-fond-pierre-clair);
+  }
+}
+
 /* ── Diapositive ─────────────────────────────────────────────────────────────────────────────── */
 
 /* La capture, 720 px de large, monte de 44 px sur le Bandeau ; ses repères à côté. */

@@ -74,3 +74,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) .k-contact__role {
+  color: var(--k-ici-secondaire);
+}

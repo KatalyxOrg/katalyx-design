@@ -66,3 +66,79 @@
   /* « 4.1 » : le réglage tabulaire élargirait le point. */
   font-variant-numeric: normal;
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/*
+ * Sur la Première page : trois colonnes sur le Pierre, ou deux pour deux ou quatre Sections, chaque
+ * entrée sous un filet épais.
+ */
+.k-page > .k-sommaire {
+  & > .k-sommaire__titre {
+    margin-bottom: var(--k-espace-2);
+  }
+
+  & > .k-sommaire__liste {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--k-espace-2) 22px;
+  }
+
+  & > .k-sommaire__liste:has(> :is(:nth-child(2), :nth-child(4)):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Sur deux niveaux, les entrées n'ont plus la même hauteur : elles se suivent de haut en bas. */
+  & > .k-sommaire__liste:has(> li > .k-sommaire__sous-liste) {
+    display: block;
+    columns: 3;
+    column-gap: 22px;
+  }
+
+  & > .k-sommaire__liste > li {
+    break-inside: avoid;
+    border-top: 4px solid var(--k-ici-texte);
+  }
+
+  & .k-sommaire__lien {
+    grid-template-columns: 1.6em minmax(0, 1fr);
+    gap: var(--k-espace-1);
+    line-height: 1.25;
+    color: var(--k-ici-texte);
+  }
+
+  & > .k-sommaire__liste > li > .k-sommaire__lien {
+    font-weight: var(--k-graisse-grasse);
+  }
+
+  & .k-sommaire__numero {
+    color: inherit;
+  }
+
+  & .k-sommaire__sous-liste {
+    padding-left: calc(1.6em + var(--k-espace-1));
+    font-size: var(--k-rendu-cellule);
+  }
+
+  & .k-sommaire__sous-liste .k-sommaire__lien {
+    grid-template-columns: 2em minmax(0, 1fr);
+    padding: 1px 0;
+    min-height: 0;
+  }
+}
+
+@media screen and (max-width: 40rem) {
+  .k-page > .k-sommaire > .k-sommaire__liste,
+  .k-page > .k-sommaire > .k-sommaire__liste:has(> :is(:nth-child(2), :nth-child(4)):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .k-page > .k-sommaire > .k-sommaire__liste:has(> li > .k-sommaire__sous-liste) {
+    columns: 1;
+  }
+}
+
+/* Hors de la Première page, le Sommaire garde sa liste, sous des filets à l'encre. */
+:where(:root:not([data-k-format="presentation"])) .k-sommaire__titre {
+  font-weight: var(--k-graisse-extra-grasse);
+}

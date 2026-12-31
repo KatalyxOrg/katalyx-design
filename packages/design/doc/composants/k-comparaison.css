@@ -47,3 +47,48 @@
   font-weight: var(--k-graisse-grasse);
   line-height: var(--k-interligne-titre);
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* L'option recommandée passe devant les autres, avec son ombre et son étiquette orange (ADR 0021). */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-comparaison {
+    margin: calc(var(--k-espace-3) + var(--k-espace-4)) 0 0;
+    /* L’écart qui suit est dans le bloc : en bas de page, l’ombre ne passe pas à la suivante. */
+    padding-bottom: calc(var(--k-espace-3) + var(--k-espace-6));
+    border: 0;
+  }
+
+  .k-comparaison:last-child {
+    margin-bottom: calc(-1 * var(--k-espace-5));
+  }
+
+  .k-comparaison__option {
+    border: 0;
+    background: var(--k-fond-pierre-clair);
+  }
+
+  .k-comparaison__option + .k-comparaison__option:not(.k-comparaison__option--recommandee) {
+    border-left: var(--k-epaisseur-trait) solid var(--k-trait);
+  }
+
+  .k-comparaison__option--recommandee {
+    position: relative;
+    margin-block: calc(-1 * var(--k-espace-3));
+    padding-block: calc(var(--k-espace-3) + var(--k-espace-5));
+    background: var(--k-ici-fond);
+    box-shadow: var(--k-ombre-recouvrement);
+  }
+
+  .k-comparaison__option--recommandee .k-comparaison__mention {
+    width: fit-content;
+    margin-top: calc(-1 * var(--k-espace-2));
+    padding: var(--k-espace-1) var(--k-espace-2);
+    background: var(--k-accent);
+    color: var(--k-sur-accent);
+  }
+
+  .k-comparaison__titre {
+    font-weight: var(--k-graisse-extra-grasse);
+  }
+}

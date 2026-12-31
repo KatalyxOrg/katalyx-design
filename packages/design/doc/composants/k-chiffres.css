@@ -89,3 +89,69 @@
     white-space: nowrap;
   }
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/*
+ * Le chiffre décisif dans un disque orange, plus haut que l'aplat qui porte les autres (ADR 0021).
+ */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-chiffres {
+    --k-disque-taille: 184px;
+    --k-chiffres-debord: 22px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--k-espace-5);
+    margin-bottom: var(--k-espace-5);
+    padding: calc(var(--k-chiffres-debord) + var(--k-espace-4)) var(--k-espace-5);
+    color: var(--k-sur-aplat);
+  }
+
+  .k-chiffres::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: var(--k-chiffres-debord) 0;
+    background: var(--k-aplat);
+  }
+
+  .k-chiffres__chiffre {
+    flex: 1 1 0;
+    align-self: stretch;
+    padding: var(--k-espace-2) 0 0;
+    border: 0;
+  }
+
+  .k-chiffres__chiffre--decisif {
+    flex: none;
+    align-self: center;
+    display: grid;
+    place-content: center;
+    width: var(--k-disque-taille);
+    height: var(--k-disque-taille);
+    margin-block: calc(-1 * (var(--k-chiffres-debord) + var(--k-espace-4)));
+    padding: var(--k-espace-4);
+    border-radius: 50%;
+    text-align: center;
+  }
+
+  .k-chiffres__note {
+    color: var(--k-sur-aplat-secondaire);
+  }
+}
+
+/* L'écran étroit : le disque, puis les autres chiffres l'un sous l'autre, sur l'aplat. */
+@media screen and (max-width: 40rem) {
+  :root:not([data-k-format="presentation"]) .k-chiffres {
+    --k-chiffres-debord: 0px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: var(--k-espace-5);
+  }
+
+  :root:not([data-k-format="presentation"]) .k-chiffres__chiffre--decisif {
+    margin-block: 0;
+  }
+}

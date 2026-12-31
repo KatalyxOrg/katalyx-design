@@ -61,6 +61,11 @@
   :root:not([data-k-format="presentation"]) .k-equipe .k-equipe__nom {
     font-size: var(--k-rendu-chapo);
   }
+
+  /* À quatre dans la colonne d'une page A4 : des marges courtes. */
+  :root:not([data-k-format="presentation"]) .k-equipe:has(> .k-equipe__personne:nth-child(4)) {
+    --k-equipe-marge: var(--k-espace-2);
+  }
 }
 
 .k-equipe__phrase {

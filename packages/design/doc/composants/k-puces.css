@@ -24,3 +24,10 @@
 .k-puces .k-puces {
   margin: var(--k-espace-2) 0 0;
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* Une puce ne passe pas seule à la page suivante. */
+:where(:root:not([data-k-format="presentation"])) .k-puces > li:last-child {
+  break-before: avoid;
+}

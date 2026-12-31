@@ -1,37 +1,80 @@
-/* Section (`k-section`) : une partie du document, son numéro dans un carré noir. */
+/*
+ * Section (`k-section`) : une partie du document. Son titre est un Bandeau à fond perdu, son numéro
+ * un Disque orange posé dans la marge Pierre (ADR 0021). La forme du Bandeau est celle de
+ * `k-bandeau.css`, qui nomme aussi ce titre.
+ */
 .k-section {
-  margin: var(--k-espace-8) 0 0;
+  margin: var(--k-espace-6) 0 0;
+}
+
+.k-page + .k-section {
+  margin-top: 0;
 }
 
 .k-section__titre {
-  display: flex;
+  --k-bandeau-ecart: 14px;
+  --k-bandeau-bande: 36px;
+  --k-bandeau-reserve: 70px;
+  --k-disque-taille: 76px;
+  flex-direction: row;
   align-items: center;
-  gap: var(--k-espace-4);
-  margin: 0 0 var(--k-espace-5);
+  justify-content: flex-start;
+  width: auto;
+  min-height: 78px;
+  /* À gauche jusqu'au bord ; à droite, la bande s'arrête à 78 px du bord de la page. */
+  margin: 0 calc(78px - var(--k-page-droite)) 20px calc(-1 * var(--k-page-gauche));
+  padding-top: var(--k-espace-3);
+  padding-bottom: var(--k-espace-3);
+  padding-left: var(--k-page-gauche);
   font-size: var(--k-rendu-titre-2);
   line-height: var(--k-interligne-serre);
+  text-wrap: balance;
   break-after: avoid;
 }
 
 .k-section__numero {
-  flex: none;
+  position: absolute;
+  top: calc(50% - var(--k-disque-taille) / 2);
+  left: calc((var(--k-marge-pierre) - var(--k-disque-taille)) / 2 + 14px);
   display: grid;
-  place-items: center;
-  width: 2.6em;
-  height: 2.6em;
-  background: var(--k-aplat);
-  color: var(--k-sur-aplat);
-  font-size: 0.6em;
-  font-weight: var(--k-graisse-extra-grasse);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+  place-content: center;
+  width: var(--k-disque-taille);
+  height: var(--k-disque-taille);
+  border-radius: 50%;
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
+  font-size: calc(var(--k-disque-taille) * 0.5);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+/* Le début d'une Section ne reste pas seul en bas de page : son premier bloc garde le suivant. */
+.k-section__titre + :is(p, .k-surtitre) {
+  break-inside: avoid;
+  break-after: avoid;
 }
 
 @media print {
   .k-section--saut {
+    margin-top: 0;
     break-before: page;
   }
-  .k-section--saut > .k-section__titre {
-    margin-top: 0;
+}
+
+/* L'écran étroit : la marge n'a plus la place du Disque, qui se pose dans le Bandeau. */
+@media screen and (max-width: 40rem) {
+  .k-section__titre {
+    --k-bandeau-ecart: 8px;
+    --k-bandeau-bande: 18px;
+    --k-bandeau-reserve: 40px;
+    --k-disque-taille: 48px;
+    min-height: 64px;
+    margin-right: calc(-1 * var(--k-page-droite) + 8px);
+    padding-left: 72px;
+    font-size: var(--k-rendu-titre-3);
+  }
+
+  .k-section__numero {
+    left: 12px;
   }
 }

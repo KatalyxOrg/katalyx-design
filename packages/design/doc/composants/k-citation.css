@@ -59,3 +59,17 @@
 .k-citation--affiche > .k-citation__source {
   font-weight: var(--k-graisse-grasse);
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) {
+  .k-citation:not(.k-citation--affiche) > .k-citation__texte {
+    font-family: var(--k-police-titre);
+    font-weight: var(--k-graisse-grasse);
+    line-height: var(--k-interligne-corps);
+  }
+
+  .k-citation__source {
+    color: var(--k-ici-secondaire);
+  }
+}

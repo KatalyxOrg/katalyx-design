@@ -83,3 +83,24 @@
     content: none;
   }
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+/* Sur Pierre ; « attention » sur l'aplat, dans la couleur d'attention du fond sombre (ADR 0021). */
+:where(:root:not([data-k-format="presentation"])) {
+  .k-encadre {
+    margin-bottom: 18px;
+    padding: 20px 22px;
+    background: var(--k-ici-fond);
+    color: var(--k-ici-texte);
+  }
+
+  .k-encadre__titre {
+    font-weight: var(--k-graisse-extra-grasse);
+    letter-spacing: calc(var(--k-rendu-crenage-3) * 1em);
+  }
+
+  .k-encadre--attention .k-encadre__titre {
+    color: var(--k-sur-aplat-attention);
+  }
+}

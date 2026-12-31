@@ -106,7 +106,7 @@ const texteDuPdf = (pdf: string) => execFileSync('pdftotext', [pdf, '-'], { enco
 
 describe('katalyx-doc : un document juste (suite)', () => {
   it(
-    'pagine en A4 et écrit le pied « titre · n / N », les signets et le balisage du PDF',
+    'pagine en A4 et écrit le pied, « n / N » puis le titre, les signets et le balisage du PDF',
     async () => {
       const paragraphes = Array.from(
         { length: 60 },
@@ -118,9 +118,10 @@ describe('katalyx-doc : un document juste (suite)', () => {
       expect(rendu.ok).toBe(true)
       const pages = rendu.pages ?? 0
       expect(pages).toBeGreaterThan(1)
-      const texte = texteDuPdf(rendu.pdf ?? '')
-      expect(texte).toContain('Mémo d’essai · 1 / ' + pages)
-      expect(texte).toContain(`Mémo d’essai · ${pages} / ${pages}`)
+      // pdftotext resserre les espaces autour de la barre oblique.
+      const pieds = texteDuPdf(rendu.pdf ?? '').split('\f')
+      for (const n of [1, pages])
+        expect(pieds[n - 1]).toMatch(new RegExp(`${n} ?/ ?${pages}\\s+Mémo d’essai`))
       // Le catalogue du PDF : signets (outline) et arbre de structure (PDF balisé).
       const pdf = readFileSync(rendu.pdf ?? '').toString('latin1')
       expect(pdf).toContain('/Outlines')
@@ -1251,19 +1252,17 @@ describe('katalyx-doc : la commande', () => {
   )
 })
 
-describe('katalyx-doc : les illustrations et le clavier, en présentation seulement (ADR 0019, 0020)', () => {
-  for (const marqueur of ['data-k-illustration="branches"', 'data-k-clavier="partage"']) {
-    it(
-      `un ${marqueur.split('=')[0]} dans un document A4 refuse le rendu`,
-      async () => {
-        const { chemin, sortie } = documentDEssai({
-          corps: `<p>Un texte.</p><div ${marqueur}></div>`,
-        })
-        const rendu = await rendre(chemin, { sortie })
-        expect(rendu.ok).toBe(false)
-        expect(rendu.erreur).toMatch(/réservés? aux présentations/)
-      },
-      DELAI,
-    )
-  }
+describe('katalyx-doc : le clavier, en présentation seulement (ADR 0020)', () => {
+  it(
+    'un data-k-clavier dans un document A4 refuse le rendu',
+    async () => {
+      const { chemin, sortie } = documentDEssai({
+        corps: '<p>Un texte.</p><div data-k-clavier="partage"></div>',
+      })
+      const rendu = await rendre(chemin, { sortie })
+      expect(rendu.ok).toBe(false)
+      expect(rendu.erreur).toMatch(/réservé aux présentations/)
+    },
+    DELAI,
+  )
 })

@@ -17,3 +17,10 @@
   border-color: var(--k-sur-aplat-secondaire);
   color: var(--k-sur-aplat-secondaire);
 }
+
+/* ── Document A4 et écran ────────────────────────────────────────────────────────────────────── */
+
+:where(:root:not([data-k-format="presentation"])) .k-etiquette {
+  border-color: var(--k-ici-secondaire);
+  color: var(--k-ici-secondaire);
+}

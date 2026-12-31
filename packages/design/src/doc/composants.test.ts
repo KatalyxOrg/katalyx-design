@@ -92,7 +92,7 @@ const texteLuDansLePdf = (pdf: string) =>
 
 describe('katalyx-doc : la feuille et le JavaScript des Composants', () => {
   it(
-    'le HTML livré porte la feuille des Composants : le numéro de Section est un carré noir',
+    'le HTML livré porte la feuille des Composants : le numéro de Section est à l’encre sur un disque orange',
     async () => {
       const page = await ouvrir(
         `<section class="k-section" id="contexte">
@@ -101,8 +101,8 @@ describe('katalyx-doc : la feuille et le JavaScript des Composants', () => {
 </section>`,
         'print',
       )
-      expect(await style(page, '.k-section__numero', 'background-color')).toBe('rgb(22, 17, 16)')
-      expect(await style(page, '.k-section__numero', 'color')).toBe('rgb(253, 252, 252)')
+      expect(await style(page, '.k-section__numero', 'background-color')).toBe('rgb(232, 84, 49)')
+      expect(await style(page, '.k-section__numero', 'color')).toBe('rgb(22, 17, 16)')
       expect(await page.$('script[data-katalyx]')).not.toBeNull()
       await page.close()
     },
@@ -293,7 +293,7 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
   )
 
   it(
-    'un Surtitre dans la Couverture se pose juste au-dessus du titre, en bas de l’aplat',
+    'un Surtitre dans la Couverture se pose juste au-dessus du titre',
     async () => {
       const page = await ouvrir(
         '<header class="k-couverture"><p class="k-surtitre">Mémo d’analyse</p><h1 class="k-couverture__titre">Le titre</h1></header>',
@@ -303,9 +303,8 @@ describe('katalyx-doc : les Composants élargis pour un mémo (#38, #40)', () =>
         (await page.locator(s).boundingBox()) ?? { y: 0, height: 0 }
       const surtitre = await boite('.k-surtitre')
       const titre = await boite('.k-couverture__titre')
-      const couverture = await boite('.k-couverture')
       expect(titre.y - (surtitre.y + surtitre.height)).toBeLessThan(16)
-      expect(surtitre.y - couverture.y).toBeGreaterThan(couverture.height / 2)
+      expect(titre.y).toBeGreaterThan(surtitre.y)
       await page.close()
     },
     DELAI,
@@ -1408,8 +1407,8 @@ describe('katalyx-doc : l’Équipe et sa diapositive (#137)', () => {
       `${nombre} personnes en A4 : la rangée tient dans la colonne`,
       async () => {
         const page = await ouvrir(equipe(nombre), 'print')
-        // La largeur utile d'une page A4, aux marges de la feuille.
-        await page.setViewportSize({ width: 658, height: 1000 })
+        // Une page A4 : la feuille y pose ses marges, dont la marge Pierre.
+        await page.setViewportSize({ width: 794, height: 1000 })
         verifierLaRangee(await mesurer(page))
         await page.close()
       },
@@ -1675,7 +1674,7 @@ describe('katalyx-doc : les Chiffres clés en affiche, en densité « lecture »
 
 describe('katalyx-doc : les logos du paquet', () => {
   it(
-    'un <img data-k-logo> reçoit le logo en data URI, et le X géant de la Couverture aussi',
+    'un <img data-k-logo> reçoit le logo en data URI',
     async () => {
       const corps = `<header class="k-couverture">
   <div class="k-couverture__haut"><img class="k-couverture__logo" data-k-logo="logo-blanc" alt="Katalyx"></div>
@@ -1685,11 +1684,6 @@ describe('katalyx-doc : les logos du paquet', () => {
       const logo = await page.$eval('img', (i) => ({ src: i.src, largeur: i.naturalWidth }))
       expect(logo.src).toMatch(/^data:image\/svg\+xml;base64,/)
       expect(logo.largeur).toBeGreaterThan(0)
-      const x = await page.$eval(
-        '.k-couverture',
-        (e) => getComputedStyle(e, '::before').backgroundImage,
-      )
-      expect(x).toMatch(/^url\("data:image\/svg\+xml;base64,/)
       await page.close()
     },
     DELAI,

@@ -13,3 +13,13 @@
 :is(.k-couverture, .k-aplat) .k-diffusion {
   color: var(--k-sur-aplat-secondaire);
 }
+
+/* Sur la Couverture d'un document, une étiquette orange. */
+:where(:root:not([data-k-format="presentation"]))
+  :is(.k-couverture, .k-couverture__bas)
+  .k-diffusion {
+  padding: var(--k-espace-2) var(--k-espace-3);
+  border: 0;
+  background: var(--k-accent);
+  color: var(--k-sur-accent);
+}
