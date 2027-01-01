@@ -19,7 +19,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Métadonnées | `k-meta` | écran, A4, diapo | P1 | — | `.hero__meta`, `.meta`, `.kv`, `.a-meta` (`<dl>`) |
 | Composant | Mention de diffusion | `k-diffusion` | écran, A4 | P1 | repère | `.badge-internal` ; une étiquette orange sur la couverture (#144) |
 | Composant | Pied de page | `k-pied` | A4, diapo | P1 | — | pieds `@page` et `::after` ; « n / N » et le titre sont écrits par la chaîne |
-| Composant | Section | `k-section` | écran, A4, web | P1 | repère | `.bloc`, `BlockSection` de katalyx.fr ; un bandeau, son numéro dans un disque orange (#144) ; sur le web, un carré noir, fond discret ou aplat (#109) |
+| Composant | Section | `k-section` | écran, A4, web | P1 | repère | `.bloc`, `BlockSection` de katalyx.fr ; un bandeau, son numéro dans un disque orange (#144) ; sur le web, un bandeau pour les sections principales, Pierre clair ou aplat (#109, #149) |
 | Composant | Surtitre | `k-surtitre` | écran, A4, diapo, web | P1 | repère | `.eyebrow`, `.kicker` |
 | Composant | Puces | `k-puces` | écran, A4, diapo, web | P1 | repère | `ul.sq`, `.puces` ; les puces rondes disparaissent |
 | Composant | Sommaire | `k-sommaire` | écran, A4 | P1 | — | `.toc`, panneau `recap` ; cliquable, sans numéros de page |
@@ -30,8 +30,8 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Tableau | `k-tableau` | écran, A4, diapo, web | P1 | — | `.tableau`, `.a-tab` ; en-tête à filet épais en A4 (#144), en aplat ailleurs ; chiffres tabulaires |
 | Composant | Statut | `k-statut` | écran, A4, diapo | P1 | — | `.tag g/y`, `.badge--*`, `.pastille` ; carré et libellé, jamais orange |
 | Composant | Barre des statuts | `k-barre-statuts` | écran, A4, diapo | P1 | — | `.legend`, `.legende-certitude` ; calculée à partir du Tableau |
-| Composant | Frise | `k-frise` | écran, A4, diapo, web | P1 | — | `.agenda`, `.timeline`, `.creneaux`, `.phases`, `.weeks`, `.frise`, `.a-der` |
-| Composant | Étapes | `k-etapes` | écran, A4, diapo, web | P1 | repère | `ol.steps`, `.steps4`, `.a-ol` ; numéros dans un disque orange (#142), un carré noir sur le web ; en affiche, en colonnes sous leur grand disque (#138) |
+| Composant | Frise | `k-frise` | écran, A4, diapo, web | P1 | repère | `.agenda`, `.timeline`, `.creneaux`, `.phases`, `.weeks`, `.frise`, `.a-der` |
+| Composant | Étapes | `k-etapes` | écran, A4, diapo, web | P1 | repère | `ol.steps`, `.steps4`, `.a-ol` ; numéros dans un disque orange (#142), sur le web aussi (#149) ; en affiche, en colonnes sous leur grand disque (#138) |
 | Composant | Grille | `k-grille` | écran, A4, diapo, web | P1 | repère | `.cards`, `.grid2/3`, `.cols2/3`, `.cards3` ; sans cadre ni rayon ; en synthèse, trois offres aux lignes alignées (#135) ; en fiches numérotées sur Pierre (#142) |
 | Composant | Comparaison | `k-comparaison` | écran, A4, diapo, web | P1 | repère | `.scen.pick`, `.compare`, `.axes` ; l'option recommandée en aplat, devant les autres dans un document (#143, #144) |
 | Composant | Billet | `k-billet` | écran, A4, web | P1 | chiffre | `OfferTicket`, `.prices`, `.scen .price` ; uniquement pour un prix |
@@ -44,11 +44,11 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Schéma | `k-schema` | écran, A4, diapo | P1 | repère | `.sch-*`, les SVG des formations ; en HTML et en rôles, deux flux opposés autour d'une pyramide (#136), un axe entre deux pôles et un escalier d'offres (#135), en feuilles superposées sur une diapositive (#143) ; promu pour la présentation commerciale (#90) |
 | Composant | Barres | `k-barres` | écran, A4, diapo, web | P1 | chiffre | barres horizontales des rapports, `ImpactReport` de katalyx.fr ; promu au deuxième Support (#109) |
 | Composant | Étiquette | `k-etiquette` | écran, A4, diapo, web | P1 | — | `.tag` neutre, `ExampleTag` de katalyx.fr ; promue au deuxième Support (#109) |
-| Composant | Motif | `k-motif` | A4, diapo | P1 | repère | le motif de la page 2 de la charte ; le X du symbole en pleines formes, sur les pages qui montrent, Signature du Socle (#142, ADR 0021) |
-| Composant | Disque | `k-disque` | écran, A4, diapo | P1 | repère | les photos en demi-cadre et le numéro nu des intercalaires ; une photo réelle, un chiffre, un numéro, une phrase ou une illustration (#142, ADR 0021) |
-| Composant | Bandeau | `k-bandeau` | écran, A4, diapo | P1 | repère | le titre nu en haut d'une diapositive ; en diagonale, avec sa bande orange, et en conclusion (#142, ADR 0021) |
-| Composant | Feuilles | `k-feuilles` | diapo | P1 | repère | la rangée de trois colonnes de texte ; trois feuilles superposées, numérotées, avec leur conclusion (#142, ADR 0021) ; une feuille large devant un Aplat (#143) |
-| Composant | Panneau | `k-panneau` | diapo | P1 | repère | le CSS recopié de la Diapositive en aplat et de la Diapositive illustrée ; un bord diagonal (#142, ADR 0021) |
+| Composant | Motif | `k-motif` | A4, diapo, web | P1 | repère | le motif de la page 2 de la charte ; le X du symbole en pleines formes, sur les pages qui montrent, Signature du Socle (#142, ADR 0021) ; en images sur le web, dans l'Ouverture et le footer (#149, ADR 0023) |
+| Composant | Disque | `k-disque` | écran, A4, diapo, web | P1 | repère | les photos en demi-cadre et le numéro nu des intercalaires ; une photo réelle, un chiffre, un numéro, une phrase ou une illustration (#142, ADR 0021) |
+| Composant | Bandeau | `k-bandeau` | écran, A4, diapo, web | P1 | repère | le titre nu en haut d'une diapositive ; en diagonale, avec sa bande orange, et en conclusion (#142, ADR 0021) |
+| Composant | Feuilles | `k-feuilles` | diapo, web | P1 | repère | la rangée de trois colonnes de texte ; trois feuilles superposées, numérotées, avec leur conclusion (#142, ADR 0021) ; une feuille large devant un Aplat (#143) |
+| Composant | Panneau | `k-panneau` | diapo, web | P1 | repère | le CSS recopié de la Diapositive en aplat et de la Diapositive illustrée ; un bord diagonal (#142, ADR 0021) |
 | Composant | Deux colonnes | `k-colonnes` | diapo | P1 | repère | le CSS recopié de la Diapositive en deux colonnes ; séparées par la diagonale (#142, ADR 0021) |
 | Composant | Cartouche | `k-cartouche` | diapo | P1 | — | rien : un titre passait à côté du Motif ; le bloc opaque du titre d'une partie, devant le X (#142, ADR 0021) |
 | Composant | Illustration | `k-illustration` | A4, diapo, web | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, sur une diapositive (#126), la couverture d'un A4 (#144) ou l'ouverture d'une de ses parties ; en image sur le web (#147, ADR 0022) |
@@ -67,7 +67,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Modèle | Diapositive de capture | — | diapo | P1 | repère | l'outil décrit au lieu d'être montré ; la capture devant le Bandeau, ses repères à côté (#127, #142) |
 | Modèle | Diapositive de format | — | diapo | P1 | repère | la Diapositive en aplat pour chaque offre ; le Clavier dans un aplat en haut, le détail sur une feuille large devant lui (#134, #143, ADR 0020) |
 | Modèle | Dernière page | — | A4, diapo | P1 | repère | dernière page des programmes, dernière diapositive d'une présentation commerciale (#93), le Contact en bandeau (#138), un Bandeau pour le titre (#143) |
-| Modèle | Ouverture de page | — | web | P1 | — | les heros de katalyx.fr (`OfferPageHero`, `*-hero-section`) ; sur le fond, sans Temps fort, photo ou Billet d'offre à droite (#109) |
+| Modèle | Ouverture de page | — | web | P1 | repère | les heros de katalyx.fr (`OfferPageHero`, `*-hero-section`) ; photo et Billet d'offre devant le X, ou variante sobre (#109, #149) |
 | Forme | Mémo d'analyse | `memo-d-analyse` | écran, A4 | P1 | — | la feuille à part des mémos et son thème sombre |
 | Forme | Proposition | `proposition` | écran, A4 | P1 | — | `formes/proposition.html` de l'ancien skill |
 | Forme | Mémoire technique | `memoire-technique` | écran, A4 | P1 | — | `formes/memoire-technique.html` de l'ancien skill |
@@ -117,4 +117,4 @@ Des entrées listées, sans Fiche ni code : elles en reçoivent quand un deuxiè
 - La maquette de conversation `.chat`, à émojis (ADR 0012).
 - Le marqueur `[À compléter]`, qui est une vérification de la chaîne (`a-completer-restant`).
 - La diapositive en aplat orange (« partage coupé »), écartée : l'orange reste dans le Disque de la phrase-clé, il ne fait pas un fond de page.
-- Ce qui n'appartient qu'à katalyx.fr : mega-menu, FAQ, avis, cas clients, formulaires, cookies, écran d'agent, briques `ui/`, footer et son halo.
+- Ce qui n'appartient qu'à katalyx.fr : mega-menu, FAQ, avis, cas clients, formulaires, cookies, écran d'agent, briques `ui/`, footer. Les places du X et du Panneau y sont fixées par les Fiches [Motif](composants/motif.md) et [Panneau](composants/panneau.md).

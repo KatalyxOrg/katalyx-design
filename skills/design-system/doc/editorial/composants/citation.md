@@ -5,7 +5,7 @@ statut: Prête
 resume: Les mots d'un autre, rapportés tels quels entre guillemets, en retrait sous un filet, avec leur source.
 rendus: [écran, A4, diapo, web]
 orange: —
-lies: [Phrase-clé, Encadré, Aplat]
+lies: [Phrase-clé, Encadré, Aplat, Feuilles]
 ---
 
 # Citation
@@ -29,6 +29,7 @@ Rapporter les mots exacts d'un autre, quand leur formulation compte autant que l
 - `k-citation--affiche` : la phrase au corps du titre de niveau 2 du rendu (52 px en diapositive), en Bricolage Grotesque grasse, sans filet ni retrait, centrée dans la hauteur de son [Aplat](aplat.md) ; la source en bas, en grasse. Pour la [Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md) en deux parties ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). La phrase d'une personne de Katalyx y a sa place : elle est signée, comme celle d'un client.
 - Dans un Aplat, la source passe en `sur-aplat-secondaire`.
 - **Dans un [Panneau](panneau.md)**, sur une diapositive : la Citation en affiche prend le cadre d'encre, élargi à 740 px, la phrase au milieu et la source en bas. L'orange n'y est que la bande diagonale : la phrase dans un Disque orange est celle de la [Phrase-clé](phrase-cle.md).
+- **Sur le web, en [Feuilles](feuilles.md)** : deux ou trois citations (des avis) sur du papier, sans filet ni numéro, chacune devant la précédente avec son ombre, dans une section sur l'encre ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)). Une seule citation reste simple.
 - **Sur Pierre**, la source et le filet passent en `sur-pierre-secondaire`.
 
 <!-- exemple citation:simple -->
@@ -36,6 +37,8 @@ Rapporter les mots exacts d'un autre, quand leur formulation compte autant que l
 <!-- exemple citation:affiche -->
 
 <!-- exemple citation:panneau -->
+
+<!-- exemple citation:web -->
 
 ## Comportement
 
@@ -51,6 +54,7 @@ Aucune interactivité. Un passage dans une autre langue porte sa `lang` : la Cit
 Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
 - La Citation prend toute la largeur ; son retrait derrière le filet passe à `espace-4`.
+- Des citations en Feuilles s'empilent sans se recouvrir, et sans ombre.
 - Le texte cité prend `taille-chapo-web`, qui descend à 16 px.
 
 ## Rédaction
@@ -76,7 +80,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`texte-secondaire`, `marge-page`, `crenage-document`, `graisse-extra-grasse`, `sur-pierre-secondaire`, `sur-aplat-secondaire`, `trait`, `epaisseur-trait`, `police-titre`, `graisse-grasse`, `crenage-affiche`, `interligne-titre`, `interligne-ample`, `taille-titre-2-a4`, `taille-titre-2-ecran`, `taille-titre-2-diapo` (par `--k-rendu-titre-2`), `taille-chapo-a4`, `taille-chapo-ecran`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture`, `taille-legende-a4` (par `--k-rendu-*`), `espace-3`, `espace-5`.
+`texte-secondaire`, `marge-page`, `crenage-document`, `graisse-extra-grasse`, `sur-pierre-secondaire`, `sur-aplat-secondaire`, `trait`, `epaisseur-trait`, `police-titre`, `graisse-grasse`, `crenage-affiche`, `interligne-titre`, `interligne-ample`, `taille-titre-2-a4`, `taille-titre-2-ecran`, `taille-titre-2-diapo` (par `--k-rendu-titre-2`), `taille-chapo-a4`, `taille-chapo-ecran`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture`, `taille-legende-a4` (par `--k-rendu-*`), `espace-3`, `espace-5` ; en Feuilles sur le web, `fond`, `aplat` et `ombre-recouvrement`.
 
 ## Balisage
 

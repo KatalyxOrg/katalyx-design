@@ -5,7 +5,7 @@ statut: Prête
 resume: Une image ou un schéma et sa légende, avec un emplacement visible tant que l'image manque.
 rendus: [écran, A4, diapo, web]
 orange: —
-lies: [Section]
+lies: [Section, Motif, Bandeau]
 ---
 
 # Figure
@@ -33,6 +33,8 @@ Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une captur
 - Emplacement : `k-figure__emplacement`, pour un brouillon seulement.
 - `k-figure--fond-perdu` : la photo remplit tout son cadre (`object-fit: cover`), sans légende ; c'est le cadre qui en donne la taille, dans la [Diapositive avec photo](../modeles/diapositive-avec-photo.md) ou la [Couverture](couverture.md) (#95).
 - `k-figure--devant` : une capture posée devant un [Bandeau](bandeau.md), avec l'ombre du recouvrement, sur la [Diapositive de capture](../modeles/diapositive-de-capture.md) ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
+- **Sur le web, derrière un bloc de texte** : la photo prend la largeur de la page, et un bloc opaque (`aplat`) recouvre son bas, avec l'ombre `ombre-recouvrement` ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)). Il ne couvre aucun visage. La légende reste hors du bloc, sur le fond.
+- **Sur le web, devant le X** : dans l'[Ouverture de page](../modeles/ouverture-de-page.md) et le footer, la photo porte l'ombre, et sa légende est sur un bloc opaque.
 - **Photo de reportage** (#109) : une photo réelle de Katalyx (une séance, l'équipe, les locaux) dont la légende dit la scène (qui, où, quand) au lieu de ce qu'il faut retenir. Une précision (le crédit, la date, l'accord) va dans `k-figure__note`, sous la légende, en `texte-secondaire`. C'est la photo légendée de katalyx.fr : la légende n'y prend ni carré orange ni autre repère.
 - Le **point focal** d'une photo recadrée se règle par `style="--k-point-focal: 50% 25%"` sur la Figure (un `object-position`, centré par défaut) : les visages restent dans le cadre.
 
@@ -41,6 +43,8 @@ Montrer ce qu'un texte dirait moins bien : un schéma d'architecture, une captur
 <!-- exemple figure:photo -->
 
 <!-- exemple figure:emplacement -->
+
+<!-- exemple figure:web -->
 
 ## Comportement
 
@@ -56,7 +60,8 @@ Aucune interactivité.
 Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
 - La Figure prend toute la largeur de la colonne ; l'image garde son rapport, et une photo à fond perdu garde son point focal (`--k-point-focal`).
-- La légende reste sous l'image.
+- La légende reste sous l'image, sur un bloc opaque quand le X est derrière.
+- Un bloc de texte ne recouvre plus la photo : il passe sous elle et sa légende, sans ombre.
 - Une image web propose plusieurs largeurs (`srcset` avec des descripteurs `w`) et dit sa largeur affichée (`sizes="(max-width: 48rem) 100vw, …"`), pour que l'écran étroit ne charge pas la version large. Un document de `katalyx-doc` garde son image unique en data URI.
 
 ## Rédaction
@@ -84,7 +89,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`texte-secondaire`, `fond-discret`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`, `espace-5`, `espace-8`, `ombre-recouvrement` (devant un Bandeau). Un schéma prend en plus `texte`, `trait`, `aplat` et `sur-aplat` pour ses traits et ses boîtes.
+`texte-secondaire`, `fond-discret`, `taille-legende-a4`, `taille-legende-diapo`, `taille-legende-diapo-lecture`, `taille-legende-ecran` (par `--k-rendu-legende`), `espace-2`, `espace-5`, `espace-8`, `ombre-recouvrement` (devant un Bandeau ; sur le web, devant le X ou sous un bloc de texte). Un schéma prend en plus `texte`, `trait`, `aplat` et `sur-aplat` pour ses traits et ses boîtes.
 
 ## Balisage
 

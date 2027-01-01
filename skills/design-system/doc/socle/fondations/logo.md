@@ -21,7 +21,7 @@ Le Logo est une **Signature** (ADR 0001) : il fait reconnaître Katalyx sur tout
 - **Règle** · Floor · relecture `logo-trop-petit` : le logotype fait au moins `dimension.logo-largeur-minimale` de large, le symbole `dimension.symbole-largeur-minimale`, à l'écran comme à l'impression (37 mm de large en A4).
 - **Règle** · Floor · relecture `logo-sans-zone` : la zone de protection reste libre.
 - **Règle** · Reflex · relecture : la version noire va sur un fond clair, la blanche sur l'aplat ou un fond sombre ; jamais sur un fond qui ne tient pas l'AA avec le texte du logo.
-- **Règle** · Reflex · relecture : sur Pierre ou sur l'orange, dans un document, le logo est la version tout encre ; elle ne remplace pas la noire sur le papier, ni la blanche sur l'aplat.
+- **Règle** · Reflex · relecture : sur Pierre ou sur l'orange, le logo est la version tout encre ; elle ne remplace pas la noire sur le papier, ni la blanche sur l'aplat.
 - **Règle** · Reflex · relecture : sur un écran de Produit qui suit le thème, les deux versions sont posées avec `si-clair` et `si-sombre`, et la feuille montre celle du thème affiché.
 - **Règle** · Reflex · relecture : le X géant d'une couverture Éditoriale (le Temps fort, ADR 0004) est le symbole blanc, ton sur ton dans l'aplat d'encre : c'est la seule opacité permise, nommée par l'ADR 0004.
 
@@ -33,7 +33,7 @@ Le Logo est une **Signature** (ADR 0001) : il fait reconnaître Katalyx sur tout
 |---|---|---|
 | `logos/logo-noir.svg` | `logo-noir.svg` (charte, « Logo-Black ») | en-tête et pied d'un document, page web sur papier, écran d'accès en clair |
 | `logos/logo-blanc.svg` | `logo-blanc.svg` (« Logo-white ») | couverture en aplat, diapositive, écran d'accès en sombre |
-| `logos/logo-encre.svg` | `logo-encre.svg` (le tracé de « Logo-Black », d'une seule couleur) | un document, sur Pierre ou sur l'orange |
+| `logos/logo-encre.svg` | `logo-encre.svg` (le tracé de « Logo-Black », d'une seule couleur) | un document ou une page web, sur Pierre ou sur l'orange |
 | `logos/symbole-noir.svg` | `symbole-noir.svg` (« X-black ») | favicon, icône d'application, pied discret |
 | `logos/symbole-blanc.svg` | `symbole-blanc.svg` (« X-white ») | X géant de couverture |
 | `logos/logo-email.png` | rendu du logo noir sur le papier, 320 px de large | e-mails ([E-mails](e-mails.md)) |
@@ -63,8 +63,11 @@ Le Support sert les fichiers du paquet (exports `@katalyx/design/logos/*`) à l'
 |---|---|---|
 | `dimension.logo-largeur-minimale` | 140 px | charte, p. 8 ; ADR 0002 |
 | `dimension.symbole-largeur-minimale` | 32 px | charte, p. 8 ; ADR 0002 |
+| `pente.x` | `32.2deg` | le biais du Bandeau, un retrait de 0,63 fois la hauteur ; ADR 0021, 0023 |
 <!-- jetons:fin -->
 
+- **Pente du X** : celle de toutes les diagonales d'une page, du X au Bandeau ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)). Éditorial la prend par son rôle `pente` (`--k-pente`, classe `-skew-x-pente`) ; le retrait d'une forme vaut `tan(var(--k-pente))` fois sa hauteur.
+- **Le X en images**, pour un site : `motif/x-sur-clair.svg` et `motif/x-sur-encre.svg`, tirés du symbole. Ce n'est pas un logo : la Fiche [Motif d'Éditorial](https://design.katalyx.fr/editorial/motif/) dit où il se pose.
 - **Zone de protection** : autour du logo, un espace libre égal à 1,618 fois la hauteur du X (charte, p. 7).
 - **X géant de couverture** : 250 mm de haut, décalé de −48 mm à droite et −70 mm en bas, à 7,5 % d'opacité dans l'aplat (ED:l.73, 417).
 
@@ -94,4 +97,4 @@ Les questions de la Fiche ont été tranchées en [#26](https://github.com/Katal
 
 ## Jetons
 
-Les deux tailles minimales vivent dans `tokens/socle.tokens.json` et ne sortent pas en variable. Les fichiers sont produits par `pnpm design:tokens` dans `packages/design/logos/`, depuis `assets/logos/` (exports `@katalyx/design/logos/*`) ; un Support ne garde aucune copie du logo. `katalyx-doc` les intègre au document en données, sans requête réseau.
+Les deux tailles minimales et la pente vivent dans `tokens/socle.tokens.json` ; les tailles ne sortent pas en variable, la pente sort dans Éditorial par son rôle `pente`. Les fichiers sont produits par `pnpm design:tokens` dans `packages/design/logos/`, depuis `assets/logos/` (exports `@katalyx/design/logos/*`) ; un Support ne garde aucune copie du logo. `katalyx-doc` les intègre au document en données, sans requête réseau.

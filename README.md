@@ -36,7 +36,7 @@ npx skills add KatalyxOrg/katalyx-design#v<version> --skill design-system
 npx katalyx-design init --declinaison editorial
 ```
 
-Puis `@import "@katalyx/design/tailwind-editorial.css";`, et chaque Composant se code depuis sa Fiche.
+Puis `@import "@katalyx/design/tailwind-editorial.css";`, et chaque Composant se code depuis sa Fiche. La place du X, du Pierre, de l’orange et de l’ombre sur une page est dans [Où va quoi, sur le web](docs/design-system/editorial/regles.md#où-va-quoi-sur-le-web).
 
 ### Un document (Éditorial)
 

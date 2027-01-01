@@ -2,7 +2,7 @@
 nom: Section
 identifiant: [k-section]
 statut: Prête
-resume: Une partie numérotée du document, ouverte par un bandeau et son numéro dans un disque orange ; un carré noir sur le web.
+resume: Une partie numérotée du document, ouverte par un bandeau et son numéro dans un disque orange ; sur le web, un bandeau pour les sections principales.
 rendus: [écran, A4, web]
 orange: repère
 lies: [Bandeau, Sommaire, Surtitre]
@@ -12,7 +12,7 @@ lies: [Bandeau, Sommaire, Surtitre]
 
 ## Usage
 
-Découper un document en parties qu'on cite par leur numéro (« voir la section 3 ») : le mémo, la proposition, le rapport. Dans un document, chaque Section s'ouvre par un [Bandeau](bandeau.md) à fond perdu, son numéro dans un disque orange : on la retrouve en feuilletant ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Sur le `web`, le numéro garde son carré noir (ADR 0004).
+Découper un document en parties qu'on cite par leur numéro (« voir la section 3 ») : le mémo, la proposition, le rapport. Dans un document, chaque Section s'ouvre par un [Bandeau](bandeau.md) à fond perdu, son numéro dans un disque orange : on la retrouve en feuilletant ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Sur le `web`, un [Bandeau](bandeau.md) titre les sections principales, jamais deux de suite, et les autres gardent un titre nu ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)).
 
 - Prendre une Section pour chaque partie listée dans le [Sommaire](sommaire.md) ; son `id` est la cible du lien.
 - Un intertitre sans numéro reste un simple `h3` dans la Section.
@@ -23,16 +23,19 @@ Découper un document en parties qu'on cite par leur numéro (« voir la section
 - `k-section` : la partie, un `<section>` avec un `id`.
 - `k-section__titre` : son titre, un `h2`, au corps du titre de niveau 2 du rendu. À l'écran et en A4, c'est un Bandeau à l'encre, texte `sur-aplat`, de 78 px de haut au moins, du bord gauche de la page à sa bande orange.
 - À l'ouverture, au besoin, un [Disque](disque.md) avec une [Illustration](illustration.md), juste après le titre : le texte commence à côté de lui. En A4 et à l'écran, une par Section, et jamais plus bas ([ADR 0022](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0022-les-illustrations-en-pleines-formes-dans-tous-les-supports.md)).
-- `k-section__numero` : le numéro (`1`, `2`, ou `A1` pour une annexe), à l'encre dans un disque `accent` de 76 px, posé sur la marge Pierre. Sur le `web`, sur deux chiffres (`01`), dans un carré d'aplat de 2,6 fois sa taille, texte `sur-aplat`.
+- `k-section__numero` : le numéro (`1`, `2`, ou `A1` pour une annexe), à l'encre dans un disque `accent` de 76 px, posé sur la marge Pierre. Sur le `web`, facultatif : dans un [Disque](disque.md) orange de 64 px, à gauche d'un titre nu, jamais dans un Bandeau.
 
 ## Variantes
 
 - `k-section--saut` : la Section commence une nouvelle page A4 (une annexe, une partie longue). Sans effet à l'écran. À ne pas prendre quand elle laisse derrière elle une page presque vide.
-- `k-section--discret` (web seulement, #109) : la Section pleine largeur sur `fond-discret`, à fond perdu jusqu'aux bords de la page, son contenu dans la colonne de lecture. Pour alterner deux Sections longues qui se suivent.
-- `k-section--aplat` (web seulement, #109) : la Section pleine largeur en `aplat`, texte `sur-aplat`, le carré du numéro inversé (`sur-aplat` sur `aplat` devient `aplat` sur `sur-aplat`). Deux fois par page au plus, comme l'[Aplat](aplat.md), pour une Section courte qui porte une seule idée : une preuve chiffrée, un appel final.
+- `k-section--discret` (web seulement, #109) : une section secondaire, pleine largeur, sur `fond-pierre-clair`, à fond perdu jusqu'aux bords de la page, son contenu dans la colonne de lecture. Pour alterner deux Sections longues qui se suivent.
+- `k-section--aplat` (web seulement, #109) : la Section pleine largeur en `aplat`, texte `sur-aplat`, le Disque du numéro restant orange. Deux fois par page au plus, comme l'[Aplat](aplat.md), pour une Section courte qui porte une seule idée : une preuve chiffrée, un appel final.
+- **Sur Pierre** (web seulement) : la section de [Feuilles](feuilles.md), une par page, et jamais deux sections de suite sur Pierre ou Pierre clair.
 - Sur le web, deux Sections se séparent par un seul `intervalle-section` : la page les empile avec `gap-section` (jamais un `py-section` sur chacune, qui doublerait l'écart) ; une Section `--discret` ou `--aplat` prend `intervalle-section-ample` en marge intérieure haute et basse. Aucune Section n'est orange : l'appel final en dégradé orange de l'ancien site devient une Section `--aplat`.
 
 <!-- exemple section:simple -->
+
+<!-- exemple section:web -->
 
 ## Comportement
 
@@ -49,7 +52,7 @@ Aucune interactivité. À l'écran, les Sections se suivent dans la colonne de l
 
 Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
-- Le numéro dans son carré reste à gauche du titre, qui passe à la ligne à côté de lui.
+- Le numéro dans son Disque reste à gauche du titre, qui passe à la ligne à côté de lui. Le titre en Bandeau suit la rubrique de sa Fiche.
 - Le titre prend `taille-titre-2-web`, qui descend à 28 px.
 - Les variantes `k-section--discret` et `k-section--aplat` gardent leur fond à fond perdu ; leur marge latérale passe à `espace-4`, et l'intervalle vertical suit `intervalle-section`, déjà fluide.
 
@@ -70,12 +73,12 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **À faire** · Reflex · relecture : numéroter les Sections dans l'ordre du Sommaire, avec les mêmes numéros.
 - **À éviter** · Reflex · relecture `titre-colore` : mettre un mot du titre en orange ou en italique pour le faire ressortir.
 - **À faire** · Reflex · relecture : donner à chaque Section un `id` court en ASCII, cible du Sommaire.
-- **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir le carré du numéro sur le `web`, ou les coins du Bandeau.
+- **À éviter** · Floor · test, relecture `rayon-editorial` : arrondir les coins du Bandeau, ou ceux d'une section sur Pierre clair.
 - **À éviter** · Floor · relecture `mono-decorative` : écrire le numéro en JetBrains Mono.
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `accent`, `sur-accent`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `taille-titre-2-a4`, `taille-titre-2-ecran` (par `--k-rendu-titre-2`), `espace-4`, `espace-5`, `espace-8` ; sur le web, `taille-titre-2-web`, `fond-discret`, `intervalle-section` et `intervalle-section-ample`.
+`aplat`, `sur-aplat`, `accent`, `sur-accent`, `police-titre`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-serre`, `crenage-titre`, `taille-titre-2-a4`, `taille-titre-2-ecran` (par `--k-rendu-titre-2`), `espace-4`, `espace-5`, `espace-8` ; sur le web, `taille-titre-2-web`, `fond-pierre`, `fond-pierre-clair`, `intervalle-section` et `intervalle-section-ample`.
 
 ## Balisage
 

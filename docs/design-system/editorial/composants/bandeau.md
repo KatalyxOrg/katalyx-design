@@ -3,7 +3,7 @@ nom: Bandeau
 identifiant: [k-bandeau]
 statut: Prête
 resume: Un titre sur l'encre, coupé en diagonale à la pente du X, et sa bande orange.
-rendus: [écran, A4, diapo]
+rendus: [écran, A4, diapo, web]
 orange: repère
 lies: [Surtitre, Feuilles, Figure, Section]
 ---
@@ -17,12 +17,14 @@ Donner du poids au titre d'une page qui se lit sans remplir la page : l'encre s'
 - Une page qui montre (ouverture, intercalaire, phrase-clé) n'en a pas : elle a le X.
 - Un titre à côté d'une longue liste va dans un [Panneau](panneau.md).
 - Dans un document A4, le titre d'une [Section](section.md) et la [Couverture](couverture.md) d'un document court ont cette forme d'eux-mêmes : l'auteur garde leurs classes.
+- **Sur une page web**, il titre une section principale, pour la repérer en parcourant la page ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)). Jamais deux sections de suite, et pas chaque titre : une section secondaire garde un titre nu.
 
 ## Anatomie
 
 - `k-bandeau` : le bloc, un `<header>`, texte en `sur-aplat`. L'encre et la bande sont deux pseudo-éléments inclinés, qui suivent sa hauteur.
 - Un [Surtitre](surtitre.md) facultatif, puis le titre (`h2`), deux lignes au plus.
 - Ses mesures sont des variables : `--k-bandeau-largeur` (1010 px, au bord haut), `--k-bandeau-ecart` (28 px), `--k-bandeau-bande` (66 px), `--k-bandeau-reserve` (ce que le texte laisse à la diagonale) et `--k-bandeau-hauteur`.
+- **Sur le web**, deux `<span aria-hidden="true">` inclinés par le rôle `pente` (classe `-skew-x-pente`, `transform-origin` en haut à droite) : l'encre (`aplat`) et la bande (`accent`, `espace-7` de large), séparées par `espace-5`. Il part du bord gauche de l'écran, son titre aligné sur la page, et s'arrête après lui. Sa marge droite laisse au texte la place de la diagonale : 0,63 fois la hauteur, en plus de la bande.
 
 ## Variantes
 
@@ -35,6 +37,10 @@ Donner du poids au titre d'une page qui se lit sans remplir la page : l'encre s'
 
 <!-- exemple bandeau:section -->
 
+### Sur le web
+
+<!-- exemple bandeau:web -->
+
 ## Comportement
 
 Aucune interactivité. Sur une diapositive, le contenu qui suit le Bandeau se centre dans la hauteur qui reste, au-dessus du Pied de page ou de la conclusion : aucune grille à écrire.
@@ -43,6 +49,13 @@ Aucune interactivité. Sur une diapositive, le contenu qui suit le Bandeau se ce
 
 - Le Bandeau ne se coupe jamais : `break-inside: avoid`.
 - Sur une diapositive, sa hauteur est fixe : un titre de plus de deux lignes est coupé, et `katalyx-doc` le refuse en citant son passage (`page-fixe-debordee`).
+
+## Écran étroit
+
+Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
+
+- Le Bandeau garde sa diagonale et sa pente, avec une bande plus fine : `espace-4`, à `espace-2` de l'encre.
+- Il prend la largeur qu'il lui faut, jusqu'à celle de l'écran. Son titre reste entier : il passe à la ligne avant la diagonale, et le Bandeau grandit avec lui.
 
 ## Rédaction
 
@@ -60,11 +73,12 @@ Aucune interactivité. Sur une diapositive, le contenu qui suit le Bandeau se ce
 - **À faire** · Reflex · relecture : alterner le fond de la page, papier puis Pierre, d'une diapositive à l'autre.
 - **À éviter** · Floor · test, relecture `aplat-orange-diapo` : passer le Bandeau en orange, ou élargir sa bande.
 - **À faire** · Floor · katalyx-doc `page-fixe-debordee` : raccourcir un titre qui ne tient pas en deux lignes.
+- **À éviter** · Reflex · relecture : sur le web, poser un Bandeau sur chaque titre, ou sur deux sections qui se suivent.
 - **À éviter** · Reflex · relecture `composant-hors-paquet` : redessiner la diagonale dans le document, ou en changer la pente.
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `accent`, `marge-page`, `espace-4`, `espace-5`.
+`aplat`, `sur-aplat`, `accent`, `pente`, `marge-page`, `espace-4`, `espace-5` ; sur le web, `taille-titre-2-web`, `espace-2` et `espace-7`.
 
 ## Balisage
 

@@ -2,7 +2,7 @@
 nom: Encadré
 identifiant: [k-encadre]
 statut: Prête
-resume: Une remarque à part, sur Pierre dans un document et sur le fond discret sur le web, sans filet ni pastel ; repliable à l'écran, toujours dépliée à l'impression.
+resume: Une remarque à part, sur Pierre dans un document et sur Pierre clair sur le web, sans filet ni pastel ; repliable à l'écran, toujours dépliée à l'impression.
 rendus: [écran, A4, web]
 orange: —
 lies: [Aplat, Statut]
@@ -12,7 +12,7 @@ lies: [Aplat, Statut]
 
 ## Usage
 
-Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, une collecte prévue, un avertissement. Il remplace les cinq encadrés colorés à filet gauche pastel des anciens mémos (ADR 0016) : il n'y a plus qu'un Encadré. Dans un document, il se pose sur Pierre, et sa variante « attention » sur l'aplat, pour ne plus les manquer ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Sur le `web`, il garde le fond discret.
+Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, une collecte prévue, un avertissement. Il remplace les cinq encadrés colorés à filet gauche pastel des anciens mémos (ADR 0016) : il n'y a plus qu'un Encadré. Dans un document, il se pose sur Pierre, et sa variante « attention » sur l'aplat, pour ne plus les manquer ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)). Sur le `web`, il se pose sur Pierre clair, et non sur Pierre : la page reste claire ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)).
 
 - Un point qui doit dominer la page est un [Aplat](aplat.md), pas un Encadré.
 - Un risque ou une condition prend la variante « attention ».
@@ -20,13 +20,13 @@ Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, 
 
 ## Anatomie
 
-- `k-encadre` : le bloc, un `<aside>` (ou un `<details>` pour la variante repliable), fond `fond-pierre`, marge intérieure de 20 sur 22 px ; sur le `web`, fond `fond-discret`, marge `espace-5`.
+- `k-encadre` : le bloc, un `<aside>` (ou un `<details>` pour la variante repliable), fond `fond-pierre`, marge intérieure de 20 sur 22 px ; sur le `web`, fond `fond-pierre-clair`, marge `espace-5`.
 - `k-encadre__titre` : son titre, un paragraphe en Bricolage Grotesque au corps du titre de niveau 3 (un `<summary>` dans la variante repliable).
 - Son contenu : des paragraphes, des [Puces](puces.md). Le dernier enfant perd sa marge basse.
 
 ## Variantes
 
-- `k-encadre--attention` : le titre est précédé d'un carré, et le bloc passe en `aplat`, texte `sur-aplat`, carré et titre en `sur-aplat-attention`, jamais en orange. Sur le `web`, le fond reste discret, carré et titre en `attention` : jamais un fond coloré.
+- `k-encadre--attention` : le titre est précédé d'un carré, et le bloc passe en `aplat`, texte `sur-aplat`, carré et titre en `sur-aplat-attention`, jamais en orange. Sur le `web`, elle reste sur `fond-discret`, carré et titre en `attention`, qui ne tient pas 4,5:1 sur Pierre clair : jamais un fond coloré.
 - `k-encadre--repliable` : un `<details>` dont le titre est le `<summary>`, avec un « + » ou un « − » à droite.
 
 <!-- exemple encadre:simple -->
@@ -34,6 +34,8 @@ Mettre à part ce qui n'est pas le fil du texte : une précision, une méthode, 
 <!-- exemple encadre:attention -->
 
 <!-- exemple encadre:repliable -->
+
+<!-- exemple encadre:web -->
 
 ## Comportement
 
@@ -63,7 +65,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - `<aside>` signale un contenu à part ; son titre n'entre pas au plan du document, sauf à l'écrire en `h3`.
 - La variante « attention » ne repose pas sur la couleur seule : le carré et le libellé du titre portent le sens.
 - Le `<summary>` est un contrôle natif, au focus visible : anneau à l'encre sur Pierre, où l'orange de `focus` ne tient pas 3:1, `focus` ailleurs ; son état ouvert ou fermé est annoncé par le lecteur d'écran.
-- `texte` tient 4,5:1 sur `fond-pierre` et sur `fond-discret`, `sur-aplat-attention` sur `aplat`, `attention` sur `fond-discret` (paires déclarées). Un [Statut](statut.md) ne se pose pas sur Pierre, donc pas dans un Encadré.
+- `texte` tient 4,5:1 sur `fond-pierre`, sur `fond-pierre-clair` et sur `fond-discret`, `sur-aplat-attention` sur `aplat`, `attention` sur `fond-discret` (paires déclarées). Un [Statut](statut.md) ne se pose ni sur Pierre ni sur Pierre clair, donc pas dans un Encadré.
 
 ## À faire / À éviter
 
@@ -75,7 +77,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Jetons consommés
 
-`fond-pierre`, `aplat`, `sur-aplat`, `sur-aplat-attention`, `fond-discret`, `texte`, `attention`, `police-titre`, `police-texte`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `cible-minimale`, `focus`, `espace-2`, `espace-5`.
+`fond-pierre`, `fond-pierre-clair` (web), `aplat`, `sur-aplat`, `sur-aplat-attention`, `fond-discret` (web, variante « attention »), `texte`, `attention`, `police-titre`, `police-texte`, `graisse-grasse`, `graisse-extra-grasse`, `interligne-titre`, `taille-titre-3-a4`, `taille-titre-3-ecran` (par `--k-rendu-titre-3`), `cible-minimale`, `focus`, `espace-2`, `espace-5`.
 
 ## Balisage
 

@@ -25,3 +25,11 @@ katalyx.fr est le premier Support Éditorial sur le web. Jusqu'ici, Éditorial n
 
 - Le site importe `tailwind-editorial.css` et réécrit ses classes d'espacement cran par cran.
 - Une Fiche Éditoriale qui gagne le rendu `web` doit écrire sa rubrique « Écran étroit » : la vérification des rubriques l'exige.
+
+## Amendement : la direction D sur le web
+
+- **L'Ouverture de page peut porter le X**, derrière sa photo. Une page web a deux Temps forts, l'Ouverture et le footer, et non plus un seul.
+- **La feuille web reçoit** les rôles de Pierre, l'ombre de recouvrement et la pente du X, et le paquet livre le X en deux images.
+- Aucun Composant React Éditorial ni aucune feuille `k-` ne s'ajoute pour le web.
+
+Décidé à la spec [La direction D sur le web](https://github.com/KatalyxOrg/katalyx-design/issues/149) ([ADR 0023](0023-la-direction-d-sur-le-web.md)).

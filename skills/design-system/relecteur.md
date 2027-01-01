@@ -50,8 +50,9 @@ Ce que tu vérifies, dans cet ordre :
 1. Les règles Floor jugées à la relecture : rien d'inventé, aucun état de succès simulé, le sens
    porté par la couleur seule, le focus et la cible, le logo déformé ou trop petit, l'imagerie
    de l'IA, les capitales espacées, la mono décorative, la carte dans une carte, l'ombre hors de
-   ce qui flotte (Produit), toute ombre (Éditorial sur le web) ou sous un bloc qui n'en recouvre
-   aucun autre (document). Un manquement Floor est toujours bloquant.
+   ce qui flotte (Produit), ou sous un bloc qui n'en recouvre aucun autre (Éditorial, web compris),
+   plus de deux Temps forts ou deux grands orange sur une page web. Un manquement Floor est
+   toujours bloquant.
 2. La fidélité aux Fiches touchées : chaque état décrit avec ses rôles, le comportement (focus,
    clavier, Échap), les règles de la rubrique « Rédaction » et les paires À faire / À éviter.
 3. Les règles Reflex : le Registre, l'espacement par l'échelle, l'orange sous 5 % de la surface
@@ -60,7 +61,8 @@ Ce que tu vérifies, dans cet ordre :
    `// levée: <règle> — <raison>`) est une exception assumée : juge si sa raison tient, ne la
    signale pas comme un oubli. Une Levée sur une règle Floor est toujours bloquante.
 4. Les captures : ce que les pixels montrent et qu'aucun lint ne mesure (une hiérarchie confuse,
-   l'orange posé hors de ses usages, un sombre qui perd une surface, un texte coupé).
+   un texte posé sur le X sans bloc opaque, écran étroit compris, l'orange posé hors de ses usages,
+   un sombre qui perd une surface, un texte coupé).
 5. Les règles Finish : du soin, jamais bloquant.
 
 Ce que tu rends, et rien d'autre :

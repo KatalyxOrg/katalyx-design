@@ -15,6 +15,7 @@ lies: [Chiffres clés, Comparaison]
 Donner le prix que Katalyx propose, une fois par document (récit 53) : celui d'une proposition, d'un devis, ou de la mission que recommande un mémo d'avant-vente (#40). Un document qui affiche plusieurs prix les met dans un [Tableau](tableau.md). Avec le chiffre décisif des [Chiffres clés](chiffres-cles.md), c'est un des rares endroits où l'orange est un fond (`aplat-orange-diapo`) : il signale ce que le lecteur cherche en premier.
 
 - Le Billet ne porte qu'un prix : une durée, un nombre de participants ou une échéance vont dans les Chiffres clés. Seul le **Billet d'offre** fait exception : il présente une offre qu'on peut accepter tout de suite (la page d'une offre de katalyx.fr, une proposition commerciale), et y joint la durée et le groupe que le prix paie, puis l'action (#109).
+- **Sur une page web**, c'est le seul grand orange de la page ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)). Dans une [Ouverture de page](../modeles/ouverture-de-page.md), il chevauche la photo, avec l'ombre `ombre-recouvrement` ; posé seul, il n'en a pas.
 - Le détail du prix (lignes, quantités, total) va dans un [Tableau](tableau.md), dont le Billet reprend le total.
 
 ## Anatomie

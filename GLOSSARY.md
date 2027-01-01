@@ -29,31 +29,31 @@ Un trait du Socle qui fait reconnaître Katalyx au premier coup d'œil, sur tout
 _Avoid_: marque de fabrique, ADN, élément signature ; « Signature » pour la liste des tics interdits, qui est un ensemble de règles
 
 **Temps fort**:
-Un passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le X en pleines formes sur une page qui montre, ou le halo du footer de katalyx.fr. Un document A4 et une page web en ont un au plus ; dans une présentation, le X peut revenir à chaque partie. Jamais dans Produit.
+Un passage d'un Support Éditorial où un effet visuel spectaculaire est permis : le X en pleines formes, sur une page qui montre, ou dans l'Ouverture et le footer d'une page web. Un document A4 en a un au plus, une page web deux ; dans une présentation, le X peut revenir à chaque partie. Jamais dans Produit.
 _Avoid_: moment signature, effet waouh
 
 **Aplat**:
-Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un titre, une barre latérale. C'est le « noir en aplats » des Signatures. Dans un document, il n'est plus la seule masse : Pierre et le Disque orange en sont d'autres, qui ne s'appellent pas des aplats. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
+Une surface pleine de l'encre de la rampe, sans filet ni dégradé, qui porte la hiérarchie : une couverture, un titre, une barre latérale. C'est le « noir en aplats » des Signatures. Il n'est pas la seule masse d'Éditorial : Pierre et le Disque orange en sont d'autres, qui ne s'appellent pas des aplats. En thème sombre, l'aplat reste l'encre la plus profonde, plus sombre que le fond.
 _Avoid_: bloc noir, fond noir, encadré ; « aplat orange », « aplat Pierre »
 
 **Motif**:
-Le X du symbole en pleines formes, à sa pente, qui porte la cinquième Signature sur un document : ses diagonales à l'encre et à l'orange, à fond perdu, avec au plus un Disque. Décoratif, il ne paraît que sur une page qui montre (l'ouverture, l'intercalaire, la phrase-clé, la dernière page, la couverture d'un A4), jamais sur une page qui se lit, et un texte ne passe dessus que par un bloc opaque.
+Le X du symbole en pleines formes, à sa pente, qui porte la cinquième Signature dans Éditorial : ses diagonales à l'encre et à l'orange, à fond perdu, avec au plus un Disque. Décoratif, il ne paraît que sur une page qui montre (l'ouverture, l'intercalaire, la phrase-clé, la dernière page, la couverture d'un A4) ou, sur une page web, derrière la photo de l'Ouverture et du footer ; jamais sur une page ou une section qui se lit, et un texte ne passe dessus que par un bloc opaque.
 _Avoid_: pattern, trame, décor, fond de diapositive ; « motif » pour une illustration
 
 **Pierre**:
-Le gris du Socle, entre le papier et l'encre, qui sert de fond dans les documents d'Éditorial. Il a une teinte claire, « Pierre clair ». Sur Pierre, tout ce qui se lit est à l'encre ou au gris foncé, jamais à l'orange ni dans une couleur d'état.
-_Avoid_: beige, gris moyen, sable ; « fond discret », qui est un autre rôle, celui du web
+Le gris du Socle, entre le papier et l'encre, qui sert de fond dans Éditorial. Il a une teinte claire, « Pierre clair ». Sur le web, où le papier domine, il ne porte qu'une section de Feuilles, et Pierre clair un bloc discret. Sur Pierre, tout ce qui se lit est à l'encre ou au gris foncé, jamais à l'orange ni dans une couleur d'état.
+_Avoid_: beige, gris moyen, sable ; « fond discret », qui est un autre rôle
 
 **Bandeau**:
-Le bloc de titre d'une page de contenu ou d'une section dans un document, coupé en diagonale à la pente du X et longé d'une bande orange. Le Bandeau lui-même n'est jamais orange.
+Le bloc de titre d'une page de contenu ou d'une section, dans un document comme sur une page web, coupé en diagonale à la pente du X et longé d'une bande orange. Le Bandeau lui-même n'est jamais orange.
 _Avoid_: bannière, ruban, barre de titre
 
 **Feuille**:
-Un bloc posé devant un autre, qu'il recouvre en partie, avec une ombre douce qui dit lequel est devant. Trois idées se présentent en trois Feuilles superposées.
+Un bloc posé devant un autre, qu'il recouvre en partie, avec une ombre douce qui dit lequel est devant. Trois idées, ou trois choix sur une page web, se présentent en trois Feuilles superposées.
 _Avoid_: carte, panneau, vignette ; « feuille » seule quand on parle d'une feuille de style (dire « feuille de style »)
 
 **Disque**:
-La seule forme ronde d'un document. Il cadre une vraie photo, un chiffre, un numéro ou une illustration ; orange et en grand, il marque l'intercalaire, la phrase-clé ou le chiffre décisif. Une illustration est toujours dans un Disque, sur tout Support, et le remplit.
+La seule forme ronde d'Éditorial, document ou page web. Il cadre une vraie photo, un chiffre, un numéro ou une illustration ; orange et en grand, il marque l'intercalaire, la phrase-clé ou le chiffre décisif ; sur une page web, le chiffre décisif seulement. Une illustration est toujours dans un Disque, sur tout Support, et le remplit.
 _Avoid_: rond, cercle, pastille, bulle
 
 **Illustration**:
