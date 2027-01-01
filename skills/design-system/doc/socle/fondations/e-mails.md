@@ -26,6 +26,7 @@ Les e-mails automatiques (invitation, réinitialisation, notification, relance, 
 - **Règle** · Reflex · relecture : une colonne de `dimension.email-colonne` sur le papier, sans aplat.
 - **Règle** · Reflex · relecture : un seul bouton, orange (`couleur.orange.aplat`), au texte d'encre et au rayon `dimension.rayon-aucun`.
 - **Règle** · Reflex · relecture : toute autre action est un lien en texte, en `couleur.orange.texte-clair`, souligné ; jamais un second bouton.
+- **Règle** · Reflex · relecture : une [illustration](illustrations.md) n'a sa place qu'en tête d'un message d'accueil ou d'annonce, jamais dans un e-mail de service ; elle attend que le paquet la livre en PNG.
 - **Règle** · Reflex · relecture : un pied en texte secondaire, qui dit qui envoie et pourquoi ; son lien (« Ne plus recevoir de relances ») reste discret, en texte secondaire souligné.
 - **Règle** · Floor · relecture `logo-deforme` : le logo est le PNG du paquet (`logos/logo-email.png`), servi par jsDelivr à la version du paquet, avec `alt="Katalyx"`.
 

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-glossaire"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-glossaire)">
+  <clipPath id="k-illustration-glossaire"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#fdfcfc" cx="200" cy="200" r="200"/>
-  <path class="encre" fill="#161110" d="M40 95L194 132V344L40 307z"/>
-  <path class="pierre" fill="#d3cec7" d="M360 95L206 132V344L360 307z"/>
-  <path class="papier" fill="#fdfcfc" d="M56 132L166 158.500V178.500L56 152zM56 172L136 191.300V211.300L56 192zM56 212L166 238.500V258.500L56 232z"/>
-  <path class="orange" fill="#e85431" d="M234 158.500L344 132V172L234 198.500z"/>
-  <path class="encre" fill="#161110" d="M234 222L344 195.500V211.500L234 238zM234 256L304 239.100V255.100L234 272z"/>
+  <g clip-path="url(#k-illustration-glossaire)">
+  <path class="encre" fill="#161110" d="M46 97L194 132V344L46 307z"/>
+  <path class="pierre" fill="#d3cec7" d="M354 97L206 132V344L354 307z"/>
+  <path class="papier" fill="#fdfcfc" d="M66 136L170 160.600V180.600L66 156zM66 176L142 194V214L66 196zM66 216L170 240.600V260.600L66 236z"/>
+  <path class="orange" fill="#e85431" d="M230 160.600L334 136V176L230 200.600z"/>
+  <path class="encre" fill="#161110" d="M230 222.600L334 198V214L230 238.600zM230 256.600L296 241V257L230 272.600z"/>
   </g>
 </svg>

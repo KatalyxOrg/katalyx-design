@@ -9,8 +9,6 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
 }
 
 .k-illustration .fond {

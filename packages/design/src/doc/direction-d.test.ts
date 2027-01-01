@@ -336,6 +336,26 @@ describe('l’ouverture et son Disque (récits 1 et 2)', () => {
   )
 
   it(
+    'sur un Panneau d’encre, une masse d’encre ne mord pas le bord du Disque',
+    async () => {
+      const pdf = await pdfDe(
+        '<section class="k-page"><h1>Début</h1></section><section class="k-page k-panneau k-panneau--illustre k-panneau--droite" data-k-modele="diapositive-illustree"><div class="k-panneau__contenu"><h2>Titre</h2></div><div class="k-panneau__cadre"><div class="k-disque"><div data-k-illustration="industrie-et-code"></div></div></div></section>',
+      )
+      const page = lirePage(pdf, 2)
+      // Le Disque de 440 px, de centre (1030, 360) : juste sous son bord, tout autour.
+      const bord = Array.from({ length: 72 }, (_, i) => {
+        const angle = (i * Math.PI) / 36
+        return page.couleur(
+          Math.round(1030 + 214 * Math.cos(angle)),
+          Math.round(360 + 214 * Math.sin(angle)),
+        )
+      })
+      expect([...new Set(bord)]).toEqual([PIERRE])
+    },
+    DELAI,
+  )
+
+  it(
     'une illustration hors d’un Disque qui sort de la page refuse le rendu',
     async () => {
       const rendu = await rendreDEssai(

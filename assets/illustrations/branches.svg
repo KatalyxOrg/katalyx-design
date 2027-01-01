@@ -9,6 +9,6 @@
   <circle class="papier" cx="70" cy="262" r="13"/>
   <circle class="encre detour" stroke-width="12" cx="200" cy="262" r="34"/>
   <circle class="papier" cx="200" cy="262" r="13"/>
-  <circle class="encre detour" stroke-width="12" cx="330" cy="262" r="50"/>
-  <circle class="orange" cx="330" cy="262" r="22"/>
+  <circle class="encre detour" stroke-width="12" cx="326" cy="262" r="46"/>
+  <circle class="orange" cx="326" cy="262" r="20"/>
 </svg>

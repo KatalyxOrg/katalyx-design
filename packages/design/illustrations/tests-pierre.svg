@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-tests-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-tests-pierre)">
+  <clipPath id="k-illustration-tests-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#k-illustration-tests-pierre)">
   <g transform="rotate(-7 200 200)">
-    <rect class="encre" fill="#161110" x="66" y="32" width="236" height="400"/>
-    <rect class="orange" fill="#e85431" x="128" y="16" width="94" height="34"/>
-    <rect class="papier" fill="#fdfcfc" x="92" y="84" width="54" height="54"/>
-    <path class="trait-encre" fill="none" stroke="#161110" stroke-width="11" d="M103 113l11.5 11.5 20.5 -24"/>
-    <rect class="papier" fill="#fdfcfc" x="166" y="94" width="96" height="12"/>
-    <rect class="pierre" fill="#fdfcfc" x="166" y="116" width="66" height="12"/>
-    <rect class="papier" fill="#fdfcfc" x="92" y="152" width="54" height="54"/>
-    <path class="trait-encre" fill="none" stroke="#161110" stroke-width="11" d="M103 181l11.5 11.5 20.5 -24"/>
-    <rect class="papier" fill="#fdfcfc" x="166" y="162" width="96" height="12"/>
-    <rect class="pierre" fill="#fdfcfc" x="166" y="184" width="66" height="12"/>
-    <rect class="papier" fill="#fdfcfc" x="92" y="220" width="54" height="54"/>
-    <rect class="papier" fill="#fdfcfc" x="166" y="230" width="96" height="12"/>
-    <rect class="pierre" fill="#fdfcfc" x="166" y="252" width="66" height="12"/>
+    <rect class="encre" fill="#161110" x="66" y="42" width="236" height="400"/>
+    <rect class="orange" fill="#e85431" x="132" y="28" width="90" height="32"/>
+    <rect class="papier" fill="#fdfcfc" x="92" y="90" width="54" height="54"/>
+    <path class="trait-encre" fill="none" stroke="#161110" stroke-width="11" d="M103 119l11.5 11.5 20.5 -24"/>
+    <rect class="papier" fill="#fdfcfc" x="166" y="100" width="96" height="12"/>
+    <rect class="pierre" fill="#fdfcfc" x="166" y="122" width="66" height="12"/>
+    <rect class="papier" fill="#fdfcfc" x="92" y="156" width="54" height="54"/>
+    <path class="trait-encre" fill="none" stroke="#161110" stroke-width="11" d="M103 185l11.5 11.5 20.5 -24"/>
+    <rect class="papier" fill="#fdfcfc" x="166" y="166" width="96" height="12"/>
+    <rect class="pierre" fill="#fdfcfc" x="166" y="188" width="66" height="12"/>
+    <rect class="papier" fill="#fdfcfc" x="92" y="222" width="54" height="54"/>
+    <rect class="papier" fill="#fdfcfc" x="166" y="232" width="96" height="12"/>
+    <rect class="pierre" fill="#fdfcfc" x="166" y="254" width="66" height="12"/>
   </g>
   <g transform="translate(140 262) rotate(32.2)">
     <path class="papier detour" fill="#fdfcfc" stroke="#d3cec7" paint-order="stroke" stroke-width="12" d="M0 0L-20-44V-300H20V-44z"/>

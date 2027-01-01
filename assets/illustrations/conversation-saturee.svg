@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <path class="encre" d="M48 118h304v196H172L110 376V314H48z"/>
+  <path class="encre" d="M52 118h296v190H168L114 362V308H52z"/>
   <rect class="papier" x="74" y="142" width="252" height="20"/>
   <rect class="papier" x="74" y="174" width="150" height="20"/>
   <rect class="pierre" x="236" y="174" width="90" height="20"/>

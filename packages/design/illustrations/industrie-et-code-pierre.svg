@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-industrie-et-code-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-industrie-et-code-pierre)">
+  <clipPath id="k-illustration-industrie-et-code-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#k-illustration-industrie-et-code-pierre)">
   <rect class="encre" fill="#161110" x="66" y="98" width="54" height="200"/>
   <path class="encre" fill="#161110" d="M-10 410V206H120L196 150V206L272 150V206L348 150V206H410V410z"/>
   <circle class="orange" fill="#e85431" cx="146" cy="60" r="30"/>

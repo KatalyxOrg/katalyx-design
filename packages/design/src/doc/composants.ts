@@ -57,9 +57,7 @@ const SUR_PIERRE = /-pierre\.svg$/
 
 /**
  * Les illustrations du paquet (#147, ADR 0022), par nom : le SVG de `illustrations/<nom>.svg`, que
- * l'usine a tiré de `assets/illustrations/`. Il y est découpé par un `<clipPath>`, pour un site qui le
- * pose en image ; en ligne, la feuille arrondit le dessin, et cet identifiant serait en double dans un
- * document qui le montre deux fois. Un paquet sans illustrations n'en a aucune.
+ * l'usine a tiré de `assets/illustrations/`. Un paquet sans illustrations n'en a aucune.
  */
 export function lireLesIllustrations(paquet: string): Map<string, string> {
   const dossier = join(paquet, 'illustrations')
@@ -68,13 +66,7 @@ export function lireLesIllustrations(paquet: string): Map<string, string> {
     readdirSync(dossier)
       .filter((f) => f.endsWith('.svg') && !SUR_PIERRE.test(f))
       .sort()
-      .map((f) => [
-        f.replace(/\.svg$/, ''),
-        readFileSync(join(dossier, f), 'utf8')
-          .replace(/\s*<clipPath\b[\s\S]*?<\/clipPath>/, '')
-          .replace(/ clip-path="[^"]*"/, '')
-          .trim(),
-      ]),
+      .map((f) => [f.replace(/\.svg$/, ''), readFileSync(join(dossier, f), 'utf8').trim()]),
   )
 }
 
@@ -91,14 +83,19 @@ const idDe = (element: Element) => {
 /**
  * Le SVG d'une illustration, en ligne, pour que son Disque suive le fond où il est posé. Il
  * porte la classe `k-illustration` (avec celles de l'élément source), son `id` et son nom ; il est
- * décoratif (`aria-hidden`), ou une image nommée (`role="img"`) si la source porte un `aria-label`.
+ * décoratif (`aria-hidden`), ou une image nommée (`role="img"`) si la source porte un `aria-label`. Son
+ * rang dans le document rend propre à chaque pose l'identifiant de sa découpe.
  */
-function dessinerLIllustration(svg: string, nom: string, element: Element): string {
+function dessinerLIllustration(svg: string, nom: string, element: Element, rang: number): string {
   const nomAccessible = attribut(element, 'aria-label')?.trim()
   const enTete = `<svg class="${classesAvec(['k-illustration'], element)}"${idDe(element)} data-k-illustration="${nom}" ${
     nomAccessible ? `role="img" aria-label="${echapper(nomAccessible)}"` : 'aria-hidden="true"'
   }`
-  return svg.replace(/^<svg\b/, () => enTete)
+  const decoupe = `k-illustration-${nom}`
+  return svg
+    .replace(/^<svg\b/, () => enTete)
+    .replace(`id="${decoupe}"`, `id="${decoupe}-${rang}"`)
+    .replace(`url(#${decoupe})`, `url(#${decoupe}-${rang})`)
 }
 
 /**
@@ -331,6 +328,7 @@ export function poserLesMarqueurs(
   const refus: string[] = []
   const marqueurs = new Set<string>()
   let licence = false
+  let illustrationsPosees = 0
 
   const poserLeLogo = (element: Element, nom: string) => {
     const source = logos.get(nom)
@@ -392,7 +390,7 @@ export function poserLesMarqueurs(
         return {
           refus: `data-k-illustration hors de sa place dans un document a4 : une illustration s'y pose dans un Disque, celui de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", la première du document, une seule fois) ou celui qui ouvre une Section (.k-disque juste après .k-section__titre) (ADR 0022)`,
         }
-      return { dessin: dessinerLIllustration(svg, nom, element) }
+      return { dessin: dessinerLIllustration(svg, nom, element, ++illustrationsPosees) }
     },
     'data-k-motif': (variante: string, element: Element) => {
       if (variante !== '' && !VARIANTES_DU_MOTIF.includes(variante))

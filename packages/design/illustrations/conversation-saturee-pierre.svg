@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-conversation-saturee-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-conversation-saturee-pierre)">
+  <clipPath id="k-illustration-conversation-saturee-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
-  <path class="encre" fill="#161110" d="M48 118h304v196H172L110 376V314H48z"/>
+  <g clip-path="url(#k-illustration-conversation-saturee-pierre)">
+  <path class="encre" fill="#161110" d="M52 118h296v190H168L114 362V308H52z"/>
   <rect class="papier" fill="#fdfcfc" x="74" y="142" width="252" height="20"/>
   <rect class="papier" fill="#fdfcfc" x="74" y="174" width="150" height="20"/>
   <rect class="pierre" fill="#fdfcfc" x="236" y="174" width="90" height="20"/>

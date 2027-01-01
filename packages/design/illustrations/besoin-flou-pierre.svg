@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-besoin-flou-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-besoin-flou-pierre)">
+  <clipPath id="k-illustration-besoin-flou-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
-  <path class="trait-encre" fill="none" stroke="#161110" stroke-width="32" d="M-10 330H322V74H84V262H254V142H152V200"/>
-  <circle class="orange detour" fill="#e85431" stroke="#d3cec7" paint-order="stroke" stroke-width="12" cx="203" cy="200" r="34"/>
+  <g clip-path="url(#k-illustration-besoin-flou-pierre)">
+  <path class="trait-encre" fill="none" stroke="#161110" stroke-width="32" d="M-10 318H312V88H94V252H246V142H156V200"/>
+  <circle class="orange detour" fill="#e85431" stroke="#d3cec7" paint-order="stroke" stroke-width="12" cx="201" cy="197" r="32"/>
   </g>
 </svg>

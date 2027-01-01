@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-demande-verifiee-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-demande-verifiee-pierre)">
+  <clipPath id="k-illustration-demande-verifiee-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
-  <rect class="pierre" fill="#fdfcfc" x="190" y="96" width="172" height="214"/>
-  <rect class="encre" fill="#161110" x="190" y="96" width="172" height="40"/>
+  <g clip-path="url(#k-illustration-demande-verifiee-pierre)">
+  <rect class="pierre" fill="#fdfcfc" x="190" y="96" width="160" height="214"/>
+  <rect class="encre" fill="#161110" x="190" y="96" width="160" height="40"/>
   <rect class="encre" fill="#161110" x="292" y="258" width="46" height="12"/>
   <rect class="encre" fill="#161110" x="292" y="280" width="30" height="12"/>
   <path class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="12" d="M18 62h216v118H126L68 238V180H18z"/>

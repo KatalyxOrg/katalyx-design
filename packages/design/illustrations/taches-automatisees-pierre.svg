@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-taches-automatisees-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-taches-automatisees-pierre)">
+  <clipPath id="k-illustration-taches-automatisees-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#k-illustration-taches-automatisees-pierre)">
   <rect class="encre" fill="#161110" x="-10" y="246" width="420" height="76"/>
-  <circle class="papier" fill="#fdfcfc" cx="50" cy="284" r="20"/>
-  <circle class="papier" fill="#fdfcfc" cx="125" cy="284" r="20"/>
-  <circle class="papier" fill="#fdfcfc" cx="200" cy="284" r="20"/>
-  <circle class="papier" fill="#fdfcfc" cx="275" cy="284" r="20"/>
-  <circle class="papier" fill="#fdfcfc" cx="350" cy="284" r="20"/>
+  <circle class="papier" fill="#fdfcfc" cx="80" cy="284" r="20"/>
+  <circle class="papier" fill="#fdfcfc" cx="160" cy="284" r="20"/>
+  <circle class="papier" fill="#fdfcfc" cx="240" cy="284" r="20"/>
+  <circle class="papier" fill="#fdfcfc" cx="320" cy="284" r="20"/>
   <rect class="pierre" fill="#fdfcfc" x="34" y="150" width="112" height="84"/>
   <path class="trait-encre" fill="none" stroke="#161110" stroke-width="14" d="M34 154L90 200 146 154"/>
   <rect class="encre" fill="#161110" x="164" y="98" width="92" height="136"/>

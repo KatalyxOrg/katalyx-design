@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-trois-conversations-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-trois-conversations-pierre)">
+  <clipPath id="k-illustration-trois-conversations-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#k-illustration-trois-conversations-pierre)">
   <path class="pierre" fill="#fdfcfc" d="M176 134h200v106H326V290L276 240H176z"/>
   <path class="trait-encre" fill="none" stroke="#161110" stroke-width="18" d="M240 187h74M292 155l34 32-34 32"/>
   <path class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="12" d="M18 46h226v106H130L80 202V152H18z"/>
   <path class="trait-papier" fill="none" stroke="#fdfcfc" stroke-width="10" d="M84 84V72h16M146 72h16v12M162 114v12h-16M100 126H84v-12"/>
   <rect class="orange" fill="#e85431" x="110" y="86" width="26" height="26"/>
-  <path class="orange detour" fill="#e85431" stroke="#d3cec7" paint-order="stroke" stroke-width="12" d="M52 222h210v104H170L108 388V326H52z"/>
+  <path class="orange detour" fill="#e85431" stroke="#d3cec7" paint-order="stroke" stroke-width="12" d="M56 222h206v104H146L108 364V326H56z"/>
   <path class="trait-encre" fill="none" stroke="#161110" stroke-width="19" d="M119 276l24.5 24.5 43.5 -51"/>
   </g>
 </svg>

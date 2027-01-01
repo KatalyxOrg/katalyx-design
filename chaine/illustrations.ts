@@ -100,7 +100,10 @@ function verifierIllustration(fichier: string, svg: string): string[] {
   return fautes
 }
 
-/** L'image d'une source sur un Disque : chaque rôle y prend sa couleur, et le Disque la découpe. */
+/**
+ * L'image d'une source sur un Disque : chaque rôle y prend sa couleur. Le dessin est découpé un peu en
+ * dedans du bord, que le Disque garde : une masse de la couleur de la page mordrait le rond.
+ */
 function peindre(
   nom: string,
   svg: string,
@@ -130,9 +133,9 @@ function peindre(
     })
   const id = `k-illustration-${nom}${disque}`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="${id}"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#${id})">
+  <clipPath id="${id}"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="${sur.fond}" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#${id})">
   ${corps}
   </g>
 </svg>

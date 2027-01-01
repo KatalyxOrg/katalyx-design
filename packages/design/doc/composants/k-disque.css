@@ -61,6 +61,13 @@
   shape-outside: circle(50%);
 }
 
+/* Une Section plus courte que lui le contient : le Bandeau de la suivante garde sa largeur. */
+.k-section:has(> .k-disque > .k-illustration)::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
 @media screen and (max-width: 40rem) {
   .k-section > .k-disque:has(> .k-illustration) {
     --k-disque-taille: 160px;

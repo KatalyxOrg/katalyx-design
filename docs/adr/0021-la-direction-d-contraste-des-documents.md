@@ -79,3 +79,10 @@ Sur Pierre, le texte, les puces, les repères et l'anneau de focus sont à l'enc
 - Les ADR 0001, 0002, 0004, 0016, 0019 et 0020 sont amendés, chacun en fin de fichier.
 - Les documents livrés ne sont pas refaits : chacun garde la version qu'il épingle.
 - Un Encadré repliable posé sur Pierre demande un anneau de focus à l'encre : l'orange de `focus` n'y tient pas 3:1.
+
+## Amendement : les illustrations dans le Disque
+
+- **Une illustration remplit son Disque**, au lieu d'en prendre les trois cinquièmes. Le Disque est de papier sur le Pierre et devant le X, de Pierre sur le papier et sur l'encre.
+- **Dans un A4**, elle est permise aussi à l'ouverture d'une partie, plus seulement sur la couverture.
+
+Décidé à la spec [Des illustrations en pleines formes, dans tous les Supports](https://github.com/KatalyxOrg/katalyx-design/issues/147) ([ADR 0022](0022-les-illustrations-en-pleines-formes-dans-tous-les-supports.md)).

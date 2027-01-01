@@ -6,8 +6,8 @@
     <rect class="encre" x="15.6" y="-37.4" width="85.8" height="74.9"/>
     <rect class="orange detour" stroke-width="8" x="81.1" y="-48.4" width="23.4" height="96.7"/>
     <rect class="encre detour" stroke-width="8" x="104.5" y="-56.2" width="234" height="112.3"/>
-    <rect class="encre" x="-8" y="-150" width="16" height="250"/>
-    <path class="orange" d="M8-150H150L122-106 150-62H8z"/>
+    <rect class="encre" x="-8" y="-138" width="16" height="238"/>
+    <path class="orange" d="M8-138H124L98-98 124-58H8z"/>
     <rect class="encre detour" stroke-width="8" x="-43.7" y="-60.8" width="79.6" height="30.4" rx="15.2"/>
     <rect class="encre detour" stroke-width="8" x="-48.4" y="-30.4" width="84.2" height="30.4" rx="15.2"/>
     <rect class="encre detour" stroke-width="8" x="-46" width="81.9" height="30.4" rx="15.2"/>

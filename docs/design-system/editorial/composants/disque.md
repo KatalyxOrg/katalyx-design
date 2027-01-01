@@ -23,7 +23,7 @@ Donner un centre à une page qui montre : le X mène l'œil au Disque, et le Dis
 - `k-disque` : le rond, un `<figure>` pour une photo, un `<div>` sinon. Sa taille est la variable `--k-disque-taille` (270 px par défaut) ; ce qu'il contient s'y mesure.
 - `<img>` : la photo, qui le remplit, recadrée autour de son point focal (`--k-point-focal`).
 - `k-disque__chiffre` et `k-disque__libelle` : un chiffre et ce qu'il compte.
-- Une [Illustration](illustration.md) (`data-k-illustration`), sur les trois cinquièmes de sa largeur.
+- Une [Illustration](illustration.md) (`data-k-illustration`), qui le remplit. Le Disque prend alors la couleur qui le détache du fond : papier sur le Pierre et devant le X, Pierre sur le papier et sur l'encre ([ADR 0022](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0022-les-illustrations-en-pleines-formes-dans-tous-les-supports.md)).
 
 ## Variantes
 
@@ -31,7 +31,7 @@ Donner un centre à une page qui montre : le X mène l'œil au Disque, et le Dis
 - `k-disque--phrase` : la phrase-clé d'une présentation, dans un cercle de 1 060 px que la diapositive coupe ; il porte un [Surtitre](surtitre.md) et une [Phrase-clé](phrase-cle.md) en affiche.
 - `k-disque--accent` : le Disque orange du chiffre décisif, posé sur le bloc `k-chiffres__chiffre--decisif` des [Chiffres clés](chiffres-cles.md) : 640 px, coupé par le bord droit.
 - `k-disque--groupe` : à l'ouverture, pour une photo de groupe. Les visages y sont en haut, où un cercle se resserre : le Disque passe à 740 px et sort de 50 px par le haut, la photo commence au bord de la page, et aucun visage n'est coupé. Il lui faut une photo en largeur (4:3, 1280 px), avec les visages dans sa moitié centrale.
-- **Sa place** vient de ce qui l'entoure : 590 px au centre du X d'une ouverture, 580 px sur une intercalaire, 270 px au bas d'un Panneau, 440 px dans un Panneau illustré ; en A4, 440 px au centre du X de la [Première page](../modeles/premiere-page.md).
+- **Sa place** vient de ce qui l'entoure : 590 px au centre du X d'une ouverture, 580 px sur une intercalaire, 270 px au bas d'un Panneau, 440 px dans un Panneau illustré ; en A4, 440 px au centre du X de la [Première page](../modeles/premiere-page.md), et 200 px à droite du texte à l'ouverture d'une [Section](section.md), pour une illustration.
 
 <!-- exemple disque:photo -->
 

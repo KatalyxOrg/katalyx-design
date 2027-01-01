@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <rect class="encre" x="50" y="126" width="300" height="66"/>
-  <rect class="pierre" x="50" y="192" width="300" height="66"/>
-  <rect class="encre" x="50" y="258" width="300" height="66"/>
+  <rect class="encre" x="60" y="126" width="280" height="66"/>
+  <rect class="pierre" x="60" y="192" width="280" height="66"/>
+  <rect class="encre" x="60" y="258" width="280" height="66"/>
   <path class="fond" d="M150 120H258V330H150z"/>
   <rect class="orange" x="164" y="64" width="80" height="66"/>
   <rect class="orange" x="164" y="138" width="80" height="66"/>

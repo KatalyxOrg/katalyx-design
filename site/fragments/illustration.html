@@ -1,11 +1,47 @@
-<!-- fragment fond : Une illustration sur le fond, à côté de son idée -->
-<div style="display: grid; grid-template-columns: 240px 1fr; gap: var(--k-espace-8); align-items: center">
-  <div data-k-illustration="branches"></div>
+<!-- fragment papier : Sur le papier, un Disque de Pierre, à côté de son idée -->
+<div style="display: grid; grid-template-columns: 270px 1fr; gap: var(--k-espace-8); align-items: center">
+  <div class="k-disque"><div data-k-illustration="branches"></div></div>
   <p>Chacun travaille sur sa branche, puis le travail se rejoint.</p>
 </div>
 
-<!-- fragment aplat : Une illustration sur l'aplat, en trait blanc -->
-<div class="k-aplat" style="display: grid; grid-template-columns: 240px 1fr; gap: var(--k-espace-8); align-items: center">
-  <div data-k-illustration="branches" aria-label="Le travail se sépare, puis se rejoint"></div>
+<!-- fragment encre : Sur l'encre aussi, avec un nom accessible -->
+<div class="k-aplat" style="display: grid; grid-template-columns: 270px 1fr; gap: var(--k-espace-8); align-items: center">
+  <div class="k-disque"><div data-k-illustration="branches" aria-label="Le travail se sépare, puis se rejoint"></div></div>
   <p>Chacun travaille sur sa branche, puis le travail se rejoint.</p>
 </div>
+
+<!-- fragment bibliotheque [diapo] : Les quatorze dessins de la bibliothèque, à 160 px, sur le Disque de Pierre -->
+<div style="display: grid; grid-template-columns: repeat(5, 160px); gap: var(--k-espace-5)">
+  <div data-k-illustration="conversation-saturee"></div>
+  <div data-k-illustration="besoin-flou"></div>
+  <div data-k-illustration="sans-filet"></div>
+  <div data-k-illustration="branches"></div>
+  <div data-k-illustration="trois-conversations"></div>
+  <div data-k-illustration="tests"></div>
+  <div data-k-illustration="glossaire"></div>
+  <div data-k-illustration="chef-de-produit"></div>
+  <div data-k-illustration="tranche-verticale"></div>
+  <div data-k-illustration="industrie-et-code"></div>
+  <div data-k-illustration="taches-automatisees"></div>
+  <div data-k-illustration="autonomie"></div>
+  <div data-k-illustration="engagements"></div>
+  <div data-k-illustration="demande-verifiee"></div>
+</div>
+
+<!-- fragment bibliotheque-sur-pierre [diapo] : Les mêmes, sur le Disque de papier -->
+<section class="k-page k-page--pierre" style="display: grid; grid-template-columns: repeat(5, 160px); gap: var(--k-espace-5); place-content: center">
+  <div data-k-illustration="conversation-saturee"></div>
+  <div data-k-illustration="besoin-flou"></div>
+  <div data-k-illustration="sans-filet"></div>
+  <div data-k-illustration="branches"></div>
+  <div data-k-illustration="trois-conversations"></div>
+  <div data-k-illustration="tests"></div>
+  <div data-k-illustration="glossaire"></div>
+  <div data-k-illustration="chef-de-produit"></div>
+  <div data-k-illustration="tranche-verticale"></div>
+  <div data-k-illustration="industrie-et-code"></div>
+  <div data-k-illustration="taches-automatisees"></div>
+  <div data-k-illustration="autonomie"></div>
+  <div data-k-illustration="engagements"></div>
+  <div data-k-illustration="demande-verifiee"></div>
+</section>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <clipPath id="k-illustration-autonomie-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
-  <g clip-path="url(#k-illustration-autonomie-pierre)">
+  <clipPath id="k-illustration-autonomie-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
   <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#k-illustration-autonomie-pierre)">
   <path class="encre" fill="#161110" d="M-10 410V300H92V236H178V172H268L118 410z"/>
-  <path class="trait-orange" fill="none" stroke="#e85431" stroke-width="34" d="M190 158L304 70"/>
-  <path class="orange" fill="#e85431" d="M232 38H340V146z"/>
+  <path class="trait-orange" fill="none" stroke="#e85431" stroke-width="34" d="M188 160L286 90"/>
+  <path class="orange" fill="#e85431" d="M216 58H320V162z"/>
   </g>
 </svg>

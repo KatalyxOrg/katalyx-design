@@ -20,7 +20,7 @@ L'État vide remplace une liste ou une Table qui n'a rien à montrer : aucun lea
 
 ## Anatomie
 
-1. **Icône** facultative : une icône Lucide de 24 px en `texte-secondaire`, décorative, posée telle quelle, jamais sur une pastille.
+1. **Icône** facultative : une icône Lucide de 24 px en `texte-secondaire`, décorative, posée telle quelle, jamais sur une pastille. Au premier usage, une [Illustration](../../socle/fondations/illustrations.md) pourra prendre sa place, quand Produit aura le Composant pour la poser ; jamais pour un filtre sans résultat.
 2. **Titre** : pourquoi c'est vide, en `taille-titre-3`, au niveau que l'appelant choisit (`h2` par défaut).
 3. **Description** facultative : ce qu'on peut faire, en `texte-secondaire`.
 4. **Action** facultative : un ou deux Boutons, dont un principal au plus.

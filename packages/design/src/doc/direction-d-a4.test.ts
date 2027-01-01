@@ -292,7 +292,9 @@ describe('la couverture d’un document A4 (récits 16 et 17)', () => {
   it(
     'une illustration se pose aussi à l’ouverture d’une partie, à côté de son texte',
     async () => {
-      const { html } = await livrer(section(1, 'La première', `${DESSIN}${phrases(3)}`))
+      const { html } = await livrer(
+        section(1, 'La première', `${DESSIN}${phrases(1)}`) + section(2, 'La seconde', phrases(1)),
+      )
       const navigateur = await chromium.launch()
       try {
         const page = await navigateur.newPage()
@@ -304,6 +306,11 @@ describe('la couverture d’un document A4 (récits 16 et 17)', () => {
         })
         expect(boites.largeur).toBeGreaterThanOrEqual(160)
         expect(boites.memeHauteur).toBe(true)
+        // Le Bandeau de la partie suivante garde sa largeur, sous le dessin.
+        const largeurs = await page.$$eval('.k-section__titre', (titres) =>
+          titres.map((e) => e.getBoundingClientRect().width),
+        )
+        expect(largeurs[1]).toBe(largeurs[0])
       } finally {
         await navigateur.close()
       }

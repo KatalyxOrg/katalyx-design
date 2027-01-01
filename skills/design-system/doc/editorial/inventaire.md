@@ -51,7 +51,7 @@ Dans l'ordre de la migration des Formes du Pilote : ce que la première page du 
 | Composant | Panneau | `k-panneau` | diapo | P1 | repère | le CSS recopié de la Diapositive en aplat et de la Diapositive illustrée ; un bord diagonal (#142, ADR 0021) |
 | Composant | Deux colonnes | `k-colonnes` | diapo | P1 | repère | le CSS recopié de la Diapositive en deux colonnes ; séparées par la diagonale (#142, ADR 0021) |
 | Composant | Cartouche | `k-cartouche` | diapo | P1 | — | rien : un titre passait à côté du Motif ; le bloc opaque du titre d'une partie, devant le X (#142, ADR 0021) |
-| Composant | Illustration | `k-illustration` | A4, diapo | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, sur une diapositive (#126, ADR 0019) ou sur la couverture d'un A4 (#144) |
+| Composant | Illustration | `k-illustration` | A4, diapo, web | P1 | repère | rien : les diapositives n'avaient aucune image ; un dessin de la bibliothèque fermée du paquet, posé par son nom, sur une diapositive (#126), la couverture d'un A4 (#144) ou l'ouverture d'une de ses parties ; en image sur le web (#147, ADR 0022) |
 | Composant | Clavier | `k-clavier` | diapo | P1 | repère | les photos d'ambiance de l'ancien deck commercial ; qui fait le travail, en trois états, présentations commerciales seulement (#134, ADR 0020) |
 | Modèle | Première page | — | écran, A4 | P1 | repère | Couverture, Motif, Disque, Sommaire, Diffusion |
 | Modèle | Diapositive en aplat | — | diapo | P1 | repère | `.slide.title`, `.a-slide` ; un Panneau à bord diagonal, son illustration dans un Disque, la liste à côté (#142) |

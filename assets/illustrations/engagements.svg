@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <rect class="encre" x="84" y="48" width="226" height="370"/>
+  <rect class="encre" x="90" y="52" width="220" height="370"/>
   <rect class="orange" x="110" y="92" width="28" height="28"/>
   <rect class="papier" x="156" y="99" width="118" height="14"/>
   <rect class="orange" x="110" y="148" width="28" height="28"/>
   <rect class="papier" x="156" y="155" width="118" height="14"/>
   <rect class="orange" x="110" y="204" width="28" height="28"/>
   <rect class="papier" x="156" y="211" width="70" height="14"/>
-  <path class="orange detour" stroke-width="12" d="M252 250H328V384L290 352 252 384z"/>
+  <path class="orange detour" stroke-width="12" d="M252 250H328V334L290 308 252 334z"/>
   <circle class="orange detour" stroke-width="12" cx="290" cy="226" r="62"/>
   <path class="trait-encre" stroke-width="17" d="M262 231l20.2 20.2 35.8 -42"/>
 </svg>

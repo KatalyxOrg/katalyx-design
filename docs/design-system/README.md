@@ -32,15 +32,10 @@ Dans chaque dossier : `regles.md` (Floor en tête), `_gabarits/` (les patrons de
 | [Mouvement](socle/fondations/mouvement.md) | trois durées, deux courbes, le mouvement réduit |
 | [Logo](socle/fondations/logo.md) | les fichiers, leurs fonds, la taille minimale, la zone de protection |
 | [Icônes](socle/fondations/icones.md) | Lucide, son trait, ses trois tailles |
+| [Illustrations](socle/fondations/illustrations.md) | la bibliothèque fermée de dessins, sa grammaire, son Disque et ses places par Support |
 | [Rédaction](socle/fondations/redaction.md) | le ton, le Registre, la typographie française, les mots interdits |
 | [E-mails](socle/fondations/e-mails.md) | le gabarit transactionnel unique |
 | [Accessibilité](socle/fondations/accessibilite.md) | WCAG 2.2 AA en Floor, le focus, les cibles, le lecteur d'écran |
-
-### Les Fondations d'Éditorial
-
-| Fiche | Ce qu'elle fixe |
-|---|---|
-| [Illustrations](editorial/fondations/illustrations.md) | la bibliothèque fermée d'illustrations des présentations, sa grammaire et ses règles |
 
 ### Les Composants d'Éditorial
 

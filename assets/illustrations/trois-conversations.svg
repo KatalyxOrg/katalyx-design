@@ -4,6 +4,6 @@
   <path class="encre detour" stroke-width="12" d="M18 46h226v106H130L80 202V152H18z"/>
   <path class="trait-papier" stroke-width="10" d="M84 84V72h16M146 72h16v12M162 114v12h-16M100 126H84v-12"/>
   <rect class="orange" x="110" y="86" width="26" height="26"/>
-  <path class="orange detour" stroke-width="12" d="M52 222h210v104H170L108 388V326H52z"/>
+  <path class="orange detour" stroke-width="12" d="M56 222h206v104H146L108 364V326H56z"/>
   <path class="trait-encre" stroke-width="19" d="M119 276l24.5 24.5 43.5 -51"/>
 </svg>

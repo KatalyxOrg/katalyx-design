@@ -1717,7 +1717,6 @@ describe('katalyx-doc : les illustrations du paquet (#147)', () => {
       expect(largeurs).toEqual([270, 270])
       const { cadre: _, ...sansCadre } = surPapier
       expect(await lire(page, 'nu')).toEqual(sansCadre)
-      expect(await page.$eval('#nu', (svg) => getComputedStyle(svg).borderRadius)).toBe('50%')
       await page.close()
     },
     DELAI,
@@ -1744,7 +1743,7 @@ describe('katalyx-doc : les illustrations du paquet (#147)', () => {
         'Un vocabulaire partagé',
       ])
       const ids = await page.$$eval('svg.k-illustration [id]', (e) => e.map((x) => x.id))
-      expect(ids).toEqual([])
+      expect(new Set(ids).size).toBe(2)
       await page.close()
     },
     DELAI,

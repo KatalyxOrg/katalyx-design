@@ -53,8 +53,12 @@ Un bloc posé devant un autre, qu'il recouvre en partie, avec une ombre douce qu
 _Avoid_: carte, panneau, vignette ; « feuille » seule quand on parle d'une feuille de style (dire « feuille de style »)
 
 **Disque**:
-La seule forme ronde d'un document. Il cadre une vraie photo, un chiffre, un numéro ou une illustration ; orange et en grand, il marque l'intercalaire, la phrase-clé ou le chiffre décisif.
+La seule forme ronde d'un document. Il cadre une vraie photo, un chiffre, un numéro ou une illustration ; orange et en grand, il marque l'intercalaire, la phrase-clé ou le chiffre décisif. Une illustration est toujours dans un Disque, sur tout Support, et le remplit.
 _Avoid_: rond, cercle, pastille, bulle
+
+**Illustration**:
+Un dessin de la bibliothèque fermée du paquet, en pleines formes, posé dans un Disque pour dire une idée du texte voisin. Elle vaut pour tout Support, à des places nommées ; ce n'est ni une icône, ni une capture, ni une photo.
+_Avoid_: pictogramme, icône, visuel, image d'ambiance, décor
 
 **Registre**:
 Le choix entre vouvoyer et tutoyer le lecteur. Le vouvoiement vaut partout ; le tutoiement est réservé aux documents internes. Katalyx parle en « nous », jamais en « je ».

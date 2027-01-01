@@ -12,7 +12,7 @@ orange: repère
 
 Une formation n'a pas toujours de photo à montrer, et une photo d'ambiance n'y a pas sa place. La Diapositive illustrée donne à une idée la place de cette photo : une [Illustration](../composants/illustration.md) de la bibliothèque du paquet, en grand, dans un Disque de 440 px ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
 
-Pour l'idée qui porte une partie. Une diapositive sur un outil montre sa capture, dans une [Diapositive de capture](diapositive-de-capture.md) ; une illustration ne dessine jamais une interface.
+Pour l'idée qui porte une partie. Une diapositive sur un outil montre sa capture, dans une [Diapositive de capture](diapositive-de-capture.md) ; une illustration n'imite jamais une interface.
 
 ## Composition
 
@@ -32,7 +32,7 @@ Pour l'idée qui porte une partie. Une diapositive sur un outil montre sa captur
 ## Impression
 
 - Une page du PDF de 960 × 540 pt (`pdf-format`) ; son Pied de page porte le numéro « n / N ».
-- L'illustration est un SVG vectoriel injecté en ligne : elle reste nette, son trait garde 4 px.
+- L'illustration est un SVG vectoriel injecté en ligne : elle reste nette.
 
 ## Accessibilité
 
