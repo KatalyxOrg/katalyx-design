@@ -143,7 +143,7 @@ Un exemple nommé qu'une Planche (ou l'exemple d'un Modèle) exporte : le vrai C
 _Avoid_: story, variante (réservé aux props d'un Composant), fixture
 
 **Fragment**:
-Le pendant Éditorial d'une Scène : un balisage `k-` nommé, rangé avec les autres fragments de sa Fiche, que le Site de documentation rend avec la feuille de `katalyx-doc`, dans chaque rendu que la Fiche déclare, et dont il montre le balisage tel qu'il est écrit.
+Le pendant Éditorial d'une Scène : un balisage nommé, rangé avec les autres fragments de sa Fiche. Le Site de documentation rend un balisage `k-` avec la feuille de `katalyx-doc`, dans chaque rendu de document que la Fiche déclare, et un Fragment du rendu `web`, écrit en classes du pont comme un site l'écrirait, avec la feuille d'un Support Éditorial web ; il en montre le balisage tel qu'il est écrit.
 _Avoid_: snippet, gabarit, exemple (réservé au document d'exemple d'une Forme)
 
 ## Ce qui consomme le design system

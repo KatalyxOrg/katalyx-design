@@ -62,7 +62,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 ## Accessibilité
 
-- `<aside>` signale un contenu à part ; son titre n'entre pas au plan du document, sauf à l'écrire en `h3`.
+- `<aside>` signale un contenu à part ; son titre n'entre pas au plan du document, sauf à l'écrire en `h3`. Une page web qui a plusieurs Encadrés nomme chacun par son titre (`aria-labelledby`).
 - La variante « attention » ne repose pas sur la couleur seule : le carré et le libellé du titre portent le sens.
 - Le `<summary>` est un contrôle natif, au focus visible : anneau à l'encre sur Pierre, où l'orange de `focus` ne tient pas 3:1, `focus` ailleurs ; son état ouvert ou fermé est annoncé par le lecteur d'écran.
 - `texte` tient 4,5:1 sur `fond-pierre`, sur `fond-pierre-clair` et sur `fond-discret`, `sur-aplat-attention` sur `aplat`, `attention` sur `fond-discret` (paires déclarées). Un [Statut](statut.md) ne se pose ni sur Pierre ni sur Pierre clair, donc pas dans un Encadré.

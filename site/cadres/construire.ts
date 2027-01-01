@@ -256,8 +256,8 @@ const compiler = (entree: string, sortie: string) =>
     { cwd: DEPOT, stdio: 'pipe' },
   )
 
-/** Les images d'un fragment web, à la racine du cadre : les siennes, et celles du paquet. */
-const IMAGES_DU_WEB = /(\ssrc=")(images|motif|illustrations|logos)\//g
+/** Les images d'un fragment web, à la racine du cadre, `srcset` compris : les siennes, et celles du paquet. */
+const IMAGES_DU_WEB = /(\ssrc(?:set)?="|\d+w, )(images|motif|illustrations|logos)\//g
 
 /** L'exemple web d'une Fiche : son balisage tel quel, avec la feuille d'un Support Éditorial web. */
 function ecrireLExempleWeb(composant: string, fragment: FragmentLu): void {

@@ -24,7 +24,7 @@ Présenter trois idées de même rang, chacune avec ce qu'il faut en conclure : 
 - `k-feuilles__feuille` : une feuille de 408 × 440 px, un peu plus haute et devant la précédente, avec l'ombre du recouvrement. Son numéro, dans un disque orange de 80 px à cheval sur son bord, vient de la liste.
 - Un titre (`h3`), puis un ou deux paragraphes courts.
 - `k-feuilles__pied` : la conclusion, sur l'encre, au bas de la feuille.
-- **Sur le web**, la section est sur `fond-pierre`. Le Bandeau y est plus haut, et les trois feuilles de `fond` mordent sur lui. Chacune recouvre la précédente de `espace-5` et monte de `espace-4` environ, avec l'ombre `ombre-recouvrement`. Son pied porte le lien, sur l'encre. Le numéro est facultatif : des choix sans ordre n'en ont pas.
+- **Sur le web**, la section est sur `fond-pierre`. Le Bandeau y est plus haut, et les trois feuilles de `fond` mordent sur lui. Chacune recouvre la précédente de `espace-5` et monte de `espace-3`, avec l'ombre `ombre-recouvrement`. Son pied porte le lien, sur l'encre. Le numéro est facultatif : des choix sans ordre n'en ont pas.
 
 ## Variantes
 

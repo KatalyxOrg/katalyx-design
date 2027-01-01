@@ -197,6 +197,36 @@ test.describe('le X d’une page web ne passe sous aucun texte', () => {
       })
 })
 
+test('l’anneau de focus d’une page web est orange sur le papier, à l’encre sur l’orange', async ({
+  page,
+}) => {
+  await ouvrirLeCadre(page, 'ouverture-de-page', 'offre', 'web', 'editorial')
+  const anneau = async (lien: number) => {
+    await page.keyboard.press('Tab')
+    const cible = page.locator('a').nth(lien)
+    await expect(cible).toBeFocused()
+    return cible.evaluate((e) => {
+      const s = getComputedStyle(e)
+      const role = (nom: string) => {
+        const t = document.createElement('i')
+        t.style.color = `var(--k-${nom})`
+        document.body.append(t)
+        const couleur = getComputedStyle(t).color
+        t.remove()
+        return couleur
+      }
+      return {
+        trace: `${s.outlineStyle} ${s.outlineWidth}`,
+        role: ['accent', 'texte'].find((r) => role(r) === s.outlineColor),
+      }
+    })
+  }
+  expect(await anneau(0)).toEqual({ trace: 'solid 2px', role: 'accent' })
+  expect((await anneau(1)).role).toBe('accent')
+  // L'action du Billet, sur l'orange.
+  expect(await anneau(2)).toEqual({ trace: 'solid 2px', role: 'texte' })
+})
+
 test.describe('la page d’un Composant ou d’un Modèle Éditorial', () => {
   test('montre chaque fragment après le texte de sa rubrique, avec son balisage exact', async ({
     page,

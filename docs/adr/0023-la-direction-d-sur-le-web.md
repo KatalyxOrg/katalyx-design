@@ -46,6 +46,6 @@ Décidé à la spec [La direction D sur le web](https://github.com/KatalyxOrg/ka
 
 ## Conséquences
 
-- Les ADR 0001, 0017 et 0021 sont amendés, chacun en fin de fichier.
+- Les ADR 0001, 0017, 0018 et 0021 sont amendés, chacun en fin de fichier. Les ADR 0004 et 0016 citent encore le halo du footer comme son Temps fort : c'est maintenant le X.
 - Les documents, les présentations, Produit et les e-mails ne changent pas de rendu.
 - La migration de katalyx.fr a sa propre spec, dans le dépôt du site.

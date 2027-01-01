@@ -48,7 +48,7 @@ Aucune interactivité.
 
 ## Impression
 
-Le panneau et le contenu ont la hauteur de la diapositive : un texte qui n'y tient pas est refusé, avec son passage (`page-fixe-debordee`).
+Le panneau et le contenu ont la hauteur de la diapositive : un texte qui n'y tient pas est refusé, avec son passage (`page-fixe-debordee`). Sur une page web, les réponses repliées d'une FAQ s'impriment dépliées (`contenu-cache-sans-js`) : `details::details-content { content-visibility: visible }` à l'impression.
 
 ## Écran étroit
 

@@ -29,7 +29,7 @@ Rapporter les mots exacts d'un autre, quand leur formulation compte autant que l
 - `k-citation--affiche` : la phrase au corps du titre de niveau 2 du rendu (52 px en diapositive), en Bricolage Grotesque grasse, sans filet ni retrait, centrée dans la hauteur de son [Aplat](aplat.md) ; la source en bas, en grasse. Pour la [Diapositive en une phrase](../modeles/diapositive-en-une-phrase.md) en deux parties ([#138](https://github.com/KatalyxOrg/katalyx-design/issues/138)). La phrase d'une personne de Katalyx y a sa place : elle est signée, comme celle d'un client.
 - Dans un Aplat, la source passe en `sur-aplat-secondaire`.
 - **Dans un [Panneau](panneau.md)**, sur une diapositive : la Citation en affiche prend le cadre d'encre, élargi à 740 px, la phrase au milieu et la source en bas. L'orange n'y est que la bande diagonale : la phrase dans un Disque orange est celle de la [Phrase-clé](phrase-cle.md).
-- **Sur le web, en [Feuilles](feuilles.md)** : deux ou trois citations (des avis) sur du papier, sans filet ni numéro, chacune devant la précédente avec son ombre, dans une section sur l'encre ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)). Une seule citation reste simple.
+- **Sur le web, en [Feuilles](feuilles.md)** : deux ou trois citations (des avis) sur du papier, sans filet ni numéro, chacune devant la précédente, avec l'ombre de celle qui recouvre ; la première, qui ne recouvre rien, n'en a pas, dans une section sur l'encre ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)). Une seule citation reste simple.
 - **Sur Pierre**, la source et le filet passent en `sur-pierre-secondaire`.
 
 <!-- exemple citation:simple -->

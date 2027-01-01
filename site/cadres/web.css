@@ -3,8 +3,18 @@
 @import "../../packages/design/tailwind-editorial.css";
 @source "../fragments";
 
-/* L'anneau de focus, à l'écran : orange, et à l'encre sur Pierre et sur l'orange (`outline-texte`). */
-:focus-visible {
-  outline: var(--k-focus-epaisseur) solid var(--k-focus);
-  outline-offset: var(--k-focus-decalage);
+/* Dans la couche `base`, pour que `outline-texte` passe l'anneau de focus à l'encre, sur Pierre et sur
+   l'orange : hors de toute couche, cette règle l'emporterait sur la classe. */
+@layer base {
+  :focus-visible {
+    outline: var(--k-focus-epaisseur) solid var(--k-focus);
+    outline-offset: var(--k-focus-decalage);
+  }
+}
+
+/* Un détail replié s'imprime déplié (`contenu-cache-sans-js`). */
+@media print {
+  details::details-content {
+    content-visibility: visible;
+  }
 }
