@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M118 14H44a12 12 0 0 0-12 12V174a12 12 0 0 0 12 12H112"/>
-  <path d="M118 14l32 32V112"/>
-  <path d="M118 14V46h32"/>
-  <circle class="plein" cx="54" cy="70" r="5"/>
-  <path d="M70 70h50"/>
-  <circle class="plein" cx="54" cy="98" r="5"/>
-  <path d="M70 98h38"/>
-  <circle class="plein" cx="54" cy="126" r="5"/>
-  <path d="M70 126h50"/>
-  <circle cx="150" cy="148" r="26"/>
-  <circle class="accent" cx="150" cy="148" r="15"/>
-  <path d="M134 168l-8 18M166 168l8 18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect class="encre" x="84" y="48" width="226" height="370"/>
+  <rect class="orange" x="110" y="92" width="28" height="28"/>
+  <rect class="papier" x="156" y="99" width="118" height="14"/>
+  <rect class="orange" x="110" y="148" width="28" height="28"/>
+  <rect class="papier" x="156" y="155" width="118" height="14"/>
+  <rect class="orange" x="110" y="204" width="28" height="28"/>
+  <rect class="papier" x="156" y="211" width="70" height="14"/>
+  <path class="orange detour" stroke-width="12" d="M252 250H328V384L290 352 252 384z"/>
+  <circle class="orange detour" stroke-width="12" cx="290" cy="226" r="62"/>
+  <path class="trait-encre" stroke-width="17" d="M262 231l20.2 20.2 35.8 -42"/>
 </svg>

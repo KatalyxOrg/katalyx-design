@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-tranche-verticale-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
+  <g clip-path="url(#k-illustration-tranche-verticale-pierre)">
+  <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <rect class="encre" fill="#161110" x="50" y="126" width="300" height="66"/>
+  <rect class="pierre" fill="#fdfcfc" x="50" y="192" width="300" height="66"/>
+  <rect class="encre" fill="#161110" x="50" y="258" width="300" height="66"/>
+  <path class="fond" fill="#d3cec7" d="M150 120H258V330H150z"/>
+  <rect class="orange" fill="#e85431" x="164" y="64" width="80" height="66"/>
+  <rect class="orange" fill="#e85431" x="164" y="138" width="80" height="66"/>
+  <rect class="orange" fill="#e85431" x="164" y="212" width="80" height="66"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-glossaire-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
+  <g clip-path="url(#k-illustration-glossaire-pierre)">
+  <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <path class="encre" fill="#161110" d="M40 95L194 132V344L40 307z"/>
+  <path class="pierre" fill="#fdfcfc" d="M360 95L206 132V344L360 307z"/>
+  <path class="papier" fill="#fdfcfc" d="M56 132L166 158.500V178.500L56 152zM56 172L136 191.300V211.300L56 192zM56 212L166 238.500V258.500L56 232z"/>
+  <path class="orange" fill="#e85431" d="M234 158.500L344 132V172L234 198.500z"/>
+  <path class="encre" fill="#161110" d="M234 222L344 195.500V211.500L234 238zM234 256L304 239.100V255.100L234 272z"/>
+  </g>
+</svg>

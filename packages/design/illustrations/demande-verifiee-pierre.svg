@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-demande-verifiee-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
+  <g clip-path="url(#k-illustration-demande-verifiee-pierre)">
+  <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <rect class="pierre" fill="#fdfcfc" x="190" y="96" width="172" height="214"/>
+  <rect class="encre" fill="#161110" x="190" y="96" width="172" height="40"/>
+  <rect class="encre" fill="#161110" x="292" y="258" width="46" height="12"/>
+  <rect class="encre" fill="#161110" x="292" y="280" width="30" height="12"/>
+  <path class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="12" d="M18 62h216v118H126L68 238V180H18z"/>
+  <rect class="papier" fill="#fdfcfc" x="48" y="88" width="104" height="14"/>
+  <rect class="papier" fill="#fdfcfc" x="48" y="115" width="46" height="14"/>
+  <rect class="orange" fill="#e85431" x="106" y="115" width="60" height="14"/>
+  <rect class="papier" fill="#fdfcfc" x="48" y="142" width="80" height="14"/>
+  <g transform="translate(200 312) rotate(32.2)">
+    <rect class="encre" fill="#161110" x="-4.7" y="-60.8" width="71.8" height="121.7" rx="26.5"/>
+    <rect class="encre" fill="#161110" x="15.6" y="-37.4" width="85.8" height="74.9"/>
+    <rect class="orange detour" fill="#e85431" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="81.1" y="-48.4" width="23.4" height="96.7"/>
+    <rect class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="104.5" y="-56.2" width="234" height="112.3"/>
+    <rect class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="-13" y="-110" width="26" height="196"/>
+    <rect class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="-43.7" y="-60.8" width="79.6" height="30.4" rx="15.2"/>
+    <rect class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="-48.4" y="-30.4" width="84.2" height="30.4" rx="15.2"/>
+    <rect class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="-46" width="81.9" height="30.4" rx="15.2"/>
+    <rect class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="-37.4" y="30.4" width="73.3" height="30.4" rx="15.2"/>
+    <g transform="translate(34.3 -51.5) rotate(-158)">
+      <rect class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="8" x="-10.9" y="-15.6" width="71.8" height="29.6" rx="14.8"/>
+    </g>
+  </g>
+  <circle class="encre detour" fill="#161110" stroke="#d3cec7" paint-order="stroke" stroke-width="12" cx="270" cy="186" r="76"/>
+  <circle class="orange" fill="#e85431" cx="270" cy="186" r="54"/>
+  <path class="trait-encre" fill="none" stroke="#161110" stroke-width="17" d="M242 191l20.2 20.2 35.8 -42"/>
+  </g>
+</svg>

@@ -336,6 +336,18 @@ describe('l’ouverture et son Disque (récits 1 et 2)', () => {
   )
 
   it(
+    'une illustration hors d’un Disque qui sort de la page refuse le rendu',
+    async () => {
+      const rendu = await rendreDEssai(
+        '<section class="k-page"><h1>Titre</h1><div style="width: 400px; margin-left: 1000px"><div data-k-illustration="branches"></div></div></section>',
+      )
+      expect(rendu.ok).toBe(false)
+      expect(fautes(rendu)[0]).toMatchObject({ regle: 'page-fixe-debordee' })
+    },
+    DELAI,
+  )
+
+  it(
     'un libellé que le bord de la page coupe refuse le rendu',
     async () => {
       const rendu = await rendreDEssai(

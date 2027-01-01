@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M16 88H96V184H16Z"/>
-  <path d="M16 120H96M16 152H96"/>
-  <path d="M16 88L34 70H114L96 88M114 70V166L96 184M96 120L114 102M96 152L114 134"/>
-  <path d="M130 60H166V156H130Z"/>
-  <path d="M130 92H166M130 124H166"/>
-  <path d="M130 60L148 42H184L166 60M184 42V138L166 156M166 92L184 74M166 124L184 106"/>
-  <rect class="accent" x="146" y="16" width="18" height="18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-tranche-verticale"><circle cx="200" cy="200" r="200"/></clipPath>
+  <g clip-path="url(#k-illustration-tranche-verticale)">
+  <circle class="fond" fill="#fdfcfc" cx="200" cy="200" r="200"/>
+  <rect class="encre" fill="#161110" x="50" y="126" width="300" height="66"/>
+  <rect class="pierre" fill="#d3cec7" x="50" y="192" width="300" height="66"/>
+  <rect class="encre" fill="#161110" x="50" y="258" width="300" height="66"/>
+  <path class="fond" fill="#fdfcfc" d="M150 120H258V330H150z"/>
+  <rect class="orange" fill="#e85431" x="164" y="64" width="80" height="66"/>
+  <rect class="orange" fill="#e85431" x="164" y="138" width="80" height="66"/>
+  <rect class="orange" fill="#e85431" x="164" y="212" width="80" height="66"/>
+  </g>
 </svg>

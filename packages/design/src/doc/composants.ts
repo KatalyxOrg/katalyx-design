@@ -52,19 +52,29 @@ export function lireLesLogos(paquet: string): Map<string, string> {
   )
 }
 
+/** La version d'une illustration sur un Disque de Pierre, pour un site ; un document n'en a pas besoin. */
+const SUR_PIERRE = /-pierre\.svg$/
+
 /**
- * Les illustrations des présentations (#126, ADR 0019), par nom : le SVG de
- * `illustrations/<nom>.svg`, que la chaîne a copié de `assets/illustrations/` après en avoir
- * contrôlé le contrat de format. Un paquet sans illustrations n'en a aucune.
+ * Les illustrations du paquet (#147, ADR 0022), par nom : le SVG de `illustrations/<nom>.svg`, que
+ * l'usine a tiré de `assets/illustrations/`. Il y est découpé par un `<clipPath>`, pour un site qui le
+ * pose en image ; en ligne, la feuille arrondit le dessin, et cet identifiant serait en double dans un
+ * document qui le montre deux fois. Un paquet sans illustrations n'en a aucune.
  */
 export function lireLesIllustrations(paquet: string): Map<string, string> {
   const dossier = join(paquet, 'illustrations')
   if (!existsSync(dossier)) return new Map()
   return new Map(
     readdirSync(dossier)
-      .filter((f) => f.endsWith('.svg'))
+      .filter((f) => f.endsWith('.svg') && !SUR_PIERRE.test(f))
       .sort()
-      .map((f) => [f.replace(/\.svg$/, ''), readFileSync(join(dossier, f), 'utf8').trim()]),
+      .map((f) => [
+        f.replace(/\.svg$/, ''),
+        readFileSync(join(dossier, f), 'utf8')
+          .replace(/\s*<clipPath\b[\s\S]*?<\/clipPath>/, '')
+          .replace(/ clip-path="[^"]*"/, '')
+          .trim(),
+      ]),
   )
 }
 
@@ -79,7 +89,7 @@ const idDe = (element: Element) => {
 }
 
 /**
- * Le SVG d'une illustration, en ligne, pour que ses couleurs suivent les rôles (`currentColor`). Il
+ * Le SVG d'une illustration, en ligne, pour que son Disque suive le fond où il est posé. Il
  * porte la classe `k-illustration` (avec celles de l'élément source), son `id` et son nom ; il est
  * décoratif (`aria-hidden`), ou une image nommée (`role="img"`) si la source porte un `aria-label`.
  */
@@ -282,8 +292,17 @@ const estUnNiveau = (element: Element) =>
 
 /** Les marqueurs qu'un dessin remplace : l'élément est un emplacement vide, pour un seul dessin. */
 const DESSINS = ['data-k-illustration', 'data-k-motif', 'data-k-clavier'] as const
-/** Le Modèle de la couverture d'un A4, la seule page d'un A4 qui porte une illustration (ADR 0021). */
+/** Le Modèle de la couverture d'un A4 (ADR 0021). */
 const COUVERTURE_A4 = 'premiere-page'
+
+/** Vrai si ce Disque ouvre une Section d'un A4 : il suit son titre, donc elle n'en a qu'un. */
+function ouvreUneSection(disque: Element | undefined): boolean {
+  const section = disque && parentDeClasse(disque, 'k-section')
+  if (!section) return false
+  const blocs = contenu(section)
+  const titre = blocs[blocs.indexOf(disque) - 1]
+  return titre !== undefined && 'attrs' in titre && classes(titre).includes('k-section__titre')
+}
 
 export interface Pose {
   html: string
@@ -364,12 +383,14 @@ export function poserLesMarqueurs(
         return {
           refus: `illustration inconnue : data-k-illustration="${nom}" (les illustrations du paquet sont ${[...illustrations.keys()].join(', ')})`,
         }
+      const disque = parentDeClasse(element, 'k-disque')
       if (
         format === 'a4' &&
-        !estLaCouverture(parentDeClasse(parentDeClasse(element, 'k-disque'), 'k-page'))
+        !estLaCouverture(parentDeClasse(disque, 'k-page')) &&
+        !ouvreUneSection(disque)
       )
         return {
-          refus: `data-k-illustration hors de la couverture d'un document a4 : une illustration ne s'y pose que dans le Disque de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", la première du document, une seule fois, ADR 0021)`,
+          refus: `data-k-illustration hors de sa place dans un document a4 : une illustration s'y pose dans un Disque, celui de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", la première du document, une seule fois) ou celui qui ouvre une Section (.k-disque juste après .k-section__titre) (ADR 0022)`,
         }
       return { dessin: dessinerLIllustration(svg, nom, element) }
     },

@@ -31,9 +31,40 @@
   object-position: var(--k-point-focal, 50% 50%);
 }
 
+/*
+ * Une illustration le remplit. Sa couleur vient du fond où le Disque est posé, pas du Disque
+ * lui-même ; devant le X, il reste de papier (ADR 0022).
+ */
+.k-disque {
+  --k-ici-illustration: inherit;
+  --k-ici-illustration-pierre: inherit;
+}
+
+.k-motif ~ .k-disque {
+  --k-ici-illustration: var(--k-fond);
+  --k-ici-illustration-pierre: var(--k-fond-pierre);
+}
+
+.k-disque:has(> .k-illustration) {
+  background: var(--k-ici-illustration);
+}
+
 .k-disque > .k-illustration {
-  width: calc(var(--k-disque-taille) * 0.6);
-  overflow: visible;
+  width: var(--k-disque-taille);
+}
+
+/* À l'ouverture d'une Section, le texte commence à côté de lui et suit son bord. */
+.k-section > .k-disque:has(> .k-illustration) {
+  --k-disque-taille: 200px;
+  float: right;
+  margin: 0 0 var(--k-espace-4) var(--k-espace-5);
+  shape-outside: circle(50%);
+}
+
+@media screen and (max-width: 40rem) {
+  .k-section > .k-disque:has(> .k-illustration) {
+    --k-disque-taille: 160px;
+  }
 }
 
 .k-disque__chiffre {

@@ -1,12 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M14 162H186"/>
-  <path d="M178 154l8 8-8 8"/>
-  <path d="M50 162V68a32 32 0 0 1 32-32H118a32 32 0 0 1 32 32V162"/>
-  <circle class="plein" cx="22" cy="162" r="7"/>
-  <circle class="plein" cx="50" cy="162" r="7"/>
-  <circle class="plein" cx="100" cy="162" r="7"/>
-  <circle class="plein" cx="50" cy="104" r="7"/>
-  <circle class="plein" cx="100" cy="36" r="7"/>
-  <circle class="plein" cx="150" cy="104" r="7"/>
-  <circle class="accent" cx="150" cy="162" r="14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-branches"><circle cx="200" cy="200" r="200"/></clipPath>
+  <g clip-path="url(#k-illustration-branches)">
+  <circle class="fond" fill="#fdfcfc" cx="200" cy="200" r="200"/>
+  <path class="trait-encre" fill="none" stroke="#161110" stroke-width="34" d="M-10 262H410"/>
+  <path class="trait-orange" fill="none" stroke="#e85431" stroke-width="34" d="M70 262L150 135H250L330 262"/>
+  <circle class="orange detour" fill="#e85431" stroke="#fdfcfc" paint-order="stroke" stroke-width="12" cx="150" cy="135" r="34"/>
+  <circle class="papier" fill="#fdfcfc" cx="150" cy="135" r="13"/>
+  <circle class="orange detour" fill="#e85431" stroke="#fdfcfc" paint-order="stroke" stroke-width="12" cx="250" cy="135" r="34"/>
+  <circle class="papier" fill="#fdfcfc" cx="250" cy="135" r="13"/>
+  <circle class="encre detour" fill="#161110" stroke="#fdfcfc" paint-order="stroke" stroke-width="12" cx="70" cy="262" r="34"/>
+  <circle class="papier" fill="#fdfcfc" cx="70" cy="262" r="13"/>
+  <circle class="encre detour" fill="#161110" stroke="#fdfcfc" paint-order="stroke" stroke-width="12" cx="200" cy="262" r="34"/>
+  <circle class="papier" fill="#fdfcfc" cx="200" cy="262" r="13"/>
+  <circle class="encre detour" fill="#161110" stroke="#fdfcfc" paint-order="stroke" stroke-width="12" cx="330" cy="262" r="50"/>
+  <circle class="orange" fill="#e85431" cx="330" cy="262" r="22"/>
+  </g>
 </svg>

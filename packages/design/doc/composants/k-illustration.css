@@ -1,24 +1,34 @@
-/* Illustration (`k-illustration`) : un SVG de la bibliothèque du paquet, injecté en ligne par
-   katalyx-doc depuis `data-k-illustration` (#126, ADR 0019). Le trait suit `currentColor`, la couleur
-   de texte du fond où il est posé. Il garde 4 px à la taille d'affichage, quelle que soit
-   l'échelle du dessin ; un seul accent orange, sans trait. Présentations seulement. */
+/*
+ * Illustration (`k-illustration`) : un SVG de la bibliothèque du paquet, injecté en ligne par
+ * katalyx-doc depuis `data-k-illustration` (#147, ADR 0022). Chaque forme porte le nom de son rôle.
+ * L'encre, le papier et l'orange ne changent jamais ; le fond et les formes Pierre suivent le fond où
+ * le dessin est posé. Hors d'un Disque, le dessin apporte le sien.
+ */
 .k-illustration {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  color: var(--k-ici-texte);
+  overflow: hidden;
+  border-radius: 50%;
 }
 
-.k-illustration * {
-  vector-effect: non-scaling-stroke;
+.k-illustration .fond {
+  fill: var(--k-ici-illustration);
 }
 
-.k-illustration .accent {
-  fill: var(--k-accent);
-  stroke: none;
+.k-illustration .pierre {
+  fill: var(--k-ici-illustration-pierre);
 }
 
-.k-illustration .plein {
-  fill: currentColor;
+.k-illustration .trait-fond {
+  stroke: var(--k-ici-illustration);
+}
+
+.k-illustration .trait-pierre {
+  stroke: var(--k-ici-illustration-pierre);
+}
+
+.k-illustration .detour {
+  stroke: var(--k-ici-illustration);
 }

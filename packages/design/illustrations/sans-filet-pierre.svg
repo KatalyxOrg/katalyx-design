@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-sans-filet-pierre"><circle cx="200" cy="200" r="200"/></clipPath>
+  <g clip-path="url(#k-illustration-sans-filet-pierre)">
+  <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <path class="encre" fill="#161110" d="M-10 126H112L-70 412H-10z"/>
+  <path class="encre" fill="#161110" d="M410 126H288L470 412z"/>
+  <rect class="pierre" fill="#fdfcfc" x="58" y="72" width="54" height="54"/>
+  <rect class="encre" fill="#161110" x="288" y="72" width="54" height="54"/>
+  <path class="trait-encre" fill="none" stroke="#161110" stroke-width="9" d="M108 130C146 132 158 154 152 192"/>
+  <path class="trait-encre" fill="none" stroke="#161110" stroke-width="9" d="M292 130C262 134 250 148 254 172"/>
+  <rect class="pierre" fill="#fdfcfc" x="172" y="86" width="13" height="112"/>
+  <rect class="pierre" fill="#fdfcfc" x="196" y="42" width="13" height="138"/>
+  <rect class="pierre" fill="#fdfcfc" x="220" y="104" width="13" height="84"/>
+  <g transform="translate(202 258) rotate(24)">
+    <rect class="orange" fill="#e85431" x="-50" y="-50" width="100" height="100"/>
+  </g>
+  </g>
+</svg>
