@@ -33,6 +33,7 @@
     "./polices/*": "./polices/*",
     "./logos/*": "./logos/*",
     "./illustrations/*": "./illustrations/*",
+    "./motif/*": "./motif/*",
     "./package.json": "./package.json"
   },
   "bin": {

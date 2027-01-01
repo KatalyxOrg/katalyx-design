@@ -187,6 +187,7 @@ export const FAMILLES_PRIMITIVES = [
   'ombre',
   'duree',
   'courbe',
+  'pente',
 ] as const
 const PRIMITIF = new RegExp(`^(${FAMILLES_PRIMITIVES.join('|')})\\.`)
 export const estPrimitif = (nom: string) => PRIMITIF.test(nom)

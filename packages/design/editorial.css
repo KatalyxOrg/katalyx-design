@@ -232,6 +232,7 @@
   --k-crenage-affiche: -0.025;
   --k-crenage-document: -0.035;
   --k-ombre-recouvrement: 0 18px 40px 0 rgba(22, 17, 16, 0.22), 0 3px 8px 0 rgba(22, 17, 16, 0.15);
+  --k-pente: 32.2deg;
   --k-espace-1: 4px;
   --k-espace-2: 8px;
   --k-espace-3: 12px;

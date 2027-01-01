@@ -42,7 +42,7 @@
   top: 0;
   bottom: 0;
   /* La pente du X : un retrait de 0,63 fois la hauteur. */
-  transform: skewX(-32.2deg);
+  transform: skewX(calc(var(--k-pente) * -1));
   transform-origin: top right;
 }
 

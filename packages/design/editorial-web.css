@@ -92,6 +92,9 @@
   --k-police-code: var(--k-police-code-chargee, "JetBrains Mono"), "JetBrains Mono";
   --k-rayon: 0;
   --k-fond-discret: #f0edec;
+  --k-fond-pierre: #d3cec7;
+  --k-fond-pierre-clair: #ece9e5;
+  --k-sur-pierre-secondaire: #524b49;
   --k-sur-aplat-secondaire: #cbc6c5;
   --k-touche-katalyx: #6b6463;
   --k-focus: #e85431;
@@ -144,6 +147,8 @@
   --k-graisse-extra-grasse: 800;
   --k-crenage-titre: -0.02;
   --k-crenage-affiche: -0.025;
+  --k-ombre-recouvrement: 0 18px 40px 0 rgba(22, 17, 16, 0.22), 0 3px 8px 0 rgba(22, 17, 16, 0.15);
+  --k-pente: 32.2deg;
   --k-espace-1: 4px;
   --k-espace-2: 8px;
   --k-espace-3: 12px;

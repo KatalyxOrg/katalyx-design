@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { contraste } from './contraste.ts'
 import { designTokens } from './usine.ts'
 
 const DEPOT = join(import.meta.dirname, '..')
@@ -334,33 +335,65 @@ describe('pnpm design:tokens : les sorties', () => {
   })
 })
 
-describe('le gris Pierre : les rôles des documents (#141, ADR 0021)', () => {
-  it('sort dans la feuille des documents, jamais dans une feuille du web ni de Produit', async () => {
+/** Les deux feuilles d'Éditorial qui portent ses rôles, et celles de Produit, qui n'en ont aucun. */
+const DES_DOCUMENTS = 'packages/design/editorial.css'
+const DU_WEB = 'packages/design/editorial-web.css'
+const DE_PRODUIT = ['packages/design/produit.css', 'packages/design/tailwind.css']
+
+describe('les moyens de la direction D (#141, #142, #149, ADR 0021, 0023)', () => {
+  it('sortent dans la feuille des documents et dans celle du web, jamais dans celles de Produit', async () => {
     const racine = essai()
     expect((await designTokens(racine)).fautes).toEqual([])
-    const documents = lire(racine, 'packages/design/editorial.css')
-    expect(documents).toContain('--k-fond-pierre: #d3cec7;')
-    expect(documents).toContain('--k-fond-pierre-clair: #ece9e5;')
-    expect(documents).toContain('--k-sur-pierre-secondaire: #524b49;')
-    // L'Encadré « attention » d'un document passe sur l'aplat (#144).
-    expect(documents).toContain('--k-sur-aplat-attention: #f0b464;')
-    for (const feuille of SORTIES.filter((f) => !f.endsWith('/editorial.css')))
+    for (const feuille of [DES_DOCUMENTS, DU_WEB])
+      for (const ligne of [
+        '--k-fond-pierre: #d3cec7;',
+        '--k-fond-pierre-clair: #ece9e5;',
+        '--k-sur-pierre-secondaire: #524b49;',
+        '--k-ombre-recouvrement: 0 18px 40px 0 rgba(22, 17, 16, 0.22), 0 3px 8px 0 rgba(22, 17, 16, 0.15);',
+        '--k-pente: 32.2deg;',
+      ])
+        expect(lire(racine, feuille), feuille).toContain(ligne)
+    for (const feuille of DE_PRODUIT)
       expect(lire(racine, feuille), feuille).not.toMatch(
-        /pierre|#d3cec7|#ece9e5|sur-aplat-attention/,
+        /pierre|#d3cec7|#ece9e5|recouvrement|pente/,
       )
   })
-})
 
-describe('l’ombre du recouvrement et l’échelle de la direction D (#142, ADR 0021)', () => {
-  it('sortent dans la feuille des documents, jamais dans une feuille du web ni de Produit', async () => {
+  it('laissent aux seuls documents leur échelle, leur crénage et leur Encadré « attention »', async () => {
     const racine = essai()
-    expect((await designTokens(racine)).fautes).toEqual([])
-    expect(lire(racine, 'packages/design/editorial.css')).toContain(
-      '--k-ombre-recouvrement: 0 18px 40px 0 rgba(22, 17, 16, 0.22), 0 3px 8px 0 rgba(22, 17, 16, 0.15);',
-    )
-    for (const feuille of SORTIES.filter((f) => !f.endsWith('/editorial.css')))
+    await designTokens(racine)
+    // L'Encadré « attention » d'un document passe sur l'aplat (#144).
+    expect(lire(racine, DES_DOCUMENTS)).toContain('--k-sur-aplat-attention: #f0b464;')
+    for (const feuille of SORTIES.filter((f) => f !== DES_DOCUMENTS))
       expect(lire(racine, feuille), feuille).not.toMatch(
-        /recouvrement|crenage-document|taille-intercalaire|taille-phrase/,
+        /sur-aplat-attention|crenage-document|taille-intercalaire|taille-phrase/,
+      )
+  })
+
+  it('tiennent leurs seuils sur le web, texte et anneau de focus compris', async () => {
+    const racine = essai()
+    await designTokens(racine)
+    const css = lire(racine, DU_WEB)
+    const role = (nom: string) => {
+      const valeur = new RegExp(`--k-${nom}: (#[0-9a-f]{6});`).exec(css)?.[1]
+      expect(valeur, nom).toBeDefined()
+      return valeur as string
+    }
+    for (const [dessus, fond, seuil] of [
+      ['texte', 'fond-pierre', 4.5],
+      ['sur-pierre-secondaire', 'fond-pierre', 4.5],
+      ['texte', 'fond-pierre-clair', 4.5],
+      ['texte-secondaire', 'fond-pierre-clair', 4.5],
+      ['accent', 'fond-pierre-clair', 3],
+      ['focus', 'fond-pierre-clair', 3],
+      // L'anneau : orange sur le papier et sur l'encre, à l'encre sur Pierre et sur l'orange.
+      ['focus', 'fond', 3],
+      ['focus', 'aplat', 3],
+      ['texte', 'fond-pierre', 3],
+      ['sur-accent', 'accent', 4.5],
+    ] as const)
+      expect(contraste(role(dessus), [role(fond)]), `${dessus} sur ${fond}`).toBeGreaterThanOrEqual(
+        seuil,
       )
   })
 })
@@ -412,6 +445,12 @@ describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)'
       'py-section',
       'py-section-ample',
       'outline-focus',
+      'bg-fond-pierre',
+      'bg-fond-pierre-clair',
+      'text-sur-pierre-secondaire',
+      'shadow-recouvrement',
+      '-skew-x-pente',
+      'rounded-full',
       'bg-blue-500',
       'text-5xl',
       'rounded-lg',
@@ -438,6 +477,15 @@ describe('tailwind-editorial.css : le pont d’un Support Éditorial web (#109)'
       /\.py-section-ample \{\s*padding-block: var\(--k-intervalle-section-ample\)/,
     )
     expect(css).toMatch(/\.outline-focus \{\s*outline-color: var\(--k-focus\)/)
+    // Les moyens de la direction D (#149).
+    expect(css).toMatch(/\.bg-fond-pierre \{\s*background-color: var\(--k-fond-pierre\)/)
+    expect(css).toMatch(
+      /\.bg-fond-pierre-clair \{\s*background-color: var\(--k-fond-pierre-clair\)/,
+    )
+    expect(css).toMatch(/\.text-sur-pierre-secondaire \{\s*color: var\(--k-sur-pierre-secondaire\)/)
+    expect(css).toMatch(/\.shadow-recouvrement \{[^}]*var\(--k-ombre-recouvrement\)/)
+    expect(css).toMatch(/\.-skew-x-pente \{[^}]*skewX\(calc\(var\(--k-pente\) \* -1\)\)/)
+    expect(css).toMatch(/\.rounded-full \{/)
     expect(css).not.toMatch(/\.bg-blue-500|\.text-5xl|\.rounded-lg/)
   })
 })
