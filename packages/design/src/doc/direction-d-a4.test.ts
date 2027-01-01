@@ -86,6 +86,8 @@ const texteLu = (pdf: string) =>
 const phrases = (n: number) =>
   Array.from({ length: n }, (_, i) => `<p>Une phrase de texte courant, la ${i + 1}.</p>`).join('')
 
+const DESSIN = '<div class="k-disque"><div data-k-illustration="tests"></div></div>'
+
 const section = (numero: number, titre: string, corps: string) =>
   `<section class="k-section" id="s${numero}"><h2 class="k-section__titre"><span class="k-section__numero">${numero}</span> ${titre}</h2>${corps}</section>`
 
@@ -288,15 +290,55 @@ describe('la couverture d’un document A4 (récits 16 et 17)', () => {
   )
 
   it(
-    'une illustration ne se pose que sur elle : ailleurs dans un A4, le rendu est refusé',
+    'une illustration se pose aussi à l’ouverture d’une partie, à côté de son texte',
+    async () => {
+      const { html } = await livrer(
+        section(1, 'La première', `${DESSIN}${phrases(1)}`) + section(2, 'La seconde', phrases(1)),
+      )
+      const navigateur = await chromium.launch()
+      try {
+        const page = await navigateur.newPage()
+        await page.goto(pathToFileURL(html).href)
+        const boites = await page.$eval('.k-section > .k-disque', (d) => {
+          const r = d.getBoundingClientRect()
+          const p = (d.nextElementSibling as Element).getBoundingClientRect()
+          return { largeur: r.width, memeHauteur: p.top < r.bottom }
+        })
+        expect(boites.largeur).toBeGreaterThanOrEqual(160)
+        expect(boites.memeHauteur).toBe(true)
+        // Le Bandeau de la partie suivante garde sa largeur, sous le dessin.
+        const largeurs = await page.$$eval('.k-section__titre', (titres) =>
+          titres.map((e) => e.getBoundingClientRect().width),
+        )
+        expect(largeurs[1]).toBe(largeurs[0])
+      } finally {
+        await navigateur.close()
+      }
+    },
+    DELAI,
+  )
+
+  it(
+    'ailleurs dans un A4, une illustration refuse le rendu',
     async () => {
       for (const corps of [
         '<p>Un texte.</p><div data-k-illustration="tests"></div>',
         '<div class="k-page"><h1>Une page</h1><div data-k-illustration="tests"></div></div>',
+        section(1, 'La première', `<p>Un texte.</p>${DESSIN}`),
+        section(1, 'La première', DESSIN + DESSIN),
+        section(1, 'La première', DESSIN.replace(/(<div data.*?<\/div>)/, '$1$1')),
+        COUVERTURE.replace(/(<div data-k-illustration.*?<\/div>)/, '$1$1'),
+        section(
+          1,
+          'La première',
+          `${DESSIN}<p>Un texte.</p><h2 class="k-section__titre">Un second titre</h2>${DESSIN}`,
+        ),
       ]) {
         const rendu = await rendreDEssai(corps)
         expect(rendu.ok).toBe(false)
-        expect(rendu.erreur).toMatch(/data-k-illustration .*couverture/)
+        expect(rendu.erreur).toMatch(
+          /data-k-illustration hors de sa place .*Première page.*Section/,
+        )
       }
     },
     DELAI,
@@ -318,7 +360,7 @@ describe('la couverture est la première page du document, et la seule (récit 3
         expect(rendu.erreur).toMatch(/data-k-motif hors de sa place/)
         const sansMotif = await rendreDEssai(corps.replaceAll('<div data-k-motif></div>', ''))
         expect(sansMotif.ok).toBe(false)
-        expect(sansMotif.erreur).toMatch(/data-k-illustration hors de la couverture/)
+        expect(sansMotif.erreur).toMatch(/data-k-illustration hors de sa place/)
       },
       DELAI,
     )

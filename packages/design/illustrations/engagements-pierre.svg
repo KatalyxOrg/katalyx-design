@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-engagements-pierre"><circle cx="200" cy="200" r="188"/></clipPath>
+  <circle class="fond" fill="#d3cec7" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#k-illustration-engagements-pierre)">
+  <rect class="encre" fill="#161110" x="90" y="52" width="220" height="370"/>
+  <rect class="orange" fill="#e85431" x="110" y="92" width="28" height="28"/>
+  <rect class="papier" fill="#fdfcfc" x="156" y="99" width="118" height="14"/>
+  <rect class="orange" fill="#e85431" x="110" y="148" width="28" height="28"/>
+  <rect class="papier" fill="#fdfcfc" x="156" y="155" width="118" height="14"/>
+  <rect class="orange" fill="#e85431" x="110" y="204" width="28" height="28"/>
+  <rect class="papier" fill="#fdfcfc" x="156" y="211" width="70" height="14"/>
+  <path class="orange detour" fill="#e85431" stroke="#d3cec7" paint-order="stroke" stroke-width="12" d="M252 250H328V334L290 308 252 334z"/>
+  <circle class="orange detour" fill="#e85431" stroke="#d3cec7" paint-order="stroke" stroke-width="12" cx="290" cy="226" r="62"/>
+  <path class="trait-encre" fill="none" stroke="#161110" stroke-width="17" d="M262 231l20.2 20.2 35.8 -42"/>
+  </g>
+</svg>

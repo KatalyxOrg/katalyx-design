@@ -7,8 +7,8 @@
 // - `packages/design/produit.css`, `tailwind.css`, `editorial.css`, `editorial-web.css` et
 //   `tailwind-editorial.css` ;
 // - `packages/design/logos/*` (logos déclinés, dont le PNG des e-mails) ;
-// - `packages/design/illustrations/*`, les illustrations des présentations, copiées telles quelles
-//   après le contrôle de leur contrat de format (#126) ;
+// - `packages/design/illustrations/*`, les illustrations, deux images par source, sur un Disque de
+//   papier et un de Pierre, après le contrôle de leur contrat de format (#147) ;
 // - `packages/design/src/email/valeurs.ts`, les valeurs du gabarit des e-mails et la version ;
 // - `packages/design/src/garde-fous/niveaux.json`, le niveau de chaque règle des trois `regles.md`,
 //   que `katalyx-design verifier` lit dans un Support, où la doc n'est pas ;
@@ -86,7 +86,7 @@ export async function produire(racine: string): Promise<Production> {
   // Les paires de contraste ne se calculent que sur une source bien formée.
   const forme = [...verifierSource(source), ...verifierValeursSombres(source)]
   const fautes = forme.length > 0 ? forme : verifierContrastes(source)
-  const illustrations = illustrationsLivrees(join(racine, 'assets/illustrations'))
+  const illustrations = illustrationsLivrees(join(racine, 'assets/illustrations'), source)
   fautes.push(...illustrations.fautes)
   const fichiers = new Map<string, Contenu>()
   if (fautes.length > 0) return { fautes, fichiers }

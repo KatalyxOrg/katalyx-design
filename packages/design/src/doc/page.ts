@@ -169,7 +169,9 @@ export async function verifierLaPage({
   const pages = [...document.querySelectorAll('.k-page')]
   pages.forEach((page, i) => {
     const cadre = page.getBoundingClientRect()
-    const exempte = (e: Element) => e.closest(FOND_PERDU) !== null
+    // Une illustration découpe ses formes : c'est elle qu'on mesure, pas ce qu'elle contient.
+    const exempte = (e: Element) =>
+      e.closest(FOND_PERDU) !== null || e.parentElement?.closest('.k-illustration') != null
     const sort = (enfant: Element) => {
       if (exempte(enfant) || estUneForme(enfant)) return false
       const r = enfant.getBoundingClientRect()

@@ -70,3 +70,11 @@ Décidé au grilling du 22/12/2026, ticket [Densité « lecture » des présenta
 - **La porte 3 s'entrouvre** : une rangée égale de cartes à icône devient un Reflex. Trois idées se disent par des Feuilles ou des Étapes numérotées.
 
 Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).
+
+## Amendement : des illustrations en pleines formes, dans tous les Supports
+
+- **La grammaire de Lucide ne vaut plus** pour les illustrations : ni trait de 4 px, ni accent unique. Elles sont en pleines formes, en quatre couleurs, dans un Disque qu'elles remplissent.
+- **Elles ne sont plus réservées aux présentations** : chaque Support a ses places. Une diapositive en garde une au plus.
+- **Restent entiers** : la bibliothèque fermée, l'idée du texte plutôt que le décor, et la capture du vrai outil, qu'un dessin ne remplace jamais.
+
+Décidé à la spec [Des illustrations en pleines formes, dans tous les Supports](https://github.com/KatalyxOrg/katalyx-design/issues/147) ([ADR 0022](0022-les-illustrations-en-pleines-formes-dans-tous-les-supports.md)).

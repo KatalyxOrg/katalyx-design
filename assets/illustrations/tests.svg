@@ -1,14 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M72 26H50a12 12 0 0 0-12 12V174a12 12 0 0 0 12 12H150a12 12 0 0 0 12-12V38a12 12 0 0 0-12-12H128"/>
-  <rect x="72" y="14" width="56" height="24" rx="6"/>
-  <rect x="56" y="53" width="22" height="22" rx="4"/>
-  <path d="M61 64l5 5 8-10"/>
-  <path d="M92 64h56"/>
-  <rect x="56" y="87" width="22" height="22" rx="4"/>
-  <path d="M61 98l5 5 8-10"/>
-  <path d="M92 98h44"/>
-  <rect class="accent" x="56" y="121" width="22" height="22"/>
-  <path d="M92 132h56"/>
-  <rect x="56" y="155" width="22" height="22" rx="4"/>
-  <path d="M92 166h36"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <g transform="rotate(-7 200 200)">
+    <rect class="encre" x="66" y="42" width="236" height="400"/>
+    <rect class="orange" x="132" y="28" width="90" height="32"/>
+    <rect class="papier" x="92" y="90" width="54" height="54"/>
+    <path class="trait-encre" stroke-width="11" d="M103 119l11.5 11.5 20.5 -24"/>
+    <rect class="papier" x="166" y="100" width="96" height="12"/>
+    <rect class="pierre" x="166" y="122" width="66" height="12"/>
+    <rect class="papier" x="92" y="156" width="54" height="54"/>
+    <path class="trait-encre" stroke-width="11" d="M103 185l11.5 11.5 20.5 -24"/>
+    <rect class="papier" x="166" y="166" width="96" height="12"/>
+    <rect class="pierre" x="166" y="188" width="66" height="12"/>
+    <rect class="papier" x="92" y="222" width="54" height="54"/>
+    <rect class="papier" x="166" y="232" width="96" height="12"/>
+    <rect class="pierre" x="166" y="254" width="66" height="12"/>
+  </g>
+  <g transform="translate(140 262) rotate(32.2)">
+    <path class="papier detour" stroke-width="12" d="M0 0L-20-44V-300H20V-44z"/>
+    <g transform="translate(14 -170)">
+      <rect class="encre" x="-4.8" y="-62.4" width="73.6" height="124.8" rx="27.2"/>
+      <rect class="encre" x="16" y="-38.4" width="88" height="76.8"/>
+      <rect class="orange detour" stroke-width="8" x="83.2" y="-49.6" width="24" height="99.2"/>
+      <rect class="encre detour" stroke-width="8" x="107.2" y="-57.6" width="240" height="115.2"/>
+      <path class="orange" d="M-34 126V-190H6V126z"/>
+      <rect class="encre detour" stroke-width="8" x="-44.8" y="-62.4" width="81.6" height="31.2" rx="15.6"/>
+      <rect class="encre detour" stroke-width="8" x="-49.6" y="-31.2" width="86.4" height="31.2" rx="15.6"/>
+      <rect class="encre detour" stroke-width="8" x="-47.2" width="84" height="31.2" rx="15.6"/>
+      <rect class="encre detour" stroke-width="8" x="-38.4" y="31.2" width="75.2" height="31.2" rx="15.6"/>
+      <g transform="translate(35.2 -52.8) rotate(-158)">
+        <rect class="encre detour" stroke-width="8" x="-11.2" y="-16" width="73.6" height="30.4" rx="15.2"/>
+      </g>
+    </g>
+    <path class="papier" d="M0 0L-20-44-7-52 7-44 20-44z"/>
+    <path class="encre" d="M0 0L-9-20H9z"/>
+  </g>
 </svg>

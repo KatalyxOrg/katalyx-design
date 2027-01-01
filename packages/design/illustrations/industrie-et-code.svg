@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M14 186H186"/>
-  <path d="M20 186V100L60 72V100L100 72V100L140 72V100H180V186"/>
-  <path d="M150 100V44H168V100"/>
-  <path d="M62 128l-18 16 18 16M118 128l18 16-18 16M98 122l-16 44"/>
-  <circle class="accent" cx="159" cy="24" r="9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <clipPath id="k-illustration-industrie-et-code"><circle cx="200" cy="200" r="188"/></clipPath>
+  <circle class="fond" fill="#fdfcfc" cx="200" cy="200" r="200"/>
+  <g clip-path="url(#k-illustration-industrie-et-code)">
+  <rect class="encre" fill="#161110" x="66" y="98" width="54" height="200"/>
+  <path class="encre" fill="#161110" d="M-10 410V206H120L196 150V206L272 150V206L348 150V206H410V410z"/>
+  <circle class="orange" fill="#e85431" cx="146" cy="60" r="30"/>
+  <circle class="orange" fill="#e85431" cx="196" cy="84" r="20"/>
+  <circle class="pierre" fill="#d3cec7" cx="236" cy="58" r="14"/>
+  <path class="trait-papier" fill="none" stroke="#fdfcfc" stroke-width="20" d="M176 238L132 276 176 314M264 238L308 276 264 314M240 232L200 320"/>
+  </g>
 </svg>

@@ -1655,79 +1655,116 @@ describe('katalyx-doc : les logos du paquet', () => {
   )
 })
 
-describe('katalyx-doc : les illustrations du paquet (#126)', () => {
+describe('katalyx-doc : les illustrations du paquet (#147)', () => {
+  /** Ce que montre une illustration : son Disque, une forme Pierre, sa largeur et celle de son cadre. */
+  const lire = (page: Page, id: string) =>
+    page.$eval(`#${id}`, (svg) => {
+      const fill = (s: string) => getComputedStyle(svg.querySelector(s) as Element).fill
+      const disque = svg.closest('.k-disque')
+      return {
+        disque: fill('.fond'),
+        ...(disque ? { cadre: getComputedStyle(disque).backgroundColor } : {}),
+        pierre: fill('.pierre'),
+        encre: fill('.encre'),
+        orange: fill('.orange'),
+      }
+    })
+  const PAPIER = 'rgb(253, 252, 252)'
+  const PIERRE = 'rgb(211, 206, 199)'
+  const fixe = { encre: 'rgb(22, 17, 16)', orange: 'rgb(232, 84, 49)' }
+  const surPapier = { disque: PAPIER, cadre: PAPIER, pierre: PIERRE, ...fixe }
+  const surPierre = { disque: PIERRE, cadre: PIERRE, pierre: PAPIER, ...fixe }
+  const disque = (id: string) =>
+    `<div class="k-disque"><div id="${id}" data-k-illustration="glossaire"></div></div>`
+
   it(
-    'un data-k-illustration devient le SVG en ligne, qui suit currentColor : texte sur le fond, sur-aplat dans un Aplat',
+    'le Disque prend seul la couleur qui le détache de son fond, et les formes Pierre suivent',
     async () => {
       const page = await ouvrir(
-        `<section class="k-page">
-  <div id="fond" class="cadre" data-k-illustration="branches"></div>
-  <div class="k-aplat"><span id="aplat" data-k-illustration="branches" aria-label="Deux branches qui se rejoignent"></span></div>
-</section>`,
+        `<section class="k-page">${disque('papier')}</section>
+<section class="k-page k-page--pierre">${disque('pierre')}</section>
+<section class="k-page"><div class="k-aplat">${disque('aplat')}</div></section>
+<section class="k-page k-panneau"><div class="k-panneau__cadre"><h2>Titre</h2>${disque('encre')}</div></section>
+<section class="k-page k-panneau k-panneau--pierre"><div class="k-panneau__cadre"><h2>Titre</h2>${disque('panneau-pierre')}</div></section>
+<section class="k-page" data-k-modele="diapositive-d-ouverture"><div data-k-motif></div>${disque('motif')}</section>`,
         'print',
-        // La disposition d'un Modèle donne sa taille à l'illustration, qui remplit sinon la largeur.
-        { format: 'presentation', tete: '<style>.k-illustration { width: 160px; }</style>' },
+        { format: 'presentation' },
       )
-      const fond = await page.$eval('svg#fond', (svg) => {
-        const calcule = (s: string) => getComputedStyle(svg.querySelector(s) as Element)
-        return {
-          classe: svg.getAttribute('class'),
-          cache: svg.getAttribute('aria-hidden'),
-          role: svg.getAttribute('role'),
-          viewBox: svg.getAttribute('viewBox'),
-          couleur: getComputedStyle(svg).color,
-          trait: calcule('path').stroke,
-          largeurDuTrait: calcule('path').strokeWidth,
-          effet: calcule('path').getPropertyValue('vector-effect'),
-          plein: calcule('.plein').fill,
-          accent: calcule('.accent').fill,
-          traitDeLAccent: calcule('.accent').stroke,
-        }
-      })
-      expect(fond).toEqual({
-        classe: 'k-illustration cadre',
-        cache: 'true',
-        role: null,
-        viewBox: '0 0 200 200',
-        couleur: 'rgb(22, 17, 16)',
-        trait: 'rgb(22, 17, 16)',
-        largeurDuTrait: '4px',
-        effet: 'non-scaling-stroke',
-        plein: 'rgb(22, 17, 16)',
-        accent: 'rgb(232, 84, 49)',
-        traitDeLAccent: 'none',
-      })
-      const aplat = await page.$eval('svg#aplat', (svg) => ({
-        cache: svg.getAttribute('aria-hidden'),
-        role: svg.getAttribute('role'),
-        nom: svg.getAttribute('aria-label'),
-        trait: getComputedStyle(svg.querySelector('path') as Element).stroke,
-      }))
-      expect(aplat).toEqual({
-        cache: null,
-        role: 'img',
-        nom: 'Deux branches qui se rejoignent',
-        trait: 'rgb(253, 252, 252)',
-      })
-      expect(await page.$$('[data-k-illustration]:not(svg)')).toEqual([])
+      expect(await lire(page, 'papier')).toEqual(surPierre)
+      expect(await lire(page, 'aplat')).toEqual(surPierre)
+      expect(await lire(page, 'encre')).toEqual(surPierre)
+      expect(await lire(page, 'pierre')).toEqual(surPapier)
+      expect(await lire(page, 'panneau-pierre')).toEqual(surPapier)
+      expect(await lire(page, 'motif')).toEqual(surPapier)
       await page.close()
     },
     DELAI,
   )
 
   it(
-    'la planche de relecture : chaque illustration du paquet, sur le fond puis sur l’aplat, se rend sans faute',
+    'le dessin remplit son Disque ; hors d’un Disque, il apporte le sien',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page">${disque('dedans')}</section>
+<section class="k-page k-page--pierre"><div id="nu" class="cadre" style="width: 200px" data-k-illustration="glossaire"></div></section>`,
+        'print',
+        { format: 'presentation', tete: '<style>.cadre { width: 200px; }</style>' },
+      )
+      const largeurs = await page.$eval('#dedans', (svg) => [
+        svg.getBoundingClientRect().width,
+        svg.closest('.k-disque')?.getBoundingClientRect().width,
+      ])
+      expect(largeurs).toEqual([270, 270])
+      const { cadre: _, ...sansCadre } = surPapier
+      expect(await lire(page, 'nu')).toEqual(sansCadre)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'décorative par défaut, nommée par son aria-label, et sans identifiant en double',
+    async () => {
+      const page = await ouvrir(
+        `<section class="k-page">${disque('decor')}</section>
+<section class="k-page"><div id="nommee" class="cadre" data-k-illustration="glossaire" aria-label="Un vocabulaire partagé"></div></section>`,
+        'print',
+        { format: 'presentation', tete: '<style>.cadre { width: 200px; }</style>' },
+      )
+      const semantique = (id: string) =>
+        page.$eval(`#${id}`, (svg) =>
+          ['class', 'aria-hidden', 'role', 'aria-label'].map((a) => svg.getAttribute(a)),
+        )
+      expect(await semantique('decor')).toEqual(['k-illustration', 'true', null, null])
+      expect(await semantique('nommee')).toEqual([
+        'k-illustration cadre',
+        null,
+        'img',
+        'Un vocabulaire partagé',
+      ])
+      const ids = await page.$$eval('svg.k-illustration [id]', (e) => e.map((x) => x.id))
+      expect(new Set(ids).size).toBe(2)
+      await page.close()
+    },
+    DELAI,
+  )
+
+  it(
+    'chaque illustration du paquet se rend sans faute',
     async () => {
       const noms = [...lireLesIllustrations(join(import.meta.dirname, '..', '..')).keys()]
-      expect(noms).not.toEqual([])
-      const diapositive = (nom: string, aplat: boolean) =>
-        `<section class="k-page" style="display: grid; place-items: center"><div${aplat ? ' class="k-aplat" style="margin: 0"' : ''}><div data-k-illustration="${nom}" style="width: 360px"></div></div></section>`
+      expect(noms).toHaveLength(14)
       const page = await ouvrir(
-        noms.flatMap((nom) => [diapositive(nom, false), diapositive(nom, true)]).join('\n'),
+        noms
+          .map(
+            (nom) =>
+              `<section class="k-page"><div class="k-disque"><div data-k-illustration="${nom}"></div></div></section>`,
+          )
+          .join('\n'),
         'print',
         { format: 'presentation' },
       )
-      expect(await page.$$eval('svg.k-illustration', (s) => s.length)).toBe(noms.length * 2)
+      expect(await page.$$eval('svg.k-illustration', (s) => s.length)).toBe(14)
       await page.close()
     },
     DELAI,
@@ -1742,6 +1779,8 @@ describe('katalyx-doc : les illustrations du paquet (#126)', () => {
       expect(rendu.erreur).toMatch(
         /^illustration inconnue : data-k-illustration="licorne" \(les illustrations du paquet sont [a-z, -]*branches/,
       )
+      // La version sur Pierre est un choix de la feuille, pas un nom d'auteur.
+      expect(rendu.erreur).not.toContain('-pierre')
     },
     DELAI,
   )

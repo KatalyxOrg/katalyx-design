@@ -22,6 +22,7 @@ Découper un document en parties qu'on cite par leur numéro (« voir la section
 
 - `k-section` : la partie, un `<section>` avec un `id`.
 - `k-section__titre` : son titre, un `h2`, au corps du titre de niveau 2 du rendu. À l'écran et en A4, c'est un Bandeau à l'encre, texte `sur-aplat`, de 78 px de haut au moins, du bord gauche de la page à sa bande orange.
+- À l'ouverture, au besoin, un [Disque](disque.md) avec une [Illustration](illustration.md), juste après le titre : le texte commence à côté de lui. En A4 et à l'écran, une par Section, et jamais plus bas ([ADR 0022](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0022-les-illustrations-en-pleines-formes-dans-tous-les-supports.md)).
 - `k-section__numero` : le numéro (`1`, `2`, ou `A1` pour une annexe), à l'encre dans un disque `accent` de 76 px, posé sur la marge Pierre. Sur le `web`, sur deux chiffres (`01`), dans un carré d'aplat de 2,6 fois sa taille, texte `sur-aplat`.
 
 ## Variantes

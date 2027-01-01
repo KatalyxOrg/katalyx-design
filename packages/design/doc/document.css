@@ -63,7 +63,8 @@
  * Chaque bloc qui pose un fond est dans une de ces listes, et tout ce qu'il contient prend sa couleur
  * de texte, son texte secondaire, son repère (le carré des Puces et du Surtitre), son lien
  * et son anneau de focus par `--k-ici-*`, sans savoir où il est posé. L'orange n'est pas un repère sur
- * Pierre : il n'y tient pas 3:1.
+ * Pierre : il n'y tient pas 3:1. `--k-ici-illustration` est le Disque d'une illustration, celui qui se
+ * détache du fond : le papier sur le Pierre, le Pierre ailleurs ; ses formes Pierre prennent l'autre (ADR 0022).
  */
 :root,
 .k-cartouche,
@@ -84,6 +85,8 @@
   --k-ici-repere: var(--k-accent);
   --k-ici-lien: var(--k-accent-texte);
   --k-ici-focus: var(--k-focus);
+  --k-ici-illustration: var(--k-fond-pierre);
+  --k-ici-illustration-pierre: var(--k-fond);
 }
 
 .k-page--encre,
@@ -107,6 +110,8 @@
   --k-ici-repere: var(--k-accent);
   --k-ici-lien: var(--k-sur-aplat);
   --k-ici-focus: var(--k-focus);
+  --k-ici-illustration: var(--k-fond-pierre);
+  --k-ici-illustration-pierre: var(--k-fond);
 }
 
 .k-page--pierre,
@@ -118,6 +123,8 @@
   --k-ici-repere: var(--k-texte);
   --k-ici-lien: var(--k-texte);
   --k-ici-focus: var(--k-texte);
+  --k-ici-illustration: var(--k-fond);
+  --k-ici-illustration-pierre: var(--k-fond-pierre);
 }
 
 .k-chiffres__chiffre--decisif,
@@ -130,6 +137,8 @@
   --k-ici-repere: var(--k-sur-accent);
   --k-ici-lien: var(--k-sur-accent);
   --k-ici-focus: var(--k-sur-accent);
+  --k-ici-illustration: var(--k-fond);
+  --k-ici-illustration-pierre: var(--k-fond-pierre);
 }
 
 /* Sur le Pierre d'une diapositive ou d'un Encadré, un filet au gris du papier disparaîtrait. */

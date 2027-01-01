@@ -49,7 +49,8 @@
 }
 
 /* Le début d'une Section ne reste pas seul en bas de page : son premier bloc garde le suivant. */
-.k-section__titre + :is(p, .k-surtitre) {
+.k-section__titre + :is(p, .k-surtitre),
+.k-section__titre + .k-disque + :is(p, .k-surtitre) {
   break-inside: avoid;
   break-after: avoid;
 }
