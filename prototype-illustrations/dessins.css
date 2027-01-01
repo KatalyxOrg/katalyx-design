@@ -1,0 +1,12 @@
+.dessin{display:block;width:100%;aspect-ratio:1;--m:#161110;--c:#fdfcfc;--t:#d3cec7;--g:#524b49;--f:#fdfcfc;--k2:#161110;--k3:#000}
+.sol-pierre>.dessin,.sol-pierre .nu .dessin{--f:#d3cec7;--t:#fdfcfc}
+.sol-pierre .nu .dir-c{--t:#ece9e5}
+.s-w{stroke:#fdfcfc}
+.sol-encre .nu .dessin{--m:#fdfcfc;--c:#161110;--t:#6b6463;--g:#cbc6c5;--f:#161110}
+.dessin .m{fill:var(--m)}.dessin .c{fill:var(--c)}.dessin .t{fill:var(--t)}.dessin .g{fill:var(--g)}.dessin .f{fill:var(--f)}
+.dessin .a{fill:#e85431}.dessin .b{fill:#b53a1c}.dessin .k{fill:#161110}.dessin .k2{fill:var(--k2)}.dessin .k3{fill:var(--k3)}
+.dessin [class^=s-]{fill:none}.s-m{stroke:var(--m)}.s-c{stroke:var(--c)}.s-t{stroke:var(--t)}.s-g{stroke:var(--g)}.s-a{stroke:#e85431}.s-k{stroke:#161110}.s-f{stroke:var(--f)}
+.dessin [data-d]{stroke:var(--f);paint-order:stroke}
+.dessin{overflow:visible}
+
+.sol-encre .nu .dir-c{--m:#161110;--c:#fdfcfc;--t:#d3cec7;--g:#6b6463;--k2:#524b49;--k3:#332d2b}
