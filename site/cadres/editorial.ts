@@ -3,7 +3,7 @@
 // par rendu, `/cadres/editorial/<composant>/<fragment>/<rendu>/`, construite par `construire.ts`
 // avec le fragment dedans et la feuille de son rendu (`ecran.css`, `a4.css`, `diapo.css`) : il se
 // voit sans JavaScript. La diapositive pose aussi `data-k-format="presentation"` sur la racine,
-// comme un document. Ce script l'enrichit : une page A4 ou une diapositive garde sa taille fixe et
+// comme un document. Le web a la feuille d'un Support Éditorial web (`web.css`). Ce script l'enrichit : une page A4 ou une diapositive garde sa taille fixe et
 // se réduit pour tenir dans la largeur du cadre, et le cadre annonce sa hauteur à la page parente,
 // avec le protocole du cadre Produit.
 
@@ -55,7 +55,8 @@ function monter() {
   if (!racine) return
   const { composant, scene, rendu } = document.documentElement.dataset
   racine.dataset.scene = `${composant}:${scene}`
-  if (rendu !== 'ecran') ajuster(racine)
+  // L'écran et le web suivent la largeur du cadre ; une page fixe s'y réduit.
+  if (rendu !== 'ecran' && rendu !== 'web') ajuster(racine)
   annoncerLaHauteur()
 }
 

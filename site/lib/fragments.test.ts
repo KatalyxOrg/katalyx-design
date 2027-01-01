@@ -36,6 +36,14 @@ describe('les fragments Éditoriaux', () => {
     expect(f).toMatchObject({ nom: 'affiche', rendus: ['diapo'], lecture: true })
   })
 
+  it('ne montre un exemple sur le web que si le fragment le demande : il y a son propre balisage (#149)', () => {
+    const [f] = lireFragments(
+      '<!-- fragment web [web] : Sur une page web -->\n<header class="bg-aplat"></header>',
+    )
+    expect(f).toMatchObject({ nom: 'web', rendus: ['web'] })
+    expect(rendusDe(['écran', 'A4', 'web'], f?.rendus)).toEqual(['web'])
+  })
+
   it('montre les rendus de la Fiche, hors web, ou ceux que le fragment restreint', () => {
     expect(rendusDe(['écran', 'A4', 'diapo', 'web'])).toEqual(['écran', 'A4', 'diapo'])
     expect(rendusDe(['A4', 'diapo'], ['diapo'])).toEqual(['diapo'])

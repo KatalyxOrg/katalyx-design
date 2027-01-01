@@ -21,6 +21,8 @@ export interface Reglage {
   /** Le nom du groupe de boutons. */
   libelle: string
   options: [valeur: string, libelle: string][]
+  /** Le chemin et la largeur du cadre de chaque valeur, quand elles ne sont pas un réglage du cadre. */
+  cadres?: Record<string, { chemin: string; largeur: number }>
 }
 
 /** La bascule Clair / Sombre d'un exemple Produit. */
@@ -222,7 +224,9 @@ export function Exemple({
   largeurDePage?: number
 }) {
   const [valeur, setValeur] = useState(reglage.options[0]?.[0] ?? '')
-  const chemin = cheminDu(composant, scene, valeur)
+  const cadre = reglage.cadres?.[valeur]
+  const chemin = cheminDu(composant, scene, cadre?.chemin ?? valeur)
+  const largeur = cadre?.largeur ?? largeurDePage
   return (
     <figure className="m-0 my-6 flex flex-col gap-3" data-exemple={`${composant}:${scene}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-texte pt-3">
@@ -240,7 +244,7 @@ export function Exemple({
         chemin={chemin}
         titre={`Exemple : ${titre}`}
         hauteurInitiale={pleinePage ? 560 : 96}
-        {...(largeurDePage ? { largeurDePage } : {})}
+        {...(largeur ? { largeurDePage: largeur } : {})}
       />
       {pleinePage ? (
         <>

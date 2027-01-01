@@ -130,10 +130,18 @@ describe('exemples : les balises d’exemple des Fiches d’Éditorial', () => {
         'editorial/modeles/ouverture-de-page.md': ficheDe(
           'nom: Ouverture de page\nstatut: Prête\nresume: Le haut.\nrendus: [web]',
           ['Composition'],
-          { Composition: '<!-- exemple ouverture-de-page:accueil -->' },
+          {
+            Composition:
+              '<!-- exemple ouverture-de-page:accueil -->\n\n<!-- exemple ouverture-de-page:offre -->',
+          },
         ),
       },
-      fragments,
+      {
+        ...fragments,
+        // Une Fiche peut citer une illustration et des fragments (#149).
+        'site/fragments/ouverture-de-page.html':
+          '<!-- fragment offre [web] : Une page d’offre -->\n<section></section>',
+      },
     )
     expect(verifierExemples(doc)).toEqual([])
   })

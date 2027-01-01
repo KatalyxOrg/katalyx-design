@@ -53,3 +53,24 @@
   </div>
   <footer class="k-pied k-pied--diapo"><img class="k-pied__logo" data-k-logo="logo-blanc" alt="Katalyx"></footer>
 </section>
+
+<!-- fragment web [web] : Sur une page web, le titre des questions à gauche, les réponses à droite -->
+<section class="relative isolate overflow-clip bg-fond md:grid md:grid-cols-12">
+  <!-- Le cadre a sa propre hauteur, pas celle des réponses : sa diagonale garde la pente du X. -->
+  <div class="relative isolate py-7 pr-[8rem] pl-5 text-sur-aplat md:col-span-5 md:h-[24rem] md:self-start md:py-9 md:pr-9 md:pl-8">
+    <span aria-hidden="true" class="absolute inset-y-0 right-5 -left-9 -z-10 origin-top-right -skew-x-pente bg-aplat md:right-0"></span>
+    <span aria-hidden="true" class="absolute inset-y-0 -right-9 -z-10 hidden w-7 origin-top-right -skew-x-pente bg-accent md:block"></span>
+    <h2 class="m-0 font-titre text-titre-2 font-grasse tracking-titre">Vos questions</h2>
+    <p class="m-0 mt-4 text-sur-aplat-secondaire md:max-w-[16rem]">Celles qu'on nous pose avant chaque session.</p>
+  </div>
+  <div class="px-5 py-7 md:col-span-6 md:col-start-7 md:py-9 md:pr-8 md:pl-5">
+    <details class="border-t border-trait py-4" open>
+      <summary class="min-h-cible cursor-pointer font-titre text-titre-3 font-grasse">Faut-il savoir coder ?</summary>
+      <p class="m-0 mt-3">Non. Il faut un ordinateur, une messagerie et un dossier à traiter.</p>
+    </details>
+    <details class="border-y border-trait py-4">
+      <summary class="min-h-cible cursor-pointer font-titre text-titre-3 font-grasse">Combien de personnes par groupe ?</summary>
+      <p class="m-0 mt-3">Cinq dirigeants au plus.</p>
+    </details>
+  </div>
+</section>

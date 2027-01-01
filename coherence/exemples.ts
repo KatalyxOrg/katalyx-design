@@ -61,7 +61,9 @@ const SCENES: Partial<Record<Declinaison, Resolveur>> = {
   produit: dansLesFichiers(fichiersDeScenes, (source) => lireScenes(source).map((s) => s.nom)),
   editorial: (composant, lire) => {
     const illustrations = ILLUSTRATIONS[composant]
-    return illustrations ? { noms: illustrations } : fragments(composant, lire)
+    const lus = fragments(composant, lire)
+    if (!illustrations) return lus
+    return { noms: [...illustrations, ...('noms' in lus ? lus.noms : [])] }
   },
 }
 

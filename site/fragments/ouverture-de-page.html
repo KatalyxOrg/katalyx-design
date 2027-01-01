@@ -1,0 +1,65 @@
+<!-- fragment offre [web] : Une page d'offre : le X, la photo et le Billet qui la chevauche -->
+<section class="relative isolate overflow-clip bg-fond">
+  <div class="mx-auto grid max-w-[90rem] px-5 pt-9 md:grid-cols-12 md:gap-8 md:px-8 md:pt-0">
+    <div class="flex flex-col gap-5 md:col-span-6 md:self-center md:py-9">
+      <p class="m-0 flex items-baseline gap-2 text-legende text-texte-secondaire"><span aria-hidden="true" class="size-2 shrink-0 bg-accent"></span>Formation IA Dirigeants</p>
+      <h1 class="m-0 text-balance font-titre text-titre-1 font-grasse tracking-affiche">L'IA sur vos tâches de dirigeant, en deux demi-journées</h1>
+      <p class="m-0 text-chapo text-texte-secondaire">Vous apportez vos dossiers. Vous repartez avec des demandes qui marchent, et de quoi vérifier ce que l'IA répond.</p>
+      <div class="flex flex-col gap-3 md:flex-row md:flex-wrap">
+        <a href="#contact" class="bg-aplat px-5 py-3 text-center font-grasse text-sur-aplat">Réserver une session</a>
+        <a href="#programme" class="border border-texte px-5 py-3 text-center font-grasse text-texte">Lire le programme</a>
+      </div>
+    </div>
+    <div class="relative isolate -mx-5 mt-9 mb-7 px-5 md:col-span-6 md:m-0 md:px-0 md:py-9">
+      <!-- Le X : à fond perdu, centré sur la photo, coupé avant la colonne du texte. Sur écran étroit,
+           il dépasse la photo et le Billet de 32 px. -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -inset-y-6 -z-10 overflow-hidden md:inset-0 md:overflow-visible md:[clip-path:inset(0_-100vw_0_clamp(-20rem,14.5rem-30vw,-3rem))]">
+        <img src="motif/x-sur-clair.svg" alt="" class="absolute top-1/2 left-1/2 w-[42rem] max-w-none -translate-1/2 md:w-[clamp(46rem,77vw,62rem)]">
+      </div>
+      <figure class="m-0 md:mr-8">
+        <img src="images/associes.jpg" alt="Les trois associés de Katalyx" class="block aspect-4/3 w-full object-cover object-[50%_22%] shadow-recouvrement md:aspect-4/5 md:min-h-[36rem]">
+        <figcaption class="bg-fond px-4 py-3 text-legende text-texte-secondaire md:relative md:-mt-4 md:-mr-5 md:ml-auto md:w-fit md:max-w-[16rem] md:shadow-recouvrement">Les trois associés de Katalyx, à Aix-en-Provence.</figcaption>
+      </figure>
+      <div class="bg-accent p-5 text-sur-accent md:absolute md:bottom-[10rem] md:-left-5 md:w-[19rem] md:shadow-recouvrement">
+        <p class="m-0 text-legende font-grasse">Formation IA Dirigeants, Format Appliqué</p>
+        <p class="m-0 mt-2 font-titre text-chiffre font-extra-grasse whitespace-nowrap tracking-titre">1 750 € HT</p>
+        <p class="m-0 mt-1 text-legende">pour le groupe, soit 350 € HT par personne</p>
+        <dl class="m-0 mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 border-t border-sur-accent pt-3 text-legende">
+          <dt class="font-grasse">Durée</dt><dd class="m-0">Deux demi-journées</dd>
+          <dt class="font-grasse">Groupe</dt><dd class="m-0">Cinq dirigeants au plus</dd>
+        </dl>
+        <a href="#contact" class="mt-4 block bg-aplat px-5 py-3 text-center font-grasse text-sur-aplat focus-visible:outline-texte">Réserver une session</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- fragment lecture [web] : Une page sans prix : le X et la photo, sa légende sur un bloc opaque -->
+<section class="relative isolate overflow-clip bg-fond">
+  <div class="mx-auto grid max-w-[90rem] px-5 pt-9 md:grid-cols-12 md:gap-8 md:px-8 md:pt-0">
+    <div class="flex flex-col gap-5 md:col-span-6 md:self-center md:py-9">
+      <h1 class="m-0 text-balance font-titre text-titre-1 font-grasse tracking-affiche">Trois associés, de la formation au logiciel</h1>
+      <p class="m-0 text-chapo text-texte-secondaire">Nous formons les équipes, puis nous construisons avec elles les outils dont elles ont besoin.</p>
+      <a href="#contact" class="bg-aplat px-5 py-3 text-center font-grasse text-sur-aplat md:self-start">Nous écrire</a>
+    </div>
+    <div class="relative isolate -mx-5 mt-9 mb-7 px-5 md:col-span-6 md:m-0 md:px-0 md:py-9">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -inset-y-6 -z-10 overflow-hidden md:inset-0 md:overflow-visible md:[clip-path:inset(0_-100vw_0_clamp(-20rem,14.5rem-30vw,-3rem))]">
+        <img src="motif/x-sur-clair.svg" alt="" class="absolute top-1/2 left-1/2 w-[35rem] max-w-none -translate-1/2 md:w-[clamp(46rem,77vw,62rem)]">
+      </div>
+      <figure class="relative m-0 md:mr-8 md:pb-6">
+        <img src="images/associes.jpg" alt="Les trois associés de Katalyx" class="block aspect-4/3 w-full object-cover object-[50%_22%] shadow-recouvrement">
+        <figcaption class="bg-fond px-4 py-3 text-legende text-texte-secondaire md:absolute md:-right-5 md:bottom-0 md:max-w-[18rem] md:shadow-recouvrement">Les trois associés de Katalyx, à Aix-en-Provence.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- fragment sobre [web] : La variante sobre, sans X ni ombre, d'une page de conversion ou de texte -->
+<section class="bg-fond px-5 py-9 md:px-8">
+  <div class="grid md:grid-cols-12">
+    <div class="flex flex-col gap-5 md:col-span-8">
+      <h1 class="m-0 text-balance font-titre text-titre-1 font-grasse tracking-affiche">Réserver un appel de vingt minutes</h1>
+      <p class="m-0 text-chapo text-texte-secondaire">Dites-nous ce qui vous prend du temps. Nous vous disons si l'IA peut vous aider, et comment.</p>
+    </div>
+  </div>
+</section>

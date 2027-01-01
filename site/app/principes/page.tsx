@@ -1,6 +1,6 @@
 // Les Principes (récit 53) : la personnalité « concret, net, proche », les Signatures et le pourquoi
-// des deux Déclinaisons, écrits pour une personne à partir des ADR 0001, 0003, 0004, 0005 et
-// 0021.
+// des deux Déclinaisons, écrits pour une personne à partir des ADR 0001, 0003, 0004, 0005,
+// 0021 et 0023.
 import type { Metadata } from 'next'
 import { GITHUB } from '../../lib/fiche.ts'
 import { HautDePage, Rubrique } from '../composants/recit.tsx'
@@ -79,8 +79,8 @@ export default function Principes() {
             </li>
             <li>
               <strong>Le X du symbole</strong> : ses diagonales, à leur pente, sur les pages d’un
-              document qui montrent, comme une couverture ou une ouverture. Voir le{' '}
-              <a href="/editorial/motif/">Motif</a>.
+              document qui montrent, comme une couverture ou une ouverture, et derrière la photo qui
+              ouvre ou ferme une page web. Voir le <a href="/editorial/motif/">Motif</a>.
             </li>
           </ol>
           <p>
@@ -102,9 +102,10 @@ export default function Principes() {
               <a href="/editorial/">Éditorial</a> sert ce qu’on lit, imprime ou présente : le site
               katalyx.fr, les mémos d’analyse, les propositions, les programmes de formation, les
               présentations. La hiérarchie vient d’aplats noirs, sans aucun arrondi (
-              <a href={adr('0004-editorial-structure-par-les-aplats')}>ADR 0004</a>) ; les documents
-              y ajoutent un gris, Pierre, et des plans superposés (
-              <a href={adr('0021-la-direction-d-contraste-des-documents')}>ADR 0021</a>).
+              <a href={adr('0004-editorial-structure-par-les-aplats')}>ADR 0004</a>) ; un gris,
+              Pierre, et des plans superposés s’y ajoutent, pleinement dans les documents (
+              <a href={adr('0021-la-direction-d-contraste-des-documents')}>ADR 0021</a>), avec plus
+              de retenue sur un site (<a href={adr('0023-la-direction-d-sur-le-web')}>ADR 0023</a>).
             </li>
             <li>
               <a href="/produit/">Produit</a> sert ce qu’on utilise pour travailler : les outils

@@ -1,0 +1,10 @@
+/* La feuille des exemples web d'Éditorial (#149) : celle d'un Support Éditorial web (le pont, qui
+   porte Tailwind et editorial-web.css), avec pour sources les fragments du site. */
+@import "../../packages/design/tailwind-editorial.css";
+@source "../fragments";
+
+/* L'anneau de focus, à l'écran : orange, et à l'encre sur Pierre et sur l'orange (`outline-texte`). */
+:focus-visible {
+  outline: var(--k-focus-epaisseur) solid var(--k-focus);
+  outline-offset: var(--k-focus-decalage);
+}

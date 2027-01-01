@@ -12,7 +12,8 @@
 //   et par rendu, avec la feuille que `katalyx-doc` injecte dans un document, lue dans ce rendu
 //   (`ecran.css`, `a4.css`, `diapo.css`), le JavaScript des Composants, et le script du cadre
 //   (`editorial.ts`). À côté, le document d'exemple de chaque Forme, avec la même feuille
-//   (`formes/<forme>.html`).
+//   (`formes/<forme>.html`). Un fragment du rendu `web` (#149) a la feuille d'un Support Éditorial
+//   web, le pont compilé par Tailwind (`web.css`), à la place de celle de `katalyx-doc`.
 import { execFileSync } from 'node:child_process'
 import {
   cpSync,
@@ -36,7 +37,7 @@ import { feuille, injecter } from '../../packages/design/src/doc/feuille.ts'
 import { planchesDuDepot } from '../../planches/liste.ts'
 import { lireScenes } from '../../planches/scenes.ts'
 import { BAC_A_SABLE } from '../bacs/bac.ts'
-import { feuilleDuRendu, lireFragments, type Rendu } from '../lib/fragments.ts'
+import { type FragmentLu, feuilleDuRendu, lireFragments } from '../lib/fragments.ts'
 
 const SITE = join(import.meta.dirname, '..')
 const DEPOT = join(SITE, '..')
@@ -239,16 +240,41 @@ process.exit(0)`,
     }
   }
   rmSync(statique)
-  execFileSync(
-    join(DEPOT, 'node_modules/.bin/tailwindcss'),
-    ['--input', join(SITE, 'cadres/produit.css'), '--output', join(SORTIE, 'produit.css')],
-    { cwd: DEPOT, stdio: 'pipe' },
-  )
+  compiler('produit.css', join(SORTIE, 'produit.css'))
   // La feuille appelle ses polices à côté d'elle (`./polices/…`).
   cpSync(join(DEPOT, 'packages/design/polices'), join(SORTIE, 'polices'), { recursive: true })
 }
 
-const FICHIERS_DES_RENDUS: Record<Rendu, string> = { écran: 'ecran', A4: 'a4', diapo: 'diapo' }
+const FICHIERS_DES_RENDUS = { écran: 'ecran', A4: 'a4', diapo: 'diapo' } as const
+type RenduDeDocument = keyof typeof FICHIERS_DES_RENDUS
+
+/** Compile une feuille d'entrée de `site/cadres/` par Tailwind. */
+const compiler = (entree: string, sortie: string) =>
+  execFileSync(
+    join(DEPOT, 'node_modules/.bin/tailwindcss'),
+    ['--input', join(SITE, 'cadres', entree), '--output', sortie],
+    { cwd: DEPOT, stdio: 'pipe' },
+  )
+
+/** Les images d'un fragment web, à la racine du cadre : les siennes, et celles du paquet. */
+const IMAGES_DU_WEB = /(\ssrc=")(images|motif|illustrations|logos)\//g
+
+/** L'exemple web d'une Fiche : son balisage tel quel, avec la feuille d'un Support Éditorial web. */
+function ecrireLExempleWeb(composant: string, fragment: FragmentLu): void {
+  const dossier = join(EDITORIAL, composant, fragment.nom, 'web')
+  mkdirSync(dossier, { recursive: true })
+  writeFileSync(
+    join(dossier, 'index.html'),
+    pageDExemple({
+      titre: `Exemple Éditorial : ${fragment.titre}`,
+      racine: { 'data-composant': composant, 'data-scene': fragment.nom, 'data-rendu': 'web' },
+      feuille: 'web.css',
+      contenu: fragment.code.replace(IMAGES_DU_WEB, `$1${RACINE}$2/`),
+      classe: '',
+      scripts: `<script type="module" src="${RACINE}editorial.js"></script>`,
+    }),
+  )
+}
 
 export async function construireLeCadreEditorial(): Promise<void> {
   rmSync(EDITORIAL, { recursive: true, force: true })
@@ -263,7 +289,10 @@ export async function construireLeCadreEditorial(): Promise<void> {
 
   // Une feuille par rendu : celle d'un document A4 pour l'écran et l'A4, d'une présentation pour la
   // diapositive ; les polices servies à côté (`polices/`).
-  for (const [rendu, fichier] of Object.entries(FICHIERS_DES_RENDUS) as [Rendu, string][]) {
+  for (const [rendu, fichier] of Object.entries(FICHIERS_DES_RENDUS) as [
+    RenduDeDocument,
+    string,
+  ][]) {
     const css = feuille({
       editorial,
       format: rendu === 'diapo' ? 'presentation' : 'a4',
@@ -275,6 +304,10 @@ export async function construireLeCadreEditorial(): Promise<void> {
   writeFileSync(join(EDITORIAL, 'interactivite.js'), composants.js)
   cpSync(join(PAQUET, 'polices'), join(EDITORIAL, 'polices'), { recursive: true })
   cpSync(join(FRAGMENTS, 'images'), join(EDITORIAL, 'images'), { recursive: true })
+  // Le web : sa feuille, et les images du paquet qu'un site sert à l'adresse de son choix.
+  compiler('web.css', join(EDITORIAL, 'web.css'))
+  for (const dossier of ['motif', 'illustrations', 'logos'])
+    cpSync(join(PAQUET, dossier), join(EDITORIAL, dossier), { recursive: true })
   await build({
     entryPoints: [join(SITE, 'cadres/editorial.ts')],
     outfile: join(EDITORIAL, 'editorial.js'),
@@ -288,8 +321,12 @@ export async function construireLeCadreEditorial(): Promise<void> {
   for (const composant of ids(FRAGMENTS, '.html'))
     for (const fragment of lireFragments(
       readFileSync(join(FRAGMENTS, `${composant}.html`), 'utf8'),
-    ))
-      for (const [rendu, fichier] of Object.entries(FICHIERS_DES_RENDUS) as [Rendu, string][]) {
+    )) {
+      if (fragment.rendus?.includes('web')) {
+        ecrireLExempleWeb(composant, fragment)
+        continue
+      }
+      for (const [rendu, fichier] of Object.entries(FICHIERS_DES_RENDUS)) {
         const dossier = join(EDITORIAL, composant, fragment.nom, fichier)
         mkdirSync(dossier, { recursive: true })
         writeFileSync(
@@ -313,6 +350,7 @@ export async function construireLeCadreEditorial(): Promise<void> {
           }),
         )
       }
+    }
 
   // Le document d'exemple de chaque Forme, tel que `katalyx-doc` le donne à l'écran (sans ses
   // polices embarquées : celles du cadre servent).
