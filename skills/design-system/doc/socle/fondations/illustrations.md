@@ -73,6 +73,7 @@ Une source par dessin, dans `assets/illustrations/`. `pnpm design:tokens` en con
 ```
 
 - **La racine** est exactement celle-ci : un carré de 400, que le Disque découpe en rond.
+- **Chaque attribut** s'écrit `nom="valeur"`, entre guillemets doubles et sans espace autour du signe égal ; une forme se ferme par `/>`. Toute autre écriture est refusée.
 - **Les formes** sont `path`, `rect`, `circle` et `ellipse`, rangées au besoin dans un `g` qui les déplace ou les tourne (`translate`, `rotate`), sans les mettre à l'échelle.
 - **Chaque forme nomme un rôle, et un seul** : `encre`, `papier`, `pierre`, `orange` ou `fond`, la couleur du Disque. `trait-<rôle>` en fait un trait. Aucune couleur, aucun style, aucun identifiant n'est écrit.
 - **`papier` et `fond` ne se confondent pas** : sur le Disque de Pierre, `papier` reste papier et `fond` devient Pierre. Une ouverture percée dans une forme Pierre est donc un `fond`.

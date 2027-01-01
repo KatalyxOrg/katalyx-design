@@ -384,11 +384,14 @@ export function poserLesMarqueurs(
       const disque = parentDeClasse(element, 'k-disque')
       if (
         format === 'a4' &&
-        !estLaCouverture(parentDeClasse(disque, 'k-page')) &&
-        !ouvreUneSection(disque)
+        !(
+          disque &&
+          contenu(disque).length === 1 &&
+          (estLaCouverture(parentDeClasse(disque, 'k-page')) || ouvreUneSection(disque))
+        )
       )
         return {
-          refus: `data-k-illustration hors de sa place dans un document a4 : une illustration s'y pose dans un Disque, celui de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", la première du document, une seule fois) ou celui qui ouvre une Section (.k-disque juste après .k-section__titre) (ADR 0022)`,
+          refus: `data-k-illustration hors de sa place dans un document a4 : une illustration s'y pose seule dans un Disque, celui de la Première page (.k-page data-k-modele="${COUVERTURE_A4}", la première du document, une seule fois) ou celui qui ouvre une Section (.k-disque juste après .k-section__titre) (ADR 0022)`,
         }
       return { dessin: dessinerLIllustration(svg, nom, element, ++illustrationsPosees) }
     },

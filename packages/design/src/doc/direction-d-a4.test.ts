@@ -326,6 +326,8 @@ describe('la couverture d’un document A4 (récits 16 et 17)', () => {
         '<div class="k-page"><h1>Une page</h1><div data-k-illustration="tests"></div></div>',
         section(1, 'La première', `<p>Un texte.</p>${DESSIN}`),
         section(1, 'La première', DESSIN + DESSIN),
+        section(1, 'La première', DESSIN.replace(/(<div data.*?<\/div>)/, '$1$1')),
+        COUVERTURE.replace(/(<div data-k-illustration.*?<\/div>)/, '$1$1'),
         section(
           1,
           'La première',
