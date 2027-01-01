@@ -36,9 +36,11 @@ const ATTRIBUTS = [
 /** Le trait le plus fin, sur 400 : environ 3 px dans un Disque de 160 px, le plus petit permis. */
 const TRAIT_MINIMAL = 8
 
-const BALISES = /<([a-zA-Z][\w-]*)\b([^>]*?)\/?>/g
+/** Une balise ouvrante, ses attributs entre guillemets doubles, ou une balise fermante. */
+const BALISES = /<(\/?)([a-zA-Z][\w-]*)((?:\s+[\w:-]+="[^"<>]*")*)\s*(\/?)>/g
+const COMMENTAIRES = /<!--[\s\S]*?-->\s*/g
 const attributsDe = (texte: string) =>
-  new Map([...texte.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)].map((m) => [m[1] ?? '', m[2] ?? '']))
+  [...texte.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m): [string, string] => [m[1] ?? '', m[2] ?? ''])
 const classesDe = (attributs: Map<string, string>) =>
   (attributs.get('class') ?? '').split(/\s+/).filter(Boolean)
 
@@ -68,18 +70,39 @@ function fautesDeLaForme(balise: string, attributs: Map<string, string>): string
   return fautes
 }
 
+/**
+ * Les fautes d'écriture d'une source : ce que `BALISES` ne lit pas passerait tel quel dans les images,
+ * et chaque balise se ferme à sa place, la racine en dernier.
+ */
+function fautesDEcriture(svg: string): string[] {
+  const reste = svg.replace(BALISES, '').trim()
+  const fautes = reste === '' ? [] : [`illisible (texte, ou attribut mal écrit) : ${reste}`]
+  const ouvertes: string[] = []
+  let racineFermee = false
+  for (const [balise, fermante, nom = '', , seule] of svg.matchAll(BALISES)) {
+    const juste = racineFermee ? false : fermante ? ouvertes.pop() === nom : true
+    if (!juste) return [...fautes, `mal fermé : ${balise}`]
+    if (!fermante && !seule) ouvertes.push(nom)
+    racineFermee = ouvertes.length === 0
+  }
+  return ouvertes.length > 0 ? [...fautes, `mal fermé : <${ouvertes.join('>, <')}>`] : fautes
+}
+
 /** Les fautes d'une source au contrat de format ; aucune si elle le respecte. */
-function verifierIllustration(fichier: string, svg: string): string[] {
-  const fautes: string[] = []
+function verifierIllustration(fichier: string, source: string): string[] {
+  const svg = source.replace(COMMENTAIRES, '')
+  const fautes = fautesDEcriture(svg)
   if (!/^[a-z0-9]+(-[a-z0-9]+)*\.svg$/.test(fichier))
     fautes.push(`nom hors kebab-case : « ${fichier} » (c'est le nom donné à data-k-illustration)`)
   if (fichier.endsWith('-pierre.svg'))
     fautes.push('nom en « -pierre » : il est réservé à la version sur le Pierre, que l’usine écrit')
-  const [racine, ...balises] = [...svg.matchAll(BALISES)]
+  const [racine, ...balises] = [...svg.matchAll(BALISES)].filter(([, fermante]) => !fermante)
   if (racine?.[0] !== RACINE) fautes.push(`la racine doit être exactement ${RACINE}`)
   let formes = 0
-  for (const [balise, nom = '', texte = ''] of balises) {
-    const attributs = attributsDe(texte)
+  for (const [balise, , nom = '', texte = ''] of balises) {
+    const ecrits = attributsDe(texte)
+    const attributs = new Map(ecrits)
+    if (attributs.size < ecrits.length) fautes.push(`attribut en double : ${balise}`)
     if (nom !== 'g' && !FORMES.includes(nom)) {
       fautes.push(`<${nom}> interdit (${FORMES.join(', ')} et g sont permis) : ${balise}`)
       continue
@@ -116,7 +139,7 @@ function peindre(
     pierre: couleurs[DISQUES[disque].pierre],
   }
   const corps = svg
-    .replace(/<!--[\s\S]*?-->\s*/g, '')
+    .replace(COMMENTAIRES, '')
     .replace(RACINE, '')
     .replace(/<\/svg>\s*$/, '')
     .trim()

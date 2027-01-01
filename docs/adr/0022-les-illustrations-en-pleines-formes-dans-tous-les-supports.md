@@ -8,6 +8,8 @@ Les 13 illustrations de la bibliothèque étaient des traits fins de 4 px, dans 
 
 ![La bibliothèque, sur ses deux Disques](../research/illustrations/bibliotheque.png)
 
+La [planche de validation](../research/illustrations/planche-de-validation.png) montre chaque dessin en grand, à 270 px et à 160 px, sur les deux Disques.
+
 - **Quatre couleurs**, l'encre, le papier, le Pierre et l'orange, et plus de quota d'orange. L'accent unique, un disque ou un carré, disparaît.
 - **Une main est permise** quand l'idée est un geste de la personne : une seule, sans visage ni corps, jamais un poing levé. L'ADR 0019 écartait les scènes à personnages ; c'est la seule exception.
 - **Une page abstraite est permise** pour dire « un résultat ». L'interdit tient pour tout ce qui imite un vrai outil, et une illustration ne remplace toujours pas une capture.

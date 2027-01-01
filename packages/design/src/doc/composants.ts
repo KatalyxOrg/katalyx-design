@@ -292,13 +292,13 @@ const DESSINS = ['data-k-illustration', 'data-k-motif', 'data-k-clavier'] as con
 /** Le Modèle de la couverture d'un A4 (ADR 0021). */
 const COUVERTURE_A4 = 'premiere-page'
 
-/** Vrai si ce Disque ouvre une Section d'un A4 : il suit son titre, donc elle n'en a qu'un. */
+/** Vrai si ce Disque ouvre une Section d'un A4 : il suit son premier titre, donc elle n'en a qu'un. */
 function ouvreUneSection(disque: Element | undefined): boolean {
   const section = disque && parentDeClasse(disque, 'k-section')
   if (!section) return false
-  const blocs = contenu(section)
-  const titre = blocs[blocs.indexOf(disque) - 1]
-  return titre !== undefined && 'attrs' in titre && classes(titre).includes('k-section__titre')
+  const blocs = contenu(section).filter((n): n is Element => 'attrs' in n)
+  const titre = blocs.findIndex((b) => classes(b).includes('k-section__titre'))
+  return titre >= 0 && blocs[titre + 1] === disque
 }
 
 export interface Pose {
