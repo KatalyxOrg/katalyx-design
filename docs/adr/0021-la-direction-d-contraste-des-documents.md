@@ -86,3 +86,9 @@ Sur Pierre, le texte, les puces, les repères et l'anneau de focus sont à l'enc
 - **Dans un A4**, elle est permise aussi à l'ouverture d'une partie, plus seulement sur la couverture.
 
 Décidé à la spec [Des illustrations en pleines formes, dans tous les Supports](https://github.com/KatalyxOrg/katalyx-design/issues/147) ([ADR 0022](0022-les-illustrations-en-pleines-formes-dans-tous-les-supports.md)).
+
+## Amendement : le web prend la direction D
+
+La portée change : le rendu `web` ne garde plus les règles d'avant la direction D. Il la prend avec son propre dosage, et reçoit les rôles de Pierre, l'ombre de recouvrement et le X en images. Le tableau « Où va quoi » ci-dessus vaut toujours pour les documents.
+
+Décidé à la spec [La direction D sur le web](https://github.com/KatalyxOrg/katalyx-design/issues/149) ([ADR 0023](0023-la-direction-d-sur-le-web.md)).

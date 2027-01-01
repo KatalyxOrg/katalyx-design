@@ -34,7 +34,7 @@ const CITES = [
 ]
 
 /** Chaque fragment cité par une Fiche d'Éditorial, dans chaque rendu qu'il montre. */
-const RENDUS: Record<Rendu, string> = { écran: 'ecran', A4: 'a4', diapo: 'diapo' }
+const RENDUS: Record<Rendu, string> = { écran: 'ecran', A4: 'a4', diapo: 'diapo', web: 'web' }
 const CITES_EDITORIAUX = pages
   .filter((p) => p.partie === 'editorial')
   .flatMap((p) =>
@@ -133,13 +133,18 @@ test.describe('chaque exemple Éditorial cité se charge sans erreur, dans chacu
   test('les Fiches d’Éditorial citent des fragments', () => {
     expect(CITES_EDITORIAUX.length).toBeGreaterThan(40)
   })
-  for (const { composant, scene, rendu } of CITES_EDITORIAUX)
-    test(`${composant}:${scene} en ${rendu}`, async ({ page }) => {
-      // La largeur d'un exemple dans la colonne de lecture : une page A4 ou une diapositive s'y réduit.
-      await page.setViewportSize({ width: 720, height: 600 })
+  // La largeur d'un exemple dans la colonne de lecture : une page A4 ou une diapositive s'y réduit. Un
+  // exemple web se juge des deux côtés du seuil de l'écran étroit, jusqu'au plus étroit (#149).
+  const LARGEURS = (rendu: string) => (rendu === 'web' ? [1280, 360] : [720])
+  const CAS = CITES_EDITORIAUX.flatMap((c) =>
+    LARGEURS(c.rendu).map((largeur) => ({ ...c, largeur })),
+  )
+  for (const { composant, scene, rendu, largeur } of CAS)
+    test(`${composant}:${scene} en ${rendu}, à ${largeur} px`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 600 })
       const erreurs = await ouvrirLeCadre(page, composant, scene, rendu, 'editorial')
       expect(await page.evaluate(() => document.documentElement.dataset.rendu)).toBe(rendu)
-      // La feuille de `katalyx-doc` est appliquée : la police du texte est Schibsted Grotesk.
+      // La feuille du rendu est appliquée : la police du texte est Schibsted Grotesk.
       expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain(
         'Schibsted Grotesk',
       )
@@ -152,6 +157,74 @@ test.describe('chaque exemple Éditorial cité se charge sans erreur, dans chacu
       expect(erreurs).toEqual([])
       expect(await violationsAxe(page)).toEqual([])
     })
+})
+
+// Le défaut vu deux fois sur le prototype (#149) : le X passait sous un lien ou une ligne de texte.
+// Chaque texte d'un exemple qui porte le X se photographie avec lui, puis sans lui : la même image dit
+// qu'un fond uni ou un bloc opaque les sépare. Le bord d'un bloc, lissé par le navigateur, est écarté.
+test.describe('le X d’une page web ne passe sous aucun texte', () => {
+  const PORTENT_LE_X = CITES_EDITORIAUX.filter(
+    (c) =>
+      c.rendu === 'web' &&
+      lireFragments(doc.lire(fichierDeFragments(c.composant)) ?? '')
+        .find((f) => f.nom === c.scene)
+        ?.code.includes('motif/x-sur-'),
+  )
+  test('des exemples le portent', () => {
+    expect(PORTENT_LE_X.length).toBeGreaterThan(1)
+  })
+  for (const { composant, scene } of PORTENT_LE_X)
+    for (const width of [360, 768, 900, 1024, 1280, 1920])
+      test(`${composant}:${scene}, à ${width} px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 })
+        await ouvrirLeCadre(page, composant, scene, 'web', 'editorial')
+        const textes = await page.locator('h1, h2, h3, p, a, figcaption, dt, dd').all()
+        const photographier = async () => {
+          const vues = []
+          for (const texte of textes) {
+            const b = await texte.boundingBox()
+            if (!b) continue
+            const clip = { x: b.x + 2, y: b.y + 2, width: b.width - 4, height: b.height - 4 }
+            const image = await page.screenshot({ fullPage: true, clip })
+            vues.push(`${await texte.innerText()} : ${image.toString('base64')}`)
+          }
+          return vues
+        }
+        const avec = await photographier()
+        await page.addStyleTag({ content: 'img[src*="motif/"] { visibility: hidden }' })
+        const sans = await photographier()
+        expect(avec.filter((v, i) => v !== sans[i]).map((v) => v.split(' : ')[0])).toEqual([])
+      })
+})
+
+test('l’anneau de focus d’une page web est orange sur le papier, à l’encre sur l’orange', async ({
+  page,
+}) => {
+  await ouvrirLeCadre(page, 'ouverture-de-page', 'offre', 'web', 'editorial')
+  const anneau = async (lien: number) => {
+    await page.keyboard.press('Tab')
+    const cible = page.locator('a').nth(lien)
+    await expect(cible).toBeFocused()
+    return cible.evaluate((e) => {
+      const s = getComputedStyle(e)
+      const role = (nom: string) => {
+        const t = document.createElement('i')
+        t.style.color = `var(--k-${nom})`
+        document.body.append(t)
+        const couleur = getComputedStyle(t).color
+        t.remove()
+        return couleur
+      }
+      return {
+        trace: `${s.outlineStyle} ${s.outlineWidth}`,
+        role: ['accent', 'texte'].find((r) => role(r) === s.outlineColor),
+      }
+    })
+  }
+  expect(await anneau(0)).toEqual({ trace: 'solid 2px', role: 'accent' })
+  expect((await anneau(1)).role).toBe('accent')
+  // L'action du Billet, sur l'orange.
+  expect(await anneau(2)).toEqual({ trace: 'solid 2px', role: 'texte' })
 })
 
 test.describe('la page d’un Composant ou d’un Modèle Éditorial', () => {
@@ -203,6 +276,22 @@ test.describe('la page d’un Composant ou d’un Modèle Éditorial', () => {
       'data-k-format',
       'presentation',
     )
+  })
+
+  test('un exemple web bascule entre l’écran large et l’écran étroit', async ({ page }) => {
+    await page.goto('/editorial/bandeau/')
+    const exemple = page.locator('figure[data-exemple="bandeau:web"]')
+    const largeurs = exemple.getByRole('group', { name: 'Largeur de l’exemple' })
+    await expect(largeurs.getByRole('button')).toHaveText(['Écran large', 'Écran étroit'])
+    const largeur = () =>
+      exemple
+        .frameLocator('iframe')
+        .locator('html')
+        .evaluate((e) => e.ownerDocument.defaultView?.innerWidth)
+    await expect.poll(largeur).toBe(1280)
+    await largeurs.getByRole('button', { name: 'Écran étroit' }).click()
+    await expect.poll(largeur).toBe(375)
+    await expect(exemple.locator('pre')).toContainText('-skew-x-pente')
   })
 
   test('un Modèle de diapositive se montre en diapositive seulement, en pleine page', async ({

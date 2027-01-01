@@ -4,8 +4,8 @@ identifiant: [k-frise]
 statut: Prête
 resume: Un déroulé, une ligne par étape, chacune avec une barre proportionnelle à sa durée ; minutée ou par phases.
 rendus: [écran, A4, diapo, web]
-orange: —
-lies: [Étapes, Tableau, Puces]
+orange: repère
+lies: [Étapes, Disque, Tableau, Puces]
 ---
 
 # Frise
@@ -23,19 +23,21 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 
 - `k-frise` : la liste ordonnée (`<ol>`), qui porte `data-total`, la durée totale dans l'unité choisie.
 - `k-frise__etape` : une étape (`<li>`), avec `data-debut` (son début depuis le départ) et `data-duree` (sa durée), dans la même unité.
-- `k-frise__quand` : l'heure ou la période, en Bricolage Grotesque extra-grasse et en chiffres tabulaires ; sur le `web`, en `texte-secondaire`.
+- `k-frise__quand` : l'heure ou la période, en Bricolage Grotesque extra-grasse et en chiffres tabulaires . Sur le `web`, un moment court (« Jour 1 », « J+30 ») se pose dans un [Disque](disque.md) orange de 80 px ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)) ; une période plus longue reste en `texte-secondaire`.
 - `k-frise__contenu` : ce qui s'y fait ; `k-frise__intitule` en grasse pour son nom. Il peut porter des [Puces](puces.md), sous l'intitulé, pour le détail d'une phase : il s'écrit alors en `<div>`, et la barre reste en face de l'intitulé.
-- La barre : dans la troisième colonne, une piste `fond-pierre-clair` et, par-dessus, une barre épaisse à l'encre qui commence à `data-debut / data-total` et dure `data-duree / data-total` de la piste. Elle est dessinée par la feuille (`attr()` typé), sans JavaScript. Sur le `web`, la piste est `fond-discret` et la barre `texte-secondaire` ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)).
+- La barre : dans la troisième colonne, une piste `fond-pierre-clair` et, par-dessus, une barre épaisse à l'encre qui commence à `data-debut / data-total` et dure `data-duree / data-total` de la piste. Elle est dessinée par la feuille (`attr()` typé), sans JavaScript. Sur le `web`, elle a les mêmes rôles, et le site la dessine.
 
 ## Variantes
 
-- `k-frise__etape--pause` : une pause, en `texte-secondaire`, barre en `fond-pierre` (`trait` sur le `web`).
+- `k-frise__etape--pause` : une pause, en `texte-secondaire`, barre en `fond-pierre`.
 - `k-frise__etape--en-cours` : l'étape en cours, écrite dans la source ; la ligne passe en aplat, barre `sur-aplat`. Jamais en orange.
 - `k-frise--direct` : la Frise en direct d'une séance. Chaque étape porte son heure de début (`data-heure="09:20"`) ; à l'écran, l'étape dont l'heure encadre l'heure du poste passe en aplat.
 
 <!-- exemple frise:direct -->
 
 <!-- exemple frise:phases -->
+
+<!-- exemple frise:web -->
 
 ## Comportement
 
@@ -54,7 +56,7 @@ Une suite d'actions sans durée est une liste d'[Étapes](etapes.md) ; un planni
 Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espacement.md#lécran-étroit)) :
 
 - Une étape par ligne, comme au-dessus du seuil ; la barre quitte sa troisième colonne et passe sous le contenu, sur toute la largeur de l'étape.
-- `k-frise__quand` reste au-dessus de l'intitulé, au corps de la légende.
+- `k-frise__quand` reste au-dessus de l'intitulé, au corps de la légende, ou dans son Disque, qui garde sa taille.
 - La page ne défile jamais à l'horizontale : aucune largeur fixe de colonne.
 
 ## Rédaction
@@ -73,14 +75,14 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 ## À faire / À éviter
 
 - **À faire** · Reflex · relecture `frise-disproportionnee` : donner à chaque étape sa vraie durée, pour que la barre la montre.
-- **À éviter** · Floor · lint `orange-en-statut` : marquer l'étape en cours en orange ; elle passe en aplat.
+- **À éviter** · Floor · lint `orange-en-statut` : marquer l'étape en cours en orange ; elle passe en aplat. Sur le web, tous les moments ont leur Disque, ou aucun.
 - **À faire** · Reflex · relecture : choisir une seule unité par Frise (minutes, semaines ou mois) et la dire dans `k-frise__quand`.
 - **À éviter** · Floor · relecture `defilement-automatique` : faire avancer la Frise en direct pendant la lecture, avec une minuterie.
 - **À éviter** · Floor · relecture `mono-decorative` : écrire les heures en JetBrains Mono.
 
 ## Jetons consommés
 
-`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `trait`, `fond-discret`, `fond-pierre`, `fond-pierre-clair`, `police-titre`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture` (par `--k-rendu-chapo`), `graisse-grasse`, `graisse-extra-grasse`, `epaisseur-trait`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
+`aplat`, `sur-aplat`, `sur-aplat-secondaire`, `texte-secondaire`, `trait`, `accent`, `sur-accent`, `fond-pierre`, `fond-pierre-clair`, `police-titre`, `taille-chapo-diapo`, `taille-chapo-diapo-lecture` (par `--k-rendu-chapo`), `graisse-grasse`, `graisse-extra-grasse`, `epaisseur-trait`, `espace-2`, `espace-3`, `espace-4`, `espace-5`.
 
 ## Balisage
 

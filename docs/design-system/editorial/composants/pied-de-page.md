@@ -12,7 +12,7 @@ lies: [Contact, Couverture]
 
 ## Usage
 
-Clore un document par un bloc sobre : le logo et une mention (raison sociale, adresse, site). Sur une diapositive, une ligne en bas à droite. Le pied ne fait pas « plaquette » (récit 56) : le halo, le grain et le grand « Katalyx. » restent au footer du site.
+Clore un document par un bloc sobre : le logo et une mention (raison sociale, adresse, site). Sur une diapositive, une ligne en bas à droite. Le pied ne fait pas « plaquette » (récit 56) : le X et le grand « Katalyx. » restent au footer du site.
 
 - Le pied courant de chaque page intérieure d'un A4 est écrit par katalyx-doc dans le `@page` : « n / N » dans la marge Pierre, le titre du document à côté ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) ; le numéro « n / N » de chaque diapositive, dans son `k-pied--diapo`. L'auteur n'écrit jamais l'un ni l'autre.
 - Un appel à écrire (adresse, téléphone) se pose dans un [Contact](contact.md) au-dessus du pied, pas dans la mention.
@@ -56,7 +56,7 @@ Aucune interactivité.
 ## À faire / À éviter
 
 - **À faire** · Floor · relecture `logo-trop-petit` : poser le logotype à 140 px de large au moins.
-- **À éviter** · Floor · lint `degrade-ou-halo` : reprendre le halo et le grain du footer du site dans un document.
+- **À éviter** · Floor · lint `degrade-ou-halo` : poser un halo ou un grain derrière le pied.
 - **À faire** · Reflex · relecture : laisser katalyx-doc écrire le pied courant (« n / N » et le titre) et le numéro des diapositives.
 - **À éviter** · Floor · relecture `temps-fort-unique` : faire du pied un second Temps fort (grand « Katalyx. », X géant).
 - **À faire** · Floor · relecture `logo-deforme` : sur Pierre et sur l'orange, prendre le logo tout encre du paquet (`logo-encre`).

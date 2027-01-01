@@ -17,7 +17,7 @@ Les deux valeurs sont fixées par les ADR 0004 et 0005 ; l'échelle n'a rien à 
 ## Règles
 
 - **Règle** · Reflex · lint `rayon-en-dur` : un rayon prend le rôle `rayon` de la Déclinaison, jamais une valeur littérale ni une classe de rayon hors du pont.
-- **Règle** · Floor · test, relecture `rayon-editorial` : dans Éditorial, aucun rayon, ni sur un aplat, ni sur un tableau, ni sur un encadré, ni sur un bouton du site ; le Disque d'un document est une forme ronde entière, la seule (ADR 0021).
+- **Règle** · Floor · test, relecture `rayon-editorial` : dans Éditorial, aucun rayon, ni sur un aplat, ni sur un tableau, ni sur un encadré, ni sur un bouton du site ; le Disque est une forme ronde entière, la seule (ADR 0021) ; sur le web, il prend `rounded-full` (ADR 0023).
 - **Règle** · Reflex · relecture : dans Produit, le rayon va aux contrôles, aux champs et aux conteneurs (Carte, table, Fenêtre) ; jamais à un aplat.
 - **Règle** · Reflex · relecture : le Statut est un carré, sans rayon, dans les deux Déclinaisons ; ni pastille ronde ni pilule.
 - **Règle** · Reflex · relecture : dans Produit, une forme réellement ronde prend `rounded-full` : le Portrait, un point (indicateur de présence), le rond et le point d'un bouton radio (le Choix unique), la piste et la jauge d'une barre de progression, la pastille d'un compteur. `rayon-en-dur` la laisse passer ; le relecteur juge si la forme est vraiment ronde, et refuse un bouton, un champ ou une étiquette en pilule.

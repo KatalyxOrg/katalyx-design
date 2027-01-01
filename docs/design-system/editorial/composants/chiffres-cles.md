@@ -5,7 +5,7 @@ statut: Prête
 resume: Une rangée de chiffres, chacun avec son libellé ; seul le chiffre décisif est en orange, texte encre.
 rendus: [écran, A4, diapo, web]
 orange: chiffre
-lies: [Billet, Couverture]
+lies: [Billet, Disque, Couverture]
 ---
 
 # Chiffres clés
@@ -14,8 +14,8 @@ lies: [Billet, Couverture]
 
 Montrer les trois ou quatre nombres qui résument un document : un prix, une durée, un volume, un écart. En tête d'un document, après la couverture, sous les Métadonnées ; dans le corps, pour ouvrir une Section.
 
-- **Seul le chiffre décisif est en orange** (récit 50) : celui qui décide, un par rangée au plus, dans un disque orange avec du texte encre (`chiffre-decisif-unique`). Sur le `web`, un aplat orange.
-- Le prix que Katalyx propose prend le [Billet](billet.md), pas un chiffre décisif.
+- **Seul le chiffre décisif est en orange** (récit 50) : celui qui décide, un par rangée au plus, dans un disque orange avec du texte encre (`chiffre-decisif-unique`), sur le `web` comme dans un document ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)).
+- Le prix que Katalyx propose prend le [Billet](billet.md), pas un chiffre décisif. Une page web qui a un Billet n'a pas de chiffre décisif : ses Chiffres clés restent à l'encre.
 - **En affiche, une fois par présentation** : dans une présentation en densité lecture, une seule rangée de Chiffres clés, sur la diapositive des preuves.
 - Un chiffre sans source n'a pas sa place : rien n'est inventé.
 
@@ -29,10 +29,12 @@ Montrer les trois ou quatre nombres qui résument un document : un prix, une dur
 
 ## Variantes
 
-- `k-chiffres__chiffre--decisif` : le chiffre décisif, sur `accent`, tous ses textes en `sur-accent`. À l'écran et en A4, c'est un disque de 184 px, plus haut que l'aplat ; sa note y tient en deux lignes. Sur une diapositive, il prend un grand [Disque](disque.md). Sur le `web`, un bloc, et les filets qui le touchent disparaissent.
+- `k-chiffres__chiffre--decisif` : le chiffre décisif, sur `accent`, tous ses textes en `sur-accent`. À l'écran et en A4, c'est un disque de 184 px, plus haut que l'aplat ; sa note y tient en deux lignes. Sur une diapositive, il prend un grand [Disque](disque.md). Sur le `web`, c'est un Disque de 192 px, à gauche des autres chiffres, sans filet contre lui.
 - Dans la [Couverture](couverture.md) ou un [Aplat](aplat.md), les notes des autres chiffres passent en `sur-aplat-secondaire`.
 
 <!-- exemple chiffres-cles:simple -->
+
+<!-- exemple chiffres-cles:web -->
 
 ### En affiche
 
@@ -69,7 +71,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 
 - La grille garde ses colonnes d'au moins 9 rem : deux chiffres par ligne au plus, un chiffre seul prend la ligne entière.
 - Les filets verticaux entre deux lignes de chiffres deviennent un filet horizontal `trait`.
-- Le chiffre décisif reste à sa place dans la source ; la valeur prend `taille-chiffre-web` (32 px au plus étroit, 56 px au plus large).
+- Le chiffre décisif reste le premier : son Disque garde sa taille, au-dessus des autres chiffres ; la valeur prend `taille-chiffre-web` (32 px au plus étroit, 56 px au plus large).
 
 ## Rédaction
 
@@ -83,7 +85,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 ## Accessibilité
 
 - Chaque chiffre est du texte : valeur, libellé et note se lisent dans l'ordre du DOM.
-- Le chiffre décisif n'est pas signalé par la couleur seule : il est dans un disque, sur le `web` le premier de la rangée, et son libellé dit pourquoi il compte (`sens-par-la-couleur-seule`).
+- Le chiffre décisif n'est pas signalé par la couleur seule : il est dans un disque, le premier de la rangée, et son libellé dit pourquoi il compte (`sens-par-la-couleur-seule`).
 - `sur-accent` tient 4,5:1 sur `accent`, `texte-secondaire` sur `fond` (paires déclarées).
 
 ## À faire / À éviter
@@ -91,6 +93,7 @@ Sous 48 rem de large (voir la Fondation [Espacement](../../socle/fondations/espa
 - **À faire** · Floor · relecture `chiffre-decisif-unique` : marquer un seul chiffre décisif par rangée, en premier.
 - **À éviter** · Floor · relecture `chiffre-decisif-unique` : mettre deux chiffres en orange, ou un chiffre en texte orange.
 - **À faire** · Floor · test, relecture `aplat-orange-diapo` : sur une diapositive, mettre le chiffre décisif dans son Disque, coupé par le bord.
+- **À éviter** · Floor · test, relecture `aplat-orange-diapo` : poser le chiffre décisif en orange sur une page web qui porte déjà un Billet.
 - **À faire** · Finish · relecture `chiffres-tabulaires` : garder les chiffres tabulaires de la rangée.
 - **À éviter** · Floor · test `texte-sur-orange` : écrire le chiffre décisif en blanc sur l'orange.
 - **À éviter** · Floor · relecture `mono-decorative` : écrire les chiffres en JetBrains Mono.

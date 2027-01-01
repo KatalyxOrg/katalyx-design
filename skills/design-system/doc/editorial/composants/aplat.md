@@ -15,7 +15,7 @@ lies: [Couverture, Phrase-clé, Chiffres clés, Encadré]
 Faire ressortir un bloc entier par l'encre plutôt que par une couleur ou une ombre : une synthèse, une promesse, un bandeau de chiffres, une bande au bas d'une diapositive. C'est la forme que prend dans Éditorial la Signature « noir en aplats entiers » du Socle (ADR 0001, 0004) : la hiérarchie vient d'aplats noirs entiers, et elle se lit encore imprimée en noir et blanc.
 
 - Prendre un Aplat pour un bloc qui doit se voir avant le reste de la page, une ou deux fois par page au plus.
-- Une remarque à part, qui ne doit pas dominer, est un [Encadré](encadre.md), sur le fond discret.
+- Une remarque à part, qui ne doit pas dominer, est un [Encadré](encadre.md), sur Pierre ou Pierre clair.
 - La première page d'un document a sa [Couverture](couverture.md), qui est déjà un aplat ; le panneau d'une diapositive est un [Panneau](panneau.md), son titre un [Bandeau](bandeau.md).
 
 ## Anatomie

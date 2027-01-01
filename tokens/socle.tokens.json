@@ -768,5 +768,12 @@
     "sortie": {
       "$value": [0.4, 0, 1, 1]
     }
+  },
+  "pente": {
+    "x": {
+      "$type": "string",
+      "$value": "32.2deg",
+      "$description": "La pente des diagonales du X dans les formes de la direction D : un retrait de 0,63 fois la hauteur."
+    }
   }
 }

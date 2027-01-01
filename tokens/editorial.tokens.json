@@ -300,12 +300,11 @@
   "fond-pierre": {
     "$type": "color",
     "$value": "{couleur.pierre.moyen}",
-    "$description": "Le gris Pierre, le ton intermédiaire d’un document (ADR 0021).",
+    "$description": "Le gris Pierre, le ton intermédiaire d’Éditorial (ADR 0021, 0023).",
     "$extensions": {
       "fr.katalyx.design": {
-        "usage": "fond entier d’une page qui montre, d’une diapositive de contenu en alternance avec le papier ; marge et Encadré d’une page A4",
-        "eviter": "le fond entier d’une page intérieure A4 ; y poser un Statut, texte-secondaire ou un repère orange",
-        "rendu": "document",
+        "usage": "fond entier d’une page qui montre, d’une diapositive de contenu en alternance avec le papier ; marge et Encadré d’une page A4 ; sur le web, fond d’une section de Feuilles superposées, une par page",
+        "eviter": "le fond entier d’une page intérieure A4 ; l’Ouverture d’une page web, ou deux sections de suite ; y poser un Statut, texte-secondaire ou un repère orange",
         "contraste": []
       }
     }
@@ -316,9 +315,8 @@
     "$description": "Le gris Pierre clair, sous un contenu qui se lit (ADR 0021).",
     "$extensions": {
       "fr.katalyx.design": {
-        "usage": "fond d’un Bloc à copier, bloc discret d’un document",
-        "eviter": "y poser un Statut : l’attention n’y tient pas 4,5:1",
-        "rendu": "document",
+        "usage": "fond d’un Bloc à copier, bloc discret d’un document ; sur le web, bloc discret, Encadré, section secondaire",
+        "eviter": "le fond général d’une page web ; y poser un Statut : l’attention n’y tient pas 4,5:1",
         "contraste": []
       }
     }
@@ -331,7 +329,6 @@
       "fr.katalyx.design": {
         "usage": "légendes, notes et métadonnées sur fond-pierre",
         "eviter": "texte-secondaire sur fond-pierre (3,69:1) ; le texte principal sur Pierre : texte",
-        "rendu": "document",
         "contraste": [
           {
             "sur": "fond-pierre",
@@ -388,7 +385,12 @@
       "fr.katalyx.design": {
         "usage": "les touches de Katalyx du Clavier, et leur carré dans la légende",
         "eviter": "tout autre Composant, un fond de bloc, un texte",
-        "contraste": [{ "sur": "aplat", "min": 3 }]
+        "contraste": [
+          {
+            "sur": "aplat",
+            "min": 3
+          }
+        ]
       }
     }
   },
@@ -399,7 +401,7 @@
     "$extensions": {
       "fr.katalyx.design": {
         "usage": "focus d’un lien, d’un bouton de copie, d’un détail",
-        "eviter": "un texte, un fond, une bordure de repos ; sur fond-pierre (2,33:1), l’anneau est à l’encre",
+        "eviter": "un texte, un fond, une bordure de repos ; sur fond-pierre (2,33:1) et sur accent, l’anneau est à l’encre",
         "contraste": [
           {
             "sur": "fond",
@@ -411,6 +413,10 @@
           },
           {
             "sur": "fond-pierre-clair",
+            "min": 3
+          },
+          {
+            "sur": "aplat",
             "min": 3
           }
         ]
@@ -1016,12 +1022,22 @@
   "ombre-recouvrement": {
     "$type": "shadow",
     "$value": "{ombre.recouvrement}",
-    "$description": "L’ombre douce sous un bloc qui en recouvre un autre, dans un document (ADR 0021).",
+    "$description": "L’ombre douce sous un bloc qui en recouvre un autre (ADR 0021, 0023).",
     "$extensions": {
       "fr.katalyx.design": {
-        "usage": "une feuille, un Cartouche sur le X, une capture devant un Bandeau, l’option recommandée devant les autres",
-        "eviter": "un bloc posé seul sur le fond, un texte, une forme décorative ; le web",
-        "rendu": "document"
+        "usage": "une Feuille, un Cartouche sur le X, une capture devant un Bandeau, l’option recommandée devant les autres ; sur le web, la photo devant le X, le Billet devant la photo",
+        "eviter": "un bloc posé seul sur le fond, un texte, une forme décorative"
+      }
+    }
+  },
+  "pente": {
+    "$type": "string",
+    "$value": "{pente.x}",
+    "$description": "La pente des diagonales du X, du Bandeau et du Panneau : un retrait de 0,63 fois la hauteur (ADR 0023).",
+    "$extensions": {
+      "fr.katalyx.design": {
+        "usage": "incliner un bloc et sa bande orange : skewX(calc(var(--k-pente) * -1)), classe -skew-x-pente",
+        "eviter": "une autre pente dans la même page ; incliner un texte ou une image"
       }
     }
   },

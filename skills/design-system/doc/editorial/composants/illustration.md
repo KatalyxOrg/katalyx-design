@@ -16,7 +16,7 @@ Donner une image à une idée, quand le texte seul ferait un mur : le dessin des
 
 - **Une diapositive** : à l'ouverture, sur une [Diapositive illustrée](../modeles/diapositive-illustree.md) ou au bas d'un [Panneau](panneau.md). Une au plus, et pas à côté d'un [Clavier](clavier.md) (`rangee-de-pictogrammes`).
 - **Un document A4** : dans le [Disque](disque.md) de sa [Première page](../modeles/premiere-page.md), ou à l'ouverture d'une [Section](section.md), une par Section. `katalyx-doc` refuse le rendu ailleurs.
-- **Une page web** : en haut de la page, ou à côté de la section qu'elle explique. Une par page.
+- **Une page web** : en haut de la page, ou à côté de la section qu'elle explique. Une par page, jamais un décor ni une rangée ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)).
 - Une capture du vrai outil, ou une photo réelle de Katalyx, est une [Figure](figure.md), pas une Illustration.
 
 ## Anatomie
@@ -36,6 +36,8 @@ Aucune classe de variante : le Disque prend seul la couleur qui le détache du f
 <!-- exemple illustration:papier -->
 
 <!-- exemple illustration:encre -->
+
+<!-- exemple illustration:web -->
 
 La bibliothèque, à 160 px, la plus petite taille permise :
 

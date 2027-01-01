@@ -10,7 +10,7 @@ resume: Les couleurs primitives du Socle (la rampe des neutres, l'orange, le gri
 
 La Couleur fixe toutes les valeurs brutes de couleur de Katalyx : une rampe de douze neutres, de l'encre au papier, l'orange et ses deux textes, le gris Pierre et sa teinte claire, quatre couleurs d'état en clair et en sombre. Une Déclinaison n'en crée aucune : elle les choisit par des rôles (`fond`, `aplat`, `texte`, `accent`…), écrits dans la source des jetons avec leur usage, ce qu'il faut éviter et leurs paires de contraste.
 
-- L'orange est un **signal**, pas un fond : il marque l'action principale, la sélection et le focus dans Produit, le chiffre décisif et le repère dans Éditorial. Un document lui donne en plus une grande surface à trois endroits nommés (ADR 0021). C'est une Signature (ADR 0001).
+- L'orange est un **signal**, pas un fond : il marque l'action principale, la sélection et le focus dans Produit, le chiffre décisif et le repère dans Éditorial. Un document lui donne en plus une grande surface à trois endroits nommés (ADR 0021), une page web à un seul (ADR 0023). C'est une Signature (ADR 0001).
 - Le noir en aplats entiers est une autre Signature : l'aplat prend l'encre la plus profonde, `couleur.neutre.950`, dans les deux thèmes.
 - Elle ne fixe pas : le voile et l'ombre ([Élévation](elevation.md)), ni les rôles de chaque Déclinaison, qui vivent dans la source (`tokens/editorial.tokens.json`, `tokens/produit.tokens.json`, `tokens/produit-sombre.tokens.json`).
 
@@ -27,7 +27,7 @@ Les valeurs sont celles de l'ADR 0002 et de ses deux amendements, plus les deux 
 - **Règle** · Floor · test `noir-ou-blanc-purs` : ni `#000000` ni `#ffffff` dans la source ; le papier est `couleur.neutre.0`, l'encre `couleur.neutre.950`.
 - **Règle** · Floor · relecture `sens-par-la-couleur-seule` : une couleur d'état est toujours doublée d'une forme ou d'un libellé.
 - **Règle** · Floor · relecture : sur Pierre, le texte, les puces, les repères et l'anneau de focus sont à l'encre, le texte secondaire est en `sur-pierre-secondaire`, et aucun Statut n'est posé.
-- **Règle** · Reflex · relecture : Pierre et Pierre clair ne servent qu'aux documents d'Éditorial ; ni katalyx.fr, ni Produit ne les reçoivent.
+- **Règle** · Reflex · relecture : Pierre et Pierre clair ne servent qu'à Éditorial ; Produit ne les reçoit pas. Sur le web, Pierre est le fond d'une section de Feuilles, une par page, et Pierre clair celui d'un bloc discret ou d'une section secondaire ; le fond de la page reste le papier (ADR 0023).
 - **Règle** · Reflex · relecture : en sombre, ni texte orange, ni libellé d'état coloré, ni orange des aplats sur la surface relevée ; la ligne sélectionnée prend `selection`, le focus `focus`.
 - **Règle** · Reflex · relecture : le thème sombre parcourt la rampe à l'envers ; il ne l'inverse pas, et l'aplat y reste l'encre la plus profonde, plus sombre que le fond.
 
@@ -66,13 +66,13 @@ Douze pas en OKLCH, à la teinte de l'orange (34,5°), d'un chroma de 0,0015 pou
 
 ### Le gris Pierre
 
-Le ton intermédiaire des documents d'Éditorial ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) : il porte une surface entre le papier et l'encre, là où le fond discret, à 1,14:1 du papier, ne se voit presque pas. Il est un peu plus chaud que la rampe et n'en fait pas partie. Éditorial le prend par ses rôles `fond-pierre` et `fond-pierre-clair`, qui ne sortent que dans `editorial.css`, la feuille de `katalyx-doc`.
+Le ton intermédiaire d'Éditorial ([ADR 0021](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0021-la-direction-d-contraste-des-documents.md)) : il porte une surface entre le papier et l'encre, là où le fond discret, à 1,14:1 du papier, ne se voit presque pas. Il est un peu plus chaud que la rampe et n'en fait pas partie. Éditorial le prend par ses rôles `fond-pierre` et `fond-pierre-clair`, dans ses documents comme sur le web ([ADR 0023](https://github.com/KatalyxOrg/katalyx-design/blob/main/docs/adr/0023-la-direction-d-sur-le-web.md)) : classes `bg-fond-pierre`, `bg-fond-pierre-clair` et `text-sur-pierre-secondaire` du pont. Le `fond-discret` garde sa valeur : un site passe à Pierre clair de lui-même.
 
 <!-- jetons:debut couleur-pierre -->
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `couleur.pierre.moyen` | `#d3cec7` | le fond d'une page qui montre, d'une diapositive en alternance avec le papier ; la marge et l'Encadré d'un A4 |
-| `couleur.pierre.clair` | `#ece9e5` | un bloc discret d'un document, dont le Bloc à copier |
+| `couleur.pierre.moyen` | `#d3cec7` | le fond d'une page qui montre, d'une diapositive en alternance avec le papier ; la marge et l'Encadré d'un A4 ; sur le web, une section de Feuilles |
+| `couleur.pierre.clair` | `#ece9e5` | un bloc discret, dont le Bloc à copier ; sur le web, l'Encadré et une section secondaire |
 <!-- jetons:fin -->
 
 ### Les couleurs d'état

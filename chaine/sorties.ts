@@ -341,6 +341,8 @@ function nomTailwind(j: Jeton): string | undefined {
   if (j.type === 'dimension' && j.nom === 'rayon') return '--radius-k'
   if (j.type === 'dimension' && j.nom.startsWith('rayon-')) return `--radius-${j.nom.slice(6)}`
   if (j.type === 'shadow') return `--shadow-${j.nom.replace(/^ombre-/, '')}`
+  // La pente du X (#149) : `-skew-x-pente` incline un bloc comme le Bandeau.
+  if (j.nom === 'pente') return '--skew-pente'
   if (j.type === 'cubicBezier') return `--ease-${j.nom.replace(/^courbe-/, '')}`
   return undefined
 }

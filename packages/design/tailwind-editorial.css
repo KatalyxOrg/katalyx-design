@@ -40,6 +40,9 @@
   --font-code: var(--k-police-code);
   --radius-k: var(--k-rayon);
   --color-fond-discret: var(--k-fond-discret);
+  --color-fond-pierre: var(--k-fond-pierre);
+  --color-fond-pierre-clair: var(--k-fond-pierre-clair);
+  --color-sur-pierre-secondaire: var(--k-sur-pierre-secondaire);
   --color-sur-aplat-secondaire: var(--k-sur-aplat-secondaire);
   --color-touche-katalyx: var(--k-touche-katalyx);
   --color-focus: var(--k-focus);
@@ -68,6 +71,8 @@
   --font-weight-extra-grasse: var(--k-graisse-extra-grasse);
   --tracking-titre: calc(var(--k-crenage-titre) * 1em);
   --tracking-affiche: calc(var(--k-crenage-affiche) * 1em);
+  --shadow-recouvrement: var(--k-ombre-recouvrement);
+  --skew-pente: var(--k-pente);
   --spacing-1: var(--k-espace-1);
   --spacing-2: var(--k-espace-2);
   --spacing-3: var(--k-espace-3);

@@ -61,5 +61,5 @@ Dans chaque exemple, la page fixe porte `data-k-modele="premiere-page"`.
 - **À faire** · Reflex · relecture : écrire un titre de Couverture qui donne la conclusion du document.
 - **À éviter** · Floor · katalyx-doc `page-fixe-debordee` : laisser la Première page déborder sur une deuxième feuille.
 - **À faire** · Floor · relecture `photo-hors-katalyx` : dans le Disque, une photo réelle de Katalyx ; sans photo, un chiffre ou une illustration, jamais une image d'ambiance.
-- **À éviter** · Floor · relecture `temps-fort-unique` : ajouter un second Temps fort (halo, grand « Katalyx. ») au X de la Couverture.
+- **À éviter** · Floor · relecture `temps-fort-unique` : ajouter un second Temps fort (un grand « Katalyx. ») au X de la Couverture.
 - **À éviter** · Reflex · relecture `composant-hors-paquet` : redessiner la page dans le CSS du document au lieu de prendre les Composants.

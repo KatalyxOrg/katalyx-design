@@ -1,6 +1,5 @@
 // degrade-ou-halo (Floor) : ni dégradé, ni halo (ombre floue sans décalage), ni néon, ni orbe
-// floue. Seule exception, nommée par l'ADR 0001 : le halo et le grain du footer de katalyx.fr, son
-// Temps fort (`src/components/layout/site-footer.*`).
+// floue. Aucune exception : le halo du footer de katalyx.fr a laissé sa place au X (ADR 0023).
 language css
 
 or {
@@ -16,6 +15,5 @@ or {
     $d <: r"(?is)\s*@apply\b.*(?:^|[\s:!])(?:bg-(?:gradient|linear|radial|conic)\b|(?:from|via)-|shadow-\[0_0_|blur-(?:xl|2xl|3xl)\b).*"
   }
 } where {
-  not $filename <: r".*/components/layout/site-footer\.[a-z]+$",
   register_diagnostic(span=$d, message="degrade-ou-halo : ni dégradé, ni halo, ni néon ; un fond est un rôle plein (bg-fond, bg-aplat), voir doc/socle/regles.md", severity="error")
 }

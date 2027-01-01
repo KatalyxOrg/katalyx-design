@@ -12,18 +12,20 @@
 // `katalyx-doc`. Un fragment peut restreindre ses rendus entre crochets, quand il ne vaut que pour
 // une partie de ceux de sa Fiche : `<!-- fragment diapo [diapo] : Le pied d'une diapositive -->`. Il
 // y dit aussi la densité de sa présentation : `[diapo, densité lecture]` (ADR 0019).
+//
+// Sur le web, Éditorial n'a ni feuille `k-` ni Composant livré (ADR 0017) : un fragment `[web]` est
+// écrit comme un site l'écrirait, en classes du pont `tailwind-editorial.css` (#149).
 
-/** Les rendus qu'un exemple Éditorial montre : le web n'a pas de Composants livrés (ADR 0016, 0017). */
-export const RENDUS = ['écran', 'A4', 'diapo'] as const
+/** Les rendus qu'un exemple Éditorial montre. */
+export const RENDUS = ['écran', 'A4', 'diapo', 'web'] as const
 export type Rendu = (typeof RENDUS)[number]
 
 /** Le fichier des fragments d'une Fiche, depuis la racine du dépôt. */
 export const fichierDeFragments = (fiche: string) => `site/fragments/${fiche}.html`
 
 /**
- * Les illustrations : ce qu'une Fiche Éditoriale sans rendu montrable cite à la place d'un fragment.
- * L'Ouverture de page ne vit que sur le web (ADR 0017) : son illustration est celle de l'Accueil de
- * ce site, qui l'emploie.
+ * Les illustrations : une page de ce site qu'une Fiche Éditoriale cite à côté de ses fragments.
+ * L'Accueil emploie l'Ouverture de page, dans sa variante sobre.
  */
 export const ILLUSTRATIONS: Record<string, string[]> = { 'ouverture-de-page': ['accueil'] }
 
@@ -60,9 +62,14 @@ export function lireFragments(source: string): FragmentLu[] {
   })
 }
 
-/** Les rendus montrés d'un exemple : ceux du fragment, ou ceux de sa Fiche, hors web. */
+/**
+ * Les rendus montrés d'un exemple : ceux du fragment, ou ceux de sa Fiche, hors web. Le balisage
+ * `k-` n'y vaut pas : un exemple web est un fragment à part, qui le demande.
+ */
 export function rendusDe(fiche: string[], fragment?: Rendu[]): Rendu[] {
-  const declares = RENDUS.filter((r) => fiche.some((f) => f.toLowerCase() === r.toLowerCase()))
+  const declares = RENDUS.filter(
+    (r) => r !== 'web' && fiche.some((f) => f.toLowerCase() === r.toLowerCase()),
+  )
   return fragment ? RENDUS.filter((r) => fragment.includes(r)) : declares
 }
 
@@ -126,9 +133,9 @@ function medias(css: string): { debut: number; fin: number; condition: string; c
  * La feuille de `katalyx-doc` lue comme dans le rendu demandé, pour un cadre affiché à l'écran.
  * L'écran la garde telle quelle. L'A4 applique ce qui vaut à l'impression et retire ce qui vaut à
  * l'écran ; la diapositive retire l'impression. Ni l'une ni l'autre ne gardent un seuil de largeur :
- * leur page a une taille fixe, quelle que soit la largeur du cadre.
+ * leur page a une taille fixe, quelle que soit la largeur du cadre. Le web a sa propre feuille.
  */
-export function feuilleDuRendu(css: string, rendu: Rendu): string {
+export function feuilleDuRendu(css: string, rendu: Exclude<Rendu, 'web'>): string {
   if (rendu === 'écran') return css
   let resultat = ''
   let curseur = 0

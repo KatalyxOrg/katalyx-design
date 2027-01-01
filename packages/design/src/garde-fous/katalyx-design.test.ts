@@ -266,7 +266,8 @@ describe('katalyx-design verifier : le premier lot de règles', () => {
           (f) =>
             `fixtures/${regle}/${join(f.parentPath, f.name).slice(join(FIXTURES, regle).length + 1)}`,
         )
-      const echoue = fichiers.filter((f) => f.slice(f.lastIndexOf('/') + 1).startsWith('echoue'))
+      // Un fichier au chemin imposé (le footer d'un site) se range dans un dossier `echoue/`.
+      const echoue = fichiers.filter((f) => /\/echoue[^/]*(?:\/|$)/.test(f))
       const passe = fichiers.filter((f) => !echoue.includes(f))
 
       it('a une fixture qui échoue et une qui passe', () => {
@@ -300,6 +301,51 @@ describe('katalyx-design verifier : le premier lot de règles', () => {
   it('ne juge pas un Support Éditorial avec les règles de Produit', () => {
     expect(editorial.get('fixtures/classname-orange/echoue.tsx') ?? []).toEqual([])
     expect(editorial.get('fixtures/couleur-en-dur/echoue.tsx')).toEqual(['couleur-en-dur'])
+  })
+})
+
+describe('katalyx-design verifier : un Support Éditorial web dans la direction D (#149)', () => {
+  const PAGE = (...blocs: string[]) =>
+    `export const Page = () => (\n  <>\n${blocs.map((b) => `    ${b}\n`).join('')}  </>\n)\n`
+
+  it('accepte Pierre, l’ombre de recouvrement, la pente, le X en image et un Disque', () => {
+    const racine = supportInitialise('editorial', {
+      'src/page.tsx': PAGE(
+        '<section className="bg-fond-pierre text-texte">Une section de Feuilles</section>',
+        '<aside className="bg-fond-pierre-clair text-sur-pierre-secondaire">Un Encadré</aside>',
+        '<div className="bg-fond shadow-recouvrement">Une Feuille</div>',
+        '<span aria-hidden className="absolute bg-accent -skew-x-pente" />',
+        '<span className="grid size-20 place-content-center rounded-full bg-accent text-sur-accent">1</span>',
+        '<img src="/motif/x-sur-clair.svg" alt="" />',
+        '<a className="outline-texte" href="/contact">Nous écrire</a>',
+      ),
+    })
+    const r = lancer(racine, ['verifier'])
+    expect(r.code, r.sortie).toBe(0)
+  })
+
+  it('refuse un coin arrondi, une couleur en dur et un halo, footer compris', () => {
+    const racine = supportInitialise('editorial')
+    ecrire(racine, 'src/feuille.tsx', PAGE('<div className="bg-fond rounded-lg">Feuille</div>'))
+    ecrire(racine, 'src/pierre.tsx', PAGE('<div className="bg-[#d3cec7]">Pierre</div>'))
+    ecrire(
+      racine,
+      'src/components/layout/site-footer.tsx',
+      PAGE('<footer className="bg-aplat blur-3xl">Katalyx</footer>'),
+    )
+    ecrire(
+      racine,
+      'src/components/layout/site-footer.css',
+      '.halo {\n  background: radial-gradient(var(--k-accent), transparent);\n}\n',
+    )
+    const r = lancer(racine, ['verifier'])
+    expect(r.code).toBe(1)
+    expect(Object.fromEntries(infractions(r.sortie))).toEqual({
+      'src/feuille.tsx': ['rayon-en-dur'],
+      'src/pierre.tsx': ['couleur-en-dur'],
+      'src/components/layout/site-footer.tsx': ['degrade-ou-halo'],
+      'src/components/layout/site-footer.css': ['degrade-ou-halo'],
+    })
   })
 })
 

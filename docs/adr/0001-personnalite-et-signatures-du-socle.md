@@ -58,3 +58,9 @@ Décidé à la spec [Des diapositives qui portent des images](https://github.com
 - **Le Temps fort n'est plus unique dans une présentation** : le X peut revenir à chaque partie. Un document A4 et une page web en gardent un au plus, Produit aucun.
 
 Décidé à la spec [La direction D](https://github.com/KatalyxOrg/katalyx-design/issues/140) ([ADR 0021](0021-la-direction-d-contraste-des-documents.md)).
+
+## Amendement : le footer du site perd son halo
+
+Le halo et le grain du footer de katalyx.fr ne sont plus une exception au tic des halos : le X prend leur place. Une page web a deux Temps forts, son Ouverture et son footer.
+
+Décidé à la spec [La direction D sur le web](https://github.com/KatalyxOrg/katalyx-design/issues/149) ([ADR 0023](0023-la-direction-d-sur-le-web.md)).

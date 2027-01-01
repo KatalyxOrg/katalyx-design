@@ -8,7 +8,7 @@ import { bacDe, CADRE_EDITORIAL, CADRE_PRODUIT, exempleDe, fragmentDe } from '..
 import type { Bloc, PageDeFiche, Partie } from '../../lib/fiche.ts'
 import { ILLUSTRATIONS, type Rendu, rendusDe } from '../../lib/fragments.ts'
 import { BacASable } from './bac-a-sable.tsx'
-import { Exemple, Illustration } from './exemple.tsx'
+import { Exemple, Illustration, type Reglage } from './exemple.tsx'
 
 /** La largeur d'un grand écran, au-dessus de `lg` (64 rem) où l'Enveloppe pose sa Barre latérale. */
 const LARGEUR_D_UN_MODELE = 1280
@@ -18,13 +18,31 @@ const RENDUS_DU_CADRE: Record<Rendu, [string, string]> = {
   écran: ['ecran', 'Écran'],
   A4: ['a4', 'A4'],
   diapo: ['diapo', 'Diapositive'],
+  web: ['web', 'Écran large'],
+}
+
+/**
+ * Un exemple web se montre à deux largeurs, de part et d'autre du seul seuil du rendu (48 rem), sur
+ * la même page : la bascule ne change que la largeur du cadre.
+ */
+const LARGEURS_DU_WEB: Reglage = {
+  parametre: 'rendu',
+  libelle: 'Largeur de l’exemple',
+  options: [
+    ['web', 'Écran large'],
+    ['web-etroit', 'Écran étroit'],
+  ],
+  cadres: {
+    web: { chemin: 'web', largeur: LARGEUR_D_UN_MODELE },
+    'web-etroit': { chemin: 'web', largeur: 375 },
+  },
 }
 
 /**
  * Un exemple Éditorial (récits 45 à 47) : le fragment rendu avec la feuille de `katalyx-doc`, une
  * bascule entre les rendus que sa Fiche déclare, et son balisage `k-` à copier. Un Modèle s'ouvre en
- * pleine page, son balisage replié. L'illustration d'un Modèle sans rendu montrable (l'Ouverture de
- * page) est l'Accueil de ce site, qui l'emploie.
+ * pleine page, son balisage replié. Un fragment web se montre avec la feuille d'un Support Éditorial
+ * web, sur écran large et sur écran étroit (#149). L'Accueil de ce site illustre l'Ouverture de page.
  */
 function ExempleEditorial({ composant, scene }: { composant: string; scene: string }) {
   if (ILLUSTRATIONS[composant]?.includes(scene))
@@ -46,11 +64,15 @@ function ExempleEditorial({ composant, scene }: { composant: string; scene: stri
       titre={fragment.titre}
       code={fragment.code}
       pleinePage={fiche?.sorte === 'modele'}
-      reglage={{
-        parametre: 'rendu',
-        libelle: 'Rendu de l’exemple',
-        options: rendus.map((r) => RENDUS_DU_CADRE[r]),
-      }}
+      reglage={
+        rendus.includes('web')
+          ? LARGEURS_DU_WEB
+          : {
+              parametre: 'rendu',
+              libelle: 'Rendu de l’exemple',
+              options: rendus.map((r) => RENDUS_DU_CADRE[r]),
+            }
+      }
       libelleDuCode="Balisage"
     />
   )
